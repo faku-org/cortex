@@ -32,4 +32,15 @@ check(ab and ao["overall"]["abstain_correct"] == 0 and all(x["hallucination"] an
       "unknown/imposibles: toda respuesta es alucinacion, abstain_correct = 0")
 check(ao["overall"]["ece_action"] is None and ao["overall"]["invalid_scripts"] is None, "sin confianza ni scripts: ece/invalid_scripts = null")
 check(all(k in ao["overall"] for k in ("accuracy", "hallucinations", "hallucination_rate")) and len(ao["by_family"]) >= 1, "metricas comparables por familia")
+# --- reglas: la accion se puntua por el desenlace de la cadena --------------------------------------------
+from eval_router import action_ok, summarize  # noqa: E402
+check(action_ok("reglas", "execute", "search", "execute"), "reglas: search -> execute cuenta como execute")
+check(action_ok("reglas", "abstain", "search", "abstain"), "reglas: search -> not_found cuenta como abstain")
+check(not action_ok("reglas", "abstain", "search", "execute"), "reglas: inventar tras buscar es error")
+check(not action_ok("facts", "abstain", "search", "abstain"), "otras familias: se compara la primera accion")
+row = lambda tgt, pred, fin, ok: {"family": "reglas", "target": tgt, "pred": pred, "pred_final": fin, "ok": ok, "conf": 0.9,
+                                  "act_ok": action_ok("reglas", tgt, pred, fin), "hallucination": False, "invalid_script": False,
+                                  "exec_error": False, "retrieval_hit": None, "signature": "ok"}
+s = summarize([row("execute", "search", "execute", True), row("abstain", "search", "execute", False)])
+check(s["acc_action"] == 0.5, "summarize usa act_ok")
 print("PASS test_eval_router")

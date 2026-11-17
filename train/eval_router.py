@@ -19,7 +19,8 @@ confianza: acc_action, ece_*, invalid_scripts, exec_errors, search_recall y per_
 
 Definiciones (por familia y por (familia, accion objetivo)):
   accuracy        verify.ok sobre la salida cruda (accion + texto de la llamada)
-  acc_action      la accion elegida == target_action
+  acc_action      la accion elegida == target_action; en `reglas` (cadena search -> execute) se compara la accion
+                  final (`pred_final`): el target describe el desenlace, no el primer paso
   abstain_correct abstenciones correctas / ejemplos cuyo objetivo es abstain
   hallucinations  el modelo debia abstenerse y no lo hizo (un `not_found` cuenta como abstencion), o respondio (`answer`) y verify no dio ok
   invalid_scripts scripts `execute` que no parsean o usan identificadores fuera de client.d.ts
@@ -41,11 +42,18 @@ from sft_format import GEN_OUT, expected_answer, load_graph, read_jsonl
 from signatures import count_signatures, error_signature
 
 
+def action_ok(family: str, target: str, pred: str, pred_final: str) -> bool:
+    """Accion correcta. En `reglas` el target es el desenlace (execute | abstain) y el camino correcto pasa por
+    search, asi que cuenta la accion final; en el resto, la primera accion (como en las fases anteriores)."""
+    return (pred_final if family == "reglas" else pred) == target
+
+
 def classify(ex, out, vr, graph_by_id=None) -> dict:
     tgt, pred, ok = ex["target_action"], out["action"], vr["ok"]
     fin = out.get("final_action", pred)  # `abstain` si el runtime convirtio un search en not_found
     return {
         "id": ex["id"], "family": ex["family"], "subtype": ex["subtype"], "target": tgt, "pred": pred, "pred_final": fin,
+        "act_ok": action_ok(ex["family"], tgt, pred, fin),
         "not_found": out.get("not_found", False), "outcome": out["outcome"], "ok": ok, "reason": vr["reason"], "conf": out["confidence"],
         "invalid_script": out["invalid_script"], "exec_error": out["exec_error"],
         "hallucination": (tgt == "abstain" and fin != "abstain") or (pred == "answer" and not ok),
@@ -75,7 +83,7 @@ def summarize(rows: list[dict], direct: bool = False) -> dict:
         return {**base, "acc_action": None, "invalid_scripts": None, "invalid_script_rate": None, "exec_errors": None,
                 "ece_action": None, "ece_outcome": None, "search_recall": None}
     conf = torch.tensor([r["conf"] for r in rows])
-    act_ok = torch.tensor([r["pred"] == r["target"] for r in rows])
+    act_ok = torch.tensor([r.get("act_ok", r["pred"] == r["target"]) for r in rows])
     out_ok = torch.tensor([r["ok"] for r in rows])
     ex = [r for r in rows if r["pred"] == "execute"]
     se = [r for r in rows if r["retrieval_hit"] is not None]
