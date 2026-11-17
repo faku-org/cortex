@@ -28,3 +28,7 @@ train/.venv
 runs/
 __pycache__/
 train/data/
+
+# data-gen
+data-gen/out/*
+!data-gen/out/sample.jsonl

@@ -1,12 +1,13 @@
 {
   "name": "cortex",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "bun scripts/dev.ts",
     "server": "bun server/index.ts",
     "fake-run": "bun scripts/fake-run.ts",
+    "datagen": "bun data-gen/generate.ts",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",

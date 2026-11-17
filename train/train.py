@@ -5,6 +5,7 @@ Uso: python train/train.py --config train/configs/base-125m.json [--run-id X] [-
 import argparse
 import json
 import math
+import os
 import time
 from pathlib import Path
 
@@ -24,23 +25,55 @@ def lr_at(step, t):
     return t["min_lr"] + 0.5 * (1 + math.cos(math.pi * min(p, 1.0))) * (t["lr"] - t["min_lr"])
 
 
+def atomic_save(obj, path: Path):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    torch.save(obj, tmp)
+    os.replace(tmp, path)
+
+
+def truncate_metrics(path: Path, last_step: int):
+    """Descarta lineas con step > last_step (pasos posteriores al ultimo ckpt) para no duplicar."""
+    if not path.exists():
+        return
+    keep = []
+    for line in path.read_text().splitlines():
+        if line.strip() and json.loads(line)["step"] <= last_step:
+            keep.append(line)
+    tmp = path.with_suffix(".jsonl.tmp")
+    tmp.write_text("".join(l + chr(10) for l in keep))
+    os.replace(tmp, path)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=str(Path(__file__).parent / "configs" / "base-125m.json"))
     ap.add_argument("--run-id")
     ap.add_argument("--max-steps", type=int)
     ap.add_argument("--grad-checkpointing", action="store_true")
+    ap.add_argument("--ckpt-interval", type=int)
+    ap.add_argument("--resume", action="store_true", help="retoma desde runs/<id>/ckpt/last.pt")
     a = ap.parse_args()
 
     cfg = json.loads(Path(a.config).read_text())
+    run = a.run_id or time.strftime("run-%Y%m%d-%H%M%S")
+    out = ROOT / "runs" / run
+    ckpt_dir = out / "ckpt"
+    ck = None
+    if a.resume:
+        if not a.run_id or not (ckpt_dir / "last.pt").exists():
+            raise SystemExit(f"--resume requiere --run-id con {ckpt_dir / 'last.pt'}")
+        ck = torch.load(ckpt_dir / "last.pt", map_location="cpu", weights_only=False)
+        cfg = ck["config"]  # la config del run manda; solo se pisan los overrides de CLI
     m, d, t = cfg["model"], cfg["data"], cfg["train"]
     if a.max_steps:
         t["max_steps"] = a.max_steps
     if a.grad_checkpointing:
         t["grad_checkpointing"] = True
-    run = a.run_id or time.strftime("run-%Y%m%d-%H%M%S")
-    out = ROOT / "runs" / run
+    if a.ckpt_interval:
+        t["ckpt_interval"] = a.ckpt_interval
+    t.setdefault("ckpt_interval", 1000)
     out.mkdir(parents=True, exist_ok=True)
+    ckpt_dir.mkdir(exist_ok=True)
 
     torch.manual_seed(t["seed"])
     rng = np.random.default_rng(t["seed"])
@@ -57,12 +90,13 @@ def main():
         return x.to(dev, non_blocking=True), y.to(dev, non_blocking=True)
 
     model = GPT(m, t["grad_checkpointing"]).to(dev)
+    raw_model = model
     n_params = model.n_params()
     toks = B * T * t["grad_accum"]
     (out / "config.json").write_text(
         json.dumps({"run": run, "n_params": n_params, "model": m, "data": d, "train": t, "tokens_per_step": toks}, indent=2)
     )
-    print(f"run={run} params={n_params / 1e6:.1f}M train_tokens={len(tr):,}")
+    print(f"run={run} params={n_params / 1e6:.1f}M train_tokens={len(tr):,} max_steps={t['max_steps']}")
     if t["compile"]:
         model = torch.compile(model)
 
@@ -73,14 +107,34 @@ def main():
         lr=t["lr"], betas=(t["beta1"], t["beta2"]), fused=True,
     )
     dtype = getattr(torch, t["dtype"])
+    start, best_val = 1, float("inf")
+    if ck:
+        raw_model.load_state_dict(ck["model"])
+        opt.load_state_dict(ck["opt"])
+        rng.bit_generator.state = ck["rng_np"]
+        torch.set_rng_state(ck["rng_torch"])
+        torch.cuda.set_rng_state(ck["rng_cuda"])
+        start, best_val = ck["step"] + 1, ck["best_val"]
+        truncate_metrics(out / "metrics.jsonl", ck["step"])
+        print(f"resume desde step {ck['step']} (best_val {best_val:.4f})", flush=True)
     f = open(out / "metrics.jsonl", "a", buffering=1)
+
+    def save_ckpt(step, name="last.pt"):
+        atomic_save(
+            {
+                "model": raw_model.state_dict(), "opt": opt.state_dict(), "step": step, "best_val": best_val,
+                "rng_np": rng.bit_generator.state, "rng_torch": torch.get_rng_state(),
+                "rng_cuda": torch.cuda.get_rng_state(), "config": cfg,
+            },
+            ckpt_dir / name,
+        )
 
     def log(**kw):
         f.write(json.dumps({"run": run, "t": time.time(), **kw}) + "\n")
         f.flush()
 
     torch.cuda.reset_peak_memory_stats()
-    for step in range(1, t["max_steps"] + 1):
+    for step in range(start, t["max_steps"] + 1):
         lr = lr_at(step - 1, t)
         for g in opt.param_groups:
             g["lr"] = lr
@@ -112,6 +166,11 @@ def main():
                     vl += model(x, y)[1].item() / t["eval_batches"]
             log(step=step, split="val", loss=vl, ppl=math.exp(min(vl, 20)), lr=lr, tokens_per_s=tps, vram_gb=vram)
             print(f"  val loss {vl:.4f} ppl {math.exp(vl):.2f}", flush=True)
+            if vl < best_val:
+                best_val = vl
+                save_ckpt(step, "best.pt")
+        if step % t["ckpt_interval"] == 0 or step == t["max_steps"]:
+            save_ckpt(step)
     f.close()
 
 
