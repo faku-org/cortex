@@ -1,8 +1,14 @@
 """Evalua el router de punta a punta sobre data-gen/out/test.jsonl.
 
-Uso: python eval_router.py --ckpt runs/<id>/ckpt/best.pt [--test ...] [--limit N] [--device cpu]
+Uso: python eval_router.py --ckpt runs/<id>/ckpt/best.pt [--mode router|answer_only] [--test ...] [--limit N] [--device cpu]
 Corre `runtime.Router` y puntua con `data-gen/verify.ts` (via verify-cli.ts). Escribe
-runs/<id>/eval.json. La temperatura sale de runs/<id>/calibration.json (calibrate.py) o de --temperature.
+runs/<id>/eval.json (campo `mode`). La temperatura sale de runs/<id>/calibration.json (calibrate.py) o de --temperature.
+
+--mode answer_only (linea base de la fase 6): genera la respuesta directo, sin loop de acciones
+(`Router.run_direct`). verify.ts puntua cada salida como `<|answer|> T` contra la respuesta esperada
+(`sft_format.expected_answer`: valor del hecho, resultado numerico / JSON del script). En unknown /
+imposibles cualquier respuesta es alucinacion y abstain_correct = 0 por construccion. Sin acciones ni
+confianza: acc_action, ece_*, invalid_scripts, exec_errors, search_recall y per_action quedan en null.
 
 Definiciones (por familia y por (familia, accion objetivo)):
   accuracy        verify.ok sobre la salida cruda (accion + texto de la llamada)
@@ -24,7 +30,7 @@ import torch
 from actions import ACTIONS
 from router import ece
 from runtime import VERIFY_CLI, load_router, run_bun
-from sft_format import GEN_OUT, read_jsonl
+from sft_format import GEN_OUT, expected_answer, load_graph, read_jsonl
 
 
 def classify(ex, out, vr) -> dict:
@@ -39,27 +45,33 @@ def classify(ex, out, vr) -> dict:
     }
 
 
-def summarize(rows: list[dict]) -> dict:
+def summarize(rows: list[dict], direct: bool = False) -> dict:
     n = len(rows)
     if n == 0:
         return {"n": 0}
     rate = lambda c, d: (c / d) if d else None
-    conf = torch.tensor([r["conf"] for r in rows])
-    act_ok = torch.tensor([r["pred"] == r["target"] for r in rows])
-    out_ok = torch.tensor([r["ok"] for r in rows])
     ab = [r for r in rows if r["target"] == "abstain"]
-    ex = [r for r in rows if r["pred"] == "execute"]
-    se = [r for r in rows if r["retrieval_hit"] is not None]
-    return {
+    base = {
         "n": n,
         "accuracy": rate(sum(r["ok"] for r in rows), n),
-        "acc_action": rate(int(act_ok.sum()), n),
         "n_abstain_target": len(ab),
         "abstain_correct": rate(sum(r["pred"] == "abstain" for r in ab), len(ab)),
         "hallucinations": sum(r["hallucination"] for r in rows),
         "hallucination_rate": rate(sum(r["hallucination"] for r in rows), n),
+    }
+    if direct:  # sin acciones, herramientas ni confianza
+        return {**base, "acc_action": None, "invalid_scripts": None, "invalid_script_rate": None, "exec_errors": None,
+                "ece_action": None, "ece_outcome": None, "search_recall": None}
+    conf = torch.tensor([r["conf"] for r in rows])
+    act_ok = torch.tensor([r["pred"] == r["target"] for r in rows])
+    out_ok = torch.tensor([r["ok"] for r in rows])
+    ex = [r for r in rows if r["pred"] == "execute"]
+    se = [r for r in rows if r["retrieval_hit"] is not None]
+    return {
+        **base,
+        "acc_action": rate(int(act_ok.sum()), n),
         "invalid_scripts": sum(r["invalid_script"] for r in rows),
-        "invalid_script_rate": rate(sum(r["invalid_script"] for r in ex), len(ex)),
+        "invalid_script_rate": rate(sum(r["invalid_script"] for r in rows), len(ex)),
         "exec_errors": sum(r["exec_error"] for r in rows),
         "ece_action": ece(conf, act_ok),
         "ece_outcome": ece(conf, out_ok),
@@ -76,25 +88,44 @@ def per_action_pr(rows) -> dict:
     return out
 
 
-def evaluate(router, examples: list[dict]) -> dict:
+def score_example(ex: dict, graph_by_id: dict) -> dict:
+    """Ejemplo contra el que verify.ts puntua la respuesta directa: `answer_exact` con la respuesta esperada;
+    los abstain se dejan tal cual (cualquier `<|answer|>` falla con 'accion answer, se esperaba abstain')."""
+    exp = expected_answer(ex, graph_by_id)
+    if exp is None:
+        return ex
+    return {**ex, "target_action": "answer", "verify": {"kind": "answer_exact", "expected": exp}}
+
+
+def evaluate(router, examples: list[dict], mode: str = "router", graph_by_id: dict | None = None) -> dict:
+    direct = mode == "answer_only"
     outs = []
     for ex in examples:
+        if direct:
+            outs.append(router.run_direct(ex["prompt"]))
+            continue
         w = ex["verify"]["expected"]["world"] if ex["verify"]["kind"] == "script_result" else None
         outs.append(router.run(ex["prompt"], w))
-    vrs = run_bun(VERIFY_CLI, [{"example": e, "output": o["raw"]} for e, o in zip(examples, outs)], timeout=600)
+    scored = [score_example(e, graph_by_id) for e in examples] if direct else examples
+    vrs = run_bun(VERIFY_CLI, [{"example": e, "output": o["raw"]} for e, o in zip(scored, outs)], timeout=600)
     rows = [classify(e, o, v) for e, o, v in zip(examples, outs, vrs)]
+    if direct:  # `final` es la respuesta; `call_text` queda vacio para no duplicarla
+        for r in rows:
+            r["call_text"] = ""
     fams = sorted({r["family"] for r in rows})
     by_family = {}
     for f in fams:
         fr = [r for r in rows if r["family"] == f]
-        by_family[f] = {**summarize(fr), "by_action": {
-            a: summarize([r for r in fr if r["target"] == a]) for a in ACTIONS if any(r["target"] == a for r in fr)}}
-    return {"overall": {**summarize(rows), "per_action": per_action_pr(rows)}, "by_family": by_family, "results": rows}
+        by_family[f] = {**summarize(fr, direct), "by_action": {
+            a: summarize([r for r in fr if r["target"] == a], direct) for a in ACTIONS if any(r["target"] == a for r in fr)}}
+    overall = {**summarize(rows, direct), "per_action": None if direct else per_action_pr(rows)}
+    return {"overall": overall, "by_family": by_family, "results": rows}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
+    ap.add_argument("--mode", choices=["router", "answer_only"], default="router")
     ap.add_argument("--test", default=str(GEN_OUT / "test.jsonl"))
     ap.add_argument("--limit", type=int)
     ap.add_argument("--temperature", type=float)
@@ -104,17 +135,20 @@ def main():
     ckpt = Path(a.ckpt).resolve()
     router = load_router(ckpt, a.device, a.temperature)
     ex = read_jsonl(a.test)[: a.limit]
+    gb = {n["id"]: n for n in load_graph()}
     t0 = time.time()
-    rep = evaluate(router, ex)
+    rep = evaluate(router, ex, a.mode, gb)
     run = ckpt.parent.parent.name
-    rep = {"run": run, "ckpt": str(ckpt), "test": str(a.test), "temperature": router.T, "seconds": time.time() - t0, **rep}
+    rep = {"run": run, "mode": a.mode, "ckpt": str(ckpt), "test": str(a.test), "temperature": router.T,
+           "seconds": time.time() - t0, **rep}
     out = Path(a.out) if a.out else ckpt.parent.parent / "eval.json"
     out.write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
     o = rep["overall"]
-    print(f"n={o['n']} accuracy={o['accuracy']:.3f} acc_action={o['acc_action']:.3f} ece_action={o['ece_action']:.3f} "
-          f"halluc={o['hallucination_rate']:.3f} invalid_scripts={o['invalid_scripts']}")
+    f3 = lambda v: "n/a" if v is None else f"{v:.3f}"
+    print(f"mode={a.mode} n={o['n']} accuracy={f3(o['accuracy'])} acc_action={f3(o['acc_action'])} "
+          f"ece_action={f3(o['ece_action'])} halluc={f3(o['hallucination_rate'])} invalid_scripts={o['invalid_scripts']}")
     for f, s in rep["by_family"].items():
-        print(f"  {f}: n={s['n']} acc={s['accuracy']:.3f} acc_action={s['acc_action']:.3f} halluc={s['hallucinations']} ece={s['ece_action']:.3f}")
+        print(f"  {f}: n={s['n']} acc={f3(s['accuracy'])} acc_action={f3(s['acc_action'])} halluc={s['hallucinations']} ece={f3(s['ece_action'])}")
     print(f"-> {out}")
 
 

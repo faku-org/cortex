@@ -23,7 +23,7 @@ import torch
 import torch.nn.functional as F
 
 from actions import ACTION_IDS, ACTIONS, ACTION_TOKENS, END_ID, EOT, MIN_VOCAB, RESULT_ID, SPECIAL_IDS
-from sft_format import GEN_OUT, ROOT, decode, encode, load_graph, render_cards
+from sft_format import ANSWER_SEP, GEN_OUT, ROOT, decode, encode, load_graph, render_cards
 
 EXEC_CLI = ROOT / "data-gen" / "exec-cli.ts"
 VERIFY_CLI = ROOT / "data-gen" / "verify-cli.ts"
@@ -126,6 +126,14 @@ class Router:
         lg = self._logits(ids)[ACTION_IDS]
         p = F.softmax(lg / self.T, -1)
         return ACTIONS[int(p.argmax())], {a: float(p[i]) for i, a in enumerate(ACTIONS)}, ids
+
+    def run_direct(self, prompt: str, max_new=96) -> dict:
+        """Linea base answer_only: genera la respuesta directo (P \\n T <|end|>), sin acciones ni herramientas."""
+        ids = encode(prompt + ANSWER_SEP)[-(self.model.block_size - max_new - 1) :]
+        text = decode(self._decode(ids, max_new))
+        return {"prompt": prompt, "action": "answer", "probs": None, "confidence": None, "call_text": text,
+                "tool_result": None, "retrieved": [], "final": text, "outcome": "answer",
+                "invalid_script": False, "exec_error": False, "error": None, "raw": ACTION_TOKENS["answer"] + text}
 
     def run(self, prompt: str, world=None, max_new=None) -> dict:
         act, probs, ids = self.route(prompt)

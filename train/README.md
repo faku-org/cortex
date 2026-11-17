@@ -117,6 +117,34 @@ $env:PYTHONPATH="."
 
 Mezcla por secuencia `--mix sft=0.6,corpus=0.25,stories=0.15`; `--stories-n 0` apaga TinyStories. El `corpus.jsonl` entra como LM plano (los hechos `in_weights` tienen que quedar en los pesos). Las líneas `split: "router"` de `metrics.jsonl` (`acc_action`, `ece`, `per_action`, `temperature`, `ece_calibrated`) las ignora `isMetric`; tipos en `shared/types.ts` (`RouterMetric`).
 
+### Fase 6: router vs línea base (comparación justa)
+
+Dos SFT desde el mismo `best.pt` de `base-125m-v1`, con **los mismos pasos, batch, lr, mezcla, seed y TinyStories**; solo cambia `--mode`. Ambos se evalúan sobre el mismo `test.jsonl` con `data-gen/verify.ts`.
+
+```powershell
+cd train
+$env:PYTHONPATH="."
+$base = "../runs/base-125m-v1/ckpt/best.pt"
+# router (default --mode router)
+.venv/Scripts/python.exe sft.py --init $base --run-id router-125m-v1 --max-steps 1500
+.venv/Scripts/python.exe calibrate.py --ckpt ../runs/router-125m-v1/ckpt/best.pt
+.venv/Scripts/python.exe eval_router.py --ckpt ../runs/router-125m-v1/ckpt/best.pt
+# línea base: un modelo que siempre responde
+.venv/Scripts/python.exe sft.py --init $base --run-id answer-125m-v1 --max-steps 1500 --mode answer_only
+.venv/Scripts/python.exe eval_router.py --ckpt ../runs/answer-125m-v1/ckpt/best.pt --mode answer_only
+# tabla lado a lado -> runs/compare-<fecha>.md
+.venv/Scripts/python.exe compare.py ../runs/router-125m-v1/eval.json ../runs/answer-125m-v1/eval.json
+```
+
+Qué es `answer_only`:
+
+- Formato `P \n T <|end|>`, sin tokens de acción ni `<|result|>`. T es la respuesta final directa: el valor del hecho (`held_out`; se recupera del enunciado del nodo, `sft_format.fact_value`), `target_text` (`in_weights`, aritmética fácil), el valor del resultado (aritmética difícil y codemode, misma serialización que A en el router: strings crudos, lo demás JSON).
+- Los `unknown` e imposibles no tienen respuesta y quedan fuera del SFT. El modelo nunca aprende a abstenerse.
+- Los enunciados de los hechos `held_out` de train entran al corpus LM (conocimiento en pesos; el router los tiene solo en el grafo). Es lo que contrasta la hipótesis 1.
+- Misma mezcla `--mix` y mismos pasos/batch; las secuencias `sft` salen del subconjunto con respuesta (700 de 1000 ejemplos de train). No loguea líneas `router`; el val loss es sobre el subconjunto con respuesta, así que no es comparable en valor absoluto con el del router.
+- `eval_router.py --mode answer_only` genera directo (`Router.run_direct`, greedy) y puntúa la salida como `<|answer|> T` contra la respuesta esperada con `verify.ts`. En unknown/imposibles toda respuesta es alucinación (`abstain_correct` = 0). `acc_action`, `ece_*`, `invalid_scripts`, `search_recall` y `per_action` quedan en `null` (no hay acciones ni confianza); `compare.py` los muestra como `-`.
+- `eval.json` lleva `mode` (`router` | `answer_only`; los previos sin campo se tratan como `router`). `compare.py` acepta rutas o run-ids y 2 o más evaluaciones.
+
 ### Runtime
 
 `python runtime.py --ckpt <best.pt> "pregunta"` imprime el ciclo completo. Decodificación restringida v1 (sin gramática): la primera posición se limita a las 4 acciones, los tokens especiales (salvo `<|end|>`) quedan prohibidos en el texto, y el script de `execute` se valida después de generar (`data-gen/exec-cli.ts`: parsea como cuerpo de función async y solo admite `codemode.*` de `client.d.ts`). Un script inválido no se ejecuta: el runtime se abstiene y lo cuenta en `invalid_scripts`. Greedy, sin KV cache.
@@ -128,7 +156,10 @@ train/.venv/Scripts/python.exe train/tests/run_all.py          # todos
 train/.venv/Scripts/python.exe train/tests/test_sft.py         # formato, 20 pasos de SFT, el loss baja
 train/.venv/Scripts/python.exe train/tests/test_calibrate.py   # temperatura + ECE
 train/.venv/Scripts/python.exe train/tests/test_runtime.py     # ciclos execute y search de punta a punta
-train/.venv/Scripts/python.exe train/tests/test_eval_router.py # genera eval.json
+train/.venv/Scripts/python.exe train/tests/test_eval_router.py # genera eval.json (router y answer_only)
+train/.venv/Scripts/python.exe train/tests/test_compare.py     # tabla compare.py con dos eval.json falsos
 ```
+
+`test_sft.py` también corre 20 pasos de `--mode answer_only`.
 
 Fuerzan CPU (`CUDA_VISIBLE_DEVICES=""`) y escriben en un directorio temporal (`CORTEX_RUNS_DIR`), nunca en `runs/`. `test_runtime.py` usa un modelo stub que emite una traza fija para probar el loop sin un modelo entrenado.

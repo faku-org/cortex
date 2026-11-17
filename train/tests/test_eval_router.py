@@ -16,4 +16,20 @@ for k in ("accuracy", "acc_action", "abstain_correct", "hallucinations", "invali
     check(k in rep["overall"], f"overall.{k}")
 check(len(rep["by_family"]) >= 1 and all("by_action" in v for v in rep["by_family"].values()), "desglose por familia y accion")
 check(len(rep["results"]) == 24 and all("reason" in x for x in rep["results"]), "resultados por ejemplo con razon de verify")
+check(rep["mode"] == "router", "eval.json: mode = router")
+
+# --- answer_only: genera directo y puntua con verify.ts ------------------------------------------------
+ao_path = TMP / "runs" / "tiny-eval" / "eval-ao.json"
+r = subprocess.run([sys.executable, "eval_router.py", "--ckpt", str(ck), "--mode", "answer_only", "--device", "cpu", "--limit", "24",
+                    "--out", str(ao_path)], cwd=TRAIN, capture_output=True, text=True, encoding="utf-8")
+print(r.stdout[-1200:])
+check(r.returncode == 0, f"eval_router.py --mode answer_only codigo 0 {r.stderr[-600:] if r.returncode else ''}")
+ao = json.loads(ao_path.read_text(encoding="utf-8"))
+check(ao["mode"] == "answer_only" and ao["overall"]["n"] == 24, "eval answer_only: mode y n = 24")
+check(all(x["pred"] == "answer" for x in ao["results"]), "answer_only: nunca emite otra accion")
+ab = [x for x in ao["results"] if x["target"] == "abstain"]
+check(ab and ao["overall"]["abstain_correct"] == 0 and all(x["hallucination"] and not x["ok"] for x in ab),
+      "unknown/imposibles: toda respuesta es alucinacion, abstain_correct = 0")
+check(ao["overall"]["ece_action"] is None and ao["overall"]["invalid_scripts"] is None, "sin confianza ni scripts: ece/invalid_scripts = null")
+check(all(k in ao["overall"] for k in ("accuracy", "hallucinations", "hallucination_rate")) and len(ao["by_family"]) >= 1, "metricas comparables por familia")
 print("PASS test_eval_router")

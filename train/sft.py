@@ -8,6 +8,11 @@ Mezcla por secuencia (--mix): `sft` (data-gen/out/train.jsonl en formato sft_for
 `stories` (ventanas de TinyStories, para no olvidar). Loss = CE sobre los tokens objetivo (mask),
 con --action-weight extra en el token de accion. Log: runs/<id>/metrics.jsonl (mismo contrato que
 train.py) + lineas split "router" con acc_action, ece y precision/recall por accion.
+
+--mode answer_only (linea base de la fase 6, default `router`): sin tokens de accion. Cada ejemplo con
+respuesta conocida es `P \n T <|end|>` con T = la respuesta final directa; los unknown / imposibles
+(sin respuesta) quedan fuera. Los hechos held_out de train entran al corpus LM (conocimiento en pesos).
+Misma mezcla, pasos y batch que el router; no loguea lineas "router".
 """
 import argparse
 import json
@@ -23,7 +28,8 @@ import torch.nn.functional as F
 from actions import EOT, init_special_rows, load_model
 from calibrate import calibrate_logits
 from router import action_logits, labels_of, router_metrics
-from sft_format import GEN_OUT, RUNS_DIR, Sample, build_sample, lm_sample, load_graph, read_jsonl, to_xy
+from sft_format import (GEN_OUT, RUNS_DIR, Sample, build_answer_only_sample, build_sample, lm_sample, load_graph,
+                        read_jsonl, to_xy)
 from train import atomic_save, lr_at
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,6 +61,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--init", required=True, help="checkpoint base (runs/<id>/ckpt/best.pt)")
     ap.add_argument("--run-id")
+    ap.add_argument("--mode", choices=["router", "answer_only"], default="router")
     ap.add_argument("--data-dir", default=str(GEN_OUT))
     ap.add_argument("--max-steps", type=int, default=1500)
     ap.add_argument("--batch-size", type=int, default=16)
@@ -97,6 +104,12 @@ def main():
     gb = {n["id"]: n for n in graph}
     train_ex, val_ex = read_jsonl(dd / "train.jsonl"), read_jsonl(dd / "val.jsonl")
     corpus = [r["text"] for r in read_jsonl(dd / "corpus.jsonl")]
+    answer_only = a.mode == "answer_only"
+    if answer_only:
+        # sin abstencion: solo ejemplos con respuesta; los hechos held_out pasan a ser conocimiento en pesos
+        corpus += sorted({gb[e["verify"]["expected"]["node"]]["content"] for e in train_ex if e["subtype"] == "held_out"})
+        train_ex = [e for e in train_ex if e["target_action"] != "abstain"]
+        val_ex = [e for e in val_ex if e["target_action"] != "abstain"]
     stories = None
     if a.stories_n > 0 and "stories" in mix:
         import data
@@ -109,6 +122,8 @@ def main():
     def draw() -> Sample:
         src = rng.choices(names, probs)[0]
         if src == "sft":
+            if answer_only:
+                return build_answer_only_sample(rng.choice(train_ex), gb)
             return build_sample(rng.choice(train_ex), gb, graph, rng)
         if src == "corpus":
             return lm_sample(rng.choice(corpus))
@@ -116,7 +131,8 @@ def main():
         ids = stories[i : i + a.stories_len + 1].astype(np.int64).tolist()
         return Sample(ids, [0] + [1] * (len(ids) - 1), -1, None)
 
-    val_samples = [build_sample(e, gb, graph, random.Random(0)) for e in val_ex]
+    val_samples = ([build_answer_only_sample(e, gb) for e in val_ex] if answer_only
+                   else [build_sample(e, gb, graph, random.Random(0)) for e in val_ex])
     val_prompts = [e["prompt"] for e in val_ex]
     val_labels = labels_of(val_ex)
 
@@ -126,13 +142,13 @@ def main():
         "grad_clip": a.grad_clip, "dtype": a.dtype, "eval_interval": a.eval_interval,
         "ckpt_interval": a.ckpt_interval, "seed": a.seed,
     }
-    sft_cfg = {"init": str(a.init), "mix": mix, "action_weight": a.action_weight, "max_len": T,
+    sft_cfg = {"mode": a.mode, "init": str(a.init), "mix": mix, "action_weight": a.action_weight, "max_len": T,
                "stories_n": a.stories_n, "data_dir": str(dd), "n_train": len(train_ex), "n_corpus": len(corpus)}
     cfg_out = {"model": cfg["model"], "data": {"dataset": "cortex-sft", **sft_cfg}, "train": t, "sft": sft_cfg}
     n_params = model.n_params()
     (out / "config.json").write_text(json.dumps(
         {"run": run, "n_params": n_params, **cfg_out, "tokens_per_step": a.batch_size * a.grad_accum * T}, indent=2))
-    print(f"run={run} params={n_params / 1e6:.1f}M device={dev} mix={mix} train={len(train_ex)} corpus={len(corpus)}", flush=True)
+    print(f"run={run} mode={a.mode} params={n_params / 1e6:.1f}M device={dev} mix={mix} train={len(train_ex)} corpus={len(corpus)}", flush=True)
 
     decay = [p for p in model.parameters() if p.dim() >= 2]
     nodecay = [p for p in model.parameters() if p.dim() < 2]
@@ -162,6 +178,8 @@ def main():
             ce = F.cross_entropy(logits.float().view(-1, logits.size(-1)), y.view(-1), reduction="none").view_as(w)
             tot += (ce * w).sum().item()
             wsum += w.sum().item()
+        if answer_only:
+            return tot / max(wsum, 1.0), None
         lg = action_logits(model, val_prompts, dev, autocast=dtype if use_cuda else None)
         return tot / max(wsum, 1.0), lg
 
@@ -197,12 +215,15 @@ def main():
         if step % a.eval_interval == 0 or step == a.max_steps:
             vl, lg = evaluate()
             log(step=step, split="val", loss=vl, ppl=math.exp(min(vl, 20)), lr=lr, tokens_per_s=tps, vram_gb=vram)
-            m = router_metrics(lg, val_labels)
-            cal = calibrate_logits(lg, val_labels)
-            log(step=step, split="router", acc_action=m["acc_action"], ece=m["ece"], per_action=m["per_action"],
-                temperature=cal["temperature"], ece_calibrated=cal["ece_after"], loss=vl)
-            print(f"  val loss {vl:.4f} acc_action {m['acc_action']:.3f} ece {m['ece']:.3f} "
-                  f"(T={cal['temperature']:.2f} -> ece {cal['ece_after']:.3f})", flush=True)
+            if answer_only:
+                print(f"  val loss {vl:.4f}", flush=True)
+            else:
+                m = router_metrics(lg, val_labels)
+                cal = calibrate_logits(lg, val_labels)
+                log(step=step, split="router", acc_action=m["acc_action"], ece=m["ece"], per_action=m["per_action"],
+                    temperature=cal["temperature"], ece_calibrated=cal["ece_after"], loss=vl)
+                print(f"  val loss {vl:.4f} acc_action {m['acc_action']:.3f} ece {m['ece']:.3f} "
+                      f"(T={cal['temperature']:.2f} -> ece {cal['ece_after']:.3f})", flush=True)
             if vl < best_val:
                 best_val = vl
                 save(step, best_val, "best.pt")

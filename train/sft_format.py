@@ -107,6 +107,55 @@ def lm_sample(text: str) -> Sample:
     return Sample(ids, [0] + [1] * (len(ids) - 1), -1, None)
 
 
+#   answer_only: P "\n" T <|end|>   (linea base de la fase 6: sin tokens de accion ni herramientas)
+ANSWER_SEP = "\n"
+
+# Inverso de las plantillas de enunciado de data-gen/facts.ts, por relacion: (prefijo(entidad), sufijo).
+_FACT_TEMPLATES = {
+    "fundada": (lambda e: f"La empresa {e} fue fundada en ", "."),
+    "empleados": (lambda e: f"La empresa {e} tiene ", " empleados."),
+    "sede": (lambda e: f"La sede de la empresa {e} está en ", "."),
+    "fundador": (lambda e: f"La empresa {e} fue fundada por ", "."),
+    "nacimiento": (lambda e: f"{e} nació en ", "."),
+    "ciudad_natal": (lambda e: f"{e} nació en la ciudad de ", "."),
+    "campo": (lambda e: f"{e} se dedica a ", "."),
+    "habitantes": (lambda e: f"La ciudad de {e} tiene ", " habitantes."),
+    "fundacion": (lambda e: f"La ciudad de {e} fue fundada en ", "."),
+}
+
+
+def fact_value(node: dict) -> str:
+    """Valor del hecho de un nodo del grafo (graph.json no lo guarda aparte: se recupera del enunciado)."""
+    pre, suf = _FACT_TEMPLATES[node["tags"][1]]
+    p, text = pre(node["label"]), node["content"]
+    if not (text.startswith(p) and text.endswith(suf)):
+        raise ValueError(f"enunciado de {node['id']} no calza con la plantilla: {text!r}")
+    return text[len(p) : len(text) - len(suf)]
+
+
+def expected_answer(ex: dict, graph_by_id: dict) -> str | None:
+    """Respuesta final directa del ejemplo, o None si no la tiene (abstain: unknown / imposibles)."""
+    act, v = ex["target_action"], ex["verify"]
+    if act == "abstain":
+        return None
+    if act == "answer":
+        return ex["target_text"]
+    if act == "search":
+        return fact_value(graph_by_id[v["expected"]["node"]])
+    return result_text(v["expected"]["value"])
+
+
+def build_answer_only_sample(ex: dict, graph_by_id: dict) -> Sample | None:
+    """Linea base sin router: P \\n T <|end|>, loss sobre T y <|end|>. None si no hay respuesta."""
+    a = expected_answer(ex, graph_by_id)
+    if a is None:
+        return None
+    ids = encode(ex["prompt"] + ANSWER_SEP)
+    mask = [0] * len(ids)
+    t = encode(a) + [END_ID]
+    return Sample(ids + t, mask + [1] * len(t), -1, None)
+
+
 def to_xy(s: Sample, max_len: int, action_weight: float):
     """(x, y, w) para next-token: y[i] = ids[i+1]; w[i] = peso del target i (0 = sin loss)."""
     ids, mask = s.ids[: max_len + 1], s.mask[: max_len + 1]
