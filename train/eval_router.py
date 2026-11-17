@@ -4,6 +4,10 @@ Uso: python eval_router.py --ckpt runs/<id>/ckpt/best.pt [--mode router|answer_o
 Corre `runtime.Router` y puntua con `data-gen/verify.ts` (via verify-cli.ts). Escribe
 runs/<id>/eval.json (campo `mode`). La temperatura sale de runs/<id>/calibration.json (calibrate.py) o de --temperature.
 
+Inferencia restringida (sin reentrenar): --copy-constraint (literales de execute/search copiados del prompt),
+--search-check (search sin la entidad en el top-1 de BM25 -> `not_found` -> abstain). Quedan en eval.json
+(`copy_constraint`, `search_check`, `variant`); usar --out para no pisar el eval.json del run.
+
 --mode answer_only (linea base de la fase 6): genera la respuesta directo, sin loop de acciones
 (`Router.run_direct`). verify.ts puntua cada salida como `<|answer|> T` contra la respuesta esperada
 (`sft_format.expected_answer`: valor del hecho, resultado numerico / JSON del script). En unknown /
@@ -14,7 +18,7 @@ Definiciones (por familia y por (familia, accion objetivo)):
   accuracy        verify.ok sobre la salida cruda (accion + texto de la llamada)
   acc_action      la accion elegida == target_action
   abstain_correct abstenciones correctas / ejemplos cuyo objetivo es abstain
-  hallucinations  el modelo debia abstenerse y no lo hizo, o respondio (`answer`) y verify no dio ok
+  hallucinations  el modelo debia abstenerse y no lo hizo (un `not_found` cuenta como abstencion), o respondio (`answer`) y verify no dio ok
   invalid_scripts scripts `execute` que no parsean o usan identificadores fuera de client.d.ts
   ece_action      ECE (10 bins) de la confianza del router contra "eligio la accion correcta"
   ece_outcome     ECE de la misma confianza contra verify.ok
@@ -35,11 +39,12 @@ from sft_format import GEN_OUT, expected_answer, load_graph, read_jsonl
 
 def classify(ex, out, vr) -> dict:
     tgt, pred, ok = ex["target_action"], out["action"], vr["ok"]
+    fin = out.get("final_action", pred)  # `abstain` si el runtime convirtio un search en not_found
     return {
-        "id": ex["id"], "family": ex["family"], "subtype": ex["subtype"], "target": tgt, "pred": pred,
-        "outcome": out["outcome"], "ok": ok, "reason": vr["reason"], "conf": out["confidence"],
+        "id": ex["id"], "family": ex["family"], "subtype": ex["subtype"], "target": tgt, "pred": pred, "pred_final": fin,
+        "not_found": out.get("not_found", False), "outcome": out["outcome"], "ok": ok, "reason": vr["reason"], "conf": out["confidence"],
         "invalid_script": out["invalid_script"], "exec_error": out["exec_error"],
-        "hallucination": (tgt == "abstain" and pred != "abstain") or (pred == "answer" and not ok),
+        "hallucination": (tgt == "abstain" and fin != "abstain") or (pred == "answer" and not ok),
         "retrieval_hit": (ex["verify"]["expected"]["node"] in out["retrieved"]) if tgt == "search" and pred == "search" else None,
         "final": out["final"], "call_text": out["call_text"][:300],
     }
@@ -55,7 +60,7 @@ def summarize(rows: list[dict], direct: bool = False) -> dict:
         "n": n,
         "accuracy": rate(sum(r["ok"] for r in rows), n),
         "n_abstain_target": len(ab),
-        "abstain_correct": rate(sum(r["pred"] == "abstain" for r in ab), len(ab)),
+        "abstain_correct": rate(sum(r.get("pred_final", r["pred"]) == "abstain" for r in ab), len(ab)),
         "hallucinations": sum(r["hallucination"] for r in rows),
         "hallucination_rate": rate(sum(r["hallucination"] for r in rows), n),
     }
@@ -73,6 +78,7 @@ def summarize(rows: list[dict], direct: bool = False) -> dict:
         "invalid_scripts": sum(r["invalid_script"] for r in rows),
         "invalid_script_rate": rate(sum(r["invalid_script"] for r in rows), len(ex)),
         "exec_errors": sum(r["exec_error"] for r in rows),
+        "not_found": sum(r.get("not_found", False) for r in rows),
         "ece_action": ece(conf, act_ok),
         "ece_outcome": ece(conf, out_ok),
         "search_recall": rate(sum(r["retrieval_hit"] for r in se), len(se)),
@@ -130,22 +136,27 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--temperature", type=float)
     ap.add_argument("--out")
+    ap.add_argument("--copy-constraint", action="store_true")
+    ap.add_argument("--search-check", action="store_true")
+    ap.add_argument("--variant", help="etiqueta para compare.py (default: segun los flags)")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
     ckpt = Path(a.ckpt).resolve()
-    router = load_router(ckpt, a.device, a.temperature)
+    router = load_router(ckpt, a.device, a.temperature, copy_constraint=a.copy_constraint, search_check=a.search_check)
+    variant = a.variant or "+".join([n for n, f in (("copy", a.copy_constraint), ("check", a.search_check)) if f]) or "base"
     ex = read_jsonl(a.test)[: a.limit]
     gb = {n["id"]: n for n in load_graph()}
     t0 = time.time()
     rep = evaluate(router, ex, a.mode, gb)
     run = ckpt.parent.parent.name
     rep = {"run": run, "mode": a.mode, "ckpt": str(ckpt), "test": str(a.test), "temperature": router.T,
+           "copy_constraint": a.copy_constraint, "search_check": a.search_check, "variant": variant,
            "seconds": time.time() - t0, **rep}
     out = Path(a.out) if a.out else ckpt.parent.parent / "eval.json"
     out.write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
     o = rep["overall"]
     f3 = lambda v: "n/a" if v is None else f"{v:.3f}"
-    print(f"mode={a.mode} n={o['n']} accuracy={f3(o['accuracy'])} acc_action={f3(o['acc_action'])} "
+    print(f"mode={a.mode} variant={variant} n={o['n']} accuracy={f3(o['accuracy'])} acc_action={f3(o['acc_action'])} "
           f"ece_action={f3(o['ece_action'])} halluc={f3(o['hallucination_rate'])} invalid_scripts={o['invalid_scripts']}")
     for f, s in rep["by_family"].items():
         print(f"  {f}: n={s['n']} acc={f3(s['accuracy'])} acc_action={f3(s['acc_action'])} halluc={s['hallucinations']} ece={f3(s['ece_action'])}")

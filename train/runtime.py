@@ -10,6 +10,12 @@
 Decodificacion restringida v1 (sin gramatica): la primera posicion se fuerza a una de las 4 acciones,
 los tokens especiales quedan prohibidos salvo `<|end|>`, y los scripts se validan DESPUES de generar.
 Un script invalido no se ejecuta: el runtime se abstiene (outcome "abstain") y lo marca `invalid_script`.
+
+Opciones de inferencia (sin reentrenar, default apagadas):
+  copy_constraint  los literales de `execute` (strings, numeros) y las palabras de la consulta de `search`
+                   salen del prompt (copyconstraint.py).
+  search_check     tras BM25, si el top-1 no nombra a la entidad de la consulta (o su score es < search_min_score)
+                   el resultado inyectado es `not_found` y el desenlace es abstain (`final_action` = abstain).
 """
 import json
 import math
@@ -23,6 +29,7 @@ import torch
 import torch.nn.functional as F
 
 from actions import ACTION_IDS, ACTIONS, ACTION_TOKENS, END_ID, EOT, MIN_VOCAB, RESULT_ID, SPECIAL_IDS
+from copyconstraint import QueryCopy, ScriptCopy, relation_words
 from sft_format import ANSWER_SEP, GEN_OUT, ROOT, decode, encode, load_graph, render_cards
 
 EXEC_CLI = ROOT / "data-gen" / "exec-cli.ts"
@@ -55,6 +62,24 @@ def _toks(s: str) -> list[str]:
     return re.findall(r"\w+", "".join(c for c in s if not unicodedata.combining(c)))
 
 
+def _norm(s: str) -> str:
+    return " ".join(_toks(s))
+
+
+def query_entity(query: str, rel_words=None) -> str:
+    """Entidad de una consulta de search `<entidad> <relacion>`: la consulta sin las palabras de relacion finales."""
+    rel = {_norm(w) for w in (rel_words if rel_words is not None else relation_words())}
+    words = query.split()
+    while words and _norm(words[-1]) in rel:
+        words.pop()
+    return " ".join(words)
+
+
+def entity_in_card(entity: str, card: dict) -> bool:
+    e = _norm(entity)
+    return bool(e) and e in _norm(f"{card['label']} {card['content']}")
+
+
 class BM25:
     """BM25 (k1=1.5, b=0.75) sobre los nodos `Conocimiento` de graph.json (label + contenido + tags)."""
 
@@ -76,6 +101,9 @@ class BM25:
             self.tf.append(t)
 
     def search(self, query: str, k=3) -> list[dict]:
+        return [n for n, _ in self.search_scored(query, k)]
+
+    def search_scored(self, query: str, k=3) -> list[tuple[dict, float]]:
         q = _toks(query)
         scored = []
         for i, d in enumerate(self.docs):
@@ -87,12 +115,14 @@ class BM25:
             if s > 0:
                 scored.append((s, i))
         scored.sort(key=lambda x: -x[0])
-        return [self.nodes[i] for _, i in scored[:k]]
+        return [(self.nodes[i], sc) for sc, i in scored[:k]]
 
 
 class Router:
-    def __init__(self, model, temperature=1.0, graph=None, device="cpu", autocast=None, k_cards=3):
+    def __init__(self, model, temperature=1.0, graph=None, device="cpu", autocast=None, k_cards=3,
+                 copy_constraint=False, search_check=False, search_min_score=0.0):
         self.model, self.T, self.device, self.autocast, self.k = model, temperature, device, autocast, k_cards
+        self.copy_constraint, self.search_check, self.search_min_score = copy_constraint, search_check, search_min_score
         self.bm25 = BM25(graph if graph is not None else load_graph())
         self.model.eval()
         self.banned = torch.zeros(model.wte.weight.size(0), dtype=torch.bool)
@@ -108,12 +138,20 @@ class Router:
             lg, _ = self.model(x)
         return lg[0, -1].float().cpu()
 
-    def _decode(self, ids, max_new):
-        """Greedy hasta `<|end|>`; devuelve los ids generados (sin el end)."""
+    def _decode(self, ids, max_new, proc=None):
+        """Greedy hasta `<|end|>`; devuelve los ids generados (sin el end). `proc.allowed(out)` -> mascara bool o None."""
         out = []
         for _ in range(max_new):
             lg = self._logits(ids + out)
             lg[self.banned] = -float("inf")
+            if proc is not None:
+                ok = proc.allowed(out)
+                if ok is not None:
+                    n = min(len(ok), len(lg))
+                    keep = torch.zeros(len(lg), dtype=torch.bool)
+                    keep[:n] = ok[:n]
+                    if bool((keep & ~self.banned).any()):  # si la mascara no deja nada, se cae a la v1
+                        lg[~keep] = -float("inf")
             t = int(lg.argmax())
             if t == END_ID:
                 break
@@ -132,20 +170,25 @@ class Router:
         ids = encode(prompt + ANSWER_SEP)[-(self.model.block_size - max_new - 1) :]
         text = decode(self._decode(ids, max_new))
         return {"prompt": prompt, "action": "answer", "probs": None, "confidence": None, "call_text": text,
-                "tool_result": None, "retrieved": [], "final": text, "outcome": "answer",
+                "tool_result": None, "retrieved": [], "final": text, "outcome": "answer", "final_action": "answer", "not_found": False,
                 "invalid_script": False, "exec_error": False, "error": None, "raw": ACTION_TOKENS["answer"] + text}
 
     def run(self, prompt: str, world=None, max_new=None) -> dict:
         act, probs, ids = self.route(prompt)
         res = {"prompt": prompt, "action": act, "probs": probs, "confidence": probs[act], "call_text": "",
-               "tool_result": None, "retrieved": [], "final": None, "outcome": act,
-               "invalid_script": False, "exec_error": False, "error": None}
+               "tool_result": None, "retrieved": [], "final": None, "outcome": act, "final_action": act,
+               "not_found": False, "invalid_script": False, "exec_error": False, "error": None}
         ids = ids + [SPECIAL_IDS[ACTION_TOKENS[act]]]
         if act == "abstain":
             res["raw"] = ACTION_TOKENS[act]
             return res
         budget = max_new or {"answer": 96, "search": 48, "execute": 320}[act]
-        text = decode(self._decode(ids, budget))
+        proc = None
+        if self.copy_constraint and act == "execute":
+            proc = ScriptCopy(prompt)
+        elif self.copy_constraint and act == "search":
+            proc = QueryCopy(prompt)
+        text = decode(self._decode(ids, budget, proc))
         res["call_text"] = text
         res["raw"] = ACTION_TOKENS[act] + text
         if act == "answer":
@@ -153,8 +196,14 @@ class Router:
             return res
         gen = encode(text) + [END_ID]
         if act == "search":
-            cards = self.bm25.search(text, self.k)
+            scored = self.bm25.search_scored(text, self.k)
+            cards = [n for n, _ in scored]
             res["retrieved"] = [n["id"] for n in cards]
+            if self.search_check and (not cards or scored[0][1] < self.search_min_score
+                                      or not entity_in_card(query_entity(text), cards[0])):
+                res.update(tool_result="not_found", not_found=True, outcome="abstain", final_action="abstain",
+                           raw=ACTION_TOKENS["abstain"], raw_call=ACTION_TOKENS[act] + text)
+                return res
             r = render_cards(cards) if cards else "(sin resultados)"
         else:
             v = exec_script(text, None, "validate")
@@ -175,14 +224,14 @@ class Router:
         return res
 
 
-def load_router(ckpt, device="cpu", temperature=None, graph=None) -> Router:
+def load_router(ckpt, device="cpu", temperature=None, graph=None, **opts) -> Router:
     from actions import load_model
 
     model, _, _ = load_model(ckpt, device)
     if temperature is None:
         cal = Path(ckpt).resolve().parent.parent / "calibration.json"
         temperature = json.loads(cal.read_text(encoding="utf-8"))["temperature"] if cal.exists() else 1.0
-    return Router(model, temperature, graph, device, torch.bfloat16 if device.startswith("cuda") else None)
+    return Router(model, temperature, graph, device, torch.bfloat16 if device.startswith("cuda") else None, **opts)
 
 
 if __name__ == "__main__":
@@ -191,6 +240,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--copy-constraint", action="store_true", help="literales de execute/search copiados del prompt")
+    ap.add_argument("--search-check", action="store_true", help="search: si el top-1 no nombra la entidad -> not_found + abstain")
     ap.add_argument("prompt")
     a = ap.parse_args()
-    print(json.dumps(load_router(a.ckpt, a.device).run(a.prompt), indent=2, ensure_ascii=False))
+    r = load_router(a.ckpt, a.device, copy_constraint=a.copy_constraint, search_check=a.search_check)
+    print(json.dumps(r.run(a.prompt), indent=2, ensure_ascii=False))

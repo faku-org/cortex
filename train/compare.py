@@ -31,7 +31,7 @@ def num(v) -> str:
 
 
 def render(reps: list[dict]) -> str:
-    heads = [f"{r['run']} ({r['mode']})" for r in reps]
+    heads = [f"{r['run']} ({r['mode']}{'' if r.get('variant', 'base') == 'base' else ', ' + r['variant']})" for r in reps]
     lines = ["# Comparacion de evaluaciones", "", f"Test: `{reps[0].get('test', '?')}`. Cada celda: exactitud / alucinacion.", ""]
     row = lambda cells: "| " + " | ".join(cells) + " |"
     lines += [row(["Familia (n)"] + heads), row(["---"] + ["---:"] * len(reps))]
@@ -50,6 +50,7 @@ def render(reps: list[dict]) -> str:
         ("abstenciones correctas", lambda o: pct(o["abstain_correct"])),
         ("ECE accion", lambda o: num(o.get("ece_action"))),
         ("ECE resultado", lambda o: num(o.get("ece_outcome"))),
+        ("not_found (search)", lambda o: str(o["not_found"]) if o.get("not_found") is not None else "-"),
         ("scripts invalidos", lambda o: "-" if o.get("invalid_scripts") is None else str(o["invalid_scripts"])),
         ("n", lambda o: str(o["n"])),
     ]
