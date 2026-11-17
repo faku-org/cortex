@@ -58,3 +58,5 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 
 - [results-2026-11-17.md](results-2026-11-17.md): primera comparación router vs línea base, lectura y próximos pasos.
 - [applications/README.md](applications/README.md): borradores para pedir cómputo (TRC, Nebius, CloudRift, Anthropic). No enviados.
+
+- [experiments/referencias.md](experiments/referencias.md): aprender mediante referencias (reglas inventadas, pesos vs grafo).

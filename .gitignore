@@ -32,3 +32,6 @@ train/data/
 # data-gen
 data-gen/out/*
 !data-gen/out/sample.jsonl
+
+# experimento de referencias
+data-gen/out-rules/*

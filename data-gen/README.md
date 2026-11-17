@@ -63,3 +63,7 @@ El sandbox es suficiente para scripts de un modelo propio en el entrenamiento, n
 - Tolerancia de formato numérico (`1.234` vs `1234`) en `answer_exact`: hoy es estricto.
 - Distractores y contexto (`context`) para ejemplos con tarjetas recuperadas; hoy ningún ejemplo lo usa.
 - Más familias de hechos (relaciones multi-salto) y plantillas de pregunta más variadas.
+
+## Reglas inventadas (experimento de referencias)
+
+`rules.ts` genera reglas con nombre inventado (formas lineal, orden, condicional; `digitos` solo en test) con script verificado contra un oráculo independiente. `gen-rules.ts` (`bun run datagen:rules`) escribe `out-rules/{pesos,referencia}` (train/val/corpus/graph), los 4 tests compartidos (`vistas`, `nuevas`, `forma_nueva`, `inexistentes`), `graph-eval.json`, `rules.json`, `stats.json`, y falla si algún nombre o fórmula de test aparece en train, corpus o grafo.

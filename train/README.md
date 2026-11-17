@@ -188,3 +188,13 @@ Start-Process powershell -WindowStyle Hidden -ArgumentList '-NoProfile','-Execut
 ```
 
 Parar: matar el proceso `powershell` del supervisor y su `python` hijo (`taskkill /PID <pid-supervisor> /T /F`).
+
+## Experimento de referencias (reglas inventadas)
+
+Descripción y criterios: `docs/experiments/referencias.md`. Datos: `bun run datagen:rules` (-> `data-gen/out-rules/`).
+
+- Formato encadenado (`sft_format.py`): `P <|search|> Q <|end|> <|result|> tarjetas <|execute|> script <|end|> <|result|> R <|answer|> A <|end|>`. Sin loss en los `<|result|>`.
+- `runtime.Router` hace hasta `max_calls=3` llamadas; con `--copy-constraint` el script copia de prompt + resultados previos (la tarjeta).
+- `eval_router.py --graph data-gen/out-rules/graph-eval.json`: en la familia `reglas` puntúa el último `execute` y clasifica el error (`signatures.py`).
+- `sft.py` guarda `step-<N>.pt` cada `--ckpt-interval` (trayectoria).
+- Corrida completa (GPU): `bash run_rules.sh` (log en `../runs/rules.log`). Tests: `tests/test_chain.py`.

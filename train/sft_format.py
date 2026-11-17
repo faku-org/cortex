@@ -4,6 +4,8 @@
     abstain: P <|abstain|> <|end|>
     search : P <|search|> Q <|end|> <|result|> R <|answer|> A <|end|>
     execute: P <|execute|> S <|end|> <|result|> R <|answer|> A <|end|>
+    cadena : P <|search|> Q <|end|> <|result|> tarjetas <|execute|> S <|end|> <|result|> R <|answer|> A <|end|>
+             (ejemplos con `chain`, experimento de referencias: tras el search el modelo lee la tarjeta y ejecuta)
 
 El PRIMER token generado despues del prompt es la accion. Loss (mask=1) sobre: accion, Q/S/T, el
 `<|end|>` que cierra la llamada y, en las tools, `<|answer|> A <|end|>`. NO hay loss sobre el
@@ -90,6 +92,14 @@ def build_sample(ex: dict, graph_by_id: dict, graph: list[dict], rng: random.Ran
             cards = [node] + rng.sample(others, min(k_cards - 1, len(others)))
             rng.shuffle(cards)
             r, a = render_cards(cards), node["content"]
+            if ex.get("chain"):  # search -> execute -> answer: la loss sigue sin tocar `<|result|> R`
+                ch = ex["chain"]
+                add([RESULT_ID], 0)
+                add(encode(r), 0)
+                add([SPECIAL_IDS[ACTION_TOKENS["execute"]]], 1)
+                add(encode(ch["script"]), 1)
+                add([END_ID], 1)
+                r, a = json.dumps(ch["value"], ensure_ascii=False), result_text(ch["value"])
         else:
             val = v["expected"]["value"]
             r, a = json.dumps(val, ensure_ascii=False), result_text(val)
@@ -99,6 +109,23 @@ def build_sample(ex: dict, graph_by_id: dict, graph: list[dict], rng: random.Ran
         add(encode(a), 1)
         add([END_ID], 1)
     return Sample(ids, mask, action_pos, act)
+
+
+def render_sample(s: Sample) -> str:
+    """Traza como texto con los tokens especiales visibles (para inspeccion y docs)."""
+    names = {i: t for t, i in SPECIAL_IDS.items()}
+    out, run = [], []
+    for i in s.ids:
+        if i in names or i == RESULT_ID:
+            if run:
+                out.append(decode(run))
+                run = []
+            out.append(f" {names.get(i, '<|result|>')} ")
+        else:
+            run.append(i)
+    if run:
+        out.append(decode(run))
+    return "".join(out).strip()
 
 
 def lm_sample(text: str) -> Sample:
@@ -140,6 +167,8 @@ def expected_answer(ex: dict, graph_by_id: dict) -> str | None:
         return None
     if act == "answer":
         return ex["target_text"]
+    if ex.get("chain"):
+        return result_text(ex["chain"]["value"])
     if act == "search":
         return fact_value(graph_by_id[v["expected"]["node"]])
     return result_text(v["expected"]["value"])

@@ -5,7 +5,7 @@ from pathlib import Path
 
 here = Path(__file__).parent
 fails = 0
-for t in ["test_sft.py", "test_calibrate.py", "test_runtime.py", "test_copy_constraint.py", "test_eval_router.py", "test_compare.py"]:
+for t in ["test_sft.py", "test_calibrate.py", "test_runtime.py", "test_copy_constraint.py", "test_chain.py", "test_eval_router.py", "test_compare.py"]:
     print(f"=== {t}", flush=True)
     r = subprocess.run([sys.executable, t], cwd=here)
     fails += r.returncode != 0

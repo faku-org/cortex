@@ -4,6 +4,7 @@
     answer  -> la respuesta es el texto
     abstain -> nada
     search  -> BM25 sobre graph.json (sin red) -> inyecta `<|result|>` + 3 tarjetas -> el modelo sigue
+    (hasta 3 llamadas: tras un resultado el modelo responde o encadena un `execute`, p. ej. search -> execute -> answer)
     execute -> valida el script (parsea + solo `codemode.*` de client.d.ts) -> lo corre en el sandbox
                de data-gen (bun) -> inyecta `<|result|>` + resultado JSON -> el modelo sigue
 
@@ -14,6 +15,8 @@ Un script invalido no se ejecuta: el runtime se abstiene (outcome "abstain") y l
 Opciones de inferencia (sin reentrenar, default apagadas):
   copy_constraint  los literales de `execute` (strings, numeros) y las palabras de la consulta de `search`
                    salen del prompt (copyconstraint.py).
+  max_calls        tope de llamadas a herramientas por pregunta (3). Con copy_constraint, los literales de un execute
+                   encadenado salen del prompt + los resultados de las llamadas previas (p. ej. la tarjeta recuperada).
   search_check     tras BM25, si el top-1 no nombra a la entidad de la consulta (o su score es < search_min_score)
                    el resultado inyectado es `not_found` y el desenlace es abstain (`final_action` = abstain).
 """
@@ -120,9 +123,10 @@ class BM25:
 
 class Router:
     def __init__(self, model, temperature=1.0, graph=None, device="cpu", autocast=None, k_cards=3,
-                 copy_constraint=False, search_check=False, search_min_score=0.0):
+                 copy_constraint=False, search_check=False, search_min_score=0.0, max_calls=3):
         self.model, self.T, self.device, self.autocast, self.k = model, temperature, device, autocast, k_cards
         self.copy_constraint, self.search_check, self.search_min_score = copy_constraint, search_check, search_min_score
+        self.max_calls = max_calls
         self.bm25 = BM25(graph if graph is not None else load_graph())
         self.model.eval()
         self.banned = torch.zeros(model.wte.weight.size(0), dtype=torch.bool)
@@ -180,48 +184,74 @@ class Router:
                "not_found": False, "invalid_script": False, "exec_error": False, "error": None}
         ids = ids + [SPECIAL_IDS[ACTION_TOKENS[act]]]
         if act == "abstain":
-            res["raw"] = ACTION_TOKENS[act]
+            res["raw"] = res["raw_final"] = ACTION_TOKENS[act]
             return res
         budget = max_new or {"answer": 96, "search": 48, "execute": 320}[act]
-        proc = None
-        if self.copy_constraint and act == "execute":
-            proc = ScriptCopy(prompt)
-        elif self.copy_constraint and act == "search":
-            proc = QueryCopy(prompt)
-        text = decode(self._decode(ids, budget, proc))
+        text = self._call_text(ids, act, budget, prompt, [])
         res["call_text"] = text
-        res["raw"] = ACTION_TOKENS[act] + text
+        res["raw"] = res["raw_final"] = ACTION_TOKENS[act] + text
+        res["calls"] = []
         if act == "answer":
             res["final"] = text
             return res
-        gen = encode(text) + [END_ID]
-        if act == "search":
-            scored = self.bm25.search_scored(text, self.k)
-            cards = [n for n, _ in scored]
-            res["retrieved"] = [n["id"] for n in cards]
-            if self.search_check and (not cards or scored[0][1] < self.search_min_score
-                                      or not entity_in_card(query_entity(text), cards[0])):
-                res.update(tool_result="not_found", not_found=True, outcome="abstain", final_action="abstain",
-                           raw=ACTION_TOKENS["abstain"], raw_call=ACTION_TOKENS[act] + text)
-                return res
-            r = render_cards(cards) if cards else "(sin resultados)"
-        else:
-            v = exec_script(text, None, "validate")
-            if not v["ok"]:
-                res.update(invalid_script=True, error=v["error"], outcome="abstain")
-                return res
-            run = exec_script(text, world, "run")
-            if run["ok"]:
-                r = json.dumps(run["result"], ensure_ascii=False)
+        results: list[str] = []  # resultados de herramientas ya inyectados (fuente de la copia en los execute siguientes)
+        for n_call in range(1, self.max_calls + 1):
+            gen = encode(text) + [END_ID]
+            call = {"action": act, "text": text, "result": None, "valid": True}
+            res["calls"].append(call)
+            if act == "search":
+                scored = self.bm25.search_scored(text, self.k)
+                cards = [n for n, _ in scored]
+                res["retrieved"] = [n["id"] for n in cards]
+                if n_call == 1 and self.search_check and (not cards or scored[0][1] < self.search_min_score
+                                                          or not entity_in_card(query_entity(text), cards[0])):
+                    res.update(tool_result="not_found", not_found=True, outcome="abstain", final_action="abstain",
+                               raw=ACTION_TOKENS["abstain"], raw_final=ACTION_TOKENS["abstain"],
+                               raw_call=ACTION_TOKENS[act] + text)
+                    call["result"] = "not_found"
+                    return res
+                r = render_cards(cards) if cards else "(sin resultados)"
             else:
-                res.update(exec_error=True, error=run["error"])
-                r = f"error: {run['error']}"
-        res["tool_result"] = r
-        room = self.model.block_size - len(ids) - len(gen) - 1 - 96
-        r_ids = encode(r)[: max(room, 8)]
-        ids2 = ids + gen + [RESULT_ID] + r_ids + [ANSWER_ID]
-        res["final"] = decode(self._decode(ids2, 96))
+                v = exec_script(text, None, "validate")
+                if not v["ok"]:
+                    res.update(invalid_script=True, error=v["error"], outcome="abstain")
+                    call["valid"] = False
+                    return res
+                run = exec_script(text, world, "run")
+                if run["ok"]:
+                    r = json.dumps(run["result"], ensure_ascii=False)
+                else:
+                    res.update(exec_error=True, error=run["error"])
+                    r = f"error: {run['error']}"
+            call["result"] = res["tool_result"] = r
+            results.append(r)
+            room = self.model.block_size - len(ids) - len(gen) - 1 - 96
+            ids = ids + gen + [RESULT_ID] + encode(r)[: max(room, 8)]
+            # tras un resultado: responder o seguir con un execute (se fuerza responder tras la ultima llamada)
+            if n_call < self.max_calls and self._next_is_execute(ids):
+                act = "execute"
+                ids = ids + [SPECIAL_IDS[ACTION_TOKENS[act]]]
+                text = self._call_text(ids, act, 320, prompt, results)
+                res["raw_final"] = ACTION_TOKENS[act] + text
+                res["final_action"] = "execute"
+                continue
+            break
+        res["final"] = decode(self._decode(ids + [ANSWER_ID], 96))
         return res
+
+    def _call_text(self, ids, act, budget, prompt, results) -> str:
+        """Texto de una llamada. Con copy_constraint, los literales de un execute salen del prompt + resultados previos."""
+        proc = None
+        if self.copy_constraint and act == "execute":
+            proc = ScriptCopy("\n".join([prompt, *results]))
+        elif self.copy_constraint and act == "search":
+            proc = QueryCopy(prompt)
+        return decode(self._decode(ids, budget, proc))
+
+    def _next_is_execute(self, ids) -> bool:
+        """Tras `<|result|> R`: argmax entre `<|answer|>` y `<|execute|>` (empate: responder)."""
+        lg = self._logits(ids)
+        return bool(lg[SPECIAL_IDS[ACTION_TOKENS["execute"]]] > lg[ANSWER_ID])
 
 
 def load_router(ckpt, device="cpu", temperature=None, graph=None, **opts) -> Router:

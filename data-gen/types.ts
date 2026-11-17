@@ -2,12 +2,18 @@ import type { Action } from './tokens.ts'
 import type { Split } from './pools.ts'
 import type { World } from './world.ts'
 
-export type Family = 'hechos' | 'aritmetica' | 'codemode' | 'imposibles'
+export type Family =
+  | 'hechos'
+  | 'aritmetica'
+  | 'codemode'
+  | 'imposibles'
+  | 'reglas'
 export const FAMILIES: readonly Family[] = [
   'hechos',
   'aritmetica',
   'codemode',
   'imposibles',
+  'reglas',
 ]
 
 /** Cómo se decide si la salida del modelo es correcta. */
@@ -34,6 +40,24 @@ export interface Example {
   verify: Verify
   /** Entidades ficticias que usa el ejemplo (para auditar fuga entre splits). */
   entities: string[]
+  /** Solo `reglas` en condición `referencia`: tras el `search`, la traza sigue con `<|execute|> script`. */
+  chain?: { script: string; value: unknown }
+  /** Solo `reglas`: metadatos para clasificar firmas de error y auditar fuga. */
+  rule?: RuleMeta
+}
+
+/** Qué regla inventada usa un ejemplo de la familia `reglas` y con qué operandos. */
+export interface RuleMeta {
+  name: string
+  /** null: la operación no existe en ningún grafo (`inexistentes`). */
+  form: 'lineal' | 'orden' | 'condicional' | 'digitos' | null
+  /** Id del nodo del grafo con la tarjeta (null si no existe). */
+  node: string | null
+  /** La regla pertenece a R_train. */
+  seen: boolean
+  coefs: number[]
+  a: number
+  b: number
 }
 
 export interface GraphNode {

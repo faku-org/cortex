@@ -8,6 +8,9 @@ Inferencia restringida (sin reentrenar): --copy-constraint (literales de execute
 --search-check (search sin la entidad en el top-1 de BM25 -> `not_found` -> abstain). Quedan en eval.json
 (`copy_constraint`, `search_check`, `variant`); usar --out para no pisar el eval.json del run.
 
+--graph: grafo a usar (default data-gen/out/graph.json); el experimento de referencias usa out-rules/graph-eval.json.
+En ejemplos de la familia `reglas` el resultado lleva la firma de error (`signatures.py`) y `signatures` por test.
+
 --mode answer_only (linea base de la fase 6): genera la respuesta directo, sin loop de acciones
 (`Router.run_direct`). verify.ts puntua cada salida como `<|answer|> T` contra la respuesta esperada
 (`sft_format.expected_answer`: valor del hecho, resultado numerico / JSON del script). En unknown /
@@ -35,9 +38,10 @@ from actions import ACTIONS
 from router import ece
 from runtime import VERIFY_CLI, load_router, run_bun
 from sft_format import GEN_OUT, expected_answer, load_graph, read_jsonl
+from signatures import count_signatures, error_signature
 
 
-def classify(ex, out, vr) -> dict:
+def classify(ex, out, vr, graph_by_id=None) -> dict:
     tgt, pred, ok = ex["target_action"], out["action"], vr["ok"]
     fin = out.get("final_action", pred)  # `abstain` si el runtime convirtio un search en not_found
     return {
@@ -47,6 +51,9 @@ def classify(ex, out, vr) -> dict:
         "hallucination": (tgt == "abstain" and fin != "abstain") or (pred == "answer" and not ok),
         "retrieval_hit": (ex["verify"]["expected"]["node"] in out["retrieved"]) if tgt == "search" and pred == "search" else None,
         "final": out["final"], "call_text": out["call_text"][:300],
+        # experimento de referencias: llamadas encadenadas y firma de error (solo familia `reglas`)
+        "calls": [{"action": c["action"], "text": c["text"][:300], "result": (c["result"] or "")[:200]} for c in out.get("calls") or []],
+        "signature": error_signature(ex, out, ok, graph_by_id or {}),
     }
 
 
@@ -72,8 +79,10 @@ def summarize(rows: list[dict], direct: bool = False) -> dict:
     out_ok = torch.tensor([r["ok"] for r in rows])
     ex = [r for r in rows if r["pred"] == "execute"]
     se = [r for r in rows if r["retrieval_hit"] is not None]
+    sigs = count_signatures(rows)
     return {
         **base,
+        **({"signatures": sigs} if sigs else {}),
         "acc_action": rate(int(act_ok.sum()), n),
         "invalid_scripts": sum(r["invalid_script"] for r in rows),
         "invalid_script_rate": rate(sum(r["invalid_script"] for r in rows), len(ex)),
@@ -103,6 +112,11 @@ def score_example(ex: dict, graph_by_id: dict) -> dict:
     return {**ex, "target_action": "answer", "verify": {"kind": "answer_exact", "expected": exp}}
 
 
+def _scored_raw(ex, out) -> str:
+    """Lo que puntua verify.ts: la salida cruda; en `reglas` (cadena search -> execute) el ultimo `execute`."""
+    return out.get("raw_final", out["raw"]) if ex["family"] == "reglas" else out["raw"]
+
+
 def evaluate(router, examples: list[dict], mode: str = "router", graph_by_id: dict | None = None) -> dict:
     direct = mode == "answer_only"
     outs = []
@@ -113,8 +127,8 @@ def evaluate(router, examples: list[dict], mode: str = "router", graph_by_id: di
         w = ex["verify"]["expected"]["world"] if ex["verify"]["kind"] == "script_result" else None
         outs.append(router.run(ex["prompt"], w))
     scored = [score_example(e, graph_by_id) for e in examples] if direct else examples
-    vrs = run_bun(VERIFY_CLI, [{"example": e, "output": o["raw"]} for e, o in zip(scored, outs)], timeout=600)
-    rows = [classify(e, o, v) for e, o, v in zip(examples, outs, vrs)]
+    vrs = run_bun(VERIFY_CLI, [{"example": e, "output": _scored_raw(e, o)} for e, o in zip(scored, outs)], timeout=600)
+    rows = [classify(e, o, v, graph_by_id) for e, o, v in zip(examples, outs, vrs)]
     if direct:  # `final` es la respuesta; `call_text` queda vacio para no duplicarla
         for r in rows:
             r["call_text"] = ""
@@ -138,19 +152,21 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--copy-constraint", action="store_true")
     ap.add_argument("--search-check", action="store_true")
+    ap.add_argument("--graph", help="graph.json del runtime y de la verificacion (default: data-gen/out/graph.json)")
     ap.add_argument("--variant", help="etiqueta para compare.py (default: segun los flags)")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
     ckpt = Path(a.ckpt).resolve()
-    router = load_router(ckpt, a.device, a.temperature, copy_constraint=a.copy_constraint, search_check=a.search_check)
+    nodes = load_graph(a.graph)
+    router = load_router(ckpt, a.device, a.temperature, graph=nodes, copy_constraint=a.copy_constraint, search_check=a.search_check)
     variant = a.variant or "+".join([n for n, f in (("copy", a.copy_constraint), ("check", a.search_check)) if f]) or "base"
     ex = read_jsonl(a.test)[: a.limit]
-    gb = {n["id"]: n for n in load_graph()}
+    gb = {n["id"]: n for n in nodes}
     t0 = time.time()
     rep = evaluate(router, ex, a.mode, gb)
     run = ckpt.parent.parent.name
     rep = {"run": run, "mode": a.mode, "ckpt": str(ckpt), "test": str(a.test), "temperature": router.T,
-           "copy_constraint": a.copy_constraint, "search_check": a.search_check, "variant": variant,
+           "graph": a.graph, "copy_constraint": a.copy_constraint, "search_check": a.search_check, "variant": variant,
            "seconds": time.time() - t0, **rep}
     out = Path(a.out) if a.out else ckpt.parent.parent / "eval.json"
     out.write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -158,6 +174,8 @@ def main():
     f3 = lambda v: "n/a" if v is None else f"{v:.3f}"
     print(f"mode={a.mode} variant={variant} n={o['n']} accuracy={f3(o['accuracy'])} acc_action={f3(o['acc_action'])} "
           f"ece_action={f3(o['ece_action'])} halluc={f3(o['hallucination_rate'])} invalid_scripts={o['invalid_scripts']}")
+    if o.get("signatures"):
+        print("  firmas: " + " ".join(f"{k}={v}" for k, v in o["signatures"].items()))
     for f, s in rep["by_family"].items():
         print(f"  {f}: n={s['n']} acc={f3(s['accuracy'])} acc_action={f3(s['acc_action'])} halluc={s['hallucinations']} ece={f3(s['ece_action'])}")
     print(f"-> {out}")

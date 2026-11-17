@@ -229,6 +229,9 @@ def main():
                 save(step, best_val, "best.pt")
         if step % a.ckpt_interval == 0 or step == a.max_steps:
             save(step, best_val, "last.pt")
+            # copia liviana (sin optimizador) con nombre distinguible: sirve para evaluar la trayectoria (ej. 500 / 1000 / 1500)
+            atomic_save({"model": model.state_dict(), "step": step, "best_val": best_val, "config": cfg_out},
+                        out / "ckpt" / f"step-{step}.pt")
     f.close()
 
 
