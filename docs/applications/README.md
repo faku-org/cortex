@@ -1,6 +1,6 @@
 # Compute applications (drafts)
 
-Borradores para pedir cómputo. **No enviados.** Faku revisa y envía. Los campos `[[...]]` se completan con resultados reales cuando termine la fase 5 (no inventar números).
+Borradores para pedir cómputo. **No enviados.** Faku revisa y envía. Números reales del 2026-11-17 (ver `docs/results-2026-11-17.md`). Actualizar si hay corridas nuevas.
 
 Estado de cada programa (verificado el 2026-11-17, confirmar en la página oficial antes de enviar):
 
@@ -34,9 +34,9 @@ Large language models store knowledge in their weights and answer even when they
 
 **Current status (local, RTX 5070 12 GB).**
 
-- 124M decoder-only baseline trained on TinyStories (1 epoch, 474M tokens): final val loss `[[val_loss]]`, ppl `[[ppl]]`.
+- 124M decoder-only baseline trained on TinyStories (1 epoch, 474M tokens): best val loss 1.32 (ppl 3.75).
 - Synthetic trace generator with four families (facts in-weights / held-out / unknown, arithmetic, Code Mode queries, impossible questions), leak-free splits and an exact verifier.
-- Router SFT and evaluation: accuracy `[[acc]]`, correct abstentions `[[abstain_ok]]`, hallucination rate `[[halluc]]` vs. baseline `[[halluc_base]]`, ECE `[[ece]]`, invalid scripts `[[invalid]]`.
+- Router SFT and evaluation: same compute, same 160-example test: accuracy 41.9% vs. 3.1% for an always-answer baseline; hallucination rate 23.1% vs. 96.9%; correct abstentions 91.7%; action accuracy 86.9% with action ECE 0.065 after temperature scaling; 5% invalid scripts. Main failure mode found: the router picks the right action but miscopies literals (names, numbers) into scripts, and accepts off-target search results. Fixing literal copying and adding a not-found check are the next steps; part of the gap vs. baseline is by design (the baseline is never taught to abstain), and ablations to isolate each effect are planned.
 - Training/debug UI with live loss, VRAM, calibration and run comparison.
 
 **What compute enables.** A scaling ladder 125M → 350M → 1B (Chinchilla-style token budgets: 2.5B, 7B, 20B tokens), each with baseline vs. router+memory under identical compute. Estimated need: ~1 H100-day for 350M and ~10 hours of 8×H100 for 1B (~80 H100-hours total, ~USD 400 at market rates).

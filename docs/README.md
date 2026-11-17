@@ -2,7 +2,7 @@
 
 Investigación: un modelo chico (~125M–300M) que razona en sus pesos y guarda el conocimiento afuera. Un router de acciones calibrado decide si responder, consultar la memoria (WeGraph), ejecutar código (Code Mode) o abstenerse.
 
-Estado: `v0.3.0`. Entorno, línea base de 124M (run largo `base-125m-v1` en curso), UI de debugging y trazas sintéticas.
+Estado: `v0.4.0`. Línea base de 124M entrenada (1 epoch), router vs línea base evaluados; resultados en [results-2026-11-17.md](results-2026-11-17.md).
 
 ## Hipótesis
 
@@ -43,11 +43,11 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 ## Fases
 
 - [x] 1. Venv de Python 3.12 + PyTorch con CUDA; verificar que la GPU funciona. (torch 2.11.0+cu128, RTX 5070 sm_120, matmul bf16 OK)
-- [~] 2. Línea base de ~125M (TinyStories o similar) con logging a JSONL. Smoke de 200 pasos: 124.0M params, ~46k tok/s, 6.55 GB VRAM pico, val loss 3.75 (ppl 42.7). Checkpoints/resume hechos y probados. En curso: `base-125m-v1`, 1 epoch completo (474M tokens, 28 930 pasos, ~2 h 50 min). Falta: medir grad checkpointing.
+- [x] 2. Línea base de 124M: TinyStories completo (474M tokens, 28 930 pasos), mejor val loss 1.32 (ppl 3.75). Checkpoints, resume y supervisor con auto-resume. Pendiente menor: medir grad checkpointing.
 - [x] 3. UI mínima con curvas de loss en vivo. Server SSE + UI (lista, detalle, comparación); verificada por Faku en el browser.
 - [~] 4. Trazas sintéticas verificables (`data-gen/`, 1000/160/160, 4 familias, verificador). Falta: QuickJS real (hoy mock), trazas de WeGraph en Code Mode, `search` con recuperación real, operaciones de escritura.
-- [~] 5. Router de acciones + tokens de acción + decodificación restringida. Código y tests en CPU OK (`train/{sft,router,calibrate,runtime,eval_router}.py`). Falta: SFT real sobre `base-125m-v1`, gramática completa para `execute` (hoy se valida después de generar), KV cache.
-- [ ] 6. Evaluación: línea base vs router vs d1-Omni (aciertos, abstenciones correctas, alucinaciones, uso de memoria); integrar como `RESPONDER=local` en el evaluador de WeGraph.
+- [~] 5. Router de acciones + tokens de acción + decodificación restringida. Código y tests en CPU OK (`train/{sft,router,calibrate,runtime,eval_router}.py`). SFT real hecho (`router-125m-v1`, acción correcta 86.9%). Falta: copia de literales del prompt (causa principal de errores), gramática completa para `execute` (hoy se valida después de generar), KV cache.
+- [~] 6. Evaluación: línea base vs router vs d1-Omni (aciertos, abstenciones correctas, alucinaciones, uso de memoria); integrar como `RESPONDER=local` en el evaluador de WeGraph. Hecho: router vs `answer_only` (exactitud 41.9% vs 3.1%, alucinación 23.1% vs 96.9%). Falta: ablaciones (`answer_only`+abstain, router sin grafo), d1-Omni y WeGraph.
 
 ## Dependencias abiertas
 
@@ -56,4 +56,5 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 
 ## Documentos
 
+- [results-2026-11-17.md](results-2026-11-17.md): primera comparación router vs línea base, lectura y próximos pasos.
 - [applications/README.md](applications/README.md): borradores para pedir cómputo (TRC, Nebius, CloudRift, Anthropic). No enviados.
