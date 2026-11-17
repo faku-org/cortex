@@ -60,3 +60,4 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 - [applications/README.md](applications/README.md): borradores para pedir cómputo (TRC, Nebius, CloudRift, Anthropic). No enviados.
 
 - [experiments/referencias.md](experiments/referencias.md): aprender mediante referencias (reglas inventadas, pesos vs grafo).
+- [experiments/referencias-resultados.md](experiments/referencias-resultados.md): resultados v1 (referencia generaliza y abstiene; pesos inventa).
