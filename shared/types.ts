@@ -38,3 +38,43 @@ export function isMetric(v: unknown): v is Metric {
     (m.split === 'train' || m.split === 'val')
   )
 }
+
+/** Precision/recall de una acción del router (null si no hay predicciones / soporte). */
+export type ActionStats = {
+  precision: number | null
+  recall: number | null
+  support: number
+}
+
+/**
+ * Línea `split: "router"` de `metrics.jsonl` (la escribe `train/sft.py`). `isMetric` la descarta,
+ * así que las lecturas actuales no cambian; `loss` es el val loss del paso.
+ */
+export type RouterMetric = {
+  run: string
+  step: number
+  t: number
+  split: 'router'
+  loss?: number
+  /** Exactitud de la acción elegida en val. */
+  acc_action: number
+  /** ECE (10 bins) de la probabilidad del router sin calibrar. */
+  ece: number
+  per_action: Partial<
+    Record<'answer' | 'search' | 'execute' | 'abstain', ActionStats>
+  >
+  /** Temperatura ajustada sobre val y la ECE con ella aplicada. */
+  temperature?: number
+  ece_calibrated?: number
+}
+
+export function isRouterMetric(v: unknown): v is RouterMetric {
+  if (typeof v !== 'object' || v === null) return false
+  const m = v as Record<string, unknown>
+  return (
+    m.split === 'router' &&
+    typeof m.step === 'number' &&
+    typeof m.acc_action === 'number' &&
+    typeof m.ece === 'number'
+  )
+}

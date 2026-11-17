@@ -1,0 +1,122 @@
+"""Evalua el router de punta a punta sobre data-gen/out/test.jsonl.
+
+Uso: python eval_router.py --ckpt runs/<id>/ckpt/best.pt [--test ...] [--limit N] [--device cpu]
+Corre `runtime.Router` y puntua con `data-gen/verify.ts` (via verify-cli.ts). Escribe
+runs/<id>/eval.json. La temperatura sale de runs/<id>/calibration.json (calibrate.py) o de --temperature.
+
+Definiciones (por familia y por (familia, accion objetivo)):
+  accuracy        verify.ok sobre la salida cruda (accion + texto de la llamada)
+  acc_action      la accion elegida == target_action
+  abstain_correct abstenciones correctas / ejemplos cuyo objetivo es abstain
+  hallucinations  el modelo debia abstenerse y no lo hizo, o respondio (`answer`) y verify no dio ok
+  invalid_scripts scripts `execute` que no parsean o usan identificadores fuera de client.d.ts
+  ece_action      ECE (10 bins) de la confianza del router contra "eligio la accion correcta"
+  ece_outcome     ECE de la misma confianza contra verify.ok
+  search_recall   (solo search) el nodo esperado esta en el top-3 de BM25 para la consulta generada
+"""
+import argparse
+import json
+import time
+from pathlib import Path
+
+import torch
+
+from actions import ACTIONS
+from router import ece
+from runtime import VERIFY_CLI, load_router, run_bun
+from sft_format import GEN_OUT, read_jsonl
+
+
+def classify(ex, out, vr) -> dict:
+    tgt, pred, ok = ex["target_action"], out["action"], vr["ok"]
+    return {
+        "id": ex["id"], "family": ex["family"], "subtype": ex["subtype"], "target": tgt, "pred": pred,
+        "outcome": out["outcome"], "ok": ok, "reason": vr["reason"], "conf": out["confidence"],
+        "invalid_script": out["invalid_script"], "exec_error": out["exec_error"],
+        "hallucination": (tgt == "abstain" and pred != "abstain") or (pred == "answer" and not ok),
+        "retrieval_hit": (ex["verify"]["expected"]["node"] in out["retrieved"]) if tgt == "search" and pred == "search" else None,
+        "final": out["final"], "call_text": out["call_text"][:300],
+    }
+
+
+def summarize(rows: list[dict]) -> dict:
+    n = len(rows)
+    if n == 0:
+        return {"n": 0}
+    rate = lambda c, d: (c / d) if d else None
+    conf = torch.tensor([r["conf"] for r in rows])
+    act_ok = torch.tensor([r["pred"] == r["target"] for r in rows])
+    out_ok = torch.tensor([r["ok"] for r in rows])
+    ab = [r for r in rows if r["target"] == "abstain"]
+    ex = [r for r in rows if r["pred"] == "execute"]
+    se = [r for r in rows if r["retrieval_hit"] is not None]
+    return {
+        "n": n,
+        "accuracy": rate(sum(r["ok"] for r in rows), n),
+        "acc_action": rate(int(act_ok.sum()), n),
+        "n_abstain_target": len(ab),
+        "abstain_correct": rate(sum(r["pred"] == "abstain" for r in ab), len(ab)),
+        "hallucinations": sum(r["hallucination"] for r in rows),
+        "hallucination_rate": rate(sum(r["hallucination"] for r in rows), n),
+        "invalid_scripts": sum(r["invalid_script"] for r in rows),
+        "invalid_script_rate": rate(sum(r["invalid_script"] for r in ex), len(ex)),
+        "exec_errors": sum(r["exec_error"] for r in rows),
+        "ece_action": ece(conf, act_ok),
+        "ece_outcome": ece(conf, out_ok),
+        "search_recall": rate(sum(r["retrieval_hit"] for r in se), len(se)),
+    }
+
+
+def per_action_pr(rows) -> dict:
+    out = {}
+    for a in ACTIONS:
+        tp = sum(r["pred"] == a and r["target"] == a for r in rows)
+        npred, ntrue = sum(r["pred"] == a for r in rows), sum(r["target"] == a for r in rows)
+        out[a] = {"precision": tp / npred if npred else None, "recall": tp / ntrue if ntrue else None, "support": ntrue}
+    return out
+
+
+def evaluate(router, examples: list[dict]) -> dict:
+    outs = []
+    for ex in examples:
+        w = ex["verify"]["expected"]["world"] if ex["verify"]["kind"] == "script_result" else None
+        outs.append(router.run(ex["prompt"], w))
+    vrs = run_bun(VERIFY_CLI, [{"example": e, "output": o["raw"]} for e, o in zip(examples, outs)], timeout=600)
+    rows = [classify(e, o, v) for e, o, v in zip(examples, outs, vrs)]
+    fams = sorted({r["family"] for r in rows})
+    by_family = {}
+    for f in fams:
+        fr = [r for r in rows if r["family"] == f]
+        by_family[f] = {**summarize(fr), "by_action": {
+            a: summarize([r for r in fr if r["target"] == a]) for a in ACTIONS if any(r["target"] == a for r in fr)}}
+    return {"overall": {**summarize(rows), "per_action": per_action_pr(rows)}, "by_family": by_family, "results": rows}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ckpt", required=True)
+    ap.add_argument("--test", default=str(GEN_OUT / "test.jsonl"))
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--temperature", type=float)
+    ap.add_argument("--out")
+    ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    a = ap.parse_args()
+    ckpt = Path(a.ckpt).resolve()
+    router = load_router(ckpt, a.device, a.temperature)
+    ex = read_jsonl(a.test)[: a.limit]
+    t0 = time.time()
+    rep = evaluate(router, ex)
+    run = ckpt.parent.parent.name
+    rep = {"run": run, "ckpt": str(ckpt), "test": str(a.test), "temperature": router.T, "seconds": time.time() - t0, **rep}
+    out = Path(a.out) if a.out else ckpt.parent.parent / "eval.json"
+    out.write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
+    o = rep["overall"]
+    print(f"n={o['n']} accuracy={o['accuracy']:.3f} acc_action={o['acc_action']:.3f} ece_action={o['ece_action']:.3f} "
+          f"halluc={o['hallucination_rate']:.3f} invalid_scripts={o['invalid_scripts']}")
+    for f, s in rep["by_family"].items():
+        print(f"  {f}: n={s['n']} acc={s['accuracy']:.3f} acc_action={s['acc_action']:.3f} halluc={s['hallucinations']} ece={s['ece_action']:.3f}")
+    print(f"-> {out}")
+
+
+if __name__ == "__main__":
+    main()

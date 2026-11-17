@@ -2,7 +2,7 @@
 
 Investigación: un modelo chico (~125M–300M) que razona en sus pesos y guarda el conocimiento afuera. Un router de acciones calibrado decide si responder, consultar la memoria (WeGraph), ejecutar código (Code Mode) o abstenerse.
 
-Estado: `v0.2.0`. Entorno, línea base de 124M (run largo `base-125m-v1` en curso), UI de debugging y trazas sintéticas.
+Estado: `v0.3.0`. Entorno, línea base de 124M (run largo `base-125m-v1` en curso), UI de debugging y trazas sintéticas.
 
 ## Hipótesis
 
@@ -43,13 +43,17 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 ## Fases
 
 - [x] 1. Venv de Python 3.12 + PyTorch con CUDA; verificar que la GPU funciona. (torch 2.11.0+cu128, RTX 5070 sm_120, matmul bf16 OK)
-- [~] 2. Línea base de ~125M (TinyStories o similar) con logging a JSONL. Smoke de 200 pasos: 124.0M params, ~46k tok/s, 6.55 GB VRAM pico, val loss 3.75 (ppl 42.7). Falta: entrenamiento largo, checkpoints/resume, medir grad checkpointing.
+- [~] 2. Línea base de ~125M (TinyStories o similar) con logging a JSONL. Smoke de 200 pasos: 124.0M params, ~46k tok/s, 6.55 GB VRAM pico, val loss 3.75 (ppl 42.7). Checkpoints/resume hechos y probados. En curso: `base-125m-v1`, 1 epoch completo (474M tokens, 28 930 pasos, ~2 h 50 min). Falta: medir grad checkpointing.
 - [x] 3. UI mínima con curvas de loss en vivo. Server SSE + UI (lista, detalle, comparación); verificada por Faku en el browser.
 - [~] 4. Trazas sintéticas verificables (`data-gen/`, 1000/160/160, 4 familias, verificador). Falta: QuickJS real (hoy mock), trazas de WeGraph en Code Mode, `search` con recuperación real, operaciones de escritura.
-- [ ] 5. Router de acciones + tokens de acción + decodificación restringida.
+- [~] 5. Router de acciones + tokens de acción + decodificación restringida. Código y tests en CPU OK (`train/{sft,router,calibrate,runtime,eval_router}.py`). Falta: SFT real sobre `base-125m-v1`, gramática completa para `execute` (hoy se valida después de generar), KV cache.
 - [ ] 6. Evaluación: línea base vs router vs d1-Omni (aciertos, abstenciones correctas, alucinaciones, uso de memoria); integrar como `RESPONDER=local` en el evaluador de WeGraph.
 
 ## Dependencias abiertas
 
 - WeGraph en Code Mode es la fase 2 del plan de codemode. Mientras no esté, se usa `mychecklist` (la implementación de referencia).
 - La worktree `retrieval-spike` de WeGraph no se revisó todavía.
+
+## Documentos
+
+- [applications/README.md](applications/README.md): borradores para pedir cómputo (TRC, Nebius, CloudRift, Anthropic). No enviados.

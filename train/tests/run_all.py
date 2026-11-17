@@ -1,0 +1,13 @@
+"""Corre todos los tests de train/tests (CPU). Uso: train/.venv/Scripts/python.exe train/tests/run_all.py"""
+import subprocess
+import sys
+from pathlib import Path
+
+here = Path(__file__).parent
+fails = 0
+for t in ["test_sft.py", "test_calibrate.py", "test_runtime.py", "test_eval_router.py"]:
+    print(f"=== {t}", flush=True)
+    r = subprocess.run([sys.executable, t], cwd=here)
+    fails += r.returncode != 0
+print("TODOS OK" if not fails else f"{fails} test(s) fallaron")
+sys.exit(1 if fails else 0)

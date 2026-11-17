@@ -77,3 +77,58 @@ Start-Process -FilePath "$PWD\train\.venv\Scripts\python.exe" `
 Seguir: `Get-Content runs/base-125m-v1/train.log -Tail 5 -Wait`.
 
 Parar: `taskkill /PID <pid> /T /F` (el PID es el del launcher del venv; `/T` mata el hijo). Retomar desde el último checkpoint: mismo `Start-Process` agregando `'--resume'` a los argumentos (sin `--config`).
+
+## Router de acciones (fase 5)
+
+Todo corre desde `train/` con `PYTHONPATH=.` y el venv; necesita `bun` (el runtime llama al sandbox de `data-gen/` por subprocess). Carga cualquier checkpoint con el formato de `train.py` (`{model, config, ...}`), incluido `runs/base-125m-v1/ckpt/best.pt`.
+
+| Archivo          | Qué hace                                                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `actions.py`     | Ids de los tokens especiales y carga de checkpoints (extiende wte/head si el vocab es chico).                                     |
+| `sft_format.py`  | Formato SFT, máscara de loss y peso extra en el token de acción.                                                                  |
+| `sft.py`         | Fine-tuning desde `--init`; mezcla `sft` + `corpus` + `stories`; loguea `train`/`val`/`router`.                                   |
+| `router.py`      | Softmax restringido a las 4 acciones, ECE (10 bins), precision/recall, temperature scaling.                                       |
+| `calibrate.py`   | Ajusta la temperatura sobre `val.jsonl` y escribe `runs/<id>/calibration.json`.                                                   |
+| `runtime.py`     | Loop de acciones: router -> texto -> `search` (BM25 sobre `graph.json`) / `execute` (valida + sandbox) -> resultado -> respuesta. |
+| `eval_router.py` | Corre el runtime sobre `test.jsonl`, puntúa con `data-gen/verify.ts`, escribe `runs/<id>/eval.json`.                              |
+
+### Tokens y formato
+
+Ids (dentro del vocab padeado a 50304, por encima de `<|endoftext|>` = 50256): `<|answer|>` 50258, `<|search|>` 50259, `<|execute|>` 50260, `<|abstain|>` 50261, `<|result|>` 50262, `<|end|>` 50263. Las filas nuevas de wte/head arrancan con la media de los embeddings de los 50257 tokens reales.
+
+```
+answer : P <|answer|> T <|end|>
+abstain: P <|abstain|> <|end|>
+search : P <|search|> Q <|end|> <|result|> R <|answer|> A <|end|>
+execute: P <|execute|> S <|end|> <|result|> R <|answer|> A <|end|>
+```
+
+El primer token generado es la acción. Loss sobre acción, Q/S/T, `<|end|>` y `<|answer|> A <|end|>`; sin loss sobre el prompt ni sobre `<|result|> R` (lo inyecta el runtime). `--action-weight` (default 5) pesa la posición de la acción. En `search`, R son 3 tarjetas `[id] contenido` (la esperada + 2 distractores) y A es el contenido de la esperada; en `execute`, R es el resultado JSON y A ese valor como texto.
+
+### SFT real
+
+```powershell
+cd train
+$env:PYTHONPATH="."
+.venv/Scripts/python.exe sft.py --init ../runs/base-125m-v1/ckpt/best.pt --run-id router-125m-v1 --max-steps 1500
+.venv/Scripts/python.exe calibrate.py --ckpt ../runs/router-125m-v1/ckpt/best.pt
+.venv/Scripts/python.exe eval_router.py --ckpt ../runs/router-125m-v1/ckpt/best.pt
+```
+
+Mezcla por secuencia `--mix sft=0.6,corpus=0.25,stories=0.15`; `--stories-n 0` apaga TinyStories. El `corpus.jsonl` entra como LM plano (los hechos `in_weights` tienen que quedar en los pesos). Las líneas `split: "router"` de `metrics.jsonl` (`acc_action`, `ece`, `per_action`, `temperature`, `ece_calibrated`) las ignora `isMetric`; tipos en `shared/types.ts` (`RouterMetric`).
+
+### Runtime
+
+`python runtime.py --ckpt <best.pt> "pregunta"` imprime el ciclo completo. Decodificación restringida v1 (sin gramática): la primera posición se limita a las 4 acciones, los tokens especiales (salvo `<|end|>`) quedan prohibidos en el texto, y el script de `execute` se valida después de generar (`data-gen/exec-cli.ts`: parsea como cuerpo de función async y solo admite `codemode.*` de `client.d.ts`). Un script inválido no se ejecuta: el runtime se abstiene y lo cuenta en `invalid_scripts`. Greedy, sin KV cache.
+
+### Tests (CPU, modelo diminuto: 2 capas, d=128)
+
+```powershell
+train/.venv/Scripts/python.exe train/tests/run_all.py          # todos
+train/.venv/Scripts/python.exe train/tests/test_sft.py         # formato, 20 pasos de SFT, el loss baja
+train/.venv/Scripts/python.exe train/tests/test_calibrate.py   # temperatura + ECE
+train/.venv/Scripts/python.exe train/tests/test_runtime.py     # ciclos execute y search de punta a punta
+train/.venv/Scripts/python.exe train/tests/test_eval_router.py # genera eval.json
+```
+
+Fuerzan CPU (`CUDA_VISIBLE_DEVICES=""`) y escriben en un directorio temporal (`CORTEX_RUNS_DIR`), nunca en `runs/`. `test_runtime.py` usa un modelo stub que emite una traza fija para probar el loop sin un modelo entrenado.
