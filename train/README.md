@@ -163,3 +163,13 @@ train/.venv/Scripts/python.exe train/tests/test_compare.py     # tabla compare.p
 `test_sft.py` también corre 20 pasos de `--mode answer_only`.
 
 Fuerzan CPU (`CUDA_VISIBLE_DEVICES=""`) y escriben en un directorio temporal (`CORTEX_RUNS_DIR`), nunca en `runs/`. `test_runtime.py` usa un modelo stub que emite una traza fija para probar el loop sin un modelo entrenado.
+
+### Supervisor (auto-resume)
+
+El 2026-11-17 el run murió en el paso 5213 sin traceback: un reset del driver NVIDIA (`nvlddmkm`, evento 153 en el log System) mató el contexto CUDA. `train/supervise.ps1` corre `train.py` y, si sale con código distinto de 0, espera 30 s y retoma con `--resume` (hasta 10 veces). Registra cada intento en `runs/<id>/supervise.log` y la salida en `runs/<id>/train.<n>.log`.
+
+```powershell
+Start-Process powershell -WindowStyle Hidden -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',"$PWD\train\supervise.ps1",'-RunId','base-125m-v1','-Config','configs\base-125m-full.json'
+```
+
+Parar: matar el proceso `powershell` del supervisor y su `python` hijo (`taskkill /PID <pid-supervisor> /T /F`).
