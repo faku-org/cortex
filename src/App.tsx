@@ -1,6 +1,7 @@
 import { TopBar } from './components/TopBar'
 import { useRoute } from './lib/router'
 import { ComparePage } from './pages/ComparePage'
+import { LivePage } from './pages/LivePage'
 import { RunPage } from './pages/RunPage'
 import { RunsPage } from './pages/RunsPage'
 
@@ -13,6 +14,7 @@ export default function App() {
         {route.name === 'runs' && <RunsPage />}
         {route.name === 'run' && <RunPage key={route.id} id={route.id} />}
         {route.name === 'compare' && <ComparePage ids={route.ids} />}
+        {route.name === 'live' && <LivePage />}
       </main>
     </>
   )

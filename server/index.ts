@@ -1,4 +1,6 @@
 import { join } from 'node:path'
+import type { LiveEvent } from '../shared/types'
+import { listLiveExamples, listLiveModels, LiveWorker } from './live'
 import { listRuns, metricsPath, readMetrics, runExists, validId } from './runs'
 import { followMetrics } from './stream'
 
@@ -6,12 +8,64 @@ export type ServerOptions = {
   port?: number
   runsDir?: string
   pollMs?: number
+  /** Command for the live worker (default: train/.venv python + live.py). */
+  liveCmd?: string[]
+  liveCwd?: string
+  /** Folder with the test-*.jsonl of the references experiment. */
+  dataDir?: string
 }
 
+const root = join(import.meta.dir, '..')
 const json = (data: unknown, status = 200) => Response.json(data, { status })
+const sseHeaders = {
+  'content-type': 'text/event-stream; charset=utf-8',
+  'cache-control': 'no-cache, no-transform',
+  'x-accel-buffering': 'no',
+}
+
+function defaultLiveCmd(): string[] {
+  const venv =
+    process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python'
+  const py = process.env.CORTEX_PY ?? join(root, 'train', '.venv', venv)
+  return [py, 'live.py']
+}
+
+const enc = new TextEncoder()
+
+/** SSE with one `live` event per step; closes after `done` or `error`. */
+function liveStream(
+  worker: LiveWorker,
+  req: { run: string; prompt: string; copy_check: boolean },
+  signal: AbortSignal,
+): ReadableStream<Uint8Array> {
+  return new ReadableStream<Uint8Array>({
+    start(ctrl) {
+      let open = true
+      signal.addEventListener('abort', () => {
+        open = false
+      })
+      const send = (ev: LiveEvent) => {
+        if (!open) return
+        ctrl.enqueue(enc.encode(`event: live\ndata: ${JSON.stringify(ev)}\n\n`))
+        if (ev.type === 'done' || ev.type === 'error') {
+          open = false
+          ctrl.close()
+        }
+      }
+      void worker.run(req, send)
+    },
+  })
+}
 
 export function createServer(opts: ServerOptions = {}) {
-  const runsDir = opts.runsDir ?? join(import.meta.dir, '..', 'runs')
+  const runsDir = opts.runsDir ?? join(root, 'runs')
+  const dataDir = opts.dataDir ?? join(root, 'data-gen', 'out-rules')
+  let worker: LiveWorker | null = null
+  const getWorker = () =>
+    (worker ??= new LiveWorker(
+      opts.liveCmd ?? defaultLiveCmd(),
+      opts.liveCwd ?? join(root, 'train'),
+    ))
 
   return Bun.serve({
     hostname: '127.0.0.1',
@@ -23,6 +77,24 @@ export function createServer(opts: ServerOptions = {}) {
         return json({ error: 'method not allowed' }, 405)
 
       if (pathname === '/health') return json({ ok: true })
+      if (pathname === '/api/live/models')
+        return json(await listLiveModels(runsDir))
+      if (pathname === '/api/live/examples')
+        return json(await listLiveExamples(dataDir))
+      if (pathname === '/api/live/run') {
+        const run = searchParams.get('run') ?? ''
+        const prompt = (searchParams.get('prompt') ?? '').trim()
+        if (!validId(run)) return json({ error: 'invalid run id' }, 400)
+        if (!prompt || prompt.length > 500)
+          return json({ error: 'prompt vacío o de más de 500 caracteres' }, 400)
+        const copy_check = searchParams.get('copy') === '1'
+        const body = liveStream(
+          getWorker(),
+          { run, prompt, copy_check },
+          req.signal,
+        )
+        return new Response(body, { headers: sseHeaders })
+      }
       if (pathname === '/api/runs') return json(await listRuns(runsDir))
 
       const m = pathname.match(/^\/api\/runs\/([^/]+)\/(metrics|stream)$/)

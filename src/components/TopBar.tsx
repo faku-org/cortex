@@ -15,7 +15,7 @@ export function TopBar({ route }: { route: Route }) {
         </a>
         <nav className="flex gap-2" aria-label="Secciones">
           <Chip
-            selected={route.name !== 'compare'}
+            selected={route.name === 'runs' || route.name === 'run'}
             onClick={() => navigate('#/')}
           >
             Runs
@@ -25,6 +25,12 @@ export function TopBar({ route }: { route: Route }) {
             onClick={() => navigate('#/compare')}
           >
             Comparar
+          </Chip>
+          <Chip
+            selected={route.name === 'live'}
+            onClick={() => navigate('#/live')}
+          >
+            En vivo
           </Chip>
         </nav>
       </div>

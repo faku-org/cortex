@@ -78,3 +78,75 @@ export function isRouterMetric(v: unknown): v is RouterMetric {
     typeof m.ece === 'number'
   )
 }
+
+/* ---------- Live view: one router run, step by step (train/live.py) ---------- */
+
+export type Action = 'answer' | 'search' | 'execute' | 'abstain'
+
+export type LiveCard = {
+  id: string
+  label: string
+  content: string
+  score: number
+}
+
+/** Events of one run, in order. `id` (the request) is stripped by the server. */
+export type LiveEvent =
+  | { type: 'loading'; run: string }
+  | {
+      type: 'start'
+      run: string
+      prompt: string
+      graph: string
+      copy_check: boolean
+      temperature: number
+      device: string
+    }
+  | {
+      type: 'route'
+      probs: Record<Action, number>
+      action: Action
+      temperature: number
+    }
+  | { type: 'call'; n: number; action: Action; copy: boolean }
+  | { type: 'token'; text: string }
+  | {
+      type: 'search'
+      query: string
+      entity: string
+      check: boolean
+      not_found: boolean
+      cards: LiveCard[]
+    }
+  | { type: 'validate'; ok: boolean; error: string | null }
+  | { type: 'exec'; ok: boolean; result: unknown; error: string | null }
+  | {
+      type: 'next'
+      p_execute: number
+      p_answer: number
+      choice: 'execute' | 'answer'
+    }
+  | { type: 'answering' }
+  | {
+      type: 'final'
+      outcome: string
+      final_action: Action
+      final: string | null
+      not_found: boolean
+      invalid_script: boolean
+      exec_error: boolean
+      error: string | null
+    }
+  | { type: 'done'; seconds: number }
+  | { type: 'error'; message: string }
+
+/** A run that can be driven live: has `ckpt/best.pt` and `calibration.json`. */
+export type LiveModel = { id: string; graph: 'reglas' | 'general' }
+
+/** A ready-made question from a test set, with what the right outcome is. */
+export type LiveExample = {
+  group: string
+  prompt: string
+  /** Expected final value, or null when the right move is to abstain. */
+  expected: string | null
+}

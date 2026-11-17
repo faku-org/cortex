@@ -36,6 +36,8 @@ Usa el mismo contrato tipado que Clef y d1 (`noul` / `choice` / `score`): cada a
 
 El entrenador escribe `runs/<id>/metrics.jsonl` en cada paso. Un servidor Bun lo lee y lo emite por SSE a la UI. El entrenador no tiene servidor propio.
 
+Vista **En vivo** (`#/live`): el server lanza `train/live.py` (un proceso, modelo cargado en GPU, pedidos en cola) y reenvía por SSE cada paso del loop del router (`Router.on_event`): decisión con sus probabilidades, búsqueda con tarjetas y puntajes, script, validación, ejecución y respuesta. Pensada para entender qué hace el modelo sin leer los JSON de eval.
+
 ## Hardware
 
 RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el techo práctico es ~500M parámetros con gradient checkpointing.

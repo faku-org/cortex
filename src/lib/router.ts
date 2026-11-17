@@ -4,6 +4,7 @@ export type Route =
   | { name: 'runs' }
   | { name: 'run'; id: string }
   | { name: 'compare'; ids: string[] }
+  | { name: 'live' }
 
 function subscribe(cb: () => void) {
   window.addEventListener('hashchange', cb)
@@ -17,6 +18,7 @@ export function parseRoute(hash: string): Route {
   if (parts[0] === 'run' && parts[1]) {
     return { name: 'run', id: decodeURIComponent(parts[1]) }
   }
+  if (parts[0] === 'live') return { name: 'live' }
   if (parts[0] === 'compare') {
     const ids = (parts[1] ?? '')
       .split(',')
