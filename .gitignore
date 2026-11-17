@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# train
+train/.venv
+runs/
+__pycache__/
+train/data/

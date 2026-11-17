@@ -1,0 +1,119 @@
+"""Entrenamiento baseline.
+
+Uso: python train/train.py --config train/configs/base-125m.json [--run-id X] [--max-steps N]
+"""
+import argparse
+import json
+import math
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+import data
+from model import GPT
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def lr_at(step, t):
+    if step < t["warmup_steps"]:
+        return t["lr"] * (step + 1) / t["warmup_steps"]
+    p = (step - t["warmup_steps"]) / max(1, t["max_steps"] - t["warmup_steps"])
+    return t["min_lr"] + 0.5 * (1 + math.cos(math.pi * min(p, 1.0))) * (t["lr"] - t["min_lr"])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default=str(Path(__file__).parent / "configs" / "base-125m.json"))
+    ap.add_argument("--run-id")
+    ap.add_argument("--max-steps", type=int)
+    ap.add_argument("--grad-checkpointing", action="store_true")
+    a = ap.parse_args()
+
+    cfg = json.loads(Path(a.config).read_text())
+    m, d, t = cfg["model"], cfg["data"], cfg["train"]
+    if a.max_steps:
+        t["max_steps"] = a.max_steps
+    if a.grad_checkpointing:
+        t["grad_checkpointing"] = True
+    run = a.run_id or time.strftime("run-%Y%m%d-%H%M%S")
+    out = ROOT / "runs" / run
+    out.mkdir(parents=True, exist_ok=True)
+
+    torch.manual_seed(t["seed"])
+    rng = np.random.default_rng(t["seed"])
+    dev = "cuda"
+
+    tr = data.load("train", d["train_stories"])
+    va = data.load("validation", d["val_stories"])
+    B, T = t["micro_batch_size"], m["block_size"]
+
+    def batch(arr):
+        ix = rng.integers(0, len(arr) - T - 1, B)
+        x = torch.from_numpy(np.stack([arr[i : i + T] for i in ix]).astype(np.int64))
+        y = torch.from_numpy(np.stack([arr[i + 1 : i + 1 + T] for i in ix]).astype(np.int64))
+        return x.to(dev, non_blocking=True), y.to(dev, non_blocking=True)
+
+    model = GPT(m, t["grad_checkpointing"]).to(dev)
+    n_params = model.n_params()
+    toks = B * T * t["grad_accum"]
+    (out / "config.json").write_text(
+        json.dumps({"run": run, "n_params": n_params, "model": m, "data": d, "train": t, "tokens_per_step": toks}, indent=2)
+    )
+    print(f"run={run} params={n_params / 1e6:.1f}M train_tokens={len(tr):,}")
+    if t["compile"]:
+        model = torch.compile(model)
+
+    decay = [p for p in model.parameters() if p.dim() >= 2]
+    nodecay = [p for p in model.parameters() if p.dim() < 2]
+    opt = torch.optim.AdamW(
+        [{"params": decay, "weight_decay": t["weight_decay"]}, {"params": nodecay, "weight_decay": 0.0}],
+        lr=t["lr"], betas=(t["beta1"], t["beta2"]), fused=True,
+    )
+    dtype = getattr(torch, t["dtype"])
+    f = open(out / "metrics.jsonl", "a", buffering=1)
+
+    def log(**kw):
+        f.write(json.dumps({"run": run, "t": time.time(), **kw}) + "\n")
+        f.flush()
+
+    torch.cuda.reset_peak_memory_stats()
+    for step in range(1, t["max_steps"] + 1):
+        lr = lr_at(step - 1, t)
+        for g in opt.param_groups:
+            g["lr"] = lr
+        model.train()
+        torch.cuda.synchronize()
+        t0 = time.perf_counter()
+        tot = 0.0
+        for _ in range(t["grad_accum"]):
+            x, y = batch(tr)
+            with torch.autocast("cuda", dtype=dtype):
+                _, loss = model(x, y)
+            (loss / t["grad_accum"]).backward()
+            tot += loss.item() / t["grad_accum"]
+        torch.nn.utils.clip_grad_norm_(model.parameters(), t["grad_clip"])
+        opt.step()
+        opt.zero_grad(set_to_none=True)
+        torch.cuda.synchronize()
+        tps = toks / (time.perf_counter() - t0)
+        vram = torch.cuda.max_memory_allocated() / 1e9
+        log(step=step, split="train", loss=tot, ppl=math.exp(min(tot, 20)), lr=lr, tokens_per_s=tps, vram_gb=vram)
+        if step % 10 == 0 or step == 1:
+            print(f"step {step} loss {tot:.4f} lr {lr:.2e} {tps:,.0f} tok/s vram {vram:.2f}GB", flush=True)
+        if step % t["eval_interval"] == 0 or step == t["max_steps"]:
+            model.eval()
+            vl = 0.0
+            with torch.no_grad(), torch.autocast("cuda", dtype=dtype):
+                for _ in range(t["eval_batches"]):
+                    x, y = batch(va)
+                    vl += model(x, y)[1].item() / t["eval_batches"]
+            log(step=step, split="val", loss=vl, ppl=math.exp(min(vl, 20)), lr=lr, tokens_per_s=tps, vram_gb=vram)
+            print(f"  val loss {vl:.4f} ppl {math.exp(vl):.2f}", flush=True)
+    f.close()
+
+
+if __name__ == "__main__":
+    main()
