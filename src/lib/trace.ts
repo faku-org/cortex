@@ -221,6 +221,8 @@ export function reduceTrace(t: Trace, ev: LiveEvent): Trace {
       return { ...t, done: true, seconds: ev.seconds }
     case 'error':
       return { ...t, done: true, loading: false, error: ev.message }
+    case 'inspect': // only from /api/live/inspect, never in a run's stream
+      return t
   }
 }
 

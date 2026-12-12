@@ -95,6 +95,25 @@ test('runs are queued on one worker', async () => {
   expect(pa?.type === 'start' && pa.prompt).toBe('uno')
 })
 
+test('inspect: one JSON from a prompt or from exact token ids', async () => {
+  const a = await fetch(`${base}/api/live/inspect?run=rules-ref-v1&prompt=hi`)
+  expect(a.status).toBe(200)
+  const ja = (await a.json()) as { type: string; tokens: { id: number }[] }
+  expect(ja.type).toBe('inspect')
+  expect(ja.tokens.map((t) => t.id)).toEqual([104, 105])
+  const b = await fetch(`${base}/api/live/inspect?run=rules-ref-v1&ids=5,7`)
+  const jb = (await b.json()) as { tokens: { id: number }[] }
+  expect(jb.tokens.map((t) => t.id)).toEqual([5, 7])
+})
+
+test('inspect: worker error is a 422, bad input a 400', async () => {
+  const e = await fetch(`${base}/api/live/inspect?run=broken&prompt=x`)
+  expect(e.status).toBe(422)
+  expect(await e.json()).toEqual({ error: 'no hay checkpoint' })
+  for (const q of ['run=../x&prompt=x', 'run=a&prompt=', 'run=a&ids=1,x'])
+    expect((await fetch(`${base}/api/live/inspect?${q}`)).status).toBe(400)
+})
+
 test('worker errors end the stream; bad input is a 400', async () => {
   const evs = await events(`${base}/api/live/run?run=broken&prompt=x`)
   expect(evs).toEqual([{ type: 'error', message: 'no hay checkpoint' }])

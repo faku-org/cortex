@@ -4,6 +4,11 @@ import type { LiveEvent, LiveExample, LiveModel } from '../shared/types'
 import { validId } from './runs'
 
 type Raw = LiveEvent & { id?: string }
+
+/** One request to `live.py`: a router run, or one instrumented pass (`kind: 'inspect'`). */
+export type LiveRequest =
+  | { run: string; prompt: string; copy_check: boolean }
+  | { kind: 'inspect'; run: string; prompt?: string; ids?: number[] }
 type Listener = (ev: LiveEvent) => void
 
 /**
@@ -67,10 +72,7 @@ export class LiveWorker {
   }
 
   /** Runs one question; `onEvent` gets every step and ends with `done` or `error`. */
-  run(
-    req: { run: string; prompt: string; copy_check: boolean },
-    onEvent: Listener,
-  ): Promise<void> {
+  run(req: LiveRequest, onEvent: Listener): Promise<void> {
     const task = () =>
       new Promise<void>((resolve) => {
         const id = `r${++this.seq}`
