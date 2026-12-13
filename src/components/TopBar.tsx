@@ -32,6 +32,12 @@ export function TopBar({ route }: { route: Route }) {
           >
             En vivo
           </Chip>
+          <Chip
+            selected={route.name === 'inside'}
+            onClick={() => navigate('#/inside')}
+          >
+            Por dentro
+          </Chip>
         </nav>
       </div>
     </header>

@@ -1,6 +1,11 @@
 import { join } from 'node:path'
-import type { LiveEvent } from '../shared/types'
-import { listLiveExamples, listLiveModels, LiveWorker } from './live'
+import type { Inspect, LiveEvent } from '../shared/types'
+import {
+  listLiveExamples,
+  listLiveModels,
+  LiveWorker,
+  type LiveRequest,
+} from './live'
 import { listRuns, metricsPath, readMetrics, runExists, validId } from './runs'
 import { followMetrics } from './stream'
 
@@ -57,6 +62,21 @@ function liveStream(
   })
 }
 
+/** One instrumented pass as plain JSON: the `inspect` event, or the worker's error as a 422. */
+async function inspectOnce(
+  worker: LiveWorker,
+  req: LiveRequest,
+): Promise<Response> {
+  let result: Inspect | null = null
+  let error: string | null = null
+  await worker.run(req, (ev) => {
+    if (ev.type === 'inspect') result = ev
+    if (ev.type === 'error') error = ev.message
+  })
+  if (result) return json(result)
+  return json({ error: error ?? 'el modelo no devolvió nada' }, 422)
+}
+
 export function createServer(opts: ServerOptions = {}) {
   const runsDir = opts.runsDir ?? join(root, 'runs')
   const dataDir = opts.dataDir ?? join(root, 'data-gen', 'out-rules')
@@ -94,6 +114,31 @@ export function createServer(opts: ServerOptions = {}) {
           req.signal,
         )
         return new Response(body, { headers: sseHeaders })
+      }
+      if (pathname === '/api/live/inspect') {
+        const run = searchParams.get('run') ?? ''
+        if (!validId(run)) return json({ error: 'invalid run id' }, 400)
+        const idsParam = searchParams.get('ids')
+        const prompt = (searchParams.get('prompt') ?? '').trim()
+        let req: LiveRequest
+        if (idsParam !== null) {
+          const ids = idsParam.split(',').map(Number)
+          if (
+            ids.length === 0 ||
+            ids.length > 1023 ||
+            !ids.every((n) => Number.isInteger(n) && n >= 0)
+          )
+            return json({ error: 'ids inválidos' }, 400)
+          req = { kind: 'inspect', run, ids }
+        } else {
+          if (!prompt || prompt.length > 2000)
+            return json(
+              { error: 'prompt vacío o de más de 2000 caracteres' },
+              400,
+            )
+          req = { kind: 'inspect', run, prompt }
+        }
+        return inspectOnce(getWorker(), req)
       }
       if (pathname === '/api/runs') return json(await listRuns(runsDir))
 

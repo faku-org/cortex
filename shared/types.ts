@@ -139,6 +139,57 @@ export type LiveEvent =
     }
   | { type: 'done'; seconds: number }
   | { type: 'error'; message: string }
+  | ({ type: 'inspect' } & Inspect)
+
+/* ---------- Inside view: one instrumented forward pass (train/internals.py) ---------- */
+
+export type InspectToken = { id: number; text: string; special: boolean }
+export type TokenProb = { id: number; text: string; p: number }
+
+export type InspectLayer = {
+  /** Mean over heads, T x T (last `MAX_ATTN` positions, see `attn_offset`). */
+  attn_mean: number[][]
+  /** Per head, attention from the last position over every position. */
+  attn_heads_last: number[][]
+  /** How much attention and MLP add to the residual at the last position. */
+  attn_norm: number
+  mlp_norm: number
+  resid_norm: number
+  /** Logit lens: ln_f + head over this layer's residual. */
+  lens_top: TokenProb[]
+  lens_actions: Record<Action, number>
+}
+
+export type Inspect = {
+  run: string
+  device: string
+  tokens: InspectToken[]
+  context: number
+  n_layer: number
+  n_head: number
+  attn_offset: number
+  embeddings: {
+    /** First token index covered by `sim`, `neighbors`, `vec`. */
+    offset: number
+    tok_norm: number[]
+    pos_norm: number[]
+    sim: number[][]
+    neighbors: { id: number; text: string; cos: number }[][]
+    vec: number[][]
+    dim: number
+  }
+  layers: InspectLayer[]
+  next: {
+    top: (TokenProb & { logit: number })[]
+    entropy: number
+  }
+  route: {
+    temperature: number
+    probs: Record<Action, number>
+    raw_logits: Record<Action, number>
+  }
+  ms: number
+}
 
 /** A run that can be driven live: has `ckpt/best.pt` and `calibration.json`. */
 export type LiveModel = { id: string; graph: 'reglas' | 'general' }
