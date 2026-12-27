@@ -42,6 +42,9 @@ await writeFile(
       lr: 6e-4,
       warmup_steps: 100,
       dtype: 'bf16',
+      // Where train.py writes them: the UI reads the progress from here.
+      train: { max_steps: steps },
+      tokens_per_step: 8192,
       fake: true,
     },
     null,

@@ -36,6 +36,18 @@ Usa el mismo contrato tipado que Clef y d1 (`noul` / `choice` / `score`): cada a
 
 El entrenador escribe `runs/<id>/metrics.jsonl` en cada paso. Un servidor Bun lo lee y lo emite por SSE a la UI. El entrenador no tiene servidor propio.
 
+Vista **Entrenamiento** (`#/`, la que abre): el orbe de cortex.wefaber.net con lo que aprendió el modelo adentro. Abre en el run más nuevo.
+
+| Escena   | Ruta                  | Qué muestra                                                                                      |
+| -------- | --------------------- | ------------------------------------------------------------------------------------------------ |
+| Inicio   | `#/run/<id>`          | Si entrena, cuánto falta, mejor loss y cantidad de mejoras                                       |
+| Curva    | `#/run/<id>/curva`    | Loss, perplejidad, aprendizaje y velocidad; el deslizador vuelve atrás y el orbe también         |
+| Mejoras  | `#/run/<id>/mejoras`  | Las últimas validaciones que superaron a todas las anteriores                                    |
+| Comparar | `#/run/<id>/comparar` | Contra otro run entrenado con los mismos textos, o contra `base-125m-v1` (números del documento) |
+| Máquina  | `#/run/<id>/maquina`  | Placa en vivo (`/api/gpu`, con `nvidia-smi`), tokens, tiempo y cortes                            |
+
+Dentro del orbe hay una nube: un centro unido a la pared por nueve conexiones, como las de las neuronas (contacto ancho y suave, puente fino). Crece con lo que aprendió el modelo. Mientras entrena, cada paso manda una señal por todas y una mejora las enciende juntas; si el entrenador se frena, se quedan quietas. En Inicio el orbe se ve entero mientras entrena. El color va de violeta gris a verde según cuánto bajó la loss. Para probarla sin entrenar: `bun run fake-run`. Cómo está hecho: [src/orb/README.md](../src/orb/README.md).
+
 Vista **En vivo** (`#/live`): el server lanza `train/live.py` (un proceso, modelo cargado en GPU, pedidos en cola) y reenvía por SSE cada paso del loop del router (`Router.on_event`): decisión con sus probabilidades, búsqueda con tarjetas y puntajes, script, validación, ejecución y respuesta. Pensada para entender qué hace el modelo sin leer los JSON de eval.
 
 ## Hardware
@@ -58,6 +70,7 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 
 ## Documentos
 
+- [fixes-2026-12-27-v0.7.0/README.md](fixes-2026-12-27-v0.7.0/README.md): pedidos de Faku del 27/12 y su issue.
 - [results-2026-11-17.md](results-2026-11-17.md): primera comparación router vs línea base, lectura y próximos pasos.
 - [applications/README.md](applications/README.md): borradores para pedir cómputo (TRC, Nebius, CloudRift, Anthropic). No enviados.
 

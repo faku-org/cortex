@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
-import type { Metric, RunSummary } from '../../shared/types'
-import { fetchRuns } from './api'
+import { append } from '../../shared/history'
+import type { GpuState, Metric, RunSummary } from '../../shared/types'
+import { fetchGpu, fetchRuns } from './api'
+
+/** Training points the training page asks for. Every validation comes, whatever this says. */
+export const POINTS = 1500
 
 /** Unix seconds, refreshed every `everyMs`. */
 export function useNow(everyMs = 2000): number {
@@ -44,6 +48,27 @@ export function useRuns(everyMs = 3000): Loadable<RunSummary[]> {
   return value
 }
 
+/** The graphics card, read again every `everyMs` while the tab is on the screen. Null when it cannot be read. */
+export function useGpu(everyMs = 3000): GpuState | null {
+  const [gpu, setGpu] = useState<GpuState | null>(null)
+  useEffect(() => {
+    const ctrl = new AbortController()
+    const load = () => {
+      if (document.hidden) return
+      fetchGpu(ctrl.signal).then(setGpu, () => {
+        if (!ctrl.signal.aborted) setGpu(null)
+      })
+    }
+    load()
+    const id = setInterval(load, everyMs)
+    return () => {
+      ctrl.abort()
+      clearInterval(id)
+    }
+  }, [everyMs])
+  return gpu
+}
+
 export type StreamStatus = 'connecting' | 'open' | 'error'
 
 type Streams = {
@@ -51,13 +76,24 @@ type Streams = {
   status: Record<string, StreamStatus>
 }
 
+function withLines(data: Streams['data'], batch: Streams['data']) {
+  const next = { ...data }
+  for (const [id, lines] of Object.entries(batch)) {
+    const list = [...(next[id] ?? [])]
+    for (const metric of lines) append(list, metric)
+    next[id] = list
+  }
+  return next
+}
+
 /**
  * Follows `/api/runs/:id/stream` for each id. `history` replaces the series,
  * `metric` events are buffered and flushed every 100 ms so a fast trainer does
  * not re-render per line. EventSource reconnects on its own; the server then
- * replays history, which replaces what we had.
+ * replays history, which replaces what we had. `points`: at most this many
+ * training points of history, each the mean of its neighbours.
  */
-export function useRunsMetrics(ids: string[]): Streams {
+export function useRunsMetrics(ids: string[], points?: number): Streams {
   const key = ids.join('\n')
   const [streams, setStreams] = useState<Streams>({ data: {}, status: {} })
 
@@ -70,20 +106,17 @@ export function useRunsMetrics(ids: string[]): Streams {
       timer = undefined
       const batch = { ...pending }
       for (const id of Object.keys(pending)) delete pending[id]
-      setStreams((prev) => {
-        const data = { ...prev.data }
-        for (const [id, add] of Object.entries(batch)) {
-          data[id] = [...(data[id] ?? []), ...add]
-        }
-        return { ...prev, data }
-      })
+      setStreams((prev) => ({ ...prev, data: withLines(prev.data, batch) }))
     }
 
     const setStatus = (id: string, s: StreamStatus) =>
       setStreams((prev) => ({ ...prev, status: { ...prev.status, [id]: s } }))
 
     const sources = list.map((id) => {
-      const es = new EventSource(`/api/runs/${encodeURIComponent(id)}/stream`)
+      const query = points ? `?points=${points}` : ''
+      const es = new EventSource(
+        `/api/runs/${encodeURIComponent(id)}/stream${query}`,
+      )
       es.onopen = () => setStatus(id, 'open')
       es.onerror = () => setStatus(id, 'error')
       es.addEventListener('history', (e) => {
@@ -107,7 +140,7 @@ export function useRunsMetrics(ids: string[]): Streams {
       for (const es of sources) es.close()
       clearTimeout(timer)
     }
-  }, [key])
+  }, [key, points])
 
   return streams
 }

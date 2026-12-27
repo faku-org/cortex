@@ -1,11 +1,31 @@
 @import 'tailwindcss';
-@import '@wefaber/tokens/themes/forest.css';
 @import '@wefaber/tokens/theme.css';
+@import '@fontsource-variable/onest';
+@import '@fontsource/fira-mono/latin-400.css';
+@import './theme.css';
+@import './styles/header.css';
+@import './styles/training.css';
+@import './styles/scenes.css';
+@import './styles/upright.css';
+@import './styles/motion.css';
 @source "../node_modules/@wefaber/ui";
 
+html {
+  background: var(--ground);
+  color: var(--ink);
+}
 body {
   margin: 0;
   min-height: 100svh;
+}
+::selection {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+/* The pages built with @wefaber/ui, under the fixed menu. */
+.page {
+  padding-block: 84px 24px;
 }
 
 /* uPlot: roles instead of its own palette. */

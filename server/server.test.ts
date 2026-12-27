@@ -3,6 +3,7 @@ import { appendFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Metric, RunSummary } from '../shared/types'
+import { parseGpu } from './gpu'
 import { createServer } from './index'
 import { parseMetrics, splitLines } from './jsonl'
 import { validId } from './runs'
@@ -33,7 +34,16 @@ beforeAll(async () => {
     line(m(1)) + line(m(2)) + '{"broken\n' + line(m(3, 'val')) + '{"step":4',
   )
   await mkdir(join(dir, 'empty'))
-  server = createServer({ port: 0, runsDir: dir, pollMs: 20 })
+  server = createServer({
+    port: 0,
+    runsDir: dir,
+    pollMs: 20,
+    gpuCmd: [
+      process.execPath,
+      '-e',
+      'console.log("RTX, 59, 137.5, 250, 98, 6000, 12227")',
+    ],
+  })
   base = `http://127.0.0.1:${server.port}`
 })
 
@@ -62,6 +72,16 @@ describe('jsonl', () => {
   })
 })
 
+describe('gpu', () => {
+  test('a value the card does not report is null', () => {
+    expect(parseGpu('RTX, 40, [N/A], [N/A], 0, 1, 2')?.watts).toBeNull()
+  })
+  test('anything else is no card', () => {
+    expect(parseGpu('')).toBeNull()
+    expect(parseGpu('NVIDIA-SMI has failed')).toBeNull()
+  })
+})
+
 describe('http', () => {
   test('GET /health', async () => {
     const r = await fetch(`${base}/health`)
@@ -86,6 +106,19 @@ describe('http', () => {
     const r = await fetch(`${base}/api/runs/a/metrics`)
     const body = (await r.json()) as Metric[]
     expect(body.map((x) => x.step)).toEqual([1, 2, 3])
+  })
+
+  test('GET /api/gpu tells the state of the card', async () => {
+    const gpu = await (await fetch(`${base}/api/gpu`)).json()
+    expect(gpu).toEqual({
+      name: 'RTX',
+      temperature: 59,
+      watts: 137.5,
+      wattsLimit: 250,
+      use: 98,
+      memoryUsed: 6000,
+      memoryTotal: 12227,
+    })
   })
 
   test('metrics of a run without file is empty; unknown run is 404', async () => {
@@ -160,6 +193,21 @@ describe('sse', () => {
     expect(live).toEqual([3, 4])
   })
 
+  test('a truncated file is sent again, whole and in one piece', async () => {
+    await mkdir(join(dir, 'cut'))
+    const file = join(dir, 'cut', 'metrics.jsonl')
+    await writeFile(file, line(m(1)) + line(m(2)) + line(m(3)))
+    const res = await fetch(`${base}/api/runs/cut/stream`)
+    setTimeout(() => void writeFile(file, line(m(1)) + line(m(2))), 80)
+    const frames = await readSse(res, (f) => f.length >= 3)
+    expect(frames.map(({ event }) => event)).toEqual([
+      'history',
+      'reset',
+      'history',
+    ])
+    expect(frames[2]!.data).toEqual([m(1), m(2)])
+  })
+
   test('waits for a file that does not exist yet', async () => {
     await mkdir(join(dir, 'late'))
     const res = await fetch(`${base}/api/runs/late/stream`)
@@ -172,6 +220,14 @@ describe('sse', () => {
     )
     expect(frames[0]).toEqual({ event: 'history', data: [] })
     expect(frames.at(-1)?.event).toBe('metric')
+  })
+
+  test('points thins the history; a bad value is 400', async () => {
+    const res = await fetch(`${base}/api/runs/a/stream?points=1`)
+    const [first] = await readSse(res, (f) => f.length >= 1)
+    expect((first!.data as Metric[]).map(({ step }) => step)).toEqual([2, 3])
+    const bad = await fetch(`${base}/api/runs/a/stream?points=x`)
+    expect(bad.status).toBe(400)
   })
 
   test('from=end skips history', async () => {
