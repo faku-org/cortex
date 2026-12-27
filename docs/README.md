@@ -48,6 +48,8 @@ Vista **Entrenamiento** (`#/`, la que abre): el orbe de cortex.wefaber.net con l
 
 Dentro del orbe hay una nube: un centro unido a la pared por nueve conexiones, como las de las neuronas (contacto ancho y suave, puente fino). Crece con lo que aprendió el modelo. Mientras entrena, cada paso manda una señal por todas y una mejora las enciende juntas; si el entrenador se frena, se quedan quietas. En Inicio el orbe se ve entero mientras entrena. El color va de violeta gris a verde según cuánto bajó la loss. Para probarla sin entrenar: `bun run fake-run`. Cómo está hecho: [src/orb/README.md](../src/orb/README.md).
 
+Vista **Orbe** (`#/orb`): baja el orbe como PNG para la marca, de 512 a 4096 px, con fondo transparente o liso, de día o de noche, con o sin la nube. El sistema de diseño de Cortex (colores, letras, nombre, orbes) está en [un artifact de Claude](https://claude.ai/artifact/E6KwKiXU2Jb5bcSE3nhLSQ), privado de Faku.
+
 Vista **En vivo** (`#/live`): el server lanza `train/live.py` (un proceso, modelo cargado en GPU, pedidos en cola) y reenvía por SSE cada paso del loop del router (`Router.on_event`): decisión con sus probabilidades, búsqueda con tarjetas y puntajes, script, validación, ejecución y respuesta. Pensada para entender qué hace el modelo sin leer los JSON de eval.
 
 ## Hardware
@@ -70,6 +72,7 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 
 ## Documentos
 
+- [fixes-2026-12-27-v0.8.0/README.md](fixes-2026-12-27-v0.8.0/README.md): el orbe para la marca y su issue.
 - [fixes-2026-12-27-v0.7.0/README.md](fixes-2026-12-27-v0.7.0/README.md): pedidos de Faku del 27/12 y su issue.
 - [results-2026-11-17.md](results-2026-11-17.md): primera comparación router vs línea base, lectura y próximos pasos.
 - [applications/README.md](applications/README.md): borradores para pedir cómputo (TRC, Nebius, CloudRift, Anthropic). No enviados.

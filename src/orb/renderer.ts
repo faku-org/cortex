@@ -30,12 +30,18 @@ export interface Life {
   time: number
   /** x, y and strength 0..1. */
   pointer: Rgb
+  /** Where each ray starts. By default it changes with the time, and the eye averages it. */
+  grain?: number
+  /** 0 leaves out the cloud: the bare orb of cortex.wefaber.net. */
+  cloud?: number
 }
 
 export interface Renderer {
+  gl: WebGL2RenderingContext
   resize: (viewport: Viewport, scale: number) => void
   setGlyphs: (letters: HTMLCanvasElement) => void
-  draw: (frame: Frame, paint: Paint, life: Life) => void
+  /** glow: how much light a cut out orb leaves around. */
+  draw: (frame: Frame, paint: Paint, life: Life, glow?: number) => void
 }
 
 function compile(gl: WebGL2RenderingContext): WebGLProgram {
@@ -89,18 +95,8 @@ function createImage(gl: WebGL2RenderingContext) {
   }
 }
 
-/** Null when the browser has no WebGL 2: the page then reads the same, without the orb. */
-export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
-  const gl = canvas.getContext('webgl2', {
-    alpha: false,
-    antialias: false,
-    powerPreference: 'low-power',
-  })
-  if (!gl) return null
-  const program = compile(gl)
-  gl.useProgram(program)
-  uploadGeometry(gl, program)
-
+/** Sends values to the shader by the name of their uniform. */
+function createUniforms(gl: WebGL2RenderingContext, program: WebGLProgram) {
   const places = new Map<string, WebGLUniformLocation | null>()
   const place = (name: string) => {
     if (!places.has(name))
@@ -117,8 +113,30 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
     gl.uniform1fv(place(name), values)
   const points = (name: string, values: readonly number[]) =>
     gl.uniform4fv(place(name), values)
+  return { place, set, floats, points }
+}
+
+/** Null when the browser has no WebGL 2: the page then reads the same, without the orb. */
+export function createRenderer(
+  canvas: HTMLCanvasElement,
+  /** The orb alone on a transparent ground. */
+  cut = false,
+): Renderer | null {
+  const gl = canvas.getContext('webgl2', {
+    alpha: cut,
+    antialias: false,
+    powerPreference: 'low-power',
+  })
+  if (!gl) return null
+  const program = compile(gl)
+  gl.useProgram(program)
+  uploadGeometry(gl, program)
+  gl.uniform1f(gl.getUniformLocation(program, 'uCut'), cut ? 1 : 0)
+
+  const { place, set, floats, points } = createUniforms(gl, program)
 
   return {
+    gl,
     resize({ width, height }, scale) {
       canvas.width = Math.round(width * scale)
       canvas.height = Math.round(height * scale)
@@ -127,7 +145,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
       set('uScale', scale)
     },
     setGlyphs: createImage(gl),
-    draw({ orbs, mood, detail }, paint, life) {
+    draw({ orbs, mood, detail }, paint, life, glow = 1) {
       const { bodies, bridges, pulses } = life
       set(
         'uOrbs',
@@ -154,6 +172,9 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
       set('uEnergy', mood.energy)
       set('uPresence', life.presence)
       set('uTime', life.time)
+      set('uGrain', life.grain ?? life.time * 37)
+      set('uCloud', life.cloud ?? 1)
+      set('uGlow', glow)
       set('uPointer', life.pointer)
       set('uNight', paint.night)
       set('uGround', paint.ground)

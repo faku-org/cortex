@@ -32,6 +32,15 @@
   .header .bar a {
     padding-inline: clamp(9px, 3vw, 20px);
   }
+  /* Five links in a phone: one line, that slides if it is still too long. */
+  .header nav:has(:nth-child(5)) {
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    a {
+      padding-inline: clamp(5px, 1.3vw, 20px);
+    }
+  }
   .page {
     padding-block: 24px var(--dock);
   }

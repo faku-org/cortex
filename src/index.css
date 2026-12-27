@@ -6,6 +6,7 @@
 @import './styles/header.css';
 @import './styles/training.css';
 @import './styles/scenes.css';
+@import './styles/orb.css';
 @import './styles/upright.css';
 @import './styles/motion.css';
 @source "../node_modules/@wefaber/ui";
