@@ -1,0 +1,84 @@
+/* The menu keeps its own ground, so it reads the same with the orb under it. */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--layer-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px var(--margin);
+  font-size: var(--step-small);
+  font-weight: 500;
+  pointer-events: none;
+}
+.header :is(a, button) {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding-inline: 16px;
+  border-radius: 22px;
+  pointer-events: auto;
+  transition:
+    background-color var(--quick) var(--curve),
+    color var(--quick) var(--curve);
+}
+.header :is(a, button):hover {
+  background: var(--wash);
+}
+.brand,
+.bar {
+  /* The same air on the four sides of what is selected. */
+  padding: 4px;
+  background: var(--ground);
+  border-radius: 26px;
+}
+.brand {
+  font-weight: 600;
+  transition: opacity var(--settle) var(--curve);
+}
+/* Inicio already says it, large. */
+.header[data-at-home] .brand {
+  opacity: 0;
+  visibility: hidden;
+}
+.bar {
+  display: flex;
+  margin-left: auto;
+}
+.bar nav {
+  display: flex;
+}
+.bar a[aria-current] {
+  background: var(--ink);
+  color: var(--ground);
+}
+.bar button {
+  padding-inline: 12px;
+}
+
+/* Which icon shows follows the scheme on screen, with no script. */
+.to-light {
+  display: none;
+}
+.to-dark {
+  display: contents;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) {
+    .to-light {
+      display: contents;
+    }
+    .to-dark {
+      display: none;
+    }
+  }
+}
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  .to-light {
+    display: contents;
+  }
+  .to-dark {
+    display: none;
+  }
+}

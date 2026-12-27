@@ -1,0 +1,117 @@
+/* The orb, behind everything. The renderer reads ground, ink and void from these three. */
+.orb {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-canvas);
+  width: 100%;
+  height: 100lvh;
+  background-color: var(--ground);
+  color: var(--ink);
+  outline-color: var(--void);
+  pointer-events: none;
+}
+
+.stage {
+  position: relative;
+  min-height: 100dvh;
+  padding: clamp(96px, 13dvh, 150px) var(--margin) clamp(32px, 6dvh, 72px);
+  font-size: var(--step-body);
+  line-height: 1.5;
+}
+.title {
+  margin-left: -0.05em;
+  font-size: var(--step-title);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+.lead {
+  max-width: 21em;
+  margin-top: 0.8em;
+  font-size: var(--step-lead);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: var(--line-tight);
+  text-wrap: balance;
+}
+.body {
+  max-width: 34em;
+  margin-top: 1em;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.note {
+  max-width: 46em;
+  color: var(--ink-soft);
+  font-size: var(--step-small);
+  text-wrap: pretty;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline var(--line) 1.5px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color var(--quick) var(--curve);
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Names on one side and figures on the other. */
+.facts {
+  width: 100%;
+  margin-top: clamp(12px, 2dvh, 24px);
+}
+.facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: clamp(6px, 1.1dvh, 12px);
+  border-top: 1px solid var(--line);
+}
+.facts dt {
+  color: var(--ink-soft);
+  font-size: var(--step-small);
+}
+.facts dd {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* One of several: what is chosen is ink. */
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: var(--step-small);
+}
+.choice legend {
+  float: left;
+  padding-right: 8px;
+  color: var(--ink-soft);
+}
+.choice label {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 22px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition:
+    background-color var(--quick) var(--curve),
+    color var(--quick) var(--curve);
+}
+.choice label:hover {
+  background: var(--wash);
+}
+.choice label:has(:checked) {
+  background: var(--ink);
+  color: var(--ground);
+}
+.choice label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}

@@ -29,6 +29,20 @@ export type RunSummary = {
   updatedAt: number
 }
 
+/** What the graphics card says about itself. Null where it does not report it. */
+export type GpuState = {
+  name: string
+  /** °C. */
+  temperature: number | null
+  watts: number | null
+  wattsLimit: number | null
+  /** Percent of the time it was busy. */
+  use: number | null
+  /** MiB. */
+  memoryUsed: number | null
+  memoryTotal: number | null
+}
+
 export function isMetric(v: unknown): v is Metric {
   if (typeof v !== 'object' || v === null) return false
   const m = v as Record<string, unknown>

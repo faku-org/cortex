@@ -1,0 +1,50 @@
+/* ---- One screen for every scene. The page's scroll is how far along we are; motion/ and orb/ move the rest ---- */
+
+[data-pinned] {
+  --leg: 100svh;
+  scroll-behavior: auto;
+}
+[data-pinned] .scene {
+  padding-top: var(--over, 0px);
+  padding-bottom: var(--leg);
+}
+[data-pinned] .scene:last-child {
+  min-height: calc(100lvh + var(--over, 0px));
+}
+[data-pinned] .stage {
+  position: fixed;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+[data-pinned] .scene[data-on] .stage {
+  pointer-events: auto;
+}
+
+/* Nothing shows until the script has put it in its place. */
+[data-pinned]:not([data-orb]) .stage {
+  opacity: 0;
+}
+/* ---- Upright screens: a swipe is a scene ---- */
+
+@media (aspect-ratio < 1) {
+  [data-pinned] {
+    scroll-snap-type: y mandatory;
+  }
+  [data-pinned] .scene {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+/* ---- An orb can be clicked, and in some scenes it can be held ---- */
+
+[data-over='orb'] {
+  cursor: pointer;
+}
+[data-over='hold'] {
+  cursor: grab;
+}
+[data-over='held'] {
+  cursor: grabbing;
+  user-select: none;
+}

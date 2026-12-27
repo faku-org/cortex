@@ -6,7 +6,7 @@ Cortex is a proof of concept for small open-weight language models. A compact de
 
 The demo Space shows the published evaluation tables from this repo. Until the router checkpoint is published, the Try the model tab reports that the checkpoint is unpublished.
 
-Current code: `v0.7.0`. The first end-to-end comparison (router vs always-answer baseline) is in [`docs/results-2026-11-17.md`](docs/results-2026-11-17.md). Research notes in [`docs/`](docs/README.md) are in Spanish.
+Current code: `v0.8.0`. The first end-to-end comparison (router vs always-answer baseline) is in [`docs/results-2026-11-17.md`](docs/results-2026-11-17.md). Research notes in [`docs/`](docs/README.md) are in Spanish.
 
 ## Why this split
 

@@ -1,0 +1,329 @@
+/* What is only of one scene. The parts they share are in training.css. */
+
+/* ---- Inicio: the name, three figures, and the orb as the horizon ---- */
+
+.home {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  justify-items: center;
+  padding-top: 14.3dvh;
+  text-align: center;
+}
+.word {
+  width: max-content;
+  /* The air after the last letter would push the name off its centre. */
+  margin-right: calc(-1 * var(--name-air));
+  font-family: var(--font-name);
+  font-size: var(--step-word);
+  font-weight: 700;
+  letter-spacing: var(--name-air);
+  line-height: var(--line-tight);
+  text-transform: uppercase;
+}
+/* Every letter keeps the place it has in bold, so the name does not move when one goes thin. */
+.letter {
+  display: inline-grid;
+  justify-items: center;
+}
+.letter > span,
+.letter::after {
+  grid-area: 1 / 1;
+}
+.letter::after {
+  content: attr(data-letter);
+  font-weight: 700;
+  visibility: hidden;
+}
+.summary {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.summary .link {
+  color: var(--ink);
+}
+.modes {
+  display: flex;
+  align-self: start;
+  gap: clamp(32px, 9dvw, 176px);
+  margin-top: 7dvh;
+}
+.modes a {
+  font-size: var(--step-mode);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: var(--line-tight);
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--quick) var(--curve);
+}
+.modes a:hover {
+  text-decoration-color: currentColor;
+}
+.modes small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: var(--step-body);
+  letter-spacing: 0;
+}
+
+/* ---- Curva: the orb over the horizon, what it measures and the line ---- */
+
+.curve {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 2.4fr);
+  align-content: end;
+  column-gap: clamp(32px, 5vw, 96px);
+}
+.curve .title {
+  grid-column: 1 / -1;
+}
+.curve .lead {
+  font-variant-numeric: tabular-nums;
+}
+.curve .facts dt::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  margin-right: 10px;
+  border-top: 1px solid var(--ink-soft);
+  vertical-align: 0.3em;
+}
+.curve .facts dt[data-line='val']::before {
+  border-top: 3px solid var(--ink);
+}
+.graph {
+  min-width: 0;
+  margin-top: calc(var(--step-lead) * 0.8);
+}
+.graph .choice {
+  margin-left: 48px;
+}
+.plot {
+  height: clamp(150px, 34dvh, 460px);
+  margin-top: 8px;
+  cursor: pointer;
+}
+.plot .uplot {
+  font-family: inherit;
+}
+.plot .u-cursor-x {
+  border-color: var(--line);
+}
+
+/* The slider stands under the line, to scale with it. In step with AXIS and the padding in Plot.tsx. */
+.moment {
+  --handle: 44px;
+  padding-left: calc(64px - var(--handle) / 2);
+}
+.moment input {
+  display: block;
+  width: 100%;
+  height: var(--handle);
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(var(--line), var(--line)) center /
+    calc(100% - var(--handle)) 2px no-repeat;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.moment input:active {
+  cursor: grabbing;
+}
+.moment input:focus-visible {
+  outline: none;
+}
+/* Each browser drops a rule that names the other's parts, so these cannot be joined. */
+.moment input::-webkit-slider-thumb {
+  width: var(--handle);
+  height: var(--handle);
+  appearance: none;
+  border: 13px solid transparent;
+  border-radius: 50%;
+  background: var(--ink) padding-box;
+}
+.moment input::-moz-range-thumb {
+  width: var(--handle);
+  height: var(--handle);
+  box-sizing: border-box;
+  border: 13px solid transparent;
+  border-radius: 50%;
+  background: var(--ink) padding-box;
+}
+.moment input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--ink);
+  outline-offset: -8px;
+}
+.moment input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--ink);
+  outline-offset: -8px;
+}
+.moment p {
+  display: flex;
+  align-items: center;
+  /* The button is as tall as a finger: the sentence takes the same room, so nothing jumps. */
+  min-height: 44px;
+  padding-left: calc(var(--handle) / 2);
+  color: var(--ink-soft);
+  font-size: var(--step-small);
+}
+.moment .link {
+  color: var(--ink);
+}
+
+/* ---- Mejoras: each step down, next to the orb that holds them ---- */
+
+/* The orb begins at half of the screen. */
+.gains > :not(.title) {
+  width: min(100%, 36em, 41vw);
+}
+.gains .lead {
+  width: min(100%, 17em);
+  font-variant-numeric: tabular-nums;
+}
+.gains .body {
+  width: min(100%, 32em);
+}
+.rules {
+  margin-top: clamp(12px, 2.4dvh, 32px);
+  /* Five rows, there or not. */
+  min-height: calc(5 * (clamp(5px, 0.8dvh, 12px) * 2 + 2em + 1px));
+}
+.rules li {
+  display: grid;
+  grid-template-columns: 7em 1fr max-content;
+  align-items: baseline;
+  column-gap: 12px;
+  height: calc(clamp(5px, 0.8dvh, 12px) * 2 + 2em + 1px);
+  padding-block: clamp(5px, 0.8dvh, 12px);
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.rules strong {
+  font-weight: 500;
+}
+.rules li > span {
+  color: var(--ink-soft);
+  font-size: var(--step-small);
+}
+.rules li > p {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--ink-soft);
+}
+.rules b {
+  color: var(--ink);
+  font-size: 1.25em;
+  font-weight: 400;
+  line-height: 1;
+}
+.rules svg {
+  align-self: center;
+}
+.gains .facts {
+  margin-top: 0;
+}
+
+/* ---- Comparar: two orbs, and under each its figures ---- */
+
+.compare {
+  --name-column: 11em;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  grid-template-rows: 1fr auto;
+  column-gap: clamp(32px, 5vw, 96px);
+}
+.slots {
+  display: grid;
+  grid-area: 1 / 2;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  justify-items: center;
+  margin-left: var(--name-column);
+}
+.slot {
+  width: min(88%, 38dvh);
+  aspect-ratio: 1;
+}
+.versus {
+  grid-area: 2 / 2;
+  align-self: end;
+  width: 100%;
+  margin-top: 16px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.versus :is(th, td) {
+  padding-block: clamp(6px, 1.1dvh, 12px);
+  text-align: center;
+}
+.versus :is(td, th):first-child {
+  width: var(--name-column);
+  color: var(--ink-soft);
+  font-size: var(--step-small);
+  font-weight: 400;
+  text-align: left;
+}
+.versus thead th {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.versus tbody tr {
+  border-top: 1px solid var(--line);
+}
+.versus b {
+  font-size: var(--step-lead);
+  font-weight: 400;
+  line-height: var(--line-tight);
+}
+.rivals {
+  align-self: end;
+  padding-top: 24px;
+}
+.rivals .choice {
+  margin-bottom: 12px;
+}
+.rivals .choice legend {
+  width: 100%;
+}
+.rivals .choice label:first-of-type {
+  margin-left: -16px;
+}
+.rivals .choice label:first-of-type:has(:checked) {
+  margin-left: 0;
+}
+
+/* ---- Máquina: the orb in the middle, the card on one side and the run on the other ---- */
+
+.machine {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  align-items: end;
+}
+.machine .title {
+  grid-column: 1 / -1;
+}
+.machine > div {
+  width: min(26vw, 30em);
+}
+.machine > div:last-child {
+  justify-self: end;
+}
+.machine nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+@media (aspect-ratio >= 1) and (height < 800px) {
+  .rules {
+    min-height: 0;
+  }
+  .rules li:nth-child(n + 4) {
+    display: none;
+  }
+}

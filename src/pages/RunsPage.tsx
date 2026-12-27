@@ -1,10 +1,51 @@
 import { Button, EmptyState, Tile } from '@wefaber/ui'
 import { GitCompareArrows } from 'lucide-react'
 import { useState } from 'react'
+import type { RunSummary } from '../../shared/types'
 import { LiveBadge } from '../components/LiveBadge'
 import { fmtAgo, fmtParams, LIVE_WINDOW_S } from '../lib/format'
 import { useNow, useRuns } from '../lib/hooks'
 import { hrefCompare, hrefRun, navigate } from '../lib/router'
+
+interface RunRowProps {
+  run: RunSummary
+  now: number
+  selected: boolean
+  onToggle: () => void
+}
+
+function RunRow({ run, now, selected, onToggle }: RunRowProps) {
+  const live = now - run.updatedAt < LIVE_WINDOW_S && run.points > 0
+  return (
+    <li className="flex flex-wrap items-center gap-x-5 gap-y-1 rounded-card bg-surface-2 px-4 py-3">
+      <input
+        type="checkbox"
+        aria-label={`Elegir ${run.id} para comparar`}
+        checked={selected}
+        onChange={onToggle}
+        className="size-4 accent-(--accent)"
+      />
+      <a
+        href={hrefRun(run.id)}
+        className="min-w-40 font-mono text-body-lg font-medium hover:text-accent"
+      >
+        {run.id}
+      </a>
+      <span className="text-body text-muted">
+        {fmtParams(run.config?.n_params)} params
+      </span>
+      <span className="text-body text-muted">
+        {run.lastStep === null ? 'sin pasos' : `paso ${run.lastStep}`}
+      </span>
+      <span className="text-body text-muted">
+        {fmtAgo(now - run.updatedAt)}
+      </span>
+      <span className="ml-auto">
+        <LiveBadge live={live} />
+      </span>
+    </li>
+  )
+}
 
 export function RunsPage() {
   const runs = useRuns()
@@ -51,41 +92,15 @@ export function RunsPage() {
             {runs.data.length} {runs.data.length === 1 ? 'run' : 'runs'}
           </p>
           <ul className="flex flex-col gap-2">
-            {runs.data.map((r) => {
-              const live = now - r.updatedAt < LIVE_WINDOW_S && r.points > 0
-              return (
-                <li
-                  key={r.id}
-                  className="flex flex-wrap items-center gap-x-5 gap-y-1 rounded-card bg-surface-2 px-4 py-3"
-                >
-                  <input
-                    type="checkbox"
-                    aria-label={`Elegir ${r.id} para comparar`}
-                    checked={selected.includes(r.id)}
-                    onChange={() => toggle(r.id)}
-                    className="size-4 accent-(--accent)"
-                  />
-                  <a
-                    href={hrefRun(r.id)}
-                    className="min-w-40 font-mono text-body-lg font-medium hover:text-accent"
-                  >
-                    {r.id}
-                  </a>
-                  <span className="text-body text-muted">
-                    {fmtParams(r.config?.n_params)} params
-                  </span>
-                  <span className="text-body text-muted">
-                    {r.lastStep === null ? 'sin pasos' : `paso ${r.lastStep}`}
-                  </span>
-                  <span className="text-body text-muted">
-                    {fmtAgo(now - r.updatedAt)}
-                  </span>
-                  <span className="ml-auto">
-                    <LiveBadge live={live} />
-                  </span>
-                </li>
-              )
-            })}
+            {runs.data.map((run) => (
+              <RunRow
+                key={run.id}
+                run={run}
+                now={now}
+                selected={selected.includes(run.id)}
+                onToggle={() => toggle(run.id)}
+              />
+            ))}
           </ul>
         </>
       )}

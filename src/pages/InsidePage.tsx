@@ -142,7 +142,7 @@ export function InsidePage({ initial = '' }: { initial?: string }) {
 
         <nav
           aria-label="Etapas"
-          className="sticky top-14 z-[5] -my-2 flex flex-wrap items-center gap-2 bg-bg/90 py-2 backdrop-blur"
+          className="sticky top-14 z-(--layer-bar) -my-2 flex flex-wrap items-center gap-2 bg-bg/90 py-2 backdrop-blur"
         >
           {STAGES.map((s, i) => (
             <Chip

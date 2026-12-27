@@ -1,0 +1,99 @@
+/* Archivo at its widest, weights 100 to 900, with only the letters of CORTEX and WELCOME. Licence: fonts/OFL.txt.
+   This file is cortex-site's theme (wefaber/cortex-site), plus the roles of @wefaber/tokens at the end. */
+@font-face {
+  font-family: 'Archivo Name';
+  src: url('./fonts/archivo-name.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: block;
+}
+
+/* Cortex's own design system. Two grounds, one ink, and colour only where there is life: the orb.
+   Ratios are WCAG contrast against --ground. */
+:root {
+  color-scheme: light dark;
+
+  --ground: light-dark(#fcfdfc, #101010);
+  /* what the ground falls away to at the corners */
+  --void: light-dark(#f1f5f2, #050506);
+  --ink: light-dark(#0b0e0c, #f3f6f4); /* 18.9:1, 17.5:1 */
+  --ink-soft: light-dark(#525a55, #a3aaa5); /* 7:1, 8:1 */
+  --line: light-dark(rgb(11 14 12 / 0.16), rgb(243 246 244 / 0.2));
+  --wash: light-dark(rgb(11 14 12 / 0.06), rgb(243 246 244 / 0.1));
+
+  --font-text: 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-code: 'Fira Mono', ui-monospace, monospace;
+  --font-name: 'Archivo Name', var(--font-text);
+
+  /* The roles of @wefaber/tokens for the pages built with @wefaber/ui. */
+  --bg: var(--ground);
+  --surface: var(--ground);
+  --surface-2: light-dark(#f1f5f2, #191a19);
+  --surface-3: light-dark(#e6ebe7, #242624);
+  --border: light-dark(#dbe0dc, #343735);
+  --text: var(--ink);
+  --text-muted: var(--ink-soft);
+  --accent: var(--ink);
+  --on-accent: var(--ground);
+  /* Only where a colour says something: a state, or which line is which. */
+  --danger: light-dark(oklch(0.53 0.19 28), oklch(0.8 0.14 28));
+  --warning: light-dark(oklch(0.56 0.12 70), oklch(0.85 0.14 85));
+  --success: light-dark(oklch(0.5 0.11 170), oklch(0.8 0.13 170));
+  --review: light-dark(oklch(0.52 0.15 300), oklch(0.76 0.12 300));
+  --orb-flow: light-dark(oklch(0.55 0.12 220), oklch(0.83 0.13 210));
+  --elev-float: 0 12px 32px rgb(0 0 0 / 0.18);
+  --tile-edge: var(--line);
+  --r-control: 22px;
+  --r-card: 12px;
+  --r-panel: 16px;
+  --r-tile: 24px;
+  --font-ui: var(--font-text);
+  --font-heading: var(--font-text);
+
+  /* styles/upright.css changes these for upright screens, so it has to come after. */
+  --margin: clamp(24px, 4.4vw, 88px);
+  --step-word: clamp(56px, min(4.8vw, 8.6dvh), 104px);
+  --name-air: 0.12em;
+  --step-mode: clamp(32px, min(3.35vw, 6dvh), 72px);
+  --step-title: clamp(72px, min(11.5vw, 19dvh), 220px);
+  --step-lead: clamp(24px, min(2.3vw, 4dvh), 44px);
+  --step-body: clamp(16px, min(1.2vw, 2.1dvh), 22px);
+  --step-code: clamp(14px, min(1.05vw, 1.9dvh), 19px);
+  --step-small: 15px;
+  --line-tight: 1.2;
+
+  --quick: 140ms;
+  --settle: 320ms;
+  /* A critically damped spring, the same one as in motion/spring.ts. For colours and small states. */
+  --curve: linear(
+    0,
+    0.123,
+    0.339,
+    0.54,
+    0.696,
+    0.806,
+    0.88,
+    0.928,
+    0.958,
+    0.977,
+    0.989,
+    0.996,
+    1
+  );
+
+  --layer-canvas: -1;
+  --layer-bar: 5;
+  --layer-header: 10;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --quick: 0ms;
+    --settle: 0ms;
+  }
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}

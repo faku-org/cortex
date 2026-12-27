@@ -9,10 +9,10 @@ import {
   fmtPpl,
   fmtTps,
 } from '../lib/format'
-import { useRuns, useRunsMetrics } from '../lib/hooks'
+import { useRuns, useRunsMetrics, type Loadable } from '../lib/hooks'
 import { hrefCompare, hrefRun, navigate } from '../lib/router'
 import { last, points, type Field } from '../lib/series'
-import type { Split } from '../../shared/types'
+import type { Metric, RunSummary, Split } from '../../shared/types'
 
 const PALETTE = [
   '--accent',
@@ -74,18 +74,111 @@ const METRICS: {
   },
 ]
 
-export function ComparePage({ ids }: { ids: string[] }) {
-  const runs = useRuns(10_000)
-  const { data } = useRunsMetrics(ids)
-  const [metricId, setMetricId] = useState(METRICS[0]!.id)
-  const metric = METRICS.find((m) => m.id === metricId) ?? METRICS[0]!
-
+function Picker({
+  runs,
+  ids,
+}: {
+  runs: Loadable<RunSummary[]>
+  ids: string[]
+}) {
   const toggle = (id: string) =>
     navigate(
       hrefCompare(
         ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],
       ),
     )
+
+  return (
+    <Tile title="Comparar runs">
+      {runs.state === 'ready' && runs.data.length === 0 && (
+        <EmptyState>No hay runs para comparar todavía.</EmptyState>
+      )}
+      {runs.state === 'error' && (
+        <EmptyState>
+          No se pudo leer la lista de runs ({runs.message}).
+        </EmptyState>
+      )}
+      {runs.state === 'ready' && runs.data.length > 0 && (
+        <>
+          <p className="mb-2 text-meta text-muted">
+            Elegí dos o más runs para superponer.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {runs.data.map((r) => (
+              <Chip
+                key={r.id}
+                selected={ids.includes(r.id)}
+                onClick={() => toggle(r.id)}
+              >
+                {r.id}
+              </Chip>
+            ))}
+          </div>
+        </>
+      )}
+    </Tile>
+  )
+}
+
+/** The last line of each run. */
+function LastValues({
+  ids,
+  data,
+}: {
+  ids: string[]
+  data: Record<string, Metric[]>
+}) {
+  return (
+    <Tile title="Último valor">
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-body">
+          <thead className="text-meta text-muted">
+            <tr>
+              <th className="py-1 pr-4 font-normal">Run</th>
+              <th className="py-1 pr-4 font-normal">Paso</th>
+              <th className="py-1 pr-4 font-normal">Loss train</th>
+              <th className="py-1 pr-4 font-normal">Loss val</th>
+              <th className="py-1 pr-4 font-normal">Perplexity val</th>
+              <th className="py-1 pr-4 font-normal">Tokens/s</th>
+              <th className="py-1 font-normal">VRAM</th>
+            </tr>
+          </thead>
+          <tbody className="font-mono">
+            {ids.map((id) => {
+              const ms = data[id] ?? []
+              const tr = last(ms, 'train')
+              const va = last(ms, 'val')
+              const lt = ms.at(-1)
+              return (
+                <tr key={id}>
+                  <td className="py-1 pr-4">
+                    <a href={hrefRun(id)} className="hover:text-accent">
+                      {id}
+                    </a>
+                  </td>
+                  <td className="py-1 pr-4">{lt?.step ?? '—'}</td>
+                  <td className="py-1 pr-4">{tr ? fmtLoss(tr.loss) : '—'}</td>
+                  <td className="py-1 pr-4">{va ? fmtLoss(va.loss) : '—'}</td>
+                  <td className="py-1 pr-4">{va ? fmtPpl(va.ppl) : '—'}</td>
+                  <td className="py-1 pr-4">
+                    {lt ? fmtTps(lt.tokens_per_s) : '—'}
+                  </td>
+                  <td className="py-1">{lt ? fmtGb(lt.vram_gb) : '—'}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+    </Tile>
+  )
+}
+
+export function ComparePage({ ids }: { ids: string[] }) {
+  const runs = useRuns(10_000)
+  const { data } = useRunsMetrics(ids)
+  const [metricId, setMetricId] = useState(METRICS[0]!.id)
+  const metric = METRICS.find((m) => m.id === metricId) ?? METRICS[0]!
 
   const lines: Line[] = ids.map((id, i) => ({
     label: id,
@@ -106,34 +199,7 @@ export function ComparePage({ ids }: { ids: string[] }) {
 
   return (
     <div className="flex flex-col gap-(--gutter)">
-      <Tile title="Comparar runs">
-        {runs.state === 'ready' && runs.data.length === 0 && (
-          <EmptyState>No hay runs para comparar todavía.</EmptyState>
-        )}
-        {runs.state === 'error' && (
-          <EmptyState>
-            No se pudo leer la lista de runs ({runs.message}).
-          </EmptyState>
-        )}
-        {runs.state === 'ready' && runs.data.length > 0 && (
-          <>
-            <p className="mb-2 text-meta text-muted">
-              Elegí dos o más runs para superponer.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {runs.data.map((r) => (
-                <Chip
-                  key={r.id}
-                  selected={ids.includes(r.id)}
-                  onClick={() => toggle(r.id)}
-                >
-                  {r.id}
-                </Chip>
-              ))}
-            </div>
-          </>
-        )}
-      </Tile>
+      <Picker runs={runs} ids={ids} />
 
       {ids.length < 2 ? (
         <EmptyState>
@@ -163,54 +229,7 @@ export function ComparePage({ ids }: { ids: string[] }) {
             format={metric.format}
             height={380}
           />
-          <Tile title="Último valor">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-body">
-                <thead className="text-meta text-muted">
-                  <tr>
-                    <th className="py-1 pr-4 font-normal">Run</th>
-                    <th className="py-1 pr-4 font-normal">Paso</th>
-                    <th className="py-1 pr-4 font-normal">Loss train</th>
-                    <th className="py-1 pr-4 font-normal">Loss val</th>
-                    <th className="py-1 pr-4 font-normal">Perplexity val</th>
-                    <th className="py-1 pr-4 font-normal">Tokens/s</th>
-                    <th className="py-1 font-normal">VRAM</th>
-                  </tr>
-                </thead>
-                <tbody className="font-mono">
-                  {ids.map((id) => {
-                    const ms = data[id] ?? []
-                    const tr = last(ms, 'train')
-                    const va = last(ms, 'val')
-                    const lt = ms.at(-1)
-                    return (
-                      <tr key={id}>
-                        <td className="py-1 pr-4">
-                          <a href={hrefRun(id)} className="hover:text-accent">
-                            {id}
-                          </a>
-                        </td>
-                        <td className="py-1 pr-4">{lt?.step ?? '—'}</td>
-                        <td className="py-1 pr-4">
-                          {tr ? fmtLoss(tr.loss) : '—'}
-                        </td>
-                        <td className="py-1 pr-4">
-                          {va ? fmtLoss(va.loss) : '—'}
-                        </td>
-                        <td className="py-1 pr-4">
-                          {va ? fmtPpl(va.ppl) : '—'}
-                        </td>
-                        <td className="py-1 pr-4">
-                          {lt ? fmtTps(lt.tokens_per_s) : '—'}
-                        </td>
-                        <td className="py-1">{lt ? fmtGb(lt.vram_gb) : '—'}</td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </Tile>
+          <LastValues ids={ids} data={data} />
           {keys.length > 0 && (
             <Tile title="Hiperparámetros que cambian">
               <div className="overflow-x-auto">
