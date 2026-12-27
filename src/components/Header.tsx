@@ -25,7 +25,7 @@ export function Header({ home, atHome = false, items }: HeaderProps) {
         <nav aria-label="Secciones">
           {items.map(({ href, label, current }) => (
             <a
-              key={href}
+              key={label}
               href={href}
               aria-current={current ? 'true' : undefined}
             >

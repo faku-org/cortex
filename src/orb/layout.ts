@@ -57,7 +57,9 @@ export class Layout {
         (child): child is HTMLElement =>
           child instanceof HTMLElement && child.offsetHeight > 0,
       )
-      const last = words.at(-1)!
+      const last = words.at(-1)
+      // Nothing to read yet: it is measured again when it has a size.
+      if (!last) return
       this.room[scene] =
         scene === 'inicio'
           ? last.offsetTop + last.offsetHeight

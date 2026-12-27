@@ -28,6 +28,8 @@ export interface Play {
   mood: Mood
   /** 0..1 of the training: in Inicio the orb rises with it. */
   progress: number
+  /** 0..1: 1 while the run trains. */
+  training: number
   /** Pixels free above the words of each scene. In Inicio, how far down they reach. */
   room: Readonly<Record<Scene, number>>
   /** Where Comparar leaves room for its two orbs: the rival's and the run's. */
@@ -48,12 +50,25 @@ type Pose = (viewport: Viewport, play: Play) => Frame
 
 const POSES: Record<Scene, Pose> = {
   // The horizon: only the top of a ball wider than the text. It comes up as the training goes on.
-  inicio({ width: w, height: h, compact }, { room, mood, progress }) {
+  // While it trains the whole orb is under the words: what happens is at its centre.
+  inicio({ width: w, height: h, compact }, play) {
+    const { room, mood, progress, training } = play
     const r = compact ? Math.max(w * 0.7, h * 0.32) : w * 0.447
     const low = h * (compact ? 0.8 : 0.88)
     const high = Math.max(h * (compact ? 0.64 : 0.7), room.inicio + 32)
     const top = low + (Math.min(low, high) - low) * progress
-    return one({ x: w / 2, y: top + r, r }, mood, 1.9, 0.7)
+    const floor = h * (compact ? 0.9 : 0.97)
+    const whole = Math.max(
+      h * 0.12,
+      Math.min(w * 0.44, (floor - room.inicio - 32) / 2),
+    )
+    const mix = (a: number, b: number) => a + (b - a) * training
+    const orb = {
+      x: w / 2,
+      y: mix(top + r, floor - whole),
+      r: mix(r, whole),
+    }
+    return one(orb, mood, mix(1.9, 1.5), 0.7)
   },
   // Upright screens: the orb has the top, whole or cut by the edges, and never touches the words.
   curva({ width: w, height: h, compact }, { room, mood }) {

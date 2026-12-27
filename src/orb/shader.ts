@@ -1,3 +1,4 @@
+import { BRIDGE_COUNT } from './bridges'
 import { DROP_COUNT } from './drops'
 import { ORB_COUNT } from './frame'
 import { GRID } from './glyphs'
@@ -13,8 +14,8 @@ void main() { gl_Position = vec4(corner, 0.0, 1.0); }`
  * bends into the glass and walks through folded currents: green at the heart, blue around it, green again near the wall.
  * By night the currents give light; by day the same currents are ink held in the glass. Small drops travel inside;
  * where one touches the wall its colour washes over the currents. A click sends a wave of characters over the wall.
- * What the model learned hangs in the same glass: points and cables (net.ts). While it trains, lines fall through
- * funnels from the wall to the centre.
+ * What the model learned hangs in the same glass: points and cables (net.ts). While it trains, bridges tie the wall to
+ * the centre (bridges.ts).
  */
 export const FRAGMENT = `#version 300 es
 precision highp float;
@@ -24,7 +25,9 @@ const int PULSES = ${PULSE_COUNT};
 const float LIFE = ${PULSE_LIFE.toFixed(2)};
 const int GRID = ${GRID};
 const int NODES = ${NODES};
+const int BRIDGES = ${BRIDGE_COUNT};
 const int STEPS = 32;
+const int REACH = 44;
 const int FOLDS = 4;
 const float PI = 3.14159265;
 const float CORE = 0.93;    // the light lives inside this radius; the rest is clear glass
@@ -49,7 +52,9 @@ uniform sampler2D uGlyphs;
 uniform highp sampler2D uNet; // one row per orb: points, then the two ends of every cable
 uniform vec2 uCounts[ORBS];   // points and cables
 uniform float uNetInk;
-uniform float uFunnels[ORBS]; // 1 while the run trains
+uniform float uTraining[ORBS]; // 1 while the run trains
+uniform vec4 uBridges[BRIDGES]; // where it touches the wall, and how far its signal is
+uniform vec3 uBeat; // push of the last steps, swell of the centre, flash of an improvement
 out vec4 colour;
 
 float grain(vec2 p) {
@@ -233,49 +238,95 @@ vec3 net(int orb, vec3 from, vec3 way, float far, float thin, float cables) {
   return sum;
 }
 
-const float THROAT = 0.05;
-const float FLARE = 1.05;   // how much the funnels open on their way to the wall
-const float TWIST = 1.5;    // radians that a line turns from the centre to the wall
-const float LINES = 30.0;
+// From the centre outwards: how big its cloud is, where a bridge is thinnest, and how thin; then how wide its contact is.
+const float CENTRE = 0.30;
+const float WAIST = 0.50;
+const float THIN = 0.066;
+const float CONTACT = 0.36;
 
-// Two funnels with their mouths on the wall and one throat, at the centre: a hyperboloid. A ray meets it at two exact
-// places, so a thin line is never missed. x: ink, y: what falls along the lines.
-vec2 funnels(vec3 o, vec3 d, float far, float thin) {
-  vec2 sum = vec2(0.0);
-  float open = FLARE * FLARE;
-  float a = dot(d.xy, d.xy) - open * d.z * d.z;
-  float b = dot(o.xy, d.xy) - open * o.z * d.z;
-  float c = dot(o.xy, o.xy) - THROAT * THROAT - open * o.z * o.z;
-  float reach = b * b - a * c;
-  if (reach < 0.0 || abs(a) < 1e-5) return sum;
-  for (int side = -1; side < 2; side += 2) {
-    float t = (-b + float(side) * sqrt(reach)) / a;
-    if (t < 0.0 || t > far) continue;
-    vec3 at = o + d * t;
-    float depth = length(at);
-    if (depth > CORE) continue;
-    float wide = length(at.xy);
-    vec2 away = at.xy / wide;
-    vec3 around = vec3(-away.y, away.x, 0.0);
-    // Which line is the nearest, and how far from it the ray passes.
-    float turn = (atan(at.y, at.x) - TWIST * at.z - uTime * 0.1) / (2.0 * PI) * LINES;
-    float line = floor(turn + 0.5);
-    vec3 along = vec3(away * open * at.z / wide, 1.0) + around * wide * TWIST;
-    vec3 apart = cross(along, d);
-    float gap = abs((turn - line) * 2.0 * PI / LINES * wide * dot(around, apart)) / max(length(apart), 1e-4);
-    // Where the funnel is seen from its side the lines would crowd into an edge.
-    float facing = smoothstep(0.02, 0.30, abs(dot(d, normalize(vec3(away, -open * at.z / wide)))));
-    float shown = facing * exp(-t * 0.65) * smoothstep(CORE, CORE - 0.18, depth);
-    // Near the throat the lines are one: there they give way to the light of the centre.
-    float ink = (1.0 - smoothstep(thin * 0.2, thin * 1.1, gap)) * smoothstep(0.04, 0.45, depth);
-    sum.x = max(sum.x, ink * shown);
-    // Each line has its own time. What falls goes faster the closer it gets.
-    vec3 dice = scatter(vec3(mod(line, LINES) + 1.0, at.z > 0.0 ? 1.0 : 2.0, 3.0));
-    float fall = fract(sqrt(depth) * 1.1 + uTime * (0.18 + 0.12 * dice.x) + dice.y);
-    float body = smoothstep(0.70, 0.97, fall) * (1.0 - smoothstep(0.97, 1.0, fall));
-    sum.y = max(sum.y, body * (1.0 - smoothstep(thin * 0.6, thin * 2.0, gap)) * shown);
+// Puffs of vapour, 0..1. They drift to the centre.
+float vapour(vec3 p, float depth) {
+  vec3 q = p * 7.5 + p / max(depth, 0.25) * uTime * 0.55;
+  q += 0.9 * sin(q.yzx * 0.9 + uTime * 0.21);
+  float puff = dot(sin(q), cos(q.zxy)) * 0.5;
+  q = q * 2.3 + 0.8 * sin(q.zxy * 1.4 - uTime * 0.33);
+  puff += dot(sin(q), cos(q.yzx)) * 0.36;
+  q = q * 2.1 + 1.7;
+  puff += dot(sin(q), cos(q.zxy)) * 0.20;
+  return smoothstep(0.12, 0.88, 0.5 + 0.5 * puff);
+}
+
+// The cloud that ties the wall to the centre. x: how thick it is, before the wind. y: the signals that go through it.
+// z: how much of it is the centre. w: how far the nearest of it is, at least.
+// lean: how much thinner it gets toward the lamp.
+vec4 cloud(vec3 p, float depth, vec3 sun, out float lean) {
+  float out1 = max(0.0, (depth - WAIST) / (1.0 - WAIST));
+  float wide = THIN + CONTACT * out1 * out1 * out1 + 0.015 * uBeat.z;
+  float thick = 0.0, lit = 0.0, away = 1e3;
+  lean = 0.0;
+  for (int i = 0; i < BRIDGES; i++) {
+    vec3 off = p - uBridges[i].xyz * depth;
+    float aside = length(off);
+    away = min(away, aside);
+    if (aside > wide * 2.2 + 0.07) continue;
+    float gone = depth - mix(1.0, CENTRE * 0.5, uBridges[i].w);
+    float signal = exp(-gone * gone * 60.0) * uBeat.x;
+    float girth = wide + 0.03 * signal;
+    float part = aside / girth;
+    float here = exp(-part * part);
+    thick += here * (1.0 + 0.6 * signal);
+    lit += here * signal;
+    lean += here * dot(off, sun) / girth;
   }
-  return sum;
+  // The same light goes through a thin bridge as through its wide contact.
+  thick *= THIN / wide * 0.75 + 0.25;
+  float size = CENTRE * (1.0 + 0.10 * uBeat.y + 0.08 * uBeat.z);
+  float core = exp(-depth * depth / (size * size) * 1.6);
+  lean = mix(lean, 1.6 * dot(p, sun) / size, core);
+  return vec4(thick * (1.0 - core) + core * 1.15, lit, core, min(away - wide * 1.9, depth - size * 1.6));
+}
+
+// What a ray sees of that cloud: its light, and how much it hides of what is behind.
+vec4 connections(vec3 o, vec3 d, float far, float jitter) {
+  vec3 violet = mix(vec3(0.40, 0.14, 0.90), vec3(0.45, 0.20, 1.0), uNight);
+  vec3 rose = vec3(1.0, 0.42, 0.76), lilac = vec3(0.93, 0.76, 1.0);
+  vec3 sun = normalize(vec3(-0.5, -0.7, 0.5));
+  vec3 light = vec3(0.0);
+  float clear = 1.0, t = 0.04 * jitter;
+  for (int i = 0; i < REACH; i++) {
+    vec3 p = o + d * t;
+    float depth = length(p);
+    float lean;
+    vec4 here = cloud(p, depth, sun, lean);
+    float stride = max(0.042, here.w * 0.9);
+    if (here.x > 0.02) {
+      float puff = vapour(p, depth);
+      // The wind eats the cloud from its edges in.
+      float dense = smoothstep(0.0, 0.75, here.x * 1.3 - puff * 0.85);
+      float lamp = clamp(0.60 + clamp(lean, -1.0, 1.0) * 0.4 + (0.5 - puff) * 0.8, 0.0, 1.25);
+      vec3 c = mix(violet, lilac, 0.45 * lamp * lamp) * (0.45 + 0.65 * lamp);
+      vec3 heart = mix(rose, lilac, smoothstep(0.75, 0.15, here.z) * 0.7 + 0.25 * puff);
+      c = mix(c, heart * (0.62 + 0.45 * lamp + 0.2 * uBeat.y), smoothstep(0.05, 0.55, here.z));
+      c = mix(c, mix(rose, lilac, 0.6), min(0.85, here.y * 0.8 + uBeat.z * 0.4));
+      // A contact on the near side is a veil: it must not hide its own bridge.
+      float veil = mix(0.12, 1.0, smoothstep(0.05, 0.55, t));
+      float stop = 1.0 - exp(-dense * stride * 11.0 * veil);
+      light += clear * stop * c;
+      clear *= 1.0 - stop;
+      if (clear < 0.03) break;
+    }
+    // Every pixel steps its own way: with the same steps for all, the glass would show rings.
+    t += stride * (0.8 + 0.4 * fract(jitter + float(i) * 0.618));
+    if (t > far) break;
+  }
+  return vec4(light, 1.0 - clear);
+}
+
+// Points, cables and sparks over a colour.
+vec3 threaded(vec3 c, vec3 hung, float life) {
+  c = mix(c, mix(vec3(1.0), tint(uHue + 0.6), uNight), min(0.6, hung.y * mix(0.5, 0.45, uNight)) * life);
+  c = mix(c, uInk, min(1.0, hung.x) * mix(0.7, 1.0, life));
+  return mix(c, mix(tint(uHue + 1.1), vec3(1.0), uNight), min(1.0, hung.z * uPulse * 1.4));
 }
 
 vec3 glass(int index, vec2 p, vec3 ground, vec3 orb) {
@@ -328,25 +379,23 @@ vec3 glass(int index, vec2 p, vec3 ground, vec3 orb) {
 
   vec3 eye = uTurns[index] * normal, gaze = uTurns[index] * ray;
   float hair = max(0.005, 1.1 / orb.z);
-  // While it trains the lines are the funnels': the cables stay behind them.
-  vec3 hung = net(index, eye, gaze, across, hair, 1.0 - 0.75 * uFunnels[index]) * uNetInk;
-  if (uFunnels[index] > 0.004) {
-    // They do not roll with the glass: one mouth always looks up and toward the viewer, so they read from any scene.
-    float lean = 0.62 + 0.10 * sin(uTime * 0.13), sway = 0.45 * sin(uTime * 0.09);
-    vec3 axis = vec3(sin(sway) * cos(lean), -cos(sway) * cos(lean), sin(lean));
-    vec3 right = normalize(cross(axis, vec3(0.0, 0.0, 1.0)));
-    mat3 stand = transpose(mat3(right, cross(axis, right), axis));
-    vec2 poured = funnels(stand * normal, stand * ray, across, hair) * uFunnels[index] * uNetInk;
-    // All of it gathers here.
+  float training = uTraining[index];
+  // The cables give way to the bridges.
+  vec3 hung = net(index, eye, gaze, across, hair, 1.0 - 0.55 * training) * uNetInk;
+  vec3 bare = body;
+  body = threaded(body, hung, life);
+  if (training > 0.004) {
+    vec4 tied = connections(eye, gaze, across, jitter);
+    // The centre gives light to the glass around it.
     float centre = length(cross(eye, gaze));
-    float heart = exp(-centre * centre * 60.0) * uFunnels[index] * (0.75 + 0.25 * sin(uTime * 2.2));
-    body = mix(body, mix(vec3(1.0), tint(uHue + 0.6), uNight), heart * 0.6);
-    body = mix(body, uInk, poured.x * 0.65);
-    body = mix(body, mix(tint(uHue + 1.1), vec3(1.0), uNight), min(1.0, poured.y));
+    vec3 halo = vec3(1.0, 0.41, 0.75);
+    float shine = exp(-centre * centre * 9.0) * training * (0.22 + 0.15 * uBeat.y);
+    // The points hang in the cloud: it veils them, and a trace of them comes through.
+    vec3 veiled = mix(mix(bare, body, 0.6), halo, shine);
+    veiled = veiled * (1.0 - tied.a) + tied.rgb;
+    veiled = mix(veiled, threaded(veiled, hung, life), 0.22);
+    body = mix(body, veiled, training);
   }
-  body = mix(body, mix(vec3(1.0), tint(uHue + 0.6), uNight), min(0.6, hung.y * mix(0.5, 0.45, uNight)) * life);
-  body = mix(body, uInk, min(1.0, hung.x) * mix(0.7, 1.0, life));
-  body = mix(body, mix(tint(uHue + 1.1), vec3(1.0), uNight), min(1.0, hung.z * uPulse * 1.4));
 
   vec2 toward = uPointer.z * clamp((uPointer.xy - orb.xy) / (orb.z * 2.5), -1.0, 1.0);
   vec3 sun = normalize(vec3(-0.58, -0.70, 0.22) + vec3(toward * 0.30, 0.0));
@@ -372,6 +421,9 @@ vec3 glass(int index, vec2 p, vec3 ground, vec3 orb) {
 
   Wave front = pulse(index, normal);
   Wave behind = pulse(index, far);
+  // While it trains an improvement also lights the bridges: the letters step back.
+  front.letters *= 1.0 - 0.6 * training;
+  behind.letters *= 1.0 - 0.8 * training;
   vec3 letters = max(front.letters, behind.letters * 0.32);
   vec3 glow = max(front.glow, behind.glow * 0.32);
   float crest = front.crest + behind.crest * 0.2;
@@ -379,7 +431,7 @@ vec3 glass(int index, vec2 p, vec3 ground, vec3 orb) {
   // Light only shows against something stronger. By night the glass is dark; by day the wave paints it as it passes.
   if (uNight < 1.0 && front.power > 0.004) {
     vec3 rainbow = mesh(normal, front.seed) * (0.80 + 0.35 * dot(body, vec3(0.333)));
-    body = mix(body, rainbow, smoothstep(0.0, 0.34, front.power) * 0.94 * (1.0 - uNight));
+    body = mix(body, rainbow, smoothstep(0.0, 0.34, front.power) * (0.94 - 0.5 * training) * (1.0 - uNight));
   }
   body = mix(body, hot, crest * 0.6 * (1.0 - uNight));
   body *= 1.0 - 0.45 * uNight * min(1.0, dot(letters + glow, vec3(0.333)));

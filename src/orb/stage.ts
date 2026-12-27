@@ -4,6 +4,7 @@ import { Letters } from '../motion/letters'
 import { Follower } from '../motion/spring'
 import { Words } from '../motion/words'
 import { Bodies } from './bodies'
+import { Bridges } from './bridges'
 import { Colours } from './colours'
 import { Director } from './director'
 import { LEAD, ORB_COUNT, type Frame, type Viewport } from './frame'
@@ -35,6 +36,8 @@ export interface Showing {
   lit: readonly [rival: number, run: number]
   learned: number
   progress: number
+  /** The last step of the trainer. */
+  step: number
   live: boolean
 }
 
@@ -61,6 +64,7 @@ const EMPTY: Showing = {
   lit: [1, 1],
   learned: 0,
   progress: 0,
+  step: 0,
   live: false,
 }
 
@@ -79,13 +83,14 @@ class OrbStage implements Stage {
   private readonly hands: Hands
   private readonly colours: Colours
   private readonly bodies = new Bodies()
+  private readonly bridges = new Bridges()
   private readonly pulses = new Pulses()
   private readonly nets = Array.from({ length: ORB_COUNT }, () => new Net())
   private readonly lit = Array.from(
     { length: ORB_COUNT },
     () => new Follower(1, 8),
   )
-  /** The funnels are open while the run trains. */
+  /** The bridges are there while the run trains. */
   private readonly training = new Follower(0, 2)
   private readonly tether = new Tether()
   private readonly presence = new Follower(1, 14)
@@ -161,12 +166,17 @@ class OrbStage implements Stage {
     this.lit.forEach((lit, i) => (lit.target = showing.lit[i]!))
     this.progress.target = showing.progress
     this.training.target = showing.live ? 1 : 0
-    this.pace.shared = showing.live
+    if (showing.step !== before.step) this.bridges.feed()
+    if (showing.live !== before.live) {
+      this.pace.shared = showing.live
+      this.resize()
+    }
   }
 
   celebrate(): void {
     const orb = this.shown.orbs[LEAD]!
     if (this.reduced.matches || orb.r < 1) return
+    this.bridges.celebrate()
     // From the part of the orb that is on the screen.
     const y = Math.min(this.viewport.height * 0.9, Math.max(40, orb.y))
     this.pulses.add(LEAD, orb, orb.x, y)
@@ -325,6 +335,7 @@ class OrbStage implements Stage {
     return {
       mood: this.mood,
       progress: this.progress.value,
+      training: this.training.value,
       room: this.layout.room,
       slots: this.layout.slots,
     }
@@ -359,7 +370,8 @@ class OrbStage implements Stage {
       bodies: this.bodies,
       pulses: this.pulses,
       nets: this.nets,
-      funnels: this.nets.map((_, i) => (i === LEAD ? this.training.value : 0)),
+      training: this.nets.map((_, i) => (i === LEAD ? this.training.value : 0)),
+      bridges: this.bridges,
       time: this.time,
       pointer: [
         hands.x.value,
@@ -380,6 +392,7 @@ class OrbStage implements Stage {
     if (!this.reduced.matches) {
       this.time += dt
       this.bodies.step(dt, this.shown.orbs, this.shown.mood.speed)
+      this.bridges.step(dt)
     }
     this.draw()
     if (this.pace.tooSlow(elapsed, now)) this.resize()

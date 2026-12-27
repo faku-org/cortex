@@ -1,4 +1,5 @@
 import type { Bodies } from './bodies'
+import type { Bridges } from './bridges'
 import { ORB_COUNT, type Frame, type Viewport } from './frame'
 import { ROW, type Net } from './net'
 import type { Pulses } from './pulses'
@@ -24,8 +25,9 @@ export interface Life {
   pulses: Pulses
   /** One per orb. */
   nets: readonly Net[]
-  /** How open the funnels of each orb are, 0..1. */
-  funnels: readonly number[]
+  /** How much of the bridges each orb shows, 0..1. */
+  training: readonly number[]
+  bridges: Bridges
   /** Seconds, for the characters and the grain. */
   time: number
   /** x, y and strength 0..1. */
@@ -148,7 +150,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
     },
     setGlyphs: createImage(gl),
     draw({ orbs, mood, detail, net }, paint, life) {
-      const { bodies, pulses, nets } = life
+      const { bodies, bridges, pulses, nets } = life
       nets.forEach(sendNet)
       gl.uniform2fv(
         place('uCounts'),
@@ -160,7 +162,9 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
         orbs.flatMap(({ x, y, r }) => [x, y, r]),
       )
       floats('uLit', life.lit)
-      floats('uFunnels', life.funnels)
+      floats('uTraining', life.training)
+      points('uBridges', bridges.texels)
+      set('uBeat', bridges.state)
       gl.uniformMatrix3fv(place('uTurns'), true, bodies.turns)
       floats('uFlows', bodies.flows)
       points('uDrops', bodies.drops)

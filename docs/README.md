@@ -46,7 +46,7 @@ Vista **Entrenamiento** (`#/`, la que abre): el orbe de cortex.wefaber.net con l
 | Comparar | `#/run/<id>/comparar` | Contra otro run entrenado con los mismos textos, o contra `base-125m-v1` (números del documento) |
 | Máquina  | `#/run/<id>/maquina`  | Placa en vivo (`/api/gpu`, con `nvidia-smi`), tokens, tiempo y cortes                            |
 
-Cada mejora es un punto del orbe, unido con cables a los dos más cercanos. Mientras el modelo entrena, además, caen líneas por dos embudos hacia el centro. El color va de violeta gris a verde según cuánto bajó la loss. Para probarla sin entrenar: `bun run fake-run`. Cómo está hecho: [src/orb/README.md](../src/orb/README.md).
+Cada mejora es un punto del orbe, unido con cables a los dos más cercanos. Mientras el modelo entrena, además, nueve conexiones de nube unen la pared del orbe con el centro, como las de las neuronas: contacto ancho y suave, puente fino. Cada paso del entrenador manda una señal por todas; si el entrenador se frena, se quedan quietas. En Inicio el orbe se ve entero mientras entrena. El color va de violeta gris a verde según cuánto bajó la loss. Para probarla sin entrenar: `bun run fake-run`. Cómo está hecho: [src/orb/README.md](../src/orb/README.md).
 
 Vista **En vivo** (`#/live`): el server lanza `train/live.py` (un proceso, modelo cargado en GPU, pedidos en cola) y reenvía por SSE cada paso del loop del router (`Router.on_event`): decisión con sus probabilidades, búsqueda con tarjetas y puntajes, script, validación, ejecución y respuesta. Pensada para entender qué hace el modelo sin leer los JSON de eval.
 

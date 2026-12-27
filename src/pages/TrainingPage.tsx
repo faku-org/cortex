@@ -109,6 +109,7 @@ function showingOf({ latest, stats, rival, ages, live }: Shown): Showing {
     lit: [theirs <= mine ? 1 : DIMMED, mine <= theirs ? 1 : DIMMED],
     learned: stats.learned,
     progress: latest.progress ?? 1,
+    step: latest.step ?? 0,
     live,
   }
 }
