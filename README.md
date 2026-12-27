@@ -2,9 +2,11 @@
 
 Cortex is a proof of concept for small open-weight language models. A compact decoder-only transformer reasons in its weights. Knowledge that should stay inspectable lives outside the model, in a typed graph. Before it writes a reply, a calibrated 4-action router chooses whether to **answer**, **search** that graph, **execute** a short script, or **abstain**.
 
+**Website:** [https://cortex.wefaber.net](https://cortex.wefaber.net)
+
 **Live demo:** [https://huggingface.co/spaces/fakusys/cortex-demo](https://huggingface.co/spaces/fakusys/cortex-demo)
 
-The demo Space shows the published evaluation tables from this repo. Until the router checkpoint is published, the Try the model tab reports that the checkpoint is unpublished.
+The website is the public Cortex page. The Hugging Face Space shows the published evaluation tables from this repo. Until the router checkpoint is published, the Try the model tab reports that the checkpoint is unpublished.
 
 Current code: `v0.7.0`. The first end-to-end comparison (router vs always-answer baseline) is in [`docs/results-2026-11-17.md`](docs/results-2026-11-17.md). Research notes in [`docs/`](docs/README.md) are in Spanish.
 
