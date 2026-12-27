@@ -6,7 +6,7 @@ import { GainsScene } from '../components/training/GainsScene'
 import { MachineScene } from '../components/training/MachineScene'
 import { Start } from '../components/training/Start'
 import { Header } from '../components/Header'
-import { agesOf, contender, type Contender } from '../lib/contender'
+import { contender, type Contender } from '../lib/contender'
 import {
   POINTS,
   useGpu,
@@ -95,19 +95,18 @@ interface Shown {
   latest: Stats
   stats: Stats
   rival: Contender | null
-  /** When the rival's improvements came. */
-  ages: readonly number[]
+  /** What the rival has learned, 0..1. */
+  theirs: number
   live: boolean
 }
 
 /** What the orbs show: the one with the lower loss is the brighter. */
-function showingOf({ latest, stats, rival, ages, live }: Shown): Showing {
-  const theirs = rival?.best?.loss ?? NEVER
+function showingOf({ latest, stats, rival, theirs, live }: Shown): Showing {
+  const its = rival?.best?.loss ?? NEVER
   const mine = stats.best?.loss ?? NEVER
   return {
-    ages: [ages, agesOf(stats)],
-    lit: [theirs <= mine ? 1 : DIMMED, mine <= theirs ? 1 : DIMMED],
-    learned: stats.learned,
+    lit: [its <= mine ? 1 : DIMMED, mine <= its ? 1 : DIMMED],
+    learned: [theirs, stats.learned],
     progress: latest.progress ?? 1,
     step: latest.step ?? 0,
     live,
@@ -130,10 +129,15 @@ export function TrainingPage({ id, scene, runs }: TrainingPageProps) {
   const [moment, setMoment] = useState<number | null>(null)
   const { metrics, lost, latest, stats, parameters } = useRun(id, list, moment)
   const phase = phaseOf(latest, now)
-  const { rival, ages, options, pick } = useRival(id, list, stats.step)
+  const {
+    rival,
+    learned: theirs,
+    options,
+    pick,
+  } = useRival(id, list, stats.step)
   const [current, setCurrent] = useState(() => SCENES.indexOf(scene))
   const { canvas, page, celebrate } = useStage(
-    showingOf({ latest, stats, rival, ages, live: phase === 'live' }),
+    showingOf({ latest, stats, rival, theirs, live: phase === 'live' }),
     (index) => {
       const next = SCENES[index]!
       setCurrent(index)

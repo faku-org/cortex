@@ -1,7 +1,6 @@
 import { ArrowRight } from 'runeicons-react'
 import { fineLoss, loss, whole } from '../../lib/numbers'
 import { lately, type Stats } from '../../lib/stats'
-import { NODES } from '../../orb/net'
 
 /** Rows of the list, and how far back "lately" looks. */
 const ROWS = 5
@@ -25,11 +24,8 @@ export function GainsScene({ stats }: { stats: Stats }) {
             : `${whole(improvements.length)} de ${whole(validations)} validaciones superaron a todas las anteriores.`}
         </p>
         <p className="body">
-          {improvements.length > NODES
-            ? `Los puntos del orbe son las últimas ${NODES}.`
-            : 'Cada una es un punto del orbe.'}{' '}
-          Nacen en el centro y se alejan a medida que avanza el entrenamiento.
-          Los cables las unen a las dos más cercanas que ya estaban.
+          Con cada una crece la nube del orbe: se agranda el centro y se
+          engrosan las conexiones. Cuando llega una nueva, se encienden todas.
         </p>
         <ol className="rules" aria-label={`Hasta el paso ${whole(step)}`}>
           {recent.map(({ step, loss: after, from }) => (

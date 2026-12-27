@@ -37,13 +37,12 @@ export interface Play {
 }
 
 /** One orb, with the other inside it. */
-const one = (orb: Orb, mood: Mood, detail: number, net: number): Frame => ({
+const one = (orb: Orb, mood: Mood, detail: number): Frame => ({
   orbs: Array.from({ length: ORB_COUNT }, (_, i) =>
     i === LEAD ? orb : { ...orb, r: 0 },
   ),
   mood,
   detail,
-  net,
 })
 
 type Pose = (viewport: Viewport, play: Play) => Frame
@@ -68,36 +67,36 @@ const POSES: Record<Scene, Pose> = {
       y: mix(top + r, floor - whole),
       r: mix(r, whole),
     }
-    return one(orb, mood, mix(1.9, 1.5), 0.7)
+    return one(orb, mood, mix(1.9, 1.5))
   },
   // Upright screens: the orb has the top, whole or cut by the edges, and never touches the words.
   curva({ width: w, height: h, compact }, { room, mood }) {
     const r = compact ? w * 0.74 : Math.max(w * 0.34, h * 0.56)
     const bottom = compact ? room.curva - 24 : h * 0.29
-    return one({ x: w / 2, y: bottom - r, r }, mood, 2.3, 0.7)
+    return one({ x: w / 2, y: bottom - r, r }, mood, 2.3)
   },
-  // The one to look into: here the points have a list next to them.
+  // The one to look into: what it has learned has a list next to it.
   mejoras({ width: w, height: h, compact }, { room, mood }) {
     if (!compact) {
       const r = Math.min(w * 0.25, h * 0.43)
-      return one({ x: w * 0.74, y: h * 0.53, r }, mood, 1.7, 1)
+      return one({ x: w * 0.74, y: h * 0.53, r }, mood, 1.7)
     }
     const r = Math.min(w * 0.44, room.mejoras * 0.44)
-    return one({ x: w / 2, y: room.mejoras * 0.52, r }, mood, 1.5, 1)
+    return one({ x: w / 2, y: room.mejoras * 0.52, r }, mood, 1.5)
   },
   comparar(viewport, { slots, mood }) {
     const away = { x: viewport.width / 2, y: viewport.height / 2, r: 0 }
     const orbs: Orb[] = [away, away]
     orbs[LEAD] = slots[LEAD] ?? away
     orbs[RIVAL] = slots[RIVAL] ?? away
-    return { orbs, mood, detail: 1.4, net: 1 }
+    return { orbs, mood, detail: 1.4 }
   },
   maquina({ width: w, height: h, compact }, { room, mood }) {
     const r = compact
       ? Math.min(w * 0.32, room.maquina * 0.38)
       : Math.min(w * 0.15, h * 0.29)
     const y = compact ? room.maquina * 0.53 : h * 0.57
-    return one({ x: w / 2, y, r }, mood, 1.5, 0.8)
+    return one({ x: w / 2, y, r }, mood, 1.5)
   },
 }
 

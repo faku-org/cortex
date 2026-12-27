@@ -25,8 +25,6 @@ export interface Frame {
   mood: Mood
   /** How many folds fit in one orb: large orbs need more of them to look large. */
   detail: number
-  /** How much the net inside shows, 0..1. */
-  net: number
 }
 
 /** The orb under a point, the way the shader sees it: spheres on one plane, so the one that stands out most. */

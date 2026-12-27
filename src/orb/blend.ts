@@ -17,6 +17,5 @@ export function blendFrames(a: Frame, b: Frame, t: number): Frame {
     orbs: a.orbs.map((orb, i) => blendOrbs(orb, b.orbs[i]!, t)),
     mood: blendMoods(a.mood, b.mood, t),
     detail: mix(a.detail, b.detail, t),
-    net: mix(a.net, b.net, t),
   }
 }

@@ -1,4 +1,5 @@
-const MAX_SCALE = 1.5
+/** Canvas pixels for each pixel of the page. The cloud is soft and a trainer may be on the same card: one is enough. */
+const MAX_SCALE = 1
 const MIN_SCALE = 0.6
 const SLOW_FRAME = 24
 const SAMPLE = 24
@@ -11,18 +12,13 @@ const IDLE = 38
 
 /** Keeps the orb smooth on slow graphics by drawing fewer pixels, and cheap when nobody is interacting. */
 export class Pace {
+  scale = MAX_SCALE
   /** A run is training now. */
   shared = false
-  private finest = Math.min(devicePixelRatio || 1, MAX_SCALE)
   private lastActive = performance.now()
   private lastDrawn = 0
   private elapsed = 0
   private frames = 0
-
-  /** Canvas pixels for each pixel of the page. The cloud is soft: next to a trainer it does not need more than one. */
-  get scale(): number {
-    return this.shared ? Math.min(1, this.finest) : this.finest
-  }
 
   wake(): void {
     this.lastActive = performance.now()
@@ -44,8 +40,8 @@ export class Pace {
     if (++this.frames < SAMPLE) return false
     const average = this.elapsed / this.frames
     this.elapsed = this.frames = 0
-    if (average < SLOW_FRAME || this.finest <= MIN_SCALE) return false
-    this.finest = Math.max(MIN_SCALE, this.finest * 0.8)
+    if (average < SLOW_FRAME || this.scale <= MIN_SCALE) return false
+    this.scale = Math.max(MIN_SCALE, this.scale * 0.8)
     return true
   }
 }

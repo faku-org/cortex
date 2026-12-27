@@ -130,7 +130,10 @@ function recentLoss(train: readonly Metric[], steps: number): number | null {
   return weight > 0 ? sum / weight : end.loss
 }
 
-/** 0 at the loss of guessing among all the words, 1 at a loss of 1. */
+/** 0 at the loss of guessing among all the words (`start`), 1 at a loss of 1. */
+export const learnedAt = (loss: number, start: number) =>
+  Math.min(1, Math.max(0, 1 - Math.log(loss) / Math.log(start)))
+
 function learnedOf(
   loss: number | null,
   train: readonly Metric[],
@@ -138,8 +141,7 @@ function learnedOf(
 ): number {
   const vocabulary = setting(config, 'model', 'vocab_size')
   const start = vocabulary ? Math.log(vocabulary) : (train[0]?.loss ?? 0)
-  if (loss === null || start <= 1) return 0
-  return Math.min(1, Math.max(0, 1 - Math.log(loss) / Math.log(start)))
+  return loss === null || start <= 1 ? 0 : learnedAt(loss, start)
 }
 
 /** Of the last line, whatever it measured. */

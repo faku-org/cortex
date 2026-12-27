@@ -20,7 +20,6 @@ function read(canvas: HTMLCanvasElement): Paint {
   return {
     ground,
     far: readRgb(style.outlineColor),
-    ink: readRgb(style.color),
     night: ground[1] < 0.5 ? 1 : 0,
   }
 }
@@ -51,7 +50,6 @@ export class Colours {
     return {
       ground: between(from.ground, to.ground, t),
       far: between(from.far, to.far, t),
-      ink: between(from.ink, to.ink, t),
       night: from.night + (to.night - from.night) * t,
     }
   }

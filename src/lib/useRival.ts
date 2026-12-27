@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import type { Metric, RunSummary } from '../../shared/types'
-import { agesOf, contender, type Contender } from './contender'
+import { contender, type Contender } from './contender'
 import { POINTS, useRunsMetrics } from './hooks'
 import { comparable, REFERENCE, REFERENCE_CONFIG } from './reference'
-import { statsOf, until } from './stats'
+import { learnedAt, statsOf, until } from './stats'
 
 interface Rival {
   rival: Contender | null
-  /** When its improvements came, for its orb. */
-  ages: readonly number[]
+  /** 0..1, for its orb. */
+  learned: number
   /** What the run can be compared with: only what was trained on the same text. */
   options: readonly string[]
   pick: (id: string) => void
@@ -36,7 +36,7 @@ function measuredRival(
   const stats = statsOf(lines, config)
   const sameStep = statsOf(until(lines, step), null).best?.loss ?? null
   const rival = { ...contender(id, stats, config?.n_params ?? null), sameStep }
-  return { rival, ages: agesOf(stats) }
+  return { rival, learned: stats.learned }
 }
 
 /** The run that the one on the page is compared with, at any step of it. */
@@ -52,17 +52,17 @@ export function useRival(
   const { data } = useRunsMetrics(measured ? [measured.id] : [], POINTS)
 
   if (measured) {
-    const { rival, ages } = measuredRival(
+    const { rival, learned } = measuredRival(
       measured,
       data[measured.id] ?? [],
       step,
     )
-    return { rival, ages, options, pick }
+    return { rival, learned, options, pick }
   }
-  if (!documented) return { rival: null, ages: [], options, pick }
+  if (!documented) return { rival: null, learned: 0, options, pick }
   return {
     rival: { ...REFERENCE, documented: true },
-    ages: [REFERENCE.best.step / REFERENCE.steps],
+    learned: learnedAt(REFERENCE.best.loss, Math.log(REFERENCE.vocabulary)),
     options,
     pick,
   }

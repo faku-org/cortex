@@ -24,7 +24,3 @@ export const contender = (
   steps: stats.step,
   best: stats.best,
 })
-
-/** When each improvement came, as part of the whole training. */
-export const agesOf = ({ improvements, maxSteps, step }: Stats) =>
-  improvements.map((one) => one.step / (maxSteps ?? Math.max(step, 1)))

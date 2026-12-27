@@ -4,3 +4,5 @@
 - [x] Líneas como embudos hacia el centro del orbe mientras entrena ([#11](https://github.com/faku-org/cortex/issues/11)); reemplazadas por las conexiones de abajo
 - [x] Los embudos son conexiones como las de las neuronas: contacto ancho y suave en la esfera exterior, puente fino, centro; varias a la vez y todas reaccionan ([#14](https://github.com/faku-org/cortex/issues/14))
 - [x] Centro y conexiones etéreos, como una nube ([#14](https://github.com/faku-org/cortex/issues/14))
+- [x] La nube usa la paleta del orbe de cortex.wefaber.net; los colores del dibujo eran representativos ([#15](https://github.com/faku-org/cortex/issues/15))
+- [x] Sin puntos blancos flotantes ni cables: lo aprendido se ve en el tamaño de la nube ([#15](https://github.com/faku-org/cortex/issues/15))

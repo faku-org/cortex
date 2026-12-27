@@ -1,4 +1,4 @@
-/** Runs the page: one clock moves the orbs, the net inside them and the words. */
+/** Runs the page: one clock moves the orbs, the cloud inside them and the words. */
 import { Glide } from '../motion/glide'
 import { Letters } from '../motion/letters'
 import { Follower } from '../motion/spring'
@@ -12,7 +12,6 @@ import { drawGlyphs } from './glyphs'
 import { Hands } from './hands'
 import { Layout } from './layout'
 import { blendMoods, moodOf, type Mood } from './moods'
-import { Net, type Ages } from './net'
 import { Pace } from './pace'
 import { Pulses } from './pulses'
 import { createRenderer, type Renderer } from './renderer'
@@ -30,11 +29,10 @@ const LOOSE: readonly Scene[] = ['inicio', 'maquina']
 
 /** What the canvas shows of the runs. Rival first, then the run on the page (see frame.ts). */
 export interface Showing {
-  /** When each improvement came, 0..1 of the training. */
-  ages: readonly [rival: Ages, run: Ages]
   /** How bright each orb is, 0..1. */
   lit: readonly [rival: number, run: number]
-  learned: number
+  /** 0..1: the cloud inside each orb grows with it. */
+  learned: readonly [rival: number, run: number]
   progress: number
   /** The last step of the trainer. */
   step: number
@@ -60,9 +58,8 @@ interface Options {
 }
 
 const EMPTY: Showing = {
-  ages: [[], []],
   lit: [1, 1],
-  learned: 0,
+  learned: [0, 0],
   progress: 0,
   step: 0,
   live: false,
@@ -85,12 +82,15 @@ class OrbStage implements Stage {
   private readonly bodies = new Bodies()
   private readonly bridges = new Bridges()
   private readonly pulses = new Pulses()
-  private readonly nets = Array.from({ length: ORB_COUNT }, () => new Net())
+  private readonly grown = Array.from(
+    { length: ORB_COUNT },
+    () => new Follower(0, 2.5),
+  )
   private readonly lit = Array.from(
     { length: ORB_COUNT },
     () => new Follower(1, 8),
   )
-  /** The bridges are there while the run trains. */
+  /** Signals go through the bridges while the run trains. */
   private readonly training = new Follower(0, 2)
   private readonly tether = new Tether()
   private readonly presence = new Follower(1, 14)
@@ -148,29 +148,22 @@ class OrbStage implements Stage {
   show(showing: Showing): void {
     const before = this.showing
     this.showing = showing
-    if (showing.learned !== before.learned || showing.live !== before.live) {
+    if (
+      showing.learned[LEAD] !== before.learned[LEAD] ||
+      showing.live !== before.live
+    ) {
       this.moods = {
         from: this.mood,
-        to: moodOf(showing.learned, showing.live),
+        to: moodOf(showing.learned[LEAD], showing.live),
       }
       this.change.value = 0
     }
-    this.nets.forEach((net, i) => {
-      const ages = showing.ages[i]!
-      const old = before.ages[i]!
-      if (ages.length === old.length && ages.every((age, k) => age === old[k]))
-        return
-      net.show(ages)
-      if (this.reduced.matches) net.jump()
-    })
+    this.grown.forEach((grown, i) => (grown.target = showing.learned[i]!))
     this.lit.forEach((lit, i) => (lit.target = showing.lit[i]!))
     this.progress.target = showing.progress
     this.training.target = showing.live ? 1 : 0
     if (showing.step !== before.step) this.bridges.feed()
-    if (showing.live !== before.live) {
-      this.pace.shared = showing.live
-      this.resize()
-    }
+    this.pace.shared = showing.live
   }
 
   celebrate(): void {
@@ -326,8 +319,9 @@ class OrbStage implements Stage {
     if (reduced.matches) {
       this.progress.jump()
       this.training.jump()
+      for (const grown of this.grown) grown.jump()
     }
-    for (const net of this.nets) net.step(dt)
+    for (const grown of this.grown) grown.step(dt)
     for (const lit of this.lit) lit.step(dt)
   }
 
@@ -369,8 +363,10 @@ class OrbStage implements Stage {
       presence: this.presence.value,
       bodies: this.bodies,
       pulses: this.pulses,
-      nets: this.nets,
-      training: this.nets.map((_, i) => (i === LEAD ? this.training.value : 0)),
+      learned: this.grown.map(({ value }) => value),
+      training: this.grown.map((_, i) =>
+        i === LEAD ? this.training.value : 0,
+      ),
       bridges: this.bridges,
       time: this.time,
       pointer: [

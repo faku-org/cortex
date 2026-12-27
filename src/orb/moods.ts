@@ -6,7 +6,7 @@ export interface Mood {
   speed: number
   /** How much the currents fold: low is smoke, high is a storm. */
   warp: number
-  /** Strength of the waves that leave the core, and of the sparks in the cables. */
+  /** Strength of the waves that leave the core. */
   pulse: number
   /** 0 green, 1 cyan, 2 violet. A little below 0 keeps the folds green too. */
   hue: number

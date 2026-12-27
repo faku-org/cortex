@@ -2,7 +2,6 @@ import { BRIDGE_COUNT } from './bridges'
 import { DROP_COUNT } from './drops'
 import { ORB_COUNT } from './frame'
 import { GRID } from './glyphs'
-import { NODES } from './net'
 import { PULSE_COUNT, PULSE_LIFE } from './pulses'
 
 export const VERTEX = `#version 300 es
@@ -14,8 +13,8 @@ void main() { gl_Position = vec4(corner, 0.0, 1.0); }`
  * bends into the glass and walks through folded currents: green at the heart, blue around it, green again near the wall.
  * By night the currents give light; by day the same currents are ink held in the glass. Small drops travel inside;
  * where one touches the wall its colour washes over the currents. A click sends a wave of characters over the wall.
- * What the model learned hangs in the same glass: points and cables (net.ts). While it trains, bridges tie the wall to
- * the centre (bridges.ts).
+ * A cloud hangs in the same glass, tied to the wall by bridges (bridges.ts). It grows with what the model learned, and
+ * while it trains signals run through it.
  */
 export const FRAGMENT = `#version 300 es
 precision highp float;
@@ -24,7 +23,6 @@ const int DROPS = ${DROP_COUNT};
 const int PULSES = ${PULSE_COUNT};
 const float LIFE = ${PULSE_LIFE.toFixed(2)};
 const int GRID = ${GRID};
-const int NODES = ${NODES};
 const int BRIDGES = ${BRIDGE_COUNT};
 const int STEPS = 32;
 const int REACH = 44;
@@ -47,11 +45,9 @@ uniform float uOwners[PULSES];
 uniform float uSeeds[PULSES];
 uniform float uDetail, uPresence, uNight, uTime, uWarp, uPulse, uHue, uEnergy;
 uniform vec3 uPointer; // x, y, strength
-uniform vec3 uGround, uFar, uInk;
+uniform vec3 uGround, uFar;
 uniform sampler2D uGlyphs;
-uniform highp sampler2D uNet; // one row per orb: points, then the two ends of every cable
-uniform vec2 uCounts[ORBS];   // points and cables
-uniform float uNetInk;
+uniform float uLearned[ORBS]; // 0..1
 uniform float uTraining[ORBS]; // 1 while the run trains
 uniform vec4 uBridges[BRIDGES]; // where it touches the wall, and how far its signal is
 uniform vec3 uBeat; // push of the last steps, swell of the centre, flash of an improvement
@@ -207,42 +203,11 @@ Wave pulse(int orb, vec3 wall) {
   return Wave(ink * strength, haze * strength, crest, power, seed);
 }
 
-// The points and cables that a ray passes by. They are found exactly, not walked to, so a thin cable is never missed.
-// x: ink, y: glow around it, z: sparks that run along the cables, from the older point to the newer.
-vec3 net(int orb, vec3 from, vec3 way, float far, float thin, float cables) {
-  vec3 sum = vec3(0.0);
-  for (int i = 0; i < int(uCounts[orb].y); i++) {
-    vec3 a = texelFetch(uNet, ivec2(NODES + i * 2, orb), 0).xyz;
-    vec3 cable = texelFetch(uNet, ivec2(NODES + i * 2 + 1, orb), 0).xyz - a;
-    vec3 w = from - a;
-    float along = dot(cable, way), back = dot(w, way);
-    float skew = dot(cable, cable) - along * along;
-    float s = skew > 1e-6 ? clamp((dot(w, cable) - along * back) / skew, 0.0, 1.0) : 0.0;
-    float t = clamp(s * along - back, 0.0, far);
-    float away = length(w + way * t - cable * s);
-    float near = exp(-t * 0.75);
-    float line = 1.0 - smoothstep(thin * 0.4, thin * 1.6, away);
-    sum.x = max(sum.x, line * near * 0.8 * cables);
-    float spark = (s - fract(uTime * 0.22 + float(i) * 0.381)) * length(cable) / 0.045;
-    sum.z = max(sum.z, exp(-spark * spark - away * away * 9000.0) * near * cables);
-  }
-  for (int i = 0; i < int(uCounts[orb].x); i++) {
-    vec4 point = texelFetch(uNet, ivec2(i, orb), 0);
-    float t = clamp(dot(point.xyz - from, way), 0.0, far);
-    float away = length(from + way * t - point.xyz);
-    float near = exp(-t * 0.45);
-    float edge = max(thin * 0.7, 0.002);
-    sum.x = max(sum.x, (1.0 - smoothstep(point.w - edge, point.w + edge, away)) * near);
-    sum.y += exp(-away * away / (point.w * point.w * 8.0 + 1e-6)) * near * 0.55;
-  }
-  return sum;
-}
-
 // From the centre outwards: how big its cloud is, where a bridge is thinnest, and how thin; then how wide its contact is.
-const float CENTRE = 0.30;
+const float CENTRE = 0.33;   // of a model that has learned it all
 const float WAIST = 0.50;
 const float THIN = 0.066;
-const float CONTACT = 0.36;
+const float CONTACT = 0.42;
 
 // Puffs of vapour, 0..1. They drift to the centre.
 float vapour(vec3 p, float depth) {
@@ -259,9 +224,9 @@ float vapour(vec3 p, float depth) {
 // The cloud that ties the wall to the centre. x: how thick it is, before the wind. y: the signals that go through it.
 // z: how much of it is the centre. w: how far the nearest of it is, at least.
 // lean: how much thinner it gets toward the lamp.
-vec4 cloud(vec3 p, float depth, vec3 sun, out float lean) {
+vec4 cloud(vec3 p, float depth, float grown, vec3 beat, vec3 sun, out float lean) {
   float out1 = max(0.0, (depth - WAIST) / (1.0 - WAIST));
-  float wide = THIN + CONTACT * out1 * out1 * out1 + 0.015 * uBeat.z;
+  float wide = (THIN + CONTACT * out1 * out1 * out1) * mix(0.6, 1.0, grown) + 0.015 * beat.z;
   float thick = 0.0, lit = 0.0, away = 1e3;
   lean = 0.0;
   for (int i = 0; i < BRIDGES; i++) {
@@ -270,7 +235,7 @@ vec4 cloud(vec3 p, float depth, vec3 sun, out float lean) {
     away = min(away, aside);
     if (aside > wide * 2.2 + 0.07) continue;
     float gone = depth - mix(1.0, CENTRE * 0.5, uBridges[i].w);
-    float signal = exp(-gone * gone * 60.0) * uBeat.x;
+    float signal = exp(-gone * gone * 60.0) * beat.x;
     float girth = wide + 0.03 * signal;
     float part = aside / girth;
     float here = exp(-part * part);
@@ -280,16 +245,24 @@ vec4 cloud(vec3 p, float depth, vec3 sun, out float lean) {
   }
   // The same light goes through a thin bridge as through its wide contact.
   thick *= THIN / wide * 0.75 + 0.25;
-  float size = CENTRE * (1.0 + 0.10 * uBeat.y + 0.08 * uBeat.z);
+  float size = CENTRE * mix(0.45, 1.0, grown) * (1.0 + 0.10 * beat.y + 0.08 * beat.z);
   float core = exp(-depth * depth / (size * size) * 1.6);
   lean = mix(lean, 1.6 * dot(p, sun) / size, core);
   return vec4(thick * (1.0 - core) + core * 1.15, lit, core, min(away - wide * 1.9, depth - size * 1.6));
 }
 
+// The colours of cortex.wefaber.net, blue around a green heart, whatever the mood: in a model that knows nothing they are
+// the first colour there is. k: how light.
+vec3 heartOf(float k) {
+  return mix(mix(vec3(0.0, 0.74, 0.46), vec3(0.10, 0.96, 0.66), uNight), vec3(0.93, 1.0, 0.98), 0.12 + 0.62 * k);
+}
+vec3 bridgeOf(float k) {
+  return mix(mix(vec3(0.0, 0.48, 0.88), vec3(0.08, 0.60, 1.0), uNight), vec3(0.84, 0.98, 1.0), 0.04 + 0.5 * k);
+}
+
 // What a ray sees of that cloud: its light, and how much it hides of what is behind.
-vec4 connections(vec3 o, vec3 d, float far, float jitter) {
-  vec3 violet = mix(vec3(0.40, 0.14, 0.90), vec3(0.45, 0.20, 1.0), uNight);
-  vec3 rose = vec3(1.0, 0.42, 0.76), lilac = vec3(0.93, 0.76, 1.0);
+vec4 connections(int orb, vec3 o, vec3 d, float far, float jitter) {
+  vec3 beat = uBeat * uTraining[orb];
   vec3 sun = normalize(vec3(-0.5, -0.7, 0.5));
   vec3 light = vec3(0.0);
   float clear = 1.0, t = 0.04 * jitter;
@@ -297,20 +270,21 @@ vec4 connections(vec3 o, vec3 d, float far, float jitter) {
     vec3 p = o + d * t;
     float depth = length(p);
     float lean;
-    vec4 here = cloud(p, depth, sun, lean);
+    vec4 here = cloud(p, depth, uLearned[orb], beat, sun, lean);
     float stride = max(0.042, here.w * 0.9);
     if (here.x > 0.02) {
       float puff = vapour(p, depth);
       // The wind eats the cloud from its edges in.
-      float dense = smoothstep(0.0, 0.75, here.x * 1.3 - puff * 0.85);
+      float dense = smoothstep(0.0, 1.0, here.x * 1.3 - puff * 0.8);
       float lamp = clamp(0.60 + clamp(lean, -1.0, 1.0) * 0.4 + (0.5 - puff) * 0.8, 0.0, 1.25);
-      vec3 c = mix(violet, lilac, 0.45 * lamp * lamp) * (0.45 + 0.65 * lamp);
-      vec3 heart = mix(rose, lilac, smoothstep(0.75, 0.15, here.z) * 0.7 + 0.25 * puff);
-      c = mix(c, heart * (0.62 + 0.45 * lamp + 0.2 * uBeat.y), smoothstep(0.05, 0.55, here.z));
-      c = mix(c, mix(rose, lilac, 0.6), min(0.85, here.y * 0.8 + uBeat.z * 0.4));
+      // Blue at the wall, greener the closer it gets.
+      vec3 c = mix(bridgeOf(0.75 * lamp * lamp), heartOf(0.6 * lamp), smoothstep(0.75, 0.30, depth) * 0.6);
+      c *= 0.55 + 0.6 * lamp;
+      c = mix(c, heartOf(0.35 + 0.8 * lamp * lamp * here.z) * (0.72 + 0.42 * lamp + 0.2 * beat.y), smoothstep(0.05, 0.55, here.z));
+      c = mix(c, heartOf(1.0), min(0.85, here.y * 0.8 + beat.z * 0.4));
       // A contact on the near side is a veil: it must not hide its own bridge.
       float veil = mix(0.12, 1.0, smoothstep(0.05, 0.55, t));
-      float stop = 1.0 - exp(-dense * stride * 11.0 * veil);
+      float stop = 1.0 - exp(-dense * stride * 9.5 * veil);
       light += clear * stop * c;
       clear *= 1.0 - stop;
       if (clear < 0.03) break;
@@ -320,13 +294,6 @@ vec4 connections(vec3 o, vec3 d, float far, float jitter) {
     if (t > far) break;
   }
   return vec4(light, 1.0 - clear);
-}
-
-// Points, cables and sparks over a colour.
-vec3 threaded(vec3 c, vec3 hung, float life) {
-  c = mix(c, mix(vec3(1.0), tint(uHue + 0.6), uNight), min(0.6, hung.y * mix(0.5, 0.45, uNight)) * life);
-  c = mix(c, uInk, min(1.0, hung.x) * mix(0.7, 1.0, life));
-  return mix(c, mix(tint(uHue + 1.1), vec3(1.0), uNight), min(1.0, hung.z * uPulse * 1.4));
 }
 
 vec3 glass(int index, vec2 p, vec3 ground, vec3 orb) {
@@ -377,25 +344,15 @@ vec3 glass(int index, vec2 p, vec3 ground, vec3 orb) {
   vec3 body = clean * clear + light * life;
   body = mix(mix(clean, vec3(dot(body, vec3(0.333))), mix(0.16, 0.35, uNight)), body, life);
 
-  vec3 eye = uTurns[index] * normal, gaze = uTurns[index] * ray;
-  float hair = max(0.005, 1.1 / orb.z);
   float training = uTraining[index];
-  // The cables give way to the bridges.
-  vec3 hung = net(index, eye, gaze, across, hair, 1.0 - 0.55 * training) * uNetInk;
-  vec3 bare = body;
-  body = threaded(body, hung, life);
-  if (training > 0.004) {
-    vec4 tied = connections(eye, gaze, across, jitter);
-    // The centre gives light to the glass around it.
-    float centre = length(cross(eye, gaze));
-    vec3 halo = vec3(1.0, 0.41, 0.75);
-    float shine = exp(-centre * centre * 9.0) * training * (0.22 + 0.15 * uBeat.y);
-    // The points hang in the cloud: it veils them, and a trace of them comes through.
-    vec3 veiled = mix(mix(bare, body, 0.6), halo, shine);
-    veiled = veiled * (1.0 - tied.a) + tied.rgb;
-    veiled = mix(veiled, threaded(veiled, hung, life), 0.22);
-    body = mix(body, veiled, training);
-  }
+  vec4 tied = connections(index, uTurns[index] * normal, uTurns[index] * ray, across, jitter);
+  // The centre gives light to the glass around it, and the currents step back behind the cloud.
+  float centre = length(cross(normal, ray));
+  body *= 1.0 - 0.38 * uNight * life;
+  body = mix(body, heartOf(0.5), exp(-centre * centre * 9.0) * (0.26 + 0.18 * uBeat.y * training) * life);
+  // By night the cloud is light: what is behind still shows through it.
+  float shown = mix(0.45, 1.0, life);
+  body = body * (1.0 - tied.a * shown * mix(1.0, 0.72, uNight)) + tied.rgb * shown * mix(1.0, 1.08, uNight);
 
   vec2 toward = uPointer.z * clamp((uPointer.xy - orb.xy) / (orb.z * 2.5), -1.0, 1.0);
   vec3 sun = normalize(vec3(-0.58, -0.70, 0.22) + vec3(toward * 0.30, 0.0));

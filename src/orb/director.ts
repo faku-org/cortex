@@ -34,9 +34,8 @@ const full = ({ width, height }: Viewport): Orb => ({
 
 /** The scene's orb on its way to being `ball`. The others stay where they are and it goes over them. */
 function toward(from: Frame, ball: Ball, t: number): Frame {
-  const { orbs, mood, detail, net } = from
+  const { orbs, mood, detail } = from
   return {
-    net,
     orbs: orbs.map((orb, i) =>
       i === LEAD
         ? {

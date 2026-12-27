@@ -1,7 +1,6 @@
 import type { Bodies } from './bodies'
 import type { Bridges } from './bridges'
-import { ORB_COUNT, type Frame, type Viewport } from './frame'
-import { ROW, type Net } from './net'
+import type { Frame, Viewport } from './frame'
 import type { Pulses } from './pulses'
 import { FRAGMENT, VERTEX } from './shader'
 
@@ -11,7 +10,6 @@ export interface Paint {
   ground: Rgb
   /** What the ground falls away to at the corners. */
   far: Rgb
-  ink: Rgb
   /** 0 by day, 1 by night. */
   night: number
 }
@@ -23,9 +21,9 @@ export interface Life {
   presence: number
   bodies: Bodies
   pulses: Pulses
-  /** One per orb. */
-  nets: readonly Net[]
-  /** How much of the bridges each orb shows, 0..1. */
+  /** How much each orb has learned, 0..1. */
+  learned: readonly number[]
+  /** 1 for the orb that trains. */
   training: readonly number[]
   bridges: Bridges
   /** Seconds, for the characters and the grain. */
@@ -91,23 +89,6 @@ function createImage(gl: WebGL2RenderingContext) {
   }
 }
 
-/** The points and cables, one row per orb. It stays bound to the second unit. */
-function createNet(gl: WebGL2RenderingContext) {
-  const { TEXTURE_2D: flat, NEAREST: nearest } = gl
-  gl.activeTexture(gl.TEXTURE1)
-  gl.bindTexture(flat, gl.createTexture())
-  gl.texStorage2D(flat, 1, gl.RGBA32F, ROW, ORB_COUNT)
-  gl.texParameteri(flat, gl.TEXTURE_MIN_FILTER, nearest)
-  gl.texParameteri(flat, gl.TEXTURE_MAG_FILTER, nearest)
-  gl.activeTexture(gl.TEXTURE0)
-  return (net: Net, row: number) => {
-    if (!net.changed) return
-    net.changed = false
-    gl.activeTexture(gl.TEXTURE1)
-    gl.texSubImage2D(flat, 0, 0, row, ROW, 1, gl.RGBA, gl.FLOAT, net.texels)
-  }
-}
-
 /** Null when the browser has no WebGL 2: the page then reads the same, without the orb. */
 export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
   const gl = canvas.getContext('webgl2', {
@@ -137,9 +118,6 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
   const points = (name: string, values: readonly number[]) =>
     gl.uniform4fv(place(name), values)
 
-  const sendNet = createNet(gl)
-  gl.uniform1i(place('uNet'), 1)
-
   return {
     resize({ width, height }, scale) {
       canvas.width = Math.round(width * scale)
@@ -149,20 +127,15 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
       set('uScale', scale)
     },
     setGlyphs: createImage(gl),
-    draw({ orbs, mood, detail, net }, paint, life) {
-      const { bodies, bridges, pulses, nets } = life
-      nets.forEach(sendNet)
-      gl.uniform2fv(
-        place('uCounts'),
-        nets.flatMap(({ points, cables }) => [points, cables]),
-      )
-      set('uNetInk', net)
+    draw({ orbs, mood, detail }, paint, life) {
+      const { bodies, bridges, pulses } = life
       set(
         'uOrbs',
         orbs.flatMap(({ x, y, r }) => [x, y, r]),
       )
       floats('uLit', life.lit)
       floats('uTraining', life.training)
+      floats('uLearned', life.learned)
       points('uBridges', bridges.texels)
       set('uBeat', bridges.state)
       gl.uniformMatrix3fv(place('uTurns'), true, bodies.turns)
@@ -184,7 +157,6 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
       set('uNight', paint.night)
       set('uGround', paint.ground)
       set('uFar', paint.far)
-      set('uInk', paint.ink)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     },
   }

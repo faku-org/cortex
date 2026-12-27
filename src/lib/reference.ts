@@ -9,6 +9,8 @@ export const REFERENCE = {
   parameters: 124_000_000,
   tokens: 474_000_000,
   steps: 28_930,
+  /** GPT-2's words, rounded up as train/ does. */
+  vocabulary: 50_304,
   best: { step: 25_500, loss: 1.32, ppl: 3.75 },
   source: 'docs/results-2026-11-17.md',
 }
