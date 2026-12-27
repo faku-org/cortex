@@ -1,8 +1,10 @@
 /**
  * While a run trains, the wall of the orb is tied to its centre like neurons are: wide, soft contacts on the wall that
  * narrow into a bridge and open again into the centre. Every step of the trainer sends a signal down all of them.
+ * They are slime: at rest they lie flat on the wall, a signal on its way pulls them to the centre, and when it gets
+ * there they fall back and spread.
  */
-import { smooth } from '../motion/spring'
+import { smooth, Spring } from '../motion/spring'
 
 /** Keep in step with shader.ts, which reads it from here. */
 export const BRIDGE_COUNT = 9
@@ -16,6 +18,8 @@ const SPREAD = 0.3
 const FADE = 0.7
 const THROB = 3.2
 const FLASH = 1.1
+/** How a contact falls back on the wall: past flat, and it wobbles before it rests. */
+const SLAP = { rate: 9, damping: 0.3 }
 /** How far a contact wanders on the wall. */
 const SWAY = 0.16
 
@@ -47,6 +51,7 @@ export class Bridges {
     { length: BRIDGE_COUNT },
     (_, i) => (i * 0.618) % 1,
   )
+  private readonly pulled = this.along.map(() => new Spring(0))
 
   /** The trainer has finished a step. */
   feed(): void {
@@ -67,6 +72,9 @@ export class Bridges {
       const next = along + dt * SPEED * own * this.push
       if (next >= 1) this.heart = Math.min(1, this.heart + 0.45)
       this.along[i] = next % 1
+      const pulled = this.pulled[i]!
+      pulled.target = this.push * smooth(this.along[i]!)
+      pulled.step(dt, SLAP.rate, SLAP.damping)
     })
   }
 
@@ -76,6 +84,11 @@ export class Bridges {
       ...contactOf(i, this.time),
       smooth(along),
     ])
+  }
+
+  /** Per bridge: 1 pulled to the centre, 0 at rest, less than 0 flattened by the fall. */
+  get stretch(): number[] {
+    return this.pulled.map(({ value }) => value)
   }
 
   get state(): Vec3 {

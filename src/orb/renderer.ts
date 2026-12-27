@@ -137,6 +137,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
       floats('uTraining', life.training)
       floats('uLearned', life.learned)
       points('uBridges', bridges.texels)
+      floats('uStretch', bridges.stretch)
       set('uBeat', bridges.state)
       gl.uniformMatrix3fv(place('uTurns'), true, bodies.turns)
       floats('uFlows', bodies.flows)

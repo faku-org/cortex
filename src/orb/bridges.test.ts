@@ -41,6 +41,21 @@ describe('signals', () => {
     expect(bridges.heart).toBeLessThan(0.01)
   })
 
+  test('they pull the contacts, which fall back flat and then rest', () => {
+    const bridges = new Bridges()
+    const seen: number[] = []
+    for (let i = 0; i < 120; i++) {
+      bridges.feed()
+      bridges.step(1 / 30)
+      seen.push(...bridges.stretch)
+    }
+    expect(Math.max(...seen)).toBeGreaterThan(0.7)
+    expect(Math.min(...seen)).toBeLessThan(-0.1)
+    expect(Math.max(...seen.map(Math.abs))).toBeLessThan(1.5)
+    run(bridges, 15)
+    for (const at of bridges.stretch) expect(at).toBeCloseTo(0, 2)
+  })
+
   test('the centre swells when they arrive', () => {
     const bridges = new Bridges()
     let most = 0
