@@ -12,4 +12,6 @@ Lo propio de este repo:
 | `scenes.ts`  | Cinco escenas, con dos orbes en Comparar. Inicio muestra el orbe entero mientras entrena.                                                                    |
 | `pace.ts`    | Tope de 60 cuadros por segundo, 30 mientras entrena y 25 en reposo, con un píxel por píxel: usa la misma placa.                                              |
 
+Solo de este repo: `studio.ts` y `average.ts`, el orbe solo para exportarlo a PNG desde `#/orb`. Dibuja 32 veces el mismo instante con otro grano y promedia, así la imagen sale limpia y con transparencia real.
+
 Quedaron afuera la apertura, el anillo, la rueda y la cuenta del slider.

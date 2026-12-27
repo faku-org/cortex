@@ -7,6 +7,7 @@ export type Route =
   | { name: 'runs' }
   | { name: 'compare'; ids: string[] }
   | { name: 'live' }
+  | { name: 'orb' }
   | { name: 'inside'; prompt: string }
 
 function subscribe(cb: () => void) {
@@ -23,6 +24,7 @@ export function parseRoute(hash: string): Route {
     return { name: 'run', id: decodeURIComponent(parts[1]), scene }
   }
   if (parts[0] === 'runs') return { name: 'runs' }
+  if (parts[0] === 'orb') return { name: 'orb' }
   if (parts[0] === 'live') return { name: 'live' }
   if (parts[0] === 'inside')
     return {

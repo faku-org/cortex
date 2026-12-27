@@ -14,7 +14,8 @@ const between = (a: Rgb, b: Rgb, t: number): Rgb => [
   a[2] + (b[2] - a[2]) * t,
 ]
 
-function read(canvas: HTMLCanvasElement): Paint {
+/** The colours an element has now: from its own color-scheme, if it sets one. */
+export function read(canvas: HTMLCanvasElement): Paint {
   const style = getComputedStyle(canvas)
   const ground = readRgb(style.backgroundColor)
   return {

@@ -4,6 +4,7 @@ import { useRoute, type Route } from './lib/router'
 import { ComparePage } from './pages/ComparePage'
 import { InsidePage } from './pages/InsidePage'
 import { LivePage } from './pages/LivePage'
+import { OrbPage } from './pages/OrbPage'
 import { RunsPage } from './pages/RunsPage'
 import { TrainingPage } from './pages/TrainingPage'
 
@@ -12,6 +13,7 @@ const PAGES = [
   { name: 'compare', href: '#/compare', label: 'Comparar' },
   { name: 'live', href: '#/live', label: 'En vivo' },
   { name: 'inside', href: '#/inside', label: 'Por dentro' },
+  { name: 'orb', href: '#/orb', label: 'Orbe' },
 ] as const
 
 export default function App() {
@@ -31,6 +33,7 @@ export default function App() {
       <main className="page mx-auto max-w-[1800px] px-gutter">
         {route.name === 'runs' && <RunsPage />}
         {route.name === 'compare' && <ComparePage ids={route.ids} />}
+        {route.name === 'orb' && <OrbPage />}
         {route.name === 'live' && <LivePage />}
         {route.name === 'inside' && <InsidePage initial={route.prompt} />}
       </main>

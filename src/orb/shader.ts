@@ -43,7 +43,10 @@ uniform float uHues[ORBS * DROPS * 2]; // of the drops, then of the hits
 uniform vec4 uWaves[PULSES];  // x, y, z on the screen side, seconds since
 uniform float uOwners[PULSES];
 uniform float uSeeds[PULSES];
-uniform float uDetail, uPresence, uNight, uTime, uWarp, uPulse, uHue, uEnergy;
+uniform float uDetail, uPresence, uNight, uTime, uGrain, uWarp, uPulse, uHue, uEnergy;
+uniform float uCloud; // 1 with the cloud, 0 the bare orb of cortex.wefaber.net
+uniform float uCut;   // 1: the orb alone on a transparent ground
+uniform float uGlow;  // how much light it leaves around when it is alone
 uniform vec3 uPointer; // x, y, strength
 uniform vec3 uGround, uFar;
 uniform sampler2D uGlyphs;
@@ -212,7 +215,8 @@ const float POOL = 0.54;
 
 // Puffs of vapour, 0..1. They drift to the centre.
 float vapour(vec3 p, float depth) {
-  vec3 q = p * 7.5 + p / max(depth, 0.25) * uTime * 0.55;
+  // It breathes, in and out. A drift that only grew with the time would comb the cloud into hair.
+  vec3 q = p * 7.5 + p / max(depth, 0.25) * (4.0 + 2.5 * sin(uTime * 0.22));
   q += 0.9 * sin(q.yzx * 0.9 + uTime * 0.21);
   float puff = dot(sin(q), cos(q.zxy)) * 0.5;
   q = q * 2.3 + 0.8 * sin(q.zxy * 1.4 - uTime * 0.33);
@@ -347,7 +351,7 @@ vec3 glass(int index, vec2 p, vec3 ground, vec3 orb) {
   float start = 0.5 * across - chord;
   float flow = uFlows[index];
   // New grain every frame: the eye averages it, so few steps look like many.
-  float jitter = fract(grain(gl_FragCoord.xy) + uTime * 37.0);
+  float jitter = fract(grain(gl_FragCoord.xy) + uGrain);
   vec3 light = vec3(0.0);
   float clear = 1.0;
   for (int i = 0; i < STEPS; i++) {
@@ -383,10 +387,10 @@ vec3 glass(int index, vec2 p, vec3 ground, vec3 orb) {
   vec4 tied = connections(index, uTurns[index] * normal, uTurns[index] * ray, across, jitter);
   // The centre gives light to the glass around it, and the currents step back behind the cloud.
   float centre = length(cross(normal, ray));
-  body *= 1.0 - 0.38 * uNight * life;
-  body = mix(body, heartOf(0.5), exp(-centre * centre * 9.0) * (0.26 + 0.18 * uBeat.y * training) * life);
+  body *= 1.0 - 0.38 * uNight * life * uCloud;
+  body = mix(body, heartOf(0.5), exp(-centre * centre * 9.0) * (0.26 + 0.18 * uBeat.y * training) * life * uCloud);
   // By night the cloud is light: what is behind still shows through it.
-  float shown = mix(0.45, 1.0, life);
+  float shown = mix(0.45, 1.0, life) * uCloud;
   float facing = 0.5 * across;
   // The glass magnifies the far wall: its pools step back, or they would fill the orb.
   vec4 layers[3] = vec4[3](pools(index, uTurns[index] * far, facing) * 0.5, tied, pools(index, uTurns[index] * normal, facing));
@@ -461,6 +465,19 @@ void main() {
   aura /= sum;
   vec3 space = mix(mix(ground, aura, halo * 0.30), ground + aura * halo * 0.26, uNight);
   vec3 c = space;
+  if (uCut > 0.5) {
+    if (index < 0) { colour = vec4(0.0); return; }
+    vec3 orb = uOrbs[index];
+    // The light around it has to end before the image does.
+    float edge = 1.0 - 2.0 * length(fromCentre);
+    float around = halo * mix(0.30, 0.26, uNight) * uGlow * smoothstep(0.0, 0.3, edge);
+    float inside = clamp((orb.z - length(p - orb.xy)) * uScale + 0.5, 0.0, 1.0);
+    c = mix(aura * around, min(glass(index, p, ground, orb), 1.0), inside);
+    // Its own noise in every frame: averaged, there are levels between those of a screen.
+    float noise = fract(grain(gl_FragCoord.xy + 17.0) + uGrain) - 0.5;
+    colour = vec4(c, mix(around, 1.0, inside)) + noise / 255.0;
+    return;
+  }
   if (index >= 0) {
     vec3 orb = uOrbs[index];
     float inside = clamp((orb.z - length(p - orb.xy)) * uScale + 0.5, 0.0, 1.0) * uPresence;
