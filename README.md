@@ -165,3 +165,11 @@ Still open, from [`docs/README.md`](docs/README.md) and the results notes:
 - [`train/README.md`](train/README.md): training, SFT, eval, tests
 - [`data-gen/README.md`](data-gen/README.md): traces, families, verifier
 - [`docs/experiments/`](docs/experiments/referencias.md): invented-rules experiment
+
+## License
+
+[Apache License 2.0](LICENSE). See [NOTICE](NOTICE).
+
+The license covers the code in this repository only. Third-party models, weights and dependencies keep their own licenses.
+
+The Archivo subset in [`src/fonts/`](src/fonts/OFL.txt) is under the SIL Open Font License 1.1.
