@@ -4,6 +4,8 @@ import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 
+const api = `http://127.0.0.1:${process.env.CORTEX_PORT ?? 8787}`
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
@@ -18,5 +20,9 @@ export default defineConfig({
   },
   server: {
     host: true,
+    proxy: {
+      '/api': api,
+      '/health': api,
+    },
   },
 })

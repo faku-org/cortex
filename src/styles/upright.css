@@ -1,0 +1,170 @@
+/* Phones and upright tablets. The orb has the top of the screen, the words stand at the bottom, and the menu is under
+   the thumb. Imported after the parts it overrides. Keep in step with COMPACT_QUERY in orb/scenes.ts */
+@media (aspect-ratio < 1) {
+  :root {
+    --margin: clamp(20px, 6vw, 72px);
+    --edge: max(12px, env(safe-area-inset-bottom));
+    /* The menu and the air around it. */
+    --dock: calc(48px + var(--edge) + 20px);
+    --step-word: clamp(38px, 12.4vw, 104px);
+    --step-mode: clamp(30px, 8vw, 60px);
+    --step-title: clamp(48px, 13vw, 112px);
+    --step-lead: clamp(20px, 5.2vw, 36px);
+    --step-body: clamp(16px, 2.4vw, 21px);
+    --step-small: 14px;
+  }
+
+  .header {
+    inset: auto 0 0;
+    justify-content: center;
+    padding: 0 12px var(--edge);
+    font-size: clamp(13px, 3.7vw, 16px);
+  }
+  .header .brand {
+    display: none;
+  }
+  .header .bar {
+    max-width: 100%;
+    margin: 0;
+    padding: 3px;
+    border: 1px solid var(--line);
+  }
+  .header .bar a {
+    padding-inline: clamp(9px, 3vw, 20px);
+  }
+  /* Five links in a phone: one line, that slides if it is still too long. */
+  .header nav:has(:nth-child(5)) {
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    a {
+      padding-inline: clamp(5px, 1.3vw, 20px);
+    }
+  }
+  .page {
+    padding-block: 24px var(--dock);
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100svh;
+    padding: 24px var(--margin) var(--dock);
+  }
+  .title {
+    line-height: 1;
+  }
+  .lead {
+    margin-top: 0.4em;
+  }
+  /* The lead says it; the detail is for screens with room. */
+  .body {
+    display: none;
+  }
+
+  .home {
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 9svh;
+  }
+  .modes {
+    flex-direction: column;
+    align-self: center;
+    gap: 14px;
+    margin-top: 4svh;
+  }
+  .modes small {
+    margin-top: 0;
+  }
+
+  .reading {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .graph {
+    margin-top: 8px;
+  }
+  .graph .choice {
+    justify-content: space-between;
+    margin-inline: -8px;
+  }
+  .choice label {
+    padding-inline: 12px;
+  }
+  .plot {
+    height: 27svh;
+    margin-inline: -8px;
+  }
+  .moment {
+    margin-inline: -8px;
+  }
+
+  .gains > :not(.title) {
+    width: 100%;
+  }
+  .rules {
+    margin-top: 12px;
+    min-height: calc(5 * (clamp(5px, 0.8dvh, 12px) * 2 + 2em + 1px));
+  }
+  .rules li {
+    grid-template-columns: 6.4em 1fr max-content;
+    column-gap: 8px;
+  }
+
+  .compare {
+    --name-column: 7.5em;
+  }
+  .slots {
+    margin: 0 0 16px;
+  }
+  .slot {
+    width: min(82%, 24svh);
+  }
+  .versus {
+    align-self: auto;
+    margin-top: 8px;
+    font-size: var(--step-small);
+  }
+  .rivals {
+    align-self: auto;
+    padding-top: 8px;
+  }
+  .rivals .note {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .machine > div,
+  .machine > div:last-child {
+    width: 100%;
+  }
+  .machine .title {
+    margin-bottom: 4px;
+  }
+  .machine > div + div .lead {
+    margin-top: 16px;
+  }
+  .machine .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    margin-top: 8px;
+  }
+  .machine .facts > div {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+  }
+  .machine .facts dd {
+    text-align: left;
+  }
+}
+
+/* A phone on its side keeps the wide layout, without the detail that would run over the orb. */
+@media (aspect-ratio >= 1) and (height < 500px) {
+  .body,
+  .note {
+    display: none;
+  }
+}

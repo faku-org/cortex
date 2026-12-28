@@ -1,0 +1,35 @@
+{
+  "model": {
+    "n_layer": 12,
+    "n_head": 12,
+    "n_embd": 768,
+    "block_size": 512,
+    "vocab_size": 50304,
+    "dropout": 0.0
+  },
+  "data": {
+    "dataset": "roneneldan/TinyStories",
+    "tokenizer": "gpt2",
+    "train_stories": null,
+    "val_stories": 2000
+  },
+  "train": {
+    "max_steps": 28930,
+    "micro_batch_size": 8,
+    "grad_accum": 4,
+    "lr": 0.0006,
+    "min_lr": 6e-5,
+    "warmup_steps": 578,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "dtype": "bfloat16",
+    "grad_checkpointing": false,
+    "compile": false,
+    "eval_interval": 500,
+    "eval_batches": 20,
+    "seed": 1337,
+    "ckpt_interval": 1000
+  }
+}

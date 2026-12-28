@@ -1,0 +1,69 @@
+/* Where the orb is taken home as an image. */
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 460px);
+  gap: clamp(16px, 3vw, 48px);
+  align-items: center;
+}
+.studio canvas {
+  width: min(100%, 100dvh - 200px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: var(--r-card);
+  /* The renderer reads the ground and the void from these two. */
+  background: conic-gradient(
+      var(--wash) 25%,
+      transparent 0 50%,
+      var(--wash) 0 75%,
+      transparent 0
+    )
+    0 0 / 32px 32px var(--ground);
+  outline: 0 solid var(--void);
+}
+.studio canvas[data-ground] {
+  background: var(--ground);
+}
+.studio-options {
+  display: grid;
+  gap: 8px;
+}
+.studio-options legend,
+.studio-range > span {
+  width: 104px;
+}
+.studio-range {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--step-small);
+}
+.studio-range > span {
+  color: var(--ink-soft);
+}
+.studio-range input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--ink);
+}
+.studio-range output {
+  width: 56px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.studio-options .note {
+  min-height: 1.5em;
+}
+@media (width < 900px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-options legend {
+    width: 100%;
+  }
+}

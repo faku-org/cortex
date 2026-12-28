@@ -1,0 +1,81 @@
+# cortex
+
+Investigación: un modelo chico (~125M–300M) que razona en sus pesos y guarda el conocimiento afuera. Un router de acciones calibrado decide si responder, consultar la memoria (WeGraph), ejecutar código (Code Mode) o abstenerse.
+
+Estado: `v0.4.0`. Línea base de 124M entrenada (1 epoch), router vs línea base evaluados; resultados en [results-2026-11-17.md](results-2026-11-17.md).
+
+## Hipótesis
+
+1. Si el conocimiento vive en un grafo externo y no en los pesos, un modelo de 125M–300M puede igualar a uno mucho más grande en tareas que dependen de hechos (antecedente: RETRO).
+2. Un router de varias clases, calibrado (`answer` / `search` / `execute` / `abstain`), reduce las alucinaciones frente a un modelo que siempre responde.
+3. La decodificación restringida contra `client.d.ts` de Code Mode permite que un modelo chico use tools sin generar llamadas inválidas.
+
+## Diseño
+
+| Pieza                | Qué es                                                                                                                                          | Origen                                                       |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `train/`             | Entrenamiento en PyTorch (venv con Python 3.12)                                                                                                 | nuevo                                                        |
+| `ui/`                | UI de debugging: loss, VRAM, tokens/s, calibración, abstención vs precisión, comparación de runs                                                | este repo (Vite + `@wefaber/ui` + `@wefaber/tokens`)         |
+| Memoria              | Grafo tipado append-only; escribe con `propose_update` / `confirm_update`                                                                       | `WeFaber/herramientas/wegraph-work`                          |
+| Tools                | `search` + `execute` sobre una API tipada en sandbox QuickJS                                                                                    | `WeFaber/herramientas/codemode`                              |
+| Embeddings           | EmbeddingGemma 300M local (`llama-server`, puerto 8891), cliente `@wefaber/embed`                                                               | igual que `Astra/astra-dev` (`scripts/dev/plan.ts`)          |
+| Maestro / línea base | d1.2 (API de Liquid, el más nuevo y mejor calibrado) como maestro; d1-Omni (2B y 600M, GGUF local, generación anterior) como línea base offline | API `decisions/v1/systemone`; `E:/Proyectos/_scratch/models` |
+
+### Router de acciones
+
+Usa el mismo contrato tipado que Clef y d1 (`noul` / `choice` / `score`): cada acción tiene su probabilidad y existe un `not_found` explícito.
+
+| Acción    | Qué hace                                               |
+| --------- | ------------------------------------------------------ |
+| `answer`  | Responde con lo que tiene en los pesos                 |
+| `search`  | Explora la spec y el grafo (barato, devuelve tarjetas) |
+| `execute` | Escribe un script restringido por `client.d.ts`        |
+| `abstain` | "No sé" calibrado                                      |
+
+### Logging
+
+El entrenador escribe `runs/<id>/metrics.jsonl` en cada paso. Un servidor Bun lo lee y lo emite por SSE a la UI. El entrenador no tiene servidor propio.
+
+Vista **Entrenamiento** (`#/`, la que abre): el orbe de cortex.wefaber.net con lo que aprendió el modelo adentro. Abre en el run más nuevo.
+
+| Escena   | Ruta                  | Qué muestra                                                                                      |
+| -------- | --------------------- | ------------------------------------------------------------------------------------------------ |
+| Inicio   | `#/run/<id>`          | Si entrena, cuánto falta, mejor loss y cantidad de mejoras                                       |
+| Curva    | `#/run/<id>/curva`    | Loss, perplejidad, aprendizaje y velocidad; el deslizador vuelve atrás y el orbe también         |
+| Mejoras  | `#/run/<id>/mejoras`  | Las últimas validaciones que superaron a todas las anteriores                                    |
+| Comparar | `#/run/<id>/comparar` | Contra otro run entrenado con los mismos textos, o contra `base-125m-v1` (números del documento) |
+| Máquina  | `#/run/<id>/maquina`  | Placa en vivo (`/api/gpu`, con `nvidia-smi`), tokens, tiempo y cortes                            |
+
+Dentro del orbe hay una nube: un centro unido a la pared por nueve conexiones, como las de las neuronas (contacto ancho y suave, puente fino). Crece con lo que aprendió el modelo. Mientras entrena, cada paso manda una señal por todas y una mejora las enciende juntas; si el entrenador se frena, se quedan quietas. En Inicio el orbe se ve entero mientras entrena. El color va de violeta gris a verde según cuánto bajó la loss. Para probarla sin entrenar: `bun run fake-run`. Cómo está hecho: [src/orb/README.md](../src/orb/README.md).
+
+Vista **Orbe** (`#/orb`): baja el orbe como PNG para la marca, de 512 a 4096 px, con fondo transparente o liso, de día o de noche, con o sin la nube. El sistema de diseño de Cortex (colores, letras, nombre, orbes) está en [un artifact de Claude](https://claude.ai/artifact/E6KwKiXU2Jb5bcSE3nhLSQ), privado de Faku.
+
+Vista **En vivo** (`#/live`): el server lanza `train/live.py` (un proceso, modelo cargado en GPU, pedidos en cola) y reenvía por SSE cada paso del loop del router (`Router.on_event`): decisión con sus probabilidades, búsqueda con tarjetas y puntajes, script, validación, ejecución y respuesta. Pensada para entender qué hace el modelo sin leer los JSON de eval.
+
+## Hardware
+
+RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el techo práctico es ~500M parámetros con gradient checkpointing.
+
+## Fases
+
+- [x] 1. Venv de Python 3.12 + PyTorch con CUDA; verificar que la GPU funciona. (torch 2.11.0+cu128, RTX 5070 sm_120, matmul bf16 OK)
+- [x] 2. Línea base de 124M: TinyStories completo (474M tokens, 28 930 pasos), mejor val loss 1.32 (ppl 3.75). Checkpoints, resume y supervisor con auto-resume. Pendiente menor: medir grad checkpointing.
+- [x] 3. UI mínima con curvas de loss en vivo. Server SSE + UI (lista, detalle, comparación); verificada por Faku en el browser.
+- [~] 4. Trazas sintéticas verificables (`data-gen/`, 1000/160/160, 4 familias, verificador). Falta: QuickJS real (hoy mock), trazas de WeGraph en Code Mode, `search` con recuperación real, operaciones de escritura.
+- [~] 5. Router de acciones + tokens de acción + decodificación restringida. Código y tests en CPU OK (`train/{sft,router,calibrate,runtime,eval_router}.py`). SFT real hecho (`router-125m-v1`, acción correcta 86.9%). Falta: copia de literales del prompt (causa principal de errores), gramática completa para `execute` (hoy se valida después de generar), KV cache.
+- [~] 6. Evaluación: línea base vs router vs d1-Omni (aciertos, abstenciones correctas, alucinaciones, uso de memoria); integrar como `RESPONDER=local` en el evaluador de WeGraph. Hecho: router vs `answer_only` (exactitud 41.9% vs 3.1%, alucinación 23.1% vs 96.9%). Falta: ablaciones (`answer_only`+abstain, router sin grafo), d1-Omni y WeGraph.
+
+## Dependencias abiertas
+
+- WeGraph en Code Mode es la fase 2 del plan de codemode. Mientras no esté, se usa `mychecklist` (la implementación de referencia).
+- La worktree `retrieval-spike` de WeGraph no se revisó todavía.
+
+## Documentos
+
+- [fixes-2026-12-27-v0.8.0/README.md](fixes-2026-12-27-v0.8.0/README.md): el orbe para la marca y su issue.
+- [fixes-2026-12-27-v0.7.0/README.md](fixes-2026-12-27-v0.7.0/README.md): pedidos de Faku del 27/12 y su issue.
+- [results-2026-11-17.md](results-2026-11-17.md): primera comparación router vs línea base, lectura y próximos pasos.
+- [applications/README.md](applications/README.md): borradores para pedir cómputo (TRC, Nebius, CloudRift, Anthropic). No enviados.
+
+- [experiments/referencias.md](experiments/referencias.md): aprender mediante referencias (reglas inventadas, pesos vs grafo).
+- [experiments/referencias-resultados.md](experiments/referencias-resultados.md): resultados v1 (referencia generaliza y abstiene; pesos inventa).
