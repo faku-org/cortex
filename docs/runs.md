@@ -1,0 +1,63 @@
+# Bitácora de runs
+
+Cada run de `runs/` (no versionado) queda anotado acá con qué cambió, su métrica clave y contra qué se compara. Los crudos están en `runs/<id>/config.json`, `metrics.jsonl`, `eval.json` y `variants/`.
+
+## Tabla rápida
+
+| Run | Fecha | Mejora / qué prueba | Resultado clave | Comparación |
+| --- | --- | --- | --- | --- |
+| `base-125m-v1` | 2026-11-17 | Base TinyStories 124M (1 epoch) | val loss 1.32 (ppl 3.75) | punto de partida |
+| `router-125m-v1` | 2026-11-17 | Primer router SFT (1500 pasos) | acc 41.9%, acción 86.9%, aluc. 23.1% | vs `answer-125m-v1` 3.1% / 96.9% |
+| `base-125m-v2` | 2026-12-26 | Base v2: validación fija, eager | val loss 1.4401 (ppl 4.22) | no comparable 1:1 con v1 (ventanas distintas) |
+| `router-125m-v2` | 2026-12-27 | Datos v2 + `compile=true`, 3000 pasos | copy-check acc 76.3%, acción 86.7%, aluc. 8.8% | v1: 41.9% → 76.3% acc; externo 28.0% |
+| `hive-math-v0` | 2026-12-27 | Primer adapter LoRA de dominio (Matemática) | best val 5.84 (step 800), 167.9 s | sin eval de dominio todavía |
+| `answer-abstain-125m-v2` | 2026-12-29 | Ablación #33: sin tools/grafo, con abstención | acc 28.8%, acción 93.0% (2 clases), aluc. 68.2% | vs `answer-125m-v1` 3.1% / 96.9%; router v2 76.3% / 8.8% |
+| `router-125m-v2` sin grafo | 2026-12-29 | Ablación #33: `search` excluido del ruteo | acc 55.7%, aluc. 18.2% (109) | vs base 56.5% / 10.8%: suben las alucinaciones |
+| `eval-d1/d1-omni-600M` | 2026-12-29 | Baseline #34 zero-shot (llama.cpp Q8, CPU) | acción 45.5%, ECE 0.208 | router v2: 86.7% / 0.061 |
+| `eval-d1/d1-Omni-2B` | 2026-12-29 | Baseline #34 zero-shot (llama.cpp Q4_K_M, GPU) | acción 54.0%, ECE 0.169 | router v2: 86.7% / 0.061 |
+| `eval-d1/d1.2` | — | Maestro hosted Liquid API | pendiente de `LIQUID_API_KEY` | — |
+| `looped-probe` | 2026-12-29 | #36: tarea corregida, 20k × 3 seeds | en curso | corrida 1 y piloto 8k previos |
+
+## Detalle
+
+### `base-125m-v2`
+- 124.0M, TinyStories completo, 28.930 pasos × 16.384 tokens = 474M tokens; `micro_batch 8 × grad_accum 4`, lr 6e-4; ~2 h 36 min, `compile=false`.
+- Validación determinística con ventanas fijas (`seed+1`, 20 batches). Mejor val loss 1.4401 en el paso 28.930.
+- Contra `base-125m-v1`: v1 dio 1.32 pero con ventanas aleatorias distintas; no es comparación idéntica.
+
+### `router-125m-v2`
+- Init `base-125m-v2/ckpt/best.pt`; datos `data-gen/out-v2` (4000 train / 600 val / 600 test); 3000 pasos, batch 16 × 2, lr 1e-4, mix `sft=0.6, corpus=0.25, stories=0.15`, `compile=true`, 33.7 min, best val 0.3688 (step 2700), T=2.9428.
+- Mejoras vs v1: aritmética fácil a `execute` con script, más plantillas en hechos/Code Mode/imposibles, validación fija, `torch.compile` (+19% tokens/s).
+- Test sintético v2 (n=600): base 56.5% acc / 86.7% acción / 10.8% alucinaciones / ECE resultado 0.314; `copy+check` 76.3% acc / 86.7% acción / 8.8% alucinaciones / ECE acción 0.061 / ECE resultado 0.117 / 11 scripts inválidos.
+- Aritmética por subtipo (n=75): fácil 0% en v1 → 60.0% base / 76.0% copy-check; difícil 41.3% → 92.0%.
+- Control externo (n=386, GSM8K-es/PopQA/KUQ): base 25.4% acc / 32.4% acción / 16.8% alucinaciones; `copy+check` 28.0% / 32.4% / 14.8%.
+
+### `hive-math-v0`
+- Primer módulo de dominio con adapter LoRA (rank 8, alpha 16) sobre `base-125m-v2` congelada.
+- Datos: 24 conceptos de teoría en español × 3 paráfrasis + aritmética `execute` de `data-gen/out-v2`; 1200 pasos, 167.9 s, best val 5.84 en paso 800 (`runs/hive-math-v0/adapter.json`).
+- Todavía sin eval de dominio separada (teoría vs aritmética, retención de tools).
+
+### `answer-abstain-125m-v2` (ablación #33)
+- Mismo `base-125m-v2` y mismos 3000 pasos/batch/lr/mix/seed que `router-125m-v2`; modo `answer_abstain`: todo ejemplo con respuesta pasa a `answer` (hechos `held_out` al corpus LM), `abstain` queda; sin tools ni grafo.
+- Primer intento con `torch.compile` cayó a 3–8k tok/s tras el paso ~450; se reanudó desde `last.pt` (paso 1000) con `--no-compile` a ~46k tok/s. Best val 2.780 en paso 1200; T=2.0246.
+- Eval n=600: acc 28.8%, acción 93.0% (solo 2 clases), alucinaciones 68.2% (409), abstenciones correctas 86.7%, ECE acción 0.021, ECE resultado 0.642. Por familia: aritmética 1.3%, Code Mode 8.7%, hechos 5.3%, imposibles 100%.
+- Comparación: `answer-125m-v1` (sin abstención) 3.1% acc / 96.9% alucinaciones; `router-125m-v2` copy-check 76.3% / 8.8%.
+- Detalle en [results-2026-12-29-ablaciones.md](results-2026-12-29-ablaciones.md).
+
+### `router-125m-v2` sin grafo (ablación #33)
+- Mismo checkpoint `router-125m-v2`; `eval_router.py --without-graph` (variante `nograph`): `search` excluido del ruteo, decodificación base.
+- Eval n=600: acc 55.7%, acción 85.8%, alucinaciones 18.2% (109), abstenciones correctas 91.1%, ECE acción 0.076, ECE resultado 0.377, scripts inválidos 6.
+- Contra `router-125m-v2` base: acc 56.5% → 55.7% (−0.8 pp), alucinaciones 10.8% → 18.2% (+7.4 pp); hechos 13.3% → 10.0%. El grafo pesa más en alucinaciones que en exactitud en este test.
+
+### `eval-d1` (baseline #34)
+- `d1-omni-600M` (Q8_0, llama.cpp CPU) y `d1-Omni-2B` (Q4_K_M, llama.cpp GPU) zero-shot con la misma pregunta `choice` de 4 acciones, mismo test n=600. `train/eval_d1.py`; crudos `runs/eval-d1/`.
+- `d1-omni-600M`: acción 45.5%, ECE 0.208; aritmética 48.0%, Code Mode 13.3%, hechos 38.7%, imposibles 82.0%.
+- `d1-Omni-2B`: acción 54.0%, ECE 0.169; aritmética 83.3%, Code Mode 2.0%, hechos 30.7%, imposibles 100%.
+- Referencia `router-125m-v2` copy-check: acción 86.7%, ECE 0.061.
+- `d1.2` (Liquid API hosted): pendiente de `LIQUID_API_KEY`; el script ya acepta `--endpoint https://api.liquid.ai/decisions/v1/systemone --model d1.2`.
+
+### `looped-probe`
+- Pointer-chasing, 16 nodos, 12 aristas, k∈{1..4} train y k∈{1..8} eval; std2/std4 vs loop1x2/loop1x4.
+- Corrida 1 (20k × 3 seeds, tarea con atajo): looped empató al estándar con ½–¼ de parámetros; no extrapoló; más loops en test rindió 0–0.5%.
+- Corrida 2 (corrección del atajo, 8k × 1 seed): ningún modelo aprendió (k 1–4 ≈ 0.24–0.27, azar estructural 25%).
+- Corrida 3 (#36, en curso): 20k × 3 seeds sobre la tarea corregida (`runs/looped-probe/corrected-20k-seed*.json`). Detalle en [experiments/looped-probe.md](experiments/looped-probe.md).
