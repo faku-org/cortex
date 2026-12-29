@@ -58,7 +58,7 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 
 ## Fases
 
-- [x] 1. Venv de Python 3.12 + PyTorch con CUDA; verificar que la GPU funciona. (torch 2.11.0+cu128, RTX 5070 sm_120, matmul bf16 OK)
+- [x] 1. Venv de Python 3.12 + PyTorch con CUDA; verificar que la GPU funciona. (torch 2.13.0+cu130, RTX 5070 sm_120, matmul bf16 OK)
 - [x] 2. Línea base de 124M: TinyStories completo (474M tokens, 28 930 pasos), mejor val loss 1.32 (ppl 3.75). Checkpoints, resume y supervisor con auto-resume. Pendiente menor: medir grad checkpointing.
 - [x] 3. UI mínima con curvas de loss en vivo. Server SSE + UI (lista, detalle, comparación); verificada por Faku en el browser.
 - [~] 4. Trazas sintéticas verificables (`data-gen/`, 1000/160/160, 4 familias, verificador). Falta: QuickJS real (hoy mock), trazas de WeGraph en Code Mode, `search` con recuperación real, operaciones de escritura.
