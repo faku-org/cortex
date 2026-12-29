@@ -71,3 +71,13 @@ Cada run de `runs/` (no versionado) queda anotado acá con qué cambió, su mét
 - Corrida 1 (20k × 3 seeds, tarea con atajo): looped empató al estándar con ½–¼ de parámetros; no extrapoló; más loops en test rindió 0–0.5%.
 - Corrida 2 (corrección del atajo, 8k × 1 seed): ningún modelo aprendió (k 1–4 ≈ 0.24–0.27, azar estructural 25%).
 - Corrida 3 (#36): 20k × 3 seeds sobre la tarea corregida (`runs/looped-probe/corrected-20k-seed*.json`): std2/std4/loop1x2/loop1x4 quedan en 0.259–0.263 en k 1–4 y 0.248–0.252 en k 5–8 (azar estructural 25%, train loss ≈ ln 4); a 8 loops loop1x4 0.254, loop1x2 0.178. Ninguno aprende la tarea corregida incluso a 20k; no hay señal para preferir looped. Detalle en [experiments/looped-probe.md](experiments/looped-probe.md).
+
+## Publicar un run (`ready`)
+
+Cuando un run es el que tiene que mostrar el sitio, con los resultados ya escritos en `docs/results-<fecha>.md` y mergeados en `dev`:
+
+```bash
+bun scripts/ready.ts router-125m-v2 --results docs/results-2026-12-27.md
+```
+
+Pide `eval.json`, `variants/eval-copy.json`, `eval-check.json`, `eval-copy-check.json` y un run `answer_abstain` sobre el mismo test (`--baseline` si hay más de uno). Con `--dry-run` solo muestra las cifras. Si no, dispara `publish-run.yml` en `wefaber/cortex-site` con tu sesión de `gh` y marca `runs/<id>/category.json`. El sitio aplica las cifras, corre los checks, commitea y despliega; las mismas cifras dos veces no cambian nada.
