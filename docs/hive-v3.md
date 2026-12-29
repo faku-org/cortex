@@ -141,7 +141,9 @@ A 124M–350M el mayor riesgo de Hive es la **complejidad prematura**: router + 
 
 ## Decisiones abiertas
 
-- ¿V3 entrena base nueva con tokenizer propio (350M) o arranca de v2? (recomendado: base nueva 350M con tokenizer evaluado en español/código, manteniendo v2 como control).
-- ¿Qué dominio piloto acompaña a Matemática: Biología o Ciencias Humanas?
-- ¿El router de Hive sigue siendo el LM de 124M/350M con cabeza de tokens especiales o un modelo aparte más chico entrenado sobre trayectorias?
-- ¿Se permite que un nodo escriba en memoria o solo el módulo Memoria?
+Propuestas y plan de ejecución en [hive-v3-plan.md](hive-v3-plan.md) (#37).
+
+- ¿V3 entrena base nueva con tokenizer propio (350M) o arranca de v2? Propuesta: medir bytes/token primero; entrenar 350M con tokenizer propio solo si achica ≥10% las secuencias, manteniendo v2 como control y arrancando los prototipos sobre 124M.
+- ¿Qué dominio piloto acompaña a Matemática: Biología o Ciencias Humanas? Propuesta: Biología.
+- ¿El router de Hive sigue siendo el LM de 124M/350M con cabeza de tokens especiales o un modelo aparte más chico entrenado sobre trayectorias? Propuesta: sigue sobre la base compartida en V3.0.
+- ¿Se permite que un nodo escriba en memoria o solo el módulo Memoria? Propuesta: el nodo solo propone (`propose_update`); confirma Memoria (`confirm_update`).

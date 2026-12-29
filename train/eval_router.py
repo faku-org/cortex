@@ -46,6 +46,7 @@ from pathlib import Path
 import torch
 
 from actions import ACTIONS
+from result_cal import ece_from_rows, predict_result_conf
 from router import ece
 from runtime import VERIFY_CLI, load_router, run_bun
 from sft_format import GEN_OUT, expected_answer, load_graph, read_jsonl, to_no_tools
@@ -76,6 +77,7 @@ def classify(ex, out, vr, graph_by_id=None) -> dict:
         "ok": ok,
         "reason": vr["reason"],
         "conf": out["confidence"],
+        "probs": out.get("probs"),
         "invalid_script": out["invalid_script"],
         "exec_error": out["exec_error"],
         "hallucination": (tgt == "abstain" and fin != "abstain")
@@ -123,6 +125,7 @@ def summarize(rows: list[dict], direct: bool = False) -> dict:
             "exec_errors": None,
             "ece_action": None,
             "ece_outcome": None,
+            "ece_result": None,
             "search_recall": None,
         }
     conf = torch.tensor([r["conf"] for r in rows])
@@ -141,6 +144,9 @@ def summarize(rows: list[dict], direct: bool = False) -> dict:
         "not_found": sum(r.get("not_found", False) for r in rows),
         "ece_action": ece(conf, act_ok),
         "ece_outcome": ece(conf, out_ok),
+        "ece_result": ece_from_rows(rows)
+        if all("result_conf" in r for r in rows)
+        else None,
         "search_recall": rate(sum(r["retrieval_hit"] for r in se), len(se)),
     }
 
@@ -180,7 +186,11 @@ def _scored_raw(ex, out) -> str:
 
 
 def evaluate(
-    router, examples: list[dict], mode: str = "router", graph_by_id: dict | None = None
+    router,
+    examples: list[dict],
+    mode: str = "router",
+    graph_by_id: dict | None = None,
+    result_cal: dict | None = None,
 ) -> dict:
     direct = mode == "answer_only"
     outs = []
@@ -201,6 +211,9 @@ def evaluate(
         timeout=600,
     )
     rows = [classify(e, o, v, graph_by_id) for e, o, v in zip(examples, outs, vrs)]
+    if result_cal and mode == "router":
+        for r in rows:
+            r["result_conf"] = predict_result_conf(result_cal, r)
     if direct:  # `final` es la respuesta; `call_text` queda vacio para no duplicarla
         for r in rows:
             r["call_text"] = ""
@@ -264,6 +277,10 @@ def main():
     ap.add_argument(
         "--variant", help="etiqueta para compare.py (default: segun los flags)"
     )
+    ap.add_argument(
+        "--result-calibration",
+        help="JSON de result_calibration.json (default: <run>/result_calibration.json si existe)",
+    )
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
     ckpt = Path(a.ckpt).resolve()
@@ -306,7 +323,17 @@ def main():
     if a.mode == "answer_abstain":
         ex = [to_no_tools(e, gb) for e in ex]
     t0 = time.time()
-    rep = evaluate(router, ex, a.mode, gb)
+    rcal_path = (
+        Path(a.result_calibration)
+        if a.result_calibration
+        else ckpt.parent.parent / "result_calibration.json"
+    )
+    result_cal = (
+        json.loads(rcal_path.read_text(encoding="utf-8"))
+        if rcal_path.exists() and a.mode == "router"
+        else None
+    )
+    rep = evaluate(router, ex, a.mode, gb, result_cal=result_cal)
     run = ckpt.parent.parent.name
     rep = {
         "run": run,
@@ -321,6 +348,7 @@ def main():
         "grammar": not a.no_grammar,
         "retrieval": a.retrieval,
         "wegraph_url": a.wegraph_url if a.retrieval == "wegraph" else None,
+        "result_calibration": str(rcal_path) if result_cal else None,
         "variant": variant,
         "seconds": time.time() - t0,
         **rep,
@@ -331,7 +359,8 @@ def main():
     f3 = lambda v: "n/a" if v is None else f"{v:.3f}"
     print(
         f"mode={a.mode} variant={variant} n={o['n']} accuracy={f3(o['accuracy'])} acc_action={f3(o['acc_action'])} "
-        f"ece_action={f3(o['ece_action'])} halluc={f3(o['hallucination_rate'])} invalid_scripts={o['invalid_scripts']}"
+        f"ece_action={f3(o['ece_action'])} ece_outcome={f3(o['ece_outcome'])} ece_result={f3(o.get('ece_result'))} "
+        f"halluc={f3(o['hallucination_rate'])} invalid_scripts={o['invalid_scripts']}"
     )
     if o.get("signatures"):
         print("  firmas: " + " ".join(f"{k}={v}" for k, v in o["signatures"].items()))

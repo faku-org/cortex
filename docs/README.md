@@ -2,7 +2,7 @@
 
 Investigación: un modelo chico (~125M–300M) que razona en sus pesos y guarda el conocimiento afuera. Un router de acciones calibrado decide si responder, consultar la memoria (WeGraph), ejecutar código (Code Mode) o abstenerse.
 
-Estado: `v0.10.0`. Bases de 124M v1 y v2 entrenadas; router v2 evaluado en sintético y en externo. Resultados en [results-2026-11-17.md](results-2026-11-17.md) y [results-2026-12-27.md](results-2026-12-27.md).
+Estado: `v0.10.4`. Bases de 124M v1 y v2 entrenadas; router v2 (copy + ext) evaluado en sintético y en externo. Resultados en [results-2026-12-29-fase6.md](results-2026-12-29-fase6.md).
 
 ## Hipótesis
 
@@ -63,7 +63,7 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 - [x] 3. UI mínima con curvas de loss en vivo. Server SSE + UI (lista, detalle, comparación); verificada por Faku en el browser.
 - [x] 4. Trazas sintéticas verificables (`data-gen/`, 4 familias + `wegraph`, verificador exacto, splits sin fuga). Hecho: sandbox QuickJS real (`@wefaber/codemode-sandbox-quickjs`), trazas de WeGraph en Code Mode con host sintético (`codemode.wegraph.*`), `search` con recuperación WeGraph real por MCP (`--retrieval wegraph`), escrituras `propose_update` / `confirm_update` auditables en el runtime y el host.
 - [x] 5. Router de acciones + tokens de acción + decodificación restringida. Código y tests en CPU OK (`train/{sft,router,calibrate,runtime,eval_router}.py`). SFT real v2 (`router-125m-v2`) y SFT con copia de literales + `not_found` (`router-125m-v2-copy`); gramática completa de `execute` durante la decodificación (oráculo Babel, `grammar.py`); KV cache en el runtime (`--no-kv-cache` para comparar).
-- [~] 6. Evaluación: línea base vs router vs d1-Omni (aciertos, abstenciones correctas, alucinaciones, uso de memoria); integrar como `RESPONDER=local` en el evaluador de WeGraph. Hecho: router vs `answer_only` (exactitud 41.9% vs 3.1%, alucinación 23.1% vs 96.9%), ablaciones (`answer_only`+abstain, router sin grafo) y baseline d1-Omni. Falta: `RESPONDER=local` en el evaluador de WeGraph, d1.2 y generalización externa.
+- [x] 6. Evaluación: línea base vs router vs d1-Omni (aciertos, abstenciones correctas, alucinaciones, uso de memoria); integrar como `RESPONDER=local` en el evaluador de WeGraph. Hecho: router vs `answer_only`, ablaciones (`answer_only`+abstain, router sin grafo), baseline d1-Omni, `RESPONDER=local` con `train/serve_openai.py` (corre de punta a punta con `router-125m-v2-ext`), generalización externa con formatos naturales en SFT/dev (acción externa 39.4% → 69.4%, ECE acción 0.209 → 0.116) y calibración de resultado (ECE 0.475 → 0.028 sintético / 0.274 externo). Falta: `d1.2` (bloqueado por `LIQUID_API_KEY`).
 
 ## Dependencias abiertas
 
@@ -78,6 +78,8 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 - [fixes-2026-12-27-v0.7.0/README.md](fixes-2026-12-27-v0.7.0/README.md): pedidos de Faku del 27/12 y su issue.
 - [results-2026-12-27.md](results-2026-12-27.md): base v2, SFT router v2 (sintético + control externo), benchmark de `torch.compile`.
 - [results-2026-12-29-fase4-5.md](results-2026-12-29-fase4-5.md): QuickJS, WeGraph (retrieval, trazas, escrituras), KV cache, gramática de `execute`, copia + `not_found` entrenados (#21–#27).
+- [results-2026-12-29-fase6.md](results-2026-12-29-fase6.md): generalización externa, calibración externa, confianza del resultado y WeGraph `RESPONDER=local` (#28, #29, #32, #35).
+- [hive-v3-plan.md](hive-v3-plan.md): plan de ejecución de Hive v3 y decisiones propuestas (#37–#41).
 - [results-2026-11-17.md](results-2026-11-17.md): primera comparación router vs línea base, lectura y próximos pasos.
 - [hive-v3.md](hive-v3.md): diseño de Hive v3 (router central, módulos de dominio, contratos, nodos, tokenizer y looped transformers).
 - [applications/README.md](applications/README.md): borradores para pedir cómputo (TRC, Nebius, CloudRift, Anthropic). No enviados.

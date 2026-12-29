@@ -87,6 +87,16 @@ Cada run de `runs/` (no versionado) queda anotado acá con qué cambió, su mét
 - Externo 386 (sin flags): exactitud 30.3% (base 25.4%), acción 39.4% (32.4%), scripts inválidos 4 (34), abstención 95.8% (80.8%), alucinaciones 11.1% (16.8%). Sin gramática: inválidos 5.
 - Detalle: [results-2026-12-29-fase4-5.md](results-2026-12-29-fase4-5.md).
 
+### `router-125m-v2-ext` (fase 6, #28/#29/#32)
+
+- Fine-tune de `router-125m-v2-copy` con formatos naturales agregados (`augment-train.jsonl`: 940 ejemplos; total 4940), 2000 pasos, lr 5e-5, batch 16×2, `--copy-weight 2 --not-found-frac 0.05`. Mejor val loss 0.3373 (paso 1800), acc_action val 0.852–0.862.
+- Calibración con val+augment-val (n=820): T=2.376, ECE dev 0.058 (solo val: T=2.739).
+- Resultado calibrado (`result_calibration.json`, features `conf`+`not_found`): ECE resultado 0.028 sintético, 0.274 externo.
+- Sintético 600: exactitud 62.8% (copy 60.0%), acción 85.7% (85.3%), alucinaciones 4.8% (8.7%), inválidos 5 (9).
+- Externo 386: exactitud 30.1% (30.3%), acción 69.4% (39.4%), alucinaciones 3.6% (11.1%), ECE acción 0.116 (0.209). GSM8K acción 2.0% → 52.7%, PopQA 65.0% → 85.8%, KUQ unknown 59.2% → 73.3%.
+- Evaluador de WeGraph con `RESPONDER=local` (servidor `train/serve_openai.py`): corre de punta a punta; métricas A/B en [results-2026-12-29-fase6.md](results-2026-12-29-fase6.md).
+- Detalle: [results-2026-12-29-fase6.md](results-2026-12-29-fase6.md).
+
 ## Publicar un run (`ready`)
 
 Cuando un run es el que tiene que mostrar el sitio, con los resultados ya escritos en `docs/results-<fecha>.md` y mergeados en `dev`:

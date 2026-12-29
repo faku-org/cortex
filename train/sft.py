@@ -113,6 +113,12 @@ def main():
         default=0.0,
         help="fraccion de draws SFT con traza search->not_found->abstain (ejemplos unknown)",
     )
+    ap.add_argument(
+        "--extra-data",
+        action="append",
+        default=[],
+        help="jsonl extra en formato data-gen (se suma a train.jsonl); repetible",
+    )
     ap.add_argument("--mix", default="sft=0.6,corpus=0.25,stories=0.15")
     ap.add_argument("--stories-n", type=int, default=40000, help="0 = sin TinyStories")
     ap.add_argument("--stories-len", type=int, default=256)
@@ -150,6 +156,7 @@ def main():
         )
         a.copy_weight = sc.get("copy_weight", 1.0)
         a.not_found_frac = sc.get("not_found_frac", 0.0)
+        a.extra_data = sc.get("extra_data", [])
         a.max_len, a.stories_n = sc["max_len"], sc["stories_n"]
         a.stories_len = sc.get("stories_len", a.stories_len)
         a.mix = ",".join(f"{k}={v}" for k, v in sc["mix"].items())
@@ -202,6 +209,8 @@ def main():
     graph = load_graph(dd / "graph.json")
     gb = {n["id"]: n for n in graph}
     train_ex, val_ex = read_jsonl(dd / "train.jsonl"), read_jsonl(dd / "val.jsonl")
+    for extra in a.extra_data:
+        train_ex += read_jsonl(extra)
     corpus = [r["text"] for r in read_jsonl(dd / "corpus.jsonl")]
     answer_only = a.mode == "answer_only"
     no_tools = a.mode == "answer_abstain"
@@ -288,6 +297,7 @@ def main():
         "stories_n": a.stories_n,
         "stories_len": a.stories_len,
         "data_dir": str(dd),
+        "extra_data": a.extra_data,
         "n_train": len(train_ex),
         "n_corpus": len(corpus),
     }

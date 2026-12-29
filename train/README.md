@@ -82,18 +82,22 @@ Parar: `taskkill /PID <pid> /T /F` (el PID es el del launcher del venv; `/T` mat
 
 Todo corre desde `train/` con `PYTHONPATH=.` y el venv; necesita `bun` (el runtime llama al sandbox de `data-gen/` por subprocess). Carga cualquier checkpoint con el formato de `train.py` (`{model, config, ...}`), incluido `runs/base-125m-v1/ckpt/best.pt`.
 
-| Archivo                            | Qué hace                                                                                                                                   |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `actions.py`                       | Ids de los tokens especiales y carga de checkpoints (extiende wte/head si el vocab es chico).                                              |
-| `sft_format.py`                    | Formato SFT, máscara de loss y peso extra en el token de acción.                                                                           |
-| `sft.py`                           | Fine-tuning desde `--init`; mezcla `sft` + `corpus` + `stories`; loguea `train`/`val`/`router`.                                            |
-| `router.py`                        | Softmax restringido a las 4 acciones, ECE (10 bins), precision/recall, temperature scaling.                                                |
-| `calibrate.py`                     | Ajusta la temperatura sobre `val.jsonl` y escribe `runs/<id>/calibration.json`.                                                            |
-| `runtime.py`                       | Loop de acciones: router -> texto -> `search` (BM25 local o WeGraph) / `execute` (gramática + valida + QuickJS) -> resultado -> respuesta. |
-| `copyconstraint.py`                | Máscaras de copia (`ScriptCopy`, `QueryCopy`) para `--copy-constraint`.                                                                    |
-| `wegraph.py`                       | Cliente MCP real (`search_graph`, `get_node`) y retriever para `--retrieval wegraph`.                                                      |
-| `grammar.py` / `grammar-oracle.ts` | Máscara de gramática de JavaScript por token (oráculo Babel persistente en Bun) para `execute`; se combina con la copia.                   |
-| `eval_router.py`                   | Corre el runtime sobre `test.jsonl`, puntúa con `data-gen/verify.ts`, escribe `runs/<id>/eval.json`.                                       |
+| Archivo                                 | Qué hace                                                                                                                                                          |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `actions.py`                            | Ids de los tokens especiales y carga de checkpoints (extiende wte/head si el vocab es chico).                                                                     |
+| `sft_format.py`                         | Formato SFT, máscara de loss y peso extra en el token de acción.                                                                                                  |
+| `sft.py`                                | Fine-tuning desde `--init`; mezcla `sft` + `corpus` + `stories`; loguea `train`/`val`/`router`.                                                                   |
+| `router.py`                             | Softmax restringido a las 4 acciones, ECE (10 bins), precision/recall, temperature scaling.                                                                       |
+| `calibrate.py`                          | Ajusta la temperatura sobre `val.jsonl` y escribe `runs/<id>/calibration.json`.                                                                                   |
+| `runtime.py`                            | Loop de acciones: router -> texto -> `search` (BM25 local o WeGraph) / `execute` (gramática + valida + QuickJS) -> resultado -> respuesta.                        |
+| `copyconstraint.py`                     | Máscaras de copia (`ScriptCopy`, `QueryCopy`) para `--copy-constraint`.                                                                                           |
+| `wegraph.py`                            | Cliente MCP real (`search_graph`, `get_node`) y retriever para `--retrieval wegraph`.                                                                             |
+| `grammar.py` / `grammar-oracle.ts`      | Máscara de gramática de JavaScript por token (oráculo Babel persistente en Bun) para `execute`; se combina con la copia.                                          |
+| `eval_router.py`                        | Corre el runtime sobre `test.jsonl`, puntúa con `data-gen/verify.ts`, escribe `runs/<id>/eval.json`.                                                              |
+| `build_augment.py`                      | Genera `augment-{train,val}.jsonl` en `data-gen/out-v2` con formatos naturales (word problems, preguntas de hecho, abstención) para SFT/dev.                      |
+| `sft.py --extra-data <jsonl>`           | Suma ejemplos extra al `train.jsonl` (repetible; queda en config y resume).                                                                                       |
+| `calibrate_result.py` / `result_cal.py` | Ajusta la confianza del resultado final (logística sobre `conf` + `not_found`) y escribe `<run>/result_calibration.json` (`eval_router.py` reporta `ece_result`). |
+| `serve_openai.py`                       | Servidor OpenAI-compatible (`/v1/models`, `/v1/chat/completions`, stream SSE) para correr el evaluador de WeGraph con `RESPONDER=local`.                          |
 
 ### Tokens y formato
 
@@ -175,6 +179,14 @@ train/.venv/Scripts/python.exe train/eval_router.py --ckpt runs/router-125m-v1/c
 - d1-Omni, d1.2 y OpenCode decision models: `train/eval_d1.py` manda una pregunta `choice` de 4 acciones por ejemplo al endpoint System One. Local: `llama-server -m <gguf d1> -b 4096 -ub 4096`, después `--endpoint http://127.0.0.1:8080/v1/systemone`. Hosted Liquid: `--endpoint https://api.liquid.ai/decisions/v1/systemone --model d1.2 --api-key-env LIQUID_API_KEY`. OpenCode Go (`jev-1.16`, `gemini-decision-2`): `--endpoint https://opencode.ai/inference/go/systemone/v1/systemone --model jev-1.16 --auth-from-opencode` (usa la credencial OAuth activa de `opencode auth export`). Crudos en `runs/eval-d1/`.
 - Bitácora de cada run (mejora + comparación): [docs/runs.md](../docs/runs.md).
 
+### Fase 6 (#28, #29, #32, #35)
+
+- `train/.venv/Scripts/python.exe train/build_augment.py` arma `data-gen/out-v2/augment-{train,val}.jsonl` (940/220 ejemplos naturales) sin tocar el eval externo.
+- `sft.py --extra-data ../data-gen/out-v2/augment-train.jsonl ...` entrena `router-125m-v2-ext` desde `router-125m-v2-copy` (config completa en [docs/results-2026-12-29-fase6.md](../docs/results-2026-12-29-fase6.md)).
+- `calibrate.py --val val.jsonl --val augment-val.jsonl` ajusta T con formatos externos en dev (`--val` repetible).
+- `calibrate_result.py --ckpt ... --val val.jsonl --val augment-val.jsonl` escribe `result_calibration.json`; `eval_router.py` lo carga solo y agrega `ece_result` (features `conf` + `not_found`).
+- `serve_openai.py --ckpt <run>/ckpt/best.pt --graph data-gen/out-v2/graph.json --port 8787` expone el router; en el repo de WeGraph: `RESPONDER=local RESPONDER_MODEL=<run> LOCAL_BASE_URL=http://127.0.0.1:8787/v1 bun run eval`.
+
 ### Tests (CPU, modelo diminuto: 2 capas, d=128)
 
 ```powershell
@@ -188,6 +200,8 @@ train/.venv/Scripts/python.exe train/tests/test_compare.py     # tabla compare.p
 train/.venv/Scripts/python.exe train/tests/test_wegraph.py     # cliente MCP WeGraph y retriever (servidor fake local)
 train/.venv/Scripts/python.exe train/tests/test_kv_cache.py    # equivalencia y latencia del KV cache
 train/.venv/Scripts/python.exe train/tests/test_grammar.py     # gramática de execute (oráculo Babel) y combinación con copia
+train/.venv/Scripts/python.exe train/tests/test_result_cal.py  # calibración de confianza del resultado
+train/.venv/Scripts/python.exe train/tests/test_serve_openai.py # servidor OpenAI-compatible mínimo
 ```
 
 `test_sft.py` también corre 20 pasos de `--mode answer_only` y `--mode answer_abstain`, y verifica el formato de copia (`--copy-weight`) y `not_found`. `test_runtime.py` prueba el gate `not_found` con y sin `--search-check`.
