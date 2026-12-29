@@ -3,6 +3,7 @@ import { genArithmetic } from './arithmetic.ts'
 import { genCodemode } from './codemode.ts'
 import { genFacts } from './facts.ts'
 import { genImpossible } from './impossible.ts'
+import { genWegraph } from './wegraph-gen.ts'
 import { buildPools, SPLITS } from './pools.ts'
 import type { Split } from './pools.ts'
 import { createRng } from './rng.ts'
@@ -47,6 +48,7 @@ export async function generateDataset(opts: GenOptions): Promise<Dataset> {
     const facts = genFacts(root.fork('hechos'), pool, ctx)
     const arith = await genArithmetic(root.fork('aritmetica'), ctx)
     const code = await genCodemode(root.fork('codemode'), pool, ctx)
+    const wg = await genWegraph(root.fork('wegraph'), pool, ctx)
     const imp = genImpossible(root.fork('imposibles'), pool, ctx)
 
     const counters = new Map<string, number>()
@@ -54,6 +56,7 @@ export async function generateDataset(opts: GenOptions): Promise<Dataset> {
       ...facts.examples,
       ...arith.examples,
       ...code.examples,
+      ...wg.examples,
       ...imp.examples,
     ]
     for (const ex of all) {

@@ -6,12 +6,14 @@ export type Family =
   | 'hechos'
   | 'aritmetica'
   | 'codemode'
+  | 'wegraph'
   | 'imposibles'
   | 'reglas'
 export const FAMILIES: readonly Family[] = [
   'hechos',
   'aritmetica',
   'codemode',
+  'wegraph',
   'imposibles',
   'reglas',
 ]

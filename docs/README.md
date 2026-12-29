@@ -61,14 +61,13 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 - [x] 1. Venv de Python 3.12 + PyTorch con CUDA; verificar que la GPU funciona. (torch 2.13.0+cu130, RTX 5070 sm_120, matmul bf16 OK)
 - [x] 2. Línea base de 124M: TinyStories completo (474M tokens, 28 930 pasos), mejor val loss 1.32 (ppl 3.75). Checkpoints, resume y supervisor con auto-resume. Pendiente menor: medir grad checkpointing.
 - [x] 3. UI mínima con curvas de loss en vivo. Server SSE + UI (lista, detalle, comparación); verificada por Faku en el browser.
-- [~] 4. Trazas sintéticas verificables (`data-gen/`, 1000/160/160, 4 familias, verificador). Falta: QuickJS real (hoy mock), trazas de WeGraph en Code Mode, `search` con recuperación real, operaciones de escritura.
-- [~] 5. Router de acciones + tokens de acción + decodificación restringida. Código y tests en CPU OK (`train/{sft,router,calibrate,runtime,eval_router}.py`). SFT real hecho (`router-125m-v1`, acción correcta 86.9%). Falta: copia de literales del prompt (causa principal de errores), gramática completa para `execute` (hoy se valida después de generar), KV cache.
-- [~] 6. Evaluación: línea base vs router vs d1-Omni (aciertos, abstenciones correctas, alucinaciones, uso de memoria); integrar como `RESPONDER=local` en el evaluador de WeGraph. Hecho: router vs `answer_only` (exactitud 41.9% vs 3.1%, alucinación 23.1% vs 96.9%). Falta: ablaciones (`answer_only`+abstain, router sin grafo), d1-Omni y WeGraph.
+- [x] 4. Trazas sintéticas verificables (`data-gen/`, 4 familias + `wegraph`, verificador exacto, splits sin fuga). Hecho: sandbox QuickJS real (`@wefaber/codemode-sandbox-quickjs`), trazas de WeGraph en Code Mode con host sintético (`codemode.wegraph.*`), `search` con recuperación WeGraph real por MCP (`--retrieval wegraph`), escrituras `propose_update` / `confirm_update` auditables en el runtime y el host.
+- [x] 5. Router de acciones + tokens de acción + decodificación restringida. Código y tests en CPU OK (`train/{sft,router,calibrate,runtime,eval_router}.py`). SFT real v2 (`router-125m-v2`) y SFT con copia de literales + `not_found` (`router-125m-v2-copy`); gramática completa de `execute` durante la decodificación (oráculo Babel, `grammar.py`); KV cache en el runtime (`--no-kv-cache` para comparar).
+- [~] 6. Evaluación: línea base vs router vs d1-Omni (aciertos, abstenciones correctas, alucinaciones, uso de memoria); integrar como `RESPONDER=local` en el evaluador de WeGraph. Hecho: router vs `answer_only` (exactitud 41.9% vs 3.1%, alucinación 23.1% vs 96.9%), ablaciones (`answer_only`+abstain, router sin grafo) y baseline d1-Omni. Falta: `RESPONDER=local` en el evaluador de WeGraph, d1.2 y generalización externa.
 
 ## Dependencias abiertas
 
-- WeGraph en Code Mode es la fase 2 del plan de codemode. Mientras no esté, se usa `mychecklist` (la implementación de referencia).
-- La worktree `retrieval-spike` de WeGraph no se revisó todavía.
+- WeGraph en Code Mode: el nodo de producción expone `/mcp` (`search_graph`, `get_node`) y rechaza `/codemode/execute` con bearer directo (`HOST_ERROR: one operation per request`). El retrieval en vivo usa MCP; las trazas `wegraph` usan un host sintético con la forma de `codemode.wegraph.*`.
 
 ## Documentos
 
@@ -78,6 +77,7 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 - [fixes-2026-12-27-v0.8.0/README.md](fixes-2026-12-27-v0.8.0/README.md): el orbe para la marca y su issue.
 - [fixes-2026-12-27-v0.7.0/README.md](fixes-2026-12-27-v0.7.0/README.md): pedidos de Faku del 27/12 y su issue.
 - [results-2026-12-27.md](results-2026-12-27.md): base v2, SFT router v2 (sintético + control externo), benchmark de `torch.compile`.
+- [results-2026-12-29-fase4-5.md](results-2026-12-29-fase4-5.md): QuickJS, WeGraph (retrieval, trazas, escrituras), KV cache, gramática de `execute`, copia + `not_found` entrenados (#21–#27).
 - [results-2026-11-17.md](results-2026-11-17.md): primera comparación router vs línea base, lectura y próximos pasos.
 - [hive-v3.md](hive-v3.md): diseño de Hive v3 (router central, módulos de dominio, contratos, nodos, tokenizer y looped transformers).
 - [applications/README.md](applications/README.md): borradores para pedir cómputo (TRC, Nebius, CloudRift, Anthropic). No enviados.

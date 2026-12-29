@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "nodes": [
+    {
+      "id": "fact.graedriasan.fundacion",
+      "type": "Conocimiento",
+      "label": "Graedriasan",
+      "content": "La ciudad de Graedriasan fue fundada en 1792.",
+      "certainty": 1,
+      "tags": ["graedriasan", "fundacion"],
+      "split": "test"
+    },
+    {
+      "id": "fact.naekriaquu-industries.sede",
+      "type": "Conocimiento",
+      "label": "Naekriaquu Industries",
+      "content": "La sede de la empresa Naekriaquu Industries está en Proxaedriam.",
+      "certainty": 1,
+      "tags": ["naekriaquu-industries", "sede"],
+      "split": "test"
+    },
+    {
+      "id": "fact.naekriaquu-industries.fundada",
+      "type": "Conocimiento",
+      "label": "Naekriaquu Industries",
+      "content": "La empresa Naekriaquu Industries fue fundada en 2019.",
+      "certainty": 1,
+      "tags": ["naekriaquu-industries", "fundada"],
+      "split": "test"
+    },
+    {
+      "id": "fact.kisopiam-industries.fundador",
+      "type": "Conocimiento",
+      "label": "Kisopiam Industries",
+      "content": "La empresa Kisopiam Industries fue fundada por Xithus Pedraeso.",
+      "certainty": 1,
+      "tags": ["kisopiam-industries", "fundador"],
+      "split": "test"
+    },
+    {
+      "id": "fact.ninubor.fundacion",
+      "type": "Conocimiento",
+      "label": "Ninubor",
+      "content": "La ciudad de Ninubor fue fundada en 1252.",
+      "certainty": 1,
+      "tags": ["ninubor", "fundacion"],
+      "split": "test"
+    },
+    {
+      "id": "fact.vutrabre-thatatex.nacimiento",
+      "type": "Conocimiento",
+      "label": "Vutrabre Thatatex",
+      "content": "Vutrabre Thatatex nació en 1994.",
+      "certainty": 1,
+      "tags": ["vutrabre-thatatex", "nacimiento"],
+      "split": "test"
+    },
+    {
+      "id": "fact.rithax.fundacion",
+      "type": "Conocimiento",
+      "label": "Rithax",
+      "content": "La ciudad de Rithax fue fundada en 1131.",
+      "certainty": 1,
+      "tags": ["rithax", "fundacion"],
+      "split": "test"
+    },
+    {
+      "id": "fact.ninubor.habitantes",
+      "type": "Conocimiento",
+      "label": "Ninubor",
+      "content": "La ciudad de Ninubor tiene 8460201 habitantes.",
+      "certainty": 1,
+      "tags": ["ninubor", "habitantes"],
+      "split": "test"
+    },
+    {
+      "id": "fact.tretres.habitantes",
+      "type": "Conocimiento",
+      "label": "Tretres",
+      "content": "La ciudad de Tretres tiene 8384496 habitantes.",
+      "certainty": 1,
+      "tags": ["tretres", "habitantes"],
+      "split": "test"
+    },
+    {
+      "id": "fact.fegreraes-museprem.campo",
+      "type": "Conocimiento",
+      "label": "Fegreraes Museprem",
+      "content": "Fegreraes Museprem se dedica a botánica.",
+      "certainty": 1,
+      "tags": ["fegreraes-museprem", "campo"],
+      "split": "test"
+    },
+    {
+      "id": "fact.taeko-grezok.ciudad_natal",
+      "type": "Conocimiento",
+      "label": "Taeko Grezok",
+      "content": "Taeko Grezok nació en la ciudad de Graedriasan.",
+      "certainty": 1,
+      "tags": ["taeko-grezok", "ciudad_natal"],
+      "split": "test"
+    },
+    {
+      "id": "fact.fagrumo-dynamics.sede",
+      "type": "Conocimiento",
+      "label": "Fagrumo Dynamics",
+      "content": "La sede de la empresa Fagrumo Dynamics está en Proxaedriam.",
+      "certainty": 1,
+      "tags": ["fagrumo-dynamics", "sede"],
+      "split": "test"
+    }
+  ]
+}

@@ -72,6 +72,21 @@ Cada run de `runs/` (no versionado) queda anotado acá con qué cambió, su mét
 - Corrida 2 (corrección del atajo, 8k × 1 seed): ningún modelo aprendió (k 1–4 ≈ 0.24–0.27, azar estructural 25%).
 - Corrida 3 (#36): 20k × 3 seeds sobre la tarea corregida (`runs/looped-probe/corrected-20k-seed*.json`): std2/std4/loop1x2/loop1x4 quedan en 0.259–0.263 en k 1–4 y 0.248–0.252 en k 5–8 (azar estructural 25%, train loss ≈ ln 4); a 8 loops loop1x4 0.254, loop1x2 0.178. Ninguno aprende la tarea corregida incluso a 20k; no hay señal para preferir looped. Detalle en [experiments/looped-probe.md](experiments/looped-probe.md).
 
+### `router-125m-v2-copy` (fase 4 y 5)
+
+- Mismo init `base-125m-v2` y dataset `out-v2` que `router-125m-v2`, 3000 pasos, `--copy-weight 2.0 --not-found-frac 0.05` (200 muestras `not_found`); eval con gramática y KV cache por defecto.
+- Calibración T=2.3955, ECE 0.0997 → 0.0749, acc_action 0.850.
+- Sintético (600): exactitud 56.5% → 60.0%, abstención 89.4% → 93.3%, alucinaciones 10.8% → 8.7%, search recall 34.4% → 48.8%, `not_found` 67.
+- Externo sin flags (386): exactitud 25.4% → 30.3%, acción 32.4% → 39.4%, inválidos 34 → 4, abstención 80.8% → 95.8%, alucinaciones 16.8% → 11.1%. Detalle en [results-2026-12-29-fase4-5.md](results-2026-12-29-fase4-5.md).
+
+### `router-125m-v2-copy` (fase 4–5, #21–#27)
+
+- SFT router desde `base-125m-v2` sobre `data-gen/out-v2` (3000 pasos, batch 16×2, lr 1e-4, mix `sft=0.6,corpus=0.25,stories=0.15`), `--copy-weight 2.0 --not-found-frac 0.05`; 200 muestras `not_found` sintéticas. Corrida: 14:31–14:46, val loss 0.3512, acc_action 0.850.
+- Calibración: T=2.3955, ECE 0.0997 → 0.0749 (NLL 0.5168 → 0.3479).
+- Sintético 600 (sin flags): exactitud 60.0%, abstención 93.3%, alucinaciones 8.7%, search recall 48.8%, `not_found` 67; base v2 56.5% / 89.4% / 10.8% / 34.4% / 0.
+- Externo 386 (sin flags): exactitud 30.3% (base 25.4%), acción 39.4% (32.4%), scripts inválidos 4 (34), abstención 95.8% (80.8%), alucinaciones 11.1% (16.8%). Sin gramática: inválidos 5.
+- Detalle: [results-2026-12-29-fase4-5.md](results-2026-12-29-fase4-5.md).
+
 ## Publicar un run (`ready`)
 
 Cuando un run es el que tiene que mostrar el sitio, con los resultados ya escritos en `docs/results-<fecha>.md` y mergeados en `dev`:

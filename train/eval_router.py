@@ -5,8 +5,10 @@ Corre `runtime.Router` y puntua con `data-gen/verify.ts` (via verify-cli.ts). Es
 runs/<id>/eval.json (campo `mode`). La temperatura sale de runs/<id>/calibration.json (calibrate.py) o de --temperature.
 
 Inferencia restringida (sin reentrenar): --copy-constraint (literales de execute/search copiados del prompt),
---search-check (search sin la entidad en el top-1 de BM25 -> `not_found` -> abstain). Quedan en eval.json
-(`copy_constraint`, `search_check`, `variant`); usar --out para no pisar el eval.json del run.
+--search-check (search sin la entidad en el top-1 de BM25 -> `not_found` -> abstain inmediato; sin el flag el
+gate inyecta `not_found` y decide el modelo), --no-grammar (desactiva la gramática de execute) y
+--retrieval wegraph (search contra WeGraph real por MCP). Quedan en eval.json (`copy_constraint`,
+`search_check`, `grammar`, `retrieval`, `variant`); usar --out para no pisar el eval.json del run.
 
 --graph: grafo a usar (default data-gen/out/graph.json); el experimento de referencias usa out-rules/graph-eval.json.
 En ejemplos de la familia `reglas` el resultado lleva la firma de error (`signatures.py`) y `signatures` por test.
@@ -37,6 +39,7 @@ Definiciones (por familia y por (familia, accion objetivo)):
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
@@ -246,12 +249,32 @@ def main():
         help="graph.json del runtime y de la verificacion (default: data-gen/out/graph.json)",
     )
     ap.add_argument(
+        "--retrieval",
+        choices=["local", "wegraph"],
+        default="local",
+        help="search: BM25 sobre graph.json (local) o WeGraph real por Code Mode (wegraph)",
+    )
+    ap.add_argument("--wegraph-url", default=os.environ.get("WEGRAPH_URL"))
+    ap.add_argument("--wegraph-token", default=os.environ.get("WEGRAPH_TOKEN"))
+    ap.add_argument(
+        "--no-grammar",
+        action="store_true",
+        help="desactiva la gramatica de execute durante la decodificacion",
+    )
+    ap.add_argument(
         "--variant", help="etiqueta para compare.py (default: segun los flags)"
     )
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
     ckpt = Path(a.ckpt).resolve()
     nodes = load_graph(a.graph)
+    from wegraph import make_retriever
+
+    retriever = (
+        make_retriever(a.retrieval, nodes, a.wegraph_url, a.wegraph_token)
+        if a.retrieval == "wegraph"
+        else None
+    )
     router = load_router(
         ckpt,
         a.device,
@@ -260,6 +283,8 @@ def main():
         copy_constraint=a.copy_constraint,
         search_check=a.search_check,
         no_search=a.without_graph,
+        retriever=retriever,
+        grammar=not a.no_grammar,
     )
     variant = (
         a.variant
@@ -293,6 +318,9 @@ def main():
         "copy_constraint": a.copy_constraint,
         "search_check": a.search_check,
         "without_graph": a.without_graph,
+        "grammar": not a.no_grammar,
+        "retrieval": a.retrieval,
+        "wegraph_url": a.wegraph_url if a.retrieval == "wegraph" else None,
         "variant": variant,
         "seconds": time.time() - t0,
         **rep,

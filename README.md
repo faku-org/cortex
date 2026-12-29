@@ -40,14 +40,11 @@ The first generated token is the action. The same typed contract used by Clef an
 | `execute` | Writes a script restricted by `client.d.ts`       |
 | `abstain` | Calibrated "I don't know"                         |
 
-**Memory.** The design target is WeGraph: an append-only typed graph, with writes going through `propose_update` / `confirm_update` so later knowledge stays auditable. The current PoC searches a local `graph.json` of WeGraph-shaped `Conocimiento` nodes with BM25. WeGraph Code Mode is not wired in yet. `execute` currently runs against a mychecklist mock host (the Code Mode reference implementation).
+**Memory.** The design target is WeGraph: an append-only typed graph, with writes going through `propose_update` / `confirm_update` so later knowledge stays auditable. The runtime searches a local `graph.json` of WeGraph-shaped `Conocimiento` nodes with BM25 by default, or the real WeGraph MCP endpoint (`--retrieval wegraph`, `POST /mcp` tools `search_graph` + `get_node`) with a bearer token. Writes are implemented and tested in the runtime and in the synthetic WeGraph Code Mode host (`codemode.wegraph.proposals.update` / `confirm`): a proposal only queues a candidate, confirmation applies it to a new snapshot and leaves an audit trail. `execute` runs untrusted scripts in QuickJS (`@wefaber/codemode-sandbox-quickjs`) against the mychecklist or WeGraph synthetic host.
 
-**Training traces.** [`data-gen/`](data-gen/README.md) builds synthetic, verifiable examples in four families (facts, arithmetic, Code Mode, impossible questions), with leak-free splits and an exact verifier. Default size is 1000 / 160 / 160 (train / val / test).
+**Training traces.** [`data-gen/`](data-gen/README.md) builds synthetic, verifiable examples in five families (facts, arithmetic, Code Mode, WeGraph Code Mode, impossible questions), with leak-free splits and an exact verifier. Default size is 1000 / 160 / 160 (train / val / test).
 
-**Runtime.** After `search` or `execute`, the runtime injects a `<|result|>` and the model continues. An invalid script is not run: the runtime abstains and counts it. Optional decoding flags, without retraining:
-
-- `--copy-constraint`: literals in `execute` / `search` must come from the prompt
-- `--search-check`: if the top hit does not name the queried entity, the runtime returns `not_found` and abstains
+**Runtime.** After `search` or `execute`, the runtime injects a `<|result|>` and the model continues. `execute` generation is constrained by a JavaScript grammar during decoding (Babel prefix oracle); invalid scripts are not run. Decoding uses a KV cache. The model is trained to copy prompt literals (`--copy-weight`) and to abstain after a `not_found` search result (`--not-found-frac`); the `--copy-constraint` and `--search-check` flags remain as optional inference-time constraints.
 
 ## Results (2026-11-17)
 
@@ -261,15 +258,12 @@ train/.venv/bin/python train/eval_router.py --ckpt runs/router-125m-v2/ckpt/best
 
 This repository is a research proof of concept.
 
-Done on the local GPU: 124M TinyStories bases v1 and v2, synthetic traces, router v1 and v2 SFT, calibration, runtime, ablations (`answer_only + abstain`, router without graph), local d1-Omni baselines, the looped transformer probe, and the Hive v3 design with the math LoRA adapter smoke (`hive-math-v0`). Also done against the OpenCode Go API: the `jev-1.16` and `gemini-decision-2` d1 baselines. The debug UI covers live loss curves, run comparison, a step-by-step live router view, and internal visualizations.
+Done on the local GPU: 124M TinyStories bases v1 and v2, synthetic traces (five families including WeGraph Code Mode), QuickJS sandbox, Router v1 and v2 SFT plus a copy + `not_found` SFT, calibration, runtime with KV cache and decoding grammar, live WeGraph MCP retrieval, proposal/confirm writes with audit, ablations (`answer_only + abstain`, router without graph), local d1-Omni baselines, the looped transformer probe, and the Hive v3 design with the math LoRA adapter smoke (`hive-math-v0`). Also done against the OpenCode Go API: the `jev-1.16` and `gemini-decision-2` d1 baselines. The debug UI covers live loss curves, run comparison, a step-by-step live router view, and internal visualizations.
 
 Still open, from [`docs/README.md`](docs/README.md), the run log, and the results notes:
 
-- Real QuickJS sandbox (today: a `vm` + Worker mock)
-- WeGraph traces in Code Mode, live WeGraph retrieval, and WeGraph evaluator integration
-- KV cache in the runtime
-- Generalization beyond the synthetic set: the router stays at 32.4% action on GSM8K-es/PopQA/KUQ, and calibration does not transfer (action ECE 0.324)
-- Literal copying and `not_found` were first measured as decoding flags; remaining synthetic errors are mostly a training problem
+- Generalization beyond the synthetic set: copy + `not_found` SFT raises external action to 39.4% on GSM8K-es/PopQA/KUQ (from 32.4%), still far from synthetic, and calibration does not transfer (action ECE 0.209)
+- WeGraph evaluator integration (`RESPONDER=local`) and the real WeGraph Code Mode gateway (the node rejects direct `/codemode/execute` with `HOST_ERROR`)
 - `d1.2` hosted baseline (waiting on `LIQUID_API_KEY`) and the `fakusys/cortex-demo` Space restart (#42)
 - Hive v3 implementation and open design decisions (#37), adapter vs full SFT and a second domain (#38), DDP/FSDP (#39)
 - Scaling past 124M (350M/1B) and the MI300X ROCm benchmark need external compute (#40, #41; [`docs/applications/`](docs/applications/README.md); drafts, not submitted)
@@ -281,6 +275,7 @@ Still open, from [`docs/README.md`](docs/README.md), the run log, and the result
 - [`docs/results-2026-11-17.md`](docs/results-2026-11-17.md): router v1 vs baseline, restricted decoding
 - [`docs/results-2026-12-27.md`](docs/results-2026-12-27.md): v2 base and router, synthetic and external control
 - [`docs/results-2026-12-29-ablaciones.md`](docs/results-2026-12-29-ablaciones.md): answer+abstain and no-graph ablations, d1 baseline
+- [`docs/results-2026-12-29-fase4-5.md`](docs/results-2026-12-29-fase4-5.md): QuickJS, WeGraph retrieval/traces/writes, KV cache, grammar, copy + `not_found` training
 - [`docs/hive-v3.md`](docs/hive-v3.md): Hive v3 architecture design
 - [`docs/experiments/looped-probe.md`](docs/experiments/looped-probe.md): looped vs standard transformer probe
 - [`docs/experiments/referencias.md`](docs/experiments/referencias.md): invented-rules experiment

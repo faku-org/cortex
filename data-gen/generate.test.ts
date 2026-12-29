@@ -14,7 +14,8 @@ import {
 } from './tokens.ts'
 import type { Example } from './types.ts'
 import { checkOps, parseOutput, verify } from './verify.ts'
-import { ALLOWED_OPS } from './world.ts'
+import { CHECKLIST_OPS } from './world.ts'
+import { WEGRAPH_OPS } from './wegraph.ts'
 
 const COUNTS = { train: 24, val: 8, test: 8 }
 const data: Dataset = await generateDataset({
@@ -41,7 +42,13 @@ describe('estructura', () => {
     const ids = new Set(all(data).map((e) => e.id))
     expect(ids.size).toBe(all(data).length)
     for (const s of SPLITS) {
-      for (const f of ['hechos', 'aritmetica', 'codemode', 'imposibles']) {
+      for (const f of [
+        'hechos',
+        'aritmetica',
+        'codemode',
+        'wegraph',
+        'imposibles',
+      ]) {
         const n = data.examples[s].filter((e) => e.family === f).length
         expect(n).toBeGreaterThanOrEqual(Math.floor(COUNTS[s] * 0.9))
         expect(n).toBeLessThanOrEqual(COUNTS[s])
@@ -90,10 +97,19 @@ describe('estructura', () => {
   })
   test('client.d.ts declara todas las ops permitidas', () => {
     const dts = readFileSync(new URL('./client.d.ts', import.meta.url), 'utf8')
-    for (const op of ALLOWED_OPS) {
+    for (const op of CHECKLIST_OPS) {
       const [, res, verb] = op.split('.')
       expect(dts).toContain(`${res}: {`)
       expect(dts).toContain(`${verb}(`)
+    }
+    const wg = readFileSync(
+      new URL('./wegraph-client.d.ts', import.meta.url),
+      'utf8',
+    )
+    for (const op of WEGRAPH_OPS) {
+      const [, res, verb] = op.split('.')
+      expect(wg).toContain(`${res}: {`)
+      expect(wg).toContain(`${verb}(`)
     }
   })
 })

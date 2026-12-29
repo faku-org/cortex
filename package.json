@@ -2,7 +2,7 @@
   "name": "cortex",
   "private": true,
   "license": "Apache-2.0",
-  "version": "0.10.2",
+  "version": "0.10.3",
   "type": "module",
   "scripts": {
     "dev": "bun scripts/dev.ts",
@@ -22,6 +22,8 @@
   "dependencies": {
     "@fontsource-variable/onest": "^6",
     "@fontsource/fira-mono": "^6",
+    "@wefaber/codemode": "^0.5.3",
+    "@wefaber/codemode-sandbox-quickjs": "^0.4.1",
     "@wefaber/tokens": "^0.2.1",
     "@wefaber/ui": "^0.3.2",
     "animejs": "^4.5.0",

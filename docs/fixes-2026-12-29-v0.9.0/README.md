@@ -4,13 +4,13 @@ Lista pedida por Faku: qué falta hoy en Cortex. Cada ítem es un issue.
 
 ## Herramientas y memoria
 
-- [ ] Sandbox QuickJS real para `execute` — #21
-- [ ] Recuperación WeGraph en vivo (hoy `graph.json` + BM25) — #22
-- [ ] Trazas de WeGraph en Code Mode — #23
-- [ ] Escritura con `propose_update` / `confirm_update` — #24
-- [ ] KV cache en el runtime — #25
-- [ ] Gramática completa para `execute` (validar durante la decodificación) — #26
-- [ ] Entrenar copia de literales y `not_found` (hoy flags de decodificación) — #27
+- [x] Sandbox QuickJS real para `execute` — #21
+- [x] Recuperación WeGraph en vivo (hoy `graph.json` + BM25) — #22
+- [x] Trazas de WeGraph en Code Mode — #23
+- [x] Escritura con `propose_update` / `confirm_update` — #24
+- [x] KV cache en el runtime — #25
+- [x] Gramática completa para `execute` (validar durante la decodificación) — #26
+- [x] Entrenar copia de literales y `not_found` (hoy flags de decodificación) — #27
 
 ## Router y calidad
 
