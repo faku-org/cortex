@@ -113,7 +113,7 @@ The trainer writes `runs/<id>/metrics.jsonl`. The Bun server tails that file. Tr
 
 ## Quick start
 
-Repo scripts use [Bun](https://bun.sh). Training uses Python 3.12 and PyTorch with CUDA (the documented GPU is an RTX 5070, sm_120, which needs a cu128 build or newer). Full Windows commands live in [`train/README.md`](train/README.md).
+Repo scripts use [Bun](https://bun.sh). Training uses Python 3.12 and PyTorch with CUDA (the documented GPU is an RTX 5070, sm_120, which needs cu128 or newer; pinned to cu130). Full Windows commands live in [`train/README.md`](train/README.md).
 
 ```bash
 bun install
@@ -126,7 +126,7 @@ Python environment (from the repo root):
 
 ```bash
 uv venv train/.venv --python 3.12
-uv pip install --python train/.venv/bin/python -r train/requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
+uv pip install --python train/.venv/bin/python -r train/requirements.txt --extra-index-url https://download.pytorch.org/whl/cu130 --index-strategy unsafe-best-match
 train/.venv/bin/python train/verify_gpu.py
 ```
 

@@ -1,6 +1,6 @@
 # train
 
-Entrenamiento PyTorch de la línea base (~124M, decoder-only, TinyStories, tokenizer GPT-2). Python 3.12 + PyTorch cu128 (la RTX 5070 es Blackwell, sm_120; necesita cu128 o más nuevo).
+Entrenamiento PyTorch de la línea base (~124M, decoder-only, TinyStories, tokenizer GPT-2). Python 3.12 + PyTorch cu130 (la RTX 5070 es Blackwell, sm_120; necesita cu130 o más nuevo).
 
 ## Venv
 
@@ -8,11 +8,11 @@ Desde la raíz del repo:
 
 ```powershell
 uv venv train/.venv --python 3.12
-uv pip install --python train/.venv/Scripts/python.exe torch torchvision --index-url https://download.pytorch.org/whl/cu128
+uv pip install --python train/.venv/Scripts/python.exe torch torchvision --index-url https://download.pytorch.org/whl/cu130
 uv pip install --python train/.venv/Scripts/python.exe datasets tiktoken pyyaml
 ```
 
-O reproducir exacto: `uv pip install --python train/.venv/Scripts/python.exe -r train/requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128`.
+O reproducir exacto: `uv pip install --python train/.venv/Scripts/python.exe -r train/requirements.txt --extra-index-url https://download.pytorch.org/whl/cu130 --index-strategy unsafe-best-match`.
 
 ## Verificar GPU
 
