@@ -8,7 +8,7 @@ Cortex is a proof of concept for small open-weight language models. A compact de
 
 The website is the public Cortex page. The Hugging Face Space shows the published evaluation tables from this repo. Until the router checkpoint is published, the Try the model tab reports that the checkpoint is unpublished.
 
-Current code: `v0.8.0`. The first end-to-end comparison (router vs always-answer baseline) is in [`docs/results-2026-11-17.md`](docs/results-2026-11-17.md). Research notes in [`docs/`](docs/README.md) are in Spanish.
+Current code: `v0.10.0`. The first end-to-end comparison (router vs always-answer baseline) is in [`docs/results-2026-11-17.md`](docs/results-2026-11-17.md); the v2 data/training run, including the external control, is in [`docs/results-2026-12-27.md`](docs/results-2026-12-27.md). Research notes in [`docs/`](docs/README.md) are in Spanish.
 
 ## Why this split
 
@@ -162,6 +162,7 @@ Still open, from [`docs/README.md`](docs/README.md) and the results notes:
 
 - [`docs/README.md`](docs/README.md): hypotheses, design, phases
 - [`docs/results-2026-11-17.md`](docs/results-2026-11-17.md): router vs baseline, restricted decoding
+- [`docs/results-2026-12-27.md`](docs/results-2026-12-27.md): v2 base and router, synthetic and external control
 - [`train/README.md`](train/README.md): training, SFT, eval, tests
 - [`data-gen/README.md`](data-gen/README.md): traces, families, verifier
 - [`docs/experiments/`](docs/experiments/referencias.md): invented-rules experiment

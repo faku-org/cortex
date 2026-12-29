@@ -2,7 +2,7 @@
 
 Investigación: un modelo chico (~125M–300M) que razona en sus pesos y guarda el conocimiento afuera. Un router de acciones calibrado decide si responder, consultar la memoria (WeGraph), ejecutar código (Code Mode) o abstenerse.
 
-Estado: `v0.4.0`. Línea base de 124M entrenada (1 epoch), router vs línea base evaluados; resultados en [results-2026-11-17.md](results-2026-11-17.md).
+Estado: `v0.10.0`. Bases de 124M v1 y v2 entrenadas; router v2 evaluado en sintético y en externo. Resultados en [results-2026-11-17.md](results-2026-11-17.md) y [results-2026-12-27.md](results-2026-12-27.md).
 
 ## Hipótesis
 
@@ -72,10 +72,14 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 
 ## Documentos
 
+- [fixes-2026-12-29-v0.9.0/README.md](fixes-2026-12-29-v0.9.0/README.md): brechas abiertas de Cortex (herramientas, router, experimentos, escala).
 - [fixes-2026-12-27-v0.8.0/README.md](fixes-2026-12-27-v0.8.0/README.md): el orbe para la marca y su issue.
 - [fixes-2026-12-27-v0.7.0/README.md](fixes-2026-12-27-v0.7.0/README.md): pedidos de Faku del 27/12 y su issue.
+- [results-2026-12-27.md](results-2026-12-27.md): base v2, SFT router v2 (sintético + control externo), benchmark de `torch.compile`.
 - [results-2026-11-17.md](results-2026-11-17.md): primera comparación router vs línea base, lectura y próximos pasos.
+- [hive-v3.md](hive-v3.md): diseño de Hive v3 (router central, módulos de dominio, contratos, nodos, tokenizer y looped transformers).
 - [applications/README.md](applications/README.md): borradores para pedir cómputo (TRC, Nebius, CloudRift, Anthropic). No enviados.
 
 - [experiments/referencias.md](experiments/referencias.md): aprender mediante referencias (reglas inventadas, pesos vs grafo).
 - [experiments/referencias-resultados.md](experiments/referencias-resultados.md): resultados v1 (referencia generaliza y abstiene; pesos inventa).
+- [experiments/looped-probe.md](experiments/looped-probe.md): looped transformer vs estándar en pointer-chasing + verificación del paper Looped Weight-Space Programming.
