@@ -42,3 +42,8 @@ data-gen/out-rules/*
 # v2 y eval externo (no versionar)
 data-gen/out-v2/*
 data-gen/external/*
+
+# local
+.env
+.claude/
+graphify-out/
