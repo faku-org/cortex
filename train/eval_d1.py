@@ -9,11 +9,15 @@ Uso local (llama-server con d1-omni, endpoint /v1/systemone):
 Uso hosted (API de Liquid):
   python eval_d1.py --endpoint https://api.liquid.ai/decisions/v1/systemone --model d1.2 \
     --api-key-env LIQUID_API_KEY --name d1.2 --test ... --out ...
+Uso OpenCode Go (decision models jev-1.16 / gemini-decision-2, credencial OAuth local):
+  python eval_d1.py --endpoint https://opencode.ai/inference/go/systemone/v1/systemone \
+    --model jev-1.16 --auth-opencode --name jev-1.16 --test ... --out ...
 """
 
 import argparse
 import json
 import os
+import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -139,23 +143,56 @@ def summarize(rows: list[dict]) -> dict:
     }
 
 
+def opencode_token() -> str:
+    """Token OAuth de la cuenta OpenCode activa (endpoint inference/go de OpenCode)."""
+    out = subprocess.run(
+        ["opencode", "auth", "export"], capture_output=True, text=True, check=True
+    )
+    for cred in json.loads(out.stdout):
+        if cred.get("integrationID") == "opencode" and cred.get("active"):
+            token = cred.get("value", {}).get("access")
+            if token:
+                return token
+    raise SystemExit("no hay credencial activa de OpenCode")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", default=str(GEN_OUT / "test.jsonl"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--endpoint", default="http://127.0.0.1:8080/v1/systemone")
     ap.add_argument(
-        "--model", help="modelo hosted (ej. d1.2); omitir para llama-server local"
+        "--model",
+        help="modelo hosted (ej. d1.2, jev-1.16); omitir para llama-server local",
     )
     ap.add_argument("--name", help="nombre del reporte (default: model o endpoint)")
     ap.add_argument("--api-key-env", default="LIQUID_API_KEY")
+    ap.add_argument(
+        "--auth-from-opencode",
+        action="store_true",
+        help="usa el token OAuth activo de OpenCode (inference/go de OpenCode)",
+    )
+    ap.add_argument(
+        "--header",
+        action="append",
+        default=[],
+        metavar="Name:Value",
+        help="header extra",
+    )
     ap.add_argument("--limit", type=int)
     ap.add_argument("--timeout", type=float, default=60.0)
     ap.add_argument("--sleep", type=float, default=0.0)
     a = ap.parse_args()
     name = a.name or a.model or "d1"
-    headers = {}
-    if a.model:
+    headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
+    for raw in a.header:
+        hname, _, value = raw.partition(":")
+        if not hname or not value:
+            raise SystemExit(f"header invalido: {raw}")
+        headers[hname.strip()] = value.strip()
+    if a.auth_from_opencode:
+        headers["Authorization"] = f"Bearer {opencode_token()}"
+    elif a.model:
         key = os.environ.get(a.api_key_env)
         if not key:
             raise SystemExit(f"falta {a.api_key_env} para el endpoint hosted")

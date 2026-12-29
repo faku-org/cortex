@@ -4,19 +4,21 @@ Cada run de `runs/` (no versionado) queda anotado acá con qué cambió, su mét
 
 ## Tabla rápida
 
-| Run                        | Fecha      | Mejora / qué prueba                            | Resultado clave                                 | Comparación                                              |
-| -------------------------- | ---------- | ---------------------------------------------- | ----------------------------------------------- | -------------------------------------------------------- |
-| `base-125m-v1`             | 2026-11-17 | Base TinyStories 124M (1 epoch)                | val loss 1.32 (ppl 3.75)                        | punto de partida                                         |
-| `router-125m-v1`           | 2026-11-17 | Primer router SFT (1500 pasos)                 | acc 41.9%, acción 86.9%, aluc. 23.1%            | vs `answer-125m-v1` 3.1% / 96.9%                         |
-| `base-125m-v2`             | 2026-12-26 | Base v2: validación fija, eager                | val loss 1.4401 (ppl 4.22)                      | no comparable 1:1 con v1 (ventanas distintas)            |
-| `router-125m-v2`           | 2026-12-27 | Datos v2 + `compile=true`, 3000 pasos          | copy-check acc 76.3%, acción 86.7%, aluc. 8.8%  | v1: 41.9% → 76.3% acc; externo 28.0%                     |
-| `hive-math-v0`             | 2026-12-27 | Primer adapter LoRA de dominio (Matemática)    | best val 5.84 (step 800), 167.9 s               | sin eval de dominio todavía                              |
-| `answer-abstain-125m-v2`   | 2026-12-29 | Ablación #33: sin tools/grafo, con abstención  | acc 28.8%, acción 93.0% (2 clases), aluc. 68.2% | vs `answer-125m-v1` 3.1% / 96.9%; router v2 76.3% / 8.8% |
-| `router-125m-v2` sin grafo | 2026-12-29 | Ablación #33: `search` excluido del ruteo      | acc 55.7%, aluc. 18.2% (109)                    | vs base 56.5% / 10.8%: suben las alucinaciones           |
-| `eval-d1/d1-omni-600M`     | 2026-12-29 | Baseline #34 zero-shot (llama.cpp Q8, CPU)     | acción 45.5%, ECE 0.208                         | router v2: 86.7% / 0.061                                 |
-| `eval-d1/d1-Omni-2B`       | 2026-12-29 | Baseline #34 zero-shot (llama.cpp Q4_K_M, GPU) | acción 54.0%, ECE 0.169                         | router v2: 86.7% / 0.061                                 |
-| `eval-d1/d1.2`             | —          | Maestro hosted Liquid API                      | pendiente de `LIQUID_API_KEY`                   | —                                                        |
-| `looped-probe`             | 2026-12-29 | #36: tarea corregida, 20k × 3 seeds            | los 4 modelos ≈ azar (0.26)                     | 8k corregida: igual; corrida 1: empate a igual cómputo   |
+| Run                         | Fecha      | Mejora / qué prueba                            | Resultado clave                                 | Comparación                                              |
+| --------------------------- | ---------- | ---------------------------------------------- | ----------------------------------------------- | -------------------------------------------------------- |
+| `base-125m-v1`              | 2026-11-17 | Base TinyStories 124M (1 epoch)                | val loss 1.32 (ppl 3.75)                        | punto de partida                                         |
+| `router-125m-v1`            | 2026-11-17 | Primer router SFT (1500 pasos)                 | acc 41.9%, acción 86.9%, aluc. 23.1%            | vs `answer-125m-v1` 3.1% / 96.9%                         |
+| `base-125m-v2`              | 2026-12-26 | Base v2: validación fija, eager                | val loss 1.4401 (ppl 4.22)                      | no comparable 1:1 con v1 (ventanas distintas)            |
+| `router-125m-v2`            | 2026-12-27 | Datos v2 + `compile=true`, 3000 pasos          | copy-check acc 76.3%, acción 86.7%, aluc. 8.8%  | v1: 41.9% → 76.3% acc; externo 28.0%                     |
+| `hive-math-v0`              | 2026-12-27 | Primer adapter LoRA de dominio (Matemática)    | best val 5.84 (step 800), 167.9 s               | sin eval de dominio todavía                              |
+| `answer-abstain-125m-v2`    | 2026-12-29 | Ablación #33: sin tools/grafo, con abstención  | acc 28.8%, acción 93.0% (2 clases), aluc. 68.2% | vs `answer-125m-v1` 3.1% / 96.9%; router v2 76.3% / 8.8% |
+| `router-125m-v2` sin grafo  | 2026-12-29 | Ablación #33: `search` excluido del ruteo      | acc 55.7%, aluc. 18.2% (109)                    | vs base 56.5% / 10.8%: suben las alucinaciones           |
+| `eval-d1/d1-omni-600M`      | 2026-12-29 | Baseline #34 zero-shot (llama.cpp Q8, CPU)     | acción 45.5%, ECE 0.208                         | router v2: 86.7% / 0.061                                 |
+| `eval-d1/d1-Omni-2B`        | 2026-12-29 | Baseline #34 zero-shot (llama.cpp Q4_K_M, GPU) | acción 54.0%, ECE 0.169                         | router v2: 86.7% / 0.061                                 |
+| `eval-d1/jev-1.16`          | 2026-12-29 | Decision model OpenCode Go (zero-shot)         | acción 76.5%, ECE 0.068                         | d1-Omni-2B 54.0% / 0.169; router v2 86.7% / 0.061        |
+| `eval-d1/gemini-decision-2` | 2026-12-29 | Decision model OpenCode Go (zero-shot)         | acción 78.8%, ECE 0.080                         | jev-1.16 76.5% / 0.068; router v2 86.7% / 0.061          |
+| `eval-d1/d1.2`              | —          | Maestro hosted Liquid API                      | pendiente de `LIQUID_API_KEY`                   | —                                                        |
+| `looped-probe`              | 2026-12-29 | #36: tarea corregida, 20k × 3 seeds            | los 4 modelos ≈ azar (0.26)                     | 8k corregida: igual; corrida 1: empate a igual cómputo   |
 
 ## Detalle
 
@@ -60,6 +62,7 @@ Cada run de `runs/` (no versionado) queda anotado acá con qué cambió, su mét
 - `d1-omni-600M`: acción 45.5%, ECE 0.208; aritmética 48.0%, Code Mode 13.3%, hechos 38.7%, imposibles 82.0%.
 - `d1-Omni-2B`: acción 54.0%, ECE 0.169; aritmética 83.3%, Code Mode 2.0%, hechos 30.7%, imposibles 100%.
 - Referencia `router-125m-v2` copy-check: acción 86.7%, ECE 0.061.
+- `jev-1.16` y `gemini-decision-2` (OpenCode Go, `inference/go/systemone/v1/systemone`, `--auth-from-opencode`, zero-shot): `jev-1.16` acción 76.5%, ECE 0.068; aritmética 100%, Code Mode 70.0%, hechos 36.7%, imposibles 99.3%. `gemini-decision-2` acción 78.8%, ECE 0.080; aritmética 100%, Code Mode 92.7%, hechos 22.7%, imposibles 100%. Ambos mejor que d1-Omni local y debajo del router v2 (86.7% / 0.061); ninguno elige `answer` (0/60). El Console endpoint de OpenCode dio 402 por balance vacío; `d1.2` de Liquid sigue pendiente de `LIQUID_API_KEY`.
 - `d1.2` (Liquid API hosted): pendiente de `LIQUID_API_KEY`; el script ya acepta `--endpoint https://api.liquid.ai/decisions/v1/systemone --model d1.2`.
 
 ### `looped-probe`
