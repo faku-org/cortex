@@ -64,6 +64,8 @@ function buildFacts(rng: Rng, ent: Entities): Fact[] {
         [
           `¿En qué año se fundó la empresa ${c}?`,
           `¿Cuándo fue fundada ${c}? Respondé solo el año.`,
+          `¿En qué año nació la empresa ${c}?`,
+          `Dame el año de fundación de ${c}.`,
         ],
         'fundada',
       ),
@@ -74,7 +76,12 @@ function buildFacts(rng: Rng, ent: Entities): Fact[] {
         'empleados',
         String(rng.int(20, 9000)),
         '',
-        [`¿Cuántos empleados tiene la empresa ${c}?`],
+        [
+          `¿Cuántos empleados tiene la empresa ${c}?`,
+          `¿Cuánta gente trabaja en ${c}?`,
+          `¿Cuál es la cantidad de empleados de ${c}?`,
+          `¿Cuántos trabajadores tiene ${c}?`,
+        ],
         'empleados',
       ),
     )
@@ -87,6 +94,8 @@ function buildFacts(rng: Rng, ent: Entities): Fact[] {
         [
           `¿En qué ciudad está la sede de ${c}?`,
           `¿Dónde queda la sede de la empresa ${c}?`,
+          `¿Cuál es la ciudad donde tiene su sede ${c}?`,
+          `¿Dónde está la oficina central de ${c}?`,
         ],
         'sede',
       ),
@@ -97,7 +106,12 @@ function buildFacts(rng: Rng, ent: Entities): Fact[] {
         'fundador',
         rng.pick(ent.persons),
         '',
-        [`¿Quién fundó la empresa ${c}?`],
+        [
+          `¿Quién fundó la empresa ${c}?`,
+          `¿Cuál es el fundador de ${c}?`,
+          `¿Quién creó la empresa ${c}?`,
+          `¿Quién fue el fundador de ${c}?`,
+        ],
         'fundador',
       ),
     )
@@ -109,7 +123,12 @@ function buildFacts(rng: Rng, ent: Entities): Fact[] {
         'nacimiento',
         String(rng.int(1890, 2005)),
         '',
-        [`¿En qué año nació ${p}?`],
+        [
+          `¿En qué año nació ${p}?`,
+          `¿Cuándo nació ${p}? Respondé solo el año.`,
+          `Dame el año de nacimiento de ${p}.`,
+          `¿En qué año vino al mundo ${p}?`,
+        ],
         'nacimiento',
       ),
     )
@@ -119,7 +138,12 @@ function buildFacts(rng: Rng, ent: Entities): Fact[] {
         'ciudad_natal',
         rng.pick(ent.cities),
         '',
-        [`¿En qué ciudad nació ${p}?`],
+        [
+          `¿En qué ciudad nació ${p}?`,
+          `¿Cuál es la ciudad natal de ${p}?`,
+          `¿Dónde nació ${p}?`,
+          `¿En qué ciudad vino al mundo ${p}?`,
+        ],
         'ciudad natal',
       ),
     )
@@ -129,7 +153,12 @@ function buildFacts(rng: Rng, ent: Entities): Fact[] {
         'campo',
         rng.pick(FIELDS),
         '',
-        [`¿A qué campo se dedica ${p}?`],
+        [
+          `¿A qué campo se dedica ${p}?`,
+          `¿Cuál es la especialidad de ${p}?`,
+          `¿En qué ámbito trabaja ${p}?`,
+          `¿De qué campo forma parte ${p}?`,
+        ],
         'campo',
       ),
     )
@@ -141,7 +170,12 @@ function buildFacts(rng: Rng, ent: Entities): Fact[] {
         'habitantes',
         String(rng.int(1000, 9000000)),
         '',
-        [`¿Cuántos habitantes tiene la ciudad de ${c}?`],
+        [
+          `¿Cuántos habitantes tiene la ciudad de ${c}?`,
+          `¿Cuánta población tiene ${c}?`,
+          `¿Cuántas personas viven en la ciudad de ${c}?`,
+          `¿Cuál es la cantidad de habitantes de ${c}?`,
+        ],
         'habitantes',
       ),
     )
@@ -151,7 +185,12 @@ function buildFacts(rng: Rng, ent: Entities): Fact[] {
         'fundacion',
         String(rng.int(1100, 1950)),
         '',
-        [`¿En qué año se fundó la ciudad de ${c}?`],
+        [
+          `¿En qué año se fundó la ciudad de ${c}?`,
+          `¿Cuándo se fundó la ciudad de ${c}? Respondé solo el año.`,
+          `Dame el año de fundación de la ciudad de ${c}.`,
+          `¿En qué año fue fundada la ciudad de ${c}?`,
+        ],
         'fundación',
       ),
     )

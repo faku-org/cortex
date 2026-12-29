@@ -159,8 +159,17 @@ describe('verificador', () => {
     expect((await verify(e, e.target_text)).ok).toBe(false)
     expect((await verify(pick('imposibles'), `${ANSWER}42`)).ok).toBe(false)
   })
-  test('rechaza respuesta equivocada y tolera formato', async () => {
+  test('aritmetica easy va a execute y el script da el valor', async () => {
     const e = pick('aritmetica', 'easy')
+    expect(e.target_action).toBe('execute')
+    expect((await verify(e, formatTarget('execute', e.target_text))).ok).toBe(
+      true,
+    )
+    const v = (e.verify as { expected: { value: string } }).expected.value
+    expect((await verify(e, `${ANSWER}${v}`)).ok).toBe(false)
+  })
+  test('rechaza respuesta equivocada y tolera formato en hechos', async () => {
+    const e = pick('hechos', 'in_weights')
     expect((await verify(e, `${ANSWER}${e.target_text}1`)).ok).toBe(false)
     expect((await verify(e, `${ANSWER} ${e.target_text}.`)).ok).toBe(true)
   })

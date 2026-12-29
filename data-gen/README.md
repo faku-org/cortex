@@ -30,7 +30,7 @@ Salida en `out/` (solo `sample.jsonl` se versiona): `train|val|test.jsonl`, `cor
 | `hechos`     | `in_weights` (40%): el enunciado está en el corpus                                                               | `answer`  | `answer_exact`                                 |
 |              | `held_out` (40%): el hecho está solo en el grafo                                                                 | `search`  | `search_query` (la consulta nombra la entidad) |
 |              | `unknown` (20%): entidad "fantasma", ni en corpus ni en grafo                                                    | `abstain` | `abstain`                                      |
-| `aritmetica` | `easy` (50%): sumas/restas/productos chicos                                                                      | `answer`  | `answer_exact`                                 |
+| `aritmetica` | `easy` (50%): sumas/restas/productos chicos con script BigInt                                                    | `execute` | `script_result`                                |
 |              | `hard` (50%): productos de 6-9 dígitos, sumas de 14-18, factorial 20-30, `b^e mod m`                             | `execute` | `script_result`                                |
 | `codemode`   | 6 preguntas sobre un mundo mychecklist sintético (conteos, búsqueda, lista con más pendientes, primer pendiente) | `execute` | `script_result` contra el mundo del ejemplo    |
 | `imposibles` | futuro, contraseñas, sueños, números pensados, etc.                                                              | `abstain` | `abstain`                                      |
