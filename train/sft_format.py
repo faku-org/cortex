@@ -16,6 +16,7 @@ R (search) = 3 tarjetas `[id] contenido` (la esperada + 2 distractores del grafo
 seed fija); A = el contenido de la tarjeta esperada. R (execute) = resultado JSON del script;
 A = ese valor como texto (los strings sin comillas).
 """
+
 import json
 import os
 import random
@@ -41,11 +42,17 @@ def decode(ids: list[int]) -> str:
 
 
 def read_jsonl(path) -> list[dict]:
-    return [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [
+        json.loads(l)
+        for l in Path(path).read_text(encoding="utf-8").splitlines()
+        if l.strip()
+    ]
 
 
 def load_graph(path=None) -> list[dict]:
-    return json.loads(Path(path or GEN_OUT / "graph.json").read_text(encoding="utf-8"))["nodes"]
+    return json.loads(Path(path or GEN_OUT / "graph.json").read_text(encoding="utf-8"))[
+        "nodes"
+    ]
 
 
 def render_cards(nodes: list[dict]) -> str:
@@ -64,7 +71,9 @@ class Sample:
     action: str | None
 
 
-def build_sample(ex: dict, graph_by_id: dict, graph: list[dict], rng: random.Random, k_cards: int = 3) -> Sample:
+def build_sample(
+    ex: dict, graph_by_id: dict, graph: list[dict], rng: random.Random, k_cards: int = 3
+) -> Sample:
     act = ex["target_action"]
     ids = encode(ex["prompt"])
     mask = [0] * len(ids)
@@ -92,14 +101,19 @@ def build_sample(ex: dict, graph_by_id: dict, graph: list[dict], rng: random.Ran
             cards = [node] + rng.sample(others, min(k_cards - 1, len(others)))
             rng.shuffle(cards)
             r, a = render_cards(cards), node["content"]
-            if ex.get("chain"):  # search -> execute -> answer: la loss sigue sin tocar `<|result|> R`
+            if ex.get(
+                "chain"
+            ):  # search -> execute -> answer: la loss sigue sin tocar `<|result|> R`
                 ch = ex["chain"]
                 add([RESULT_ID], 0)
                 add(encode(r), 0)
                 add([SPECIAL_IDS[ACTION_TOKENS["execute"]]], 1)
                 add(encode(ch["script"]), 1)
                 add([END_ID], 1)
-                r, a = json.dumps(ch["value"], ensure_ascii=False), result_text(ch["value"])
+                r, a = (
+                    json.dumps(ch["value"], ensure_ascii=False),
+                    result_text(ch["value"]),
+                )
         else:
             val = v["expected"]["value"]
             r, a = json.dumps(val, ensure_ascii=False), result_text(val)
@@ -156,7 +170,9 @@ def fact_value(node: dict) -> str:
     pre, suf = _FACT_TEMPLATES[node["tags"][1]]
     p, text = pre(node["label"]), node["content"]
     if not (text.startswith(p) and text.endswith(suf)):
-        raise ValueError(f"enunciado de {node['id']} no calza con la plantilla: {text!r}")
+        raise ValueError(
+            f"enunciado de {node['id']} no calza con la plantilla: {text!r}"
+        )
     return text[len(p) : len(text) - len(suf)]
 
 
@@ -183,6 +199,21 @@ def build_answer_only_sample(ex: dict, graph_by_id: dict) -> Sample | None:
     mask = [0] * len(ids)
     t = encode(a) + [END_ID]
     return Sample(ids + t, mask + [1] * len(t), -1, None)
+
+
+def to_no_tools(ex: dict, graph_by_id: dict) -> dict:
+    """Ablacion answer_only + abstain: cada ejemplo con respuesta pasa a `answer`; abstain queda igual."""
+    if ex["target_action"] == "abstain":
+        return ex
+    ans = expected_answer(ex, graph_by_id)
+    if ans is None:
+        raise ValueError(f"ejemplo sin respuesta para no-tools: {ex.get('id')}")
+    return {
+        **ex,
+        "target_action": "answer",
+        "target_text": ans,
+        "verify": {"kind": "answer_exact", "expected": ans},
+    }
 
 
 def to_xy(s: Sample, max_len: int, action_weight: float):
