@@ -22,6 +22,7 @@ Opciones de inferencia (sin reentrenar, default apagadas):
   search_check     tras BM25, si el top-1 no nombra a la entidad de la consulta (o su score es < search_min_score)
                    el resultado inyectado es `not_found` y el desenlace es abstain (`final_action` = abstain).
 """
+
 import json
 import math
 import re
@@ -33,9 +34,26 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from actions import ACTION_IDS, ACTIONS, ACTION_TOKENS, END_ID, EOT, MIN_VOCAB, RESULT_ID, SPECIAL_IDS
+from actions import (
+    ACTION_IDS,
+    ACTIONS,
+    ACTION_TOKENS,
+    END_ID,
+    EOT,
+    MIN_VOCAB,
+    RESULT_ID,
+    SPECIAL_IDS,
+)
 from copyconstraint import QueryCopy, ScriptCopy, relation_words
-from sft_format import ANSWER_SEP, GEN_OUT, ROOT, decode, encode, load_graph, render_cards
+from sft_format import (
+    ANSWER_SEP,
+    GEN_OUT,
+    ROOT,
+    decode,
+    encode,
+    load_graph,
+    render_cards,
+)
 
 EXEC_CLI = ROOT / "data-gen" / "exec-cli.ts"
 VERIFY_CLI = ROOT / "data-gen" / "verify-cli.ts"
@@ -50,8 +68,15 @@ def bun_path() -> str:
 
 
 def run_bun(script: Path, payload, timeout=30):
-    r = subprocess.run([bun_path(), str(script)], input=json.dumps(payload), capture_output=True,
-                       text=True, encoding="utf-8", timeout=timeout, cwd=ROOT)
+    r = subprocess.run(
+        [bun_path(), str(script)],
+        input=json.dumps(payload),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=timeout,
+        cwd=ROOT,
+    )
     if r.returncode != 0:
         raise RuntimeError(f"{script.name} fallo: {r.stderr.strip()[:500]}")
     return json.loads(r.stdout)
@@ -90,7 +115,10 @@ class BM25:
 
     def __init__(self, nodes: list[dict], k1=1.5, b=0.75):
         self.nodes, self.k1, self.b = nodes, k1, b
-        self.docs = [_toks(f"{n['label']} {n['content']} {' '.join(n.get('tags', []))}") for n in nodes]
+        self.docs = [
+            _toks(f"{n['label']} {n['content']} {' '.join(n.get('tags', []))}")
+            for n in nodes
+        ]
         self.avg = sum(len(d) for d in self.docs) / max(len(self.docs), 1)
         df: dict[str, int] = {}
         for d in self.docs:
@@ -116,7 +144,12 @@ class BM25:
             for w in q:
                 f = self.tf[i].get(w, 0)
                 if f:
-                    s += self.idf[w] * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * len(d) / self.avg))
+                    s += (
+                        self.idf[w]
+                        * f
+                        * (self.k1 + 1)
+                        / (f + self.k1 * (1 - self.b + self.b * len(d) / self.avg))
+                    )
             if s > 0:
                 scored.append((s, i))
         scored.sort(key=lambda x: -x[0])
@@ -124,11 +157,34 @@ class BM25:
 
 
 class Router:
-    def __init__(self, model, temperature=1.0, graph=None, device="cpu", autocast=None, k_cards=3,
-                 copy_constraint=False, search_check=False, search_min_score=0.0, max_calls=3):
-        self.model, self.T, self.device, self.autocast, self.k = model, temperature, device, autocast, k_cards
-        self.copy_constraint, self.search_check, self.search_min_score = copy_constraint, search_check, search_min_score
+    def __init__(
+        self,
+        model,
+        temperature=1.0,
+        graph=None,
+        device="cpu",
+        autocast=None,
+        k_cards=3,
+        copy_constraint=False,
+        search_check=False,
+        search_min_score=0.0,
+        max_calls=3,
+        no_search=False,
+    ):
+        self.model, self.T, self.device, self.autocast, self.k = (
+            model,
+            temperature,
+            device,
+            autocast,
+            k_cards,
+        )
+        self.copy_constraint, self.search_check, self.search_min_score = (
+            copy_constraint,
+            search_check,
+            search_min_score,
+        )
         self.max_calls = max_calls
+        self.no_search = no_search  # ablacion router sin grafo: search no se elige
         self.on_event = None  # callback(dict): eventos del loop para la vista en vivo
         self.bm25 = BM25(graph if graph is not None else load_graph())
         self.model.eval()
@@ -145,7 +201,9 @@ class Router:
     @torch.no_grad()
     def _logits(self, ids):
         x = torch.tensor([ids[-self.model.block_size :]], device=self.device)
-        with torch.autocast(self.device, dtype=self.autocast, enabled=self.autocast is not None):
+        with torch.autocast(
+            self.device, dtype=self.autocast, enabled=self.autocast is not None
+        ):
             lg, _ = self.model(x)
         return lg[0, -1].float().cpu()
 
@@ -161,7 +219,9 @@ class Router:
                     n = min(len(ok), len(lg))
                     keep = torch.zeros(len(lg), dtype=torch.bool)
                     keep[:n] = ok[:n]
-                    if bool((keep & ~self.banned).any()):  # si la mascara no deja nada, se cae a la v1
+                    if bool(
+                        (keep & ~self.banned).any()
+                    ):  # si la mascara no deja nada, se cae a la v1
                         lg[~keep] = -float("inf")
             t = int(lg.argmax())
             if t == END_ID:
@@ -175,30 +235,65 @@ class Router:
         """(accion, probs calibradas {accion: p}, ids del prompt)."""
         ids = encode(prompt)[-(self.model.block_size - 1) :]
         lg = self._logits(ids)[ACTION_IDS]
+        if self.no_search:  # ablacion router sin grafo: search fuera del ruteo
+            lg[ACTIONS.index("search")] = -float("inf")
         p = F.softmax(lg / self.T, -1)
-        return ACTIONS[int(p.argmax())], {a: float(p[i]) for i, a in enumerate(ACTIONS)}, ids
+        return (
+            ACTIONS[int(p.argmax())],
+            {a: float(p[i]) for i, a in enumerate(ACTIONS)},
+            ids,
+        )
 
     def run_direct(self, prompt: str, max_new=96) -> dict:
         """Linea base answer_only: genera la respuesta directo (P \\n T <|end|>), sin acciones ni herramientas."""
         ids = encode(prompt + ANSWER_SEP)[-(self.model.block_size - max_new - 1) :]
         text = decode(self._decode(ids, max_new))
-        return {"prompt": prompt, "action": "answer", "probs": None, "confidence": None, "call_text": text,
-                "tool_result": None, "retrieved": [], "final": text, "outcome": "answer", "final_action": "answer", "not_found": False,
-                "invalid_script": False, "exec_error": False, "error": None, "raw": ACTION_TOKENS["answer"] + text}
+        return {
+            "prompt": prompt,
+            "action": "answer",
+            "probs": None,
+            "confidence": None,
+            "call_text": text,
+            "tool_result": None,
+            "retrieved": [],
+            "final": text,
+            "outcome": "answer",
+            "final_action": "answer",
+            "not_found": False,
+            "invalid_script": False,
+            "exec_error": False,
+            "error": None,
+            "raw": ACTION_TOKENS["answer"] + text,
+        }
 
     def run(self, prompt: str, world=None, max_new=None) -> dict:
         act, probs, ids = self.route(prompt)
         self._emit("route", probs=probs, action=act, temperature=self.T)
-        res = {"prompt": prompt, "action": act, "probs": probs, "confidence": probs[act], "call_text": "",
-               "tool_result": None, "retrieved": [], "final": None, "outcome": act, "final_action": act,
-               "not_found": False, "invalid_script": False, "exec_error": False, "error": None}
+        res = {
+            "prompt": prompt,
+            "action": act,
+            "probs": probs,
+            "confidence": probs[act],
+            "call_text": "",
+            "tool_result": None,
+            "retrieved": [],
+            "final": None,
+            "outcome": act,
+            "final_action": act,
+            "not_found": False,
+            "invalid_script": False,
+            "exec_error": False,
+            "error": None,
+        }
         ids = ids + [SPECIAL_IDS[ACTION_TOKENS[act]]]
         if act == "abstain":
             res["raw"] = res["raw_final"] = ACTION_TOKENS[act]
             self._emit_final(res)
             return res
         budget = max_new or {"answer": 96, "search": 48, "execute": 320}[act]
-        self._emit("call", n=1, action=act, copy=self.copy_constraint and act != "answer")
+        self._emit(
+            "call", n=1, action=act, copy=self.copy_constraint and act != "answer"
+        )
         text = self._call_text(ids, act, budget, prompt, [])
         res["call_text"] = text
         res["raw"] = res["raw_final"] = ACTION_TOKENS[act] + text
@@ -207,7 +302,9 @@ class Router:
             res["final"] = text
             self._emit_final(res)
             return res
-        results: list[str] = []  # resultados de herramientas ya inyectados (fuente de la copia en los execute siguientes)
+        results: list[
+            str
+        ] = []  # resultados de herramientas ya inyectados (fuente de la copia en los execute siguientes)
         for n_call in range(1, self.max_calls + 1):
             gen = encode(text) + [END_ID]
             call = {"action": act, "text": text, "result": None, "valid": True}
@@ -216,15 +313,41 @@ class Router:
                 scored = self.bm25.search_scored(text, self.k)
                 cards = [n for n, _ in scored]
                 res["retrieved"] = [n["id"] for n in cards]
-                gate = n_call == 1 and self.search_check and (not cards or scored[0][1] < self.search_min_score
-                                                              or not entity_in_card(query_entity(text), cards[0]))
-                self._emit("search", query=text, entity=query_entity(text), check=self.search_check and n_call == 1,
-                           not_found=bool(gate), cards=[{"id": n["id"], "label": n["label"], "content": n["content"],
-                                                         "score": round(sc, 3)} for n, sc in scored])
+                gate = (
+                    n_call == 1
+                    and self.search_check
+                    and (
+                        not cards
+                        or scored[0][1] < self.search_min_score
+                        or not entity_in_card(query_entity(text), cards[0])
+                    )
+                )
+                self._emit(
+                    "search",
+                    query=text,
+                    entity=query_entity(text),
+                    check=self.search_check and n_call == 1,
+                    not_found=bool(gate),
+                    cards=[
+                        {
+                            "id": n["id"],
+                            "label": n["label"],
+                            "content": n["content"],
+                            "score": round(sc, 3),
+                        }
+                        for n, sc in scored
+                    ],
+                )
                 if gate:
-                    res.update(tool_result="not_found", not_found=True, outcome="abstain", final_action="abstain",
-                               raw=ACTION_TOKENS["abstain"], raw_final=ACTION_TOKENS["abstain"],
-                               raw_call=ACTION_TOKENS[act] + text)
+                    res.update(
+                        tool_result="not_found",
+                        not_found=True,
+                        outcome="abstain",
+                        final_action="abstain",
+                        raw=ACTION_TOKENS["abstain"],
+                        raw_final=ACTION_TOKENS["abstain"],
+                        raw_call=ACTION_TOKENS[act] + text,
+                    )
                     call["result"] = "not_found"
                     self._emit_final(res)
                     return res
@@ -238,7 +361,12 @@ class Router:
                     self._emit_final(res)
                     return res
                 run = exec_script(text, world, "run")
-                self._emit("exec", ok=bool(run["ok"]), result=run.get("result"), error=run.get("error"))
+                self._emit(
+                    "exec",
+                    ok=bool(run["ok"]),
+                    result=run.get("result"),
+                    error=run.get("error"),
+                )
                 if run["ok"]:
                     r = json.dumps(run["result"], ensure_ascii=False)
                 else:
@@ -264,9 +392,16 @@ class Router:
         return res
 
     def _emit_final(self, res: dict):
-        self._emit("final", outcome=res["outcome"], final_action=res["final_action"], final=res["final"],
-                   not_found=res["not_found"], invalid_script=res["invalid_script"], exec_error=res["exec_error"],
-                   error=res["error"])
+        self._emit(
+            "final",
+            outcome=res["outcome"],
+            final_action=res["final_action"],
+            final=res["final"],
+            not_found=res["not_found"],
+            invalid_script=res["invalid_script"],
+            exec_error=res["exec_error"],
+            error=res["error"],
+        )
 
     def _call_text(self, ids, act, budget, prompt, results) -> str:
         """Texto de una llamada. Con copy_constraint, los literales de un execute salen del prompt + resultados previos."""
@@ -283,7 +418,12 @@ class Router:
         e, a = lg[SPECIAL_IDS[ACTION_TOKENS["execute"]]], lg[ANSWER_ID]
         if self.on_event is not None:
             pe = float(torch.sigmoid((e - a) / self.T))
-            self._emit("next", p_execute=pe, p_answer=1 - pe, choice="execute" if bool(e > a) else "answer")
+            self._emit(
+                "next",
+                p_execute=pe,
+                p_answer=1 - pe,
+                choice="execute" if bool(e > a) else "answer",
+            )
         return bool(e > a)
 
 
@@ -293,8 +433,19 @@ def load_router(ckpt, device="cpu", temperature=None, graph=None, **opts) -> Rou
     model, _, _ = load_model(ckpt, device)
     if temperature is None:
         cal = Path(ckpt).resolve().parent.parent / "calibration.json"
-        temperature = json.loads(cal.read_text(encoding="utf-8"))["temperature"] if cal.exists() else 1.0
-    return Router(model, temperature, graph, device, torch.bfloat16 if device.startswith("cuda") else None, **opts)
+        temperature = (
+            json.loads(cal.read_text(encoding="utf-8"))["temperature"]
+            if cal.exists()
+            else 1.0
+        )
+    return Router(
+        model,
+        temperature,
+        graph,
+        device,
+        torch.bfloat16 if device.startswith("cuda") else None,
+        **opts,
+    )
 
 
 if __name__ == "__main__":
@@ -303,9 +454,19 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
-    ap.add_argument("--copy-constraint", action="store_true", help="literales de execute/search copiados del prompt")
-    ap.add_argument("--search-check", action="store_true", help="search: si el top-1 no nombra la entidad -> not_found + abstain")
+    ap.add_argument(
+        "--copy-constraint",
+        action="store_true",
+        help="literales de execute/search copiados del prompt",
+    )
+    ap.add_argument(
+        "--search-check",
+        action="store_true",
+        help="search: si el top-1 no nombra la entidad -> not_found + abstain",
+    )
     ap.add_argument("prompt")
     a = ap.parse_args()
-    r = load_router(a.ckpt, a.device, copy_constraint=a.copy_constraint, search_check=a.search_check)
+    r = load_router(
+        a.ckpt, a.device, copy_constraint=a.copy_constraint, search_check=a.search_check
+    )
     print(json.dumps(r.run(a.prompt), indent=2, ensure_ascii=False))

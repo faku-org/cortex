@@ -17,6 +17,12 @@ En ejemplos de la familia `reglas` el resultado lleva la firma de error (`signat
 imposibles cualquier respuesta es alucinacion y abstain_correct = 0 por construccion. Sin acciones ni
 confianza: acc_action, ece_*, invalid_scripts, exec_errors, search_recall y per_action quedan en null.
 
+--mode answer_abstain (ablacion): mismo test transformado con `to_no_tools` (todo lo que tiene respuesta
+pasa a `answer`, abstain queda igual) y loop normal de acciones; sin tools ni grafo.
+
+--without-graph (ablacion router sin grafo): en el ruteo se excluye la accion `search`; el grafo de
+verificacion queda igual. Queda registrado en eval.json (`without_graph`).
+
 Definiciones (por familia y por (familia, accion objetivo)):
   accuracy        verify.ok sobre la salida cruda (accion + texto de la llamada)
   acc_action      la accion elegida == target_action; en `reglas` (cadena search -> execute) se compara la accion
@@ -39,7 +45,7 @@ import torch
 from actions import ACTIONS
 from router import ece
 from runtime import VERIFY_CLI, load_router, run_bun
-from sft_format import GEN_OUT, expected_answer, load_graph, read_jsonl
+from sft_format import GEN_OUT, expected_answer, load_graph, read_jsonl, to_no_tools
 from signatures import count_signatures, error_signature
 
 
@@ -221,13 +227,20 @@ def evaluate(
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
-    ap.add_argument("--mode", choices=["router", "answer_only"], default="router")
+    ap.add_argument(
+        "--mode", choices=["router", "answer_only", "answer_abstain"], default="router"
+    )
     ap.add_argument("--test", default=str(GEN_OUT / "test.jsonl"))
     ap.add_argument("--limit", type=int)
     ap.add_argument("--temperature", type=float)
     ap.add_argument("--out")
     ap.add_argument("--copy-constraint", action="store_true")
     ap.add_argument("--search-check", action="store_true")
+    ap.add_argument(
+        "--without-graph",
+        action="store_true",
+        help="router sin grafo: search no se elige",
+    )
     ap.add_argument(
         "--graph",
         help="graph.json del runtime y de la verificacion (default: data-gen/out/graph.json)",
@@ -243,16 +256,21 @@ def main():
         ckpt,
         a.device,
         a.temperature,
-        graph=nodes,
+        graph=[] if a.without_graph else nodes,
         copy_constraint=a.copy_constraint,
         search_check=a.search_check,
+        no_search=a.without_graph,
     )
     variant = (
         a.variant
         or "+".join(
             [
                 n
-                for n, f in (("copy", a.copy_constraint), ("check", a.search_check))
+                for n, f in (
+                    ("copy", a.copy_constraint),
+                    ("check", a.search_check),
+                    ("nograph", a.without_graph),
+                )
                 if f
             ]
         )
@@ -260,6 +278,8 @@ def main():
     )
     ex = read_jsonl(a.test)[: a.limit]
     gb = {n["id"]: n for n in nodes}
+    if a.mode == "answer_abstain":
+        ex = [to_no_tools(e, gb) for e in ex]
     t0 = time.time()
     rep = evaluate(router, ex, a.mode, gb)
     run = ckpt.parent.parent.name
@@ -272,6 +292,7 @@ def main():
         "graph": a.graph,
         "copy_constraint": a.copy_constraint,
         "search_check": a.search_check,
+        "without_graph": a.without_graph,
         "variant": variant,
         "seconds": time.time() - t0,
         **rep,

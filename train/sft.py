@@ -13,6 +13,10 @@ train.py) + lineas split "router" con acc_action, ece y precision/recall por acc
 respuesta conocida es `P \n T <|end|>` con T = la respuesta final directa; los unknown / imposibles
 (sin respuesta) quedan fuera. Los hechos held_out de train entran al corpus LM (conocimiento en pesos).
 Misma mezcla, pasos y batch que el router; no loguea lineas "router".
+
+--mode answer_abstain (ablacion): sin tools ni grafo, pero con abstencion. Los hechos held_out pasan
+al corpus LM y todo ejemplo con respuesta usa `answer`; unknown / imposibles siguen `abstain` con
+tokens de accion. Mismo dataset, mezcla, pasos y batch que el router.
 """
 
 import argparse
@@ -38,6 +42,7 @@ from sft_format import (
     lm_sample,
     load_graph,
     read_jsonl,
+    to_no_tools,
     to_xy,
 )
 from train import atomic_save, lr_at, truncate_metrics
@@ -76,7 +81,9 @@ def main():
     ap.add_argument(
         "--resume", action="store_true", help="retoma desde runs/<id>/ckpt/last.pt"
     )
-    ap.add_argument("--mode", choices=["router", "answer_only"], default="router")
+    ap.add_argument(
+        "--mode", choices=["router", "answer_only", "answer_abstain"], default="router"
+    )
     ap.add_argument("--data-dir", default=str(GEN_OUT))
     ap.add_argument("--max-steps", type=int, default=None)
     ap.add_argument("--batch-size", type=int, default=16)
@@ -98,6 +105,11 @@ def main():
         "--compile",
         action="store_true",
         help="envuelve el modelo con torch.compile (Inductor/Triton)",
+    )
+    ap.add_argument(
+        "--no-compile",
+        action="store_true",
+        help="desactiva compile (tambien al resumir)",
     )
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--dtype", default="bfloat16")
@@ -136,6 +148,8 @@ def main():
         raise SystemExit("--init requerido (o --resume con --run-id)")
     if a.max_steps is None:
         a.max_steps = 1500
+    if a.no_compile:
+        a.compile = False
 
     dev = a.device
     use_cuda = dev.startswith("cuda")
@@ -169,8 +183,9 @@ def main():
     train_ex, val_ex = read_jsonl(dd / "train.jsonl"), read_jsonl(dd / "val.jsonl")
     corpus = [r["text"] for r in read_jsonl(dd / "corpus.jsonl")]
     answer_only = a.mode == "answer_only"
-    if answer_only:
-        # sin abstencion: solo ejemplos con respuesta; los hechos held_out pasan a ser conocimiento en pesos
+    no_tools = a.mode == "answer_abstain"
+    if answer_only or no_tools:
+        # sin grafo: los hechos held_out pasan a ser conocimiento en pesos
         corpus += sorted(
             {
                 gb[e["verify"]["expected"]["node"]]["content"]
@@ -178,8 +193,13 @@ def main():
                 if e["subtype"] == "held_out"
             }
         )
+    if answer_only:
+        # sin abstencion: solo ejemplos con respuesta
         train_ex = [e for e in train_ex if e["target_action"] != "abstain"]
         val_ex = [e for e in val_ex if e["target_action"] != "abstain"]
+    elif no_tools:
+        train_ex = [to_no_tools(e, gb) for e in train_ex]
+        val_ex = [to_no_tools(e, gb) for e in val_ex]
     stories = None
     if a.stories_n > 0 and "stories" in mix:
         import data

@@ -163,6 +163,13 @@ Dos flags opcionales, en `runtime.py` y `eval_router.py`; apagados, el comportam
 train/.venv/Scripts/python.exe train/eval_router.py --ckpt runs/router-125m-v1/ckpt/best.pt --copy-constraint --search-check --out runs/router-125m-v1/variants/eval-both.json
 ```
 
+### Ablaciones y baseline d1 (fase 6, #33/#34)
+
+- `answer_only + abstain`: `sft.py --mode answer_abstain` entrena con el dataset completo, mismo batch/lr/pasos/mezcla que el router; `to_no_tools` pasa todo ejemplo con respuesta a `answer` (los hechos `held_out` van al corpus) y deja `abstain`. Calibrar con `calibrate.py --mode answer_abstain --val <val.jsonl>` y evaluar con `eval_router.py --mode answer_abstain --test <test.jsonl> --graph <graph.json>`; el test se transforma igual y se compara contra la misma respuesta esperada.
+- `router` sin grafo: `eval_router.py --without-graph ...` excluye `search` del ruteo (queda registrado en `eval.json` como `without_graph` y variante `nograph`); el grafo de verificación no cambia.
+- d1-Omni y d1.2: `train/eval_d1.py` manda una pregunta `choice` de 4 acciones por ejemplo al endpoint System One. Local: `llama-server -m <gguf d1> -b 4096 -ub 4096`, después `--endpoint http://127.0.0.1:8080/v1/systemone`. Hosted: `--endpoint https://api.liquid.ai/decisions/v1/systemone --model d1.2 --api-key-env LIQUID_API_KEY`. Crudos en `runs/eval-d1/`.
+- Bitácora de cada run (mejora + comparación): [docs/runs.md](../docs/runs.md).
+
 ### Tests (CPU, modelo diminuto: 2 capas, d=128)
 
 ```powershell
@@ -175,7 +182,7 @@ train/.venv/Scripts/python.exe train/tests/test_eval_router.py # genera eval.jso
 train/.venv/Scripts/python.exe train/tests/test_compare.py     # tabla compare.py con dos eval.json falsos
 ```
 
-`test_sft.py` también corre 20 pasos de `--mode answer_only`.
+`test_sft.py` también corre 20 pasos de `--mode answer_only` y `--mode answer_abstain`.
 
 Fuerzan CPU (`CUDA_VISIBLE_DEVICES=""`) y escriben en un directorio temporal (`CORTEX_RUNS_DIR`), nunca en `runs/`. `test_runtime.py` usa un modelo stub que emite una traza fija para probar el loop sin un modelo entrenado.
 
