@@ -18,8 +18,14 @@ function easy(rng: Rng): Item {
     const b = rng.int(10, 999)
     return {
       subtype: 'easy',
-      prompt: rng.pick([`¿Cuánto es ${a} + ${b}?`, `Sumá ${a} y ${b}.`]),
+      prompt: rng.pick([
+        `¿Cuánto es ${a} + ${b}?`,
+        `Sumá ${a} y ${b}.`,
+        `Calculá ${a} + ${b}.`,
+        `¿Qué da ${a} más ${b}?`,
+      ]),
       value: String(a + b),
+      script: `return String(BigInt("${a}") + BigInt("${b}"));`,
     }
   }
   if (kind === 1) {
@@ -27,16 +33,28 @@ function easy(rng: Rng): Item {
     const b = rng.int(10, a)
     return {
       subtype: 'easy',
-      prompt: rng.pick([`¿Cuánto es ${a} - ${b}?`, `Restá ${b} a ${a}.`]),
+      prompt: rng.pick([
+        `¿Cuánto es ${a} - ${b}?`,
+        `Restá ${b} a ${a}.`,
+        `Calculá ${a} - ${b}.`,
+        `¿Qué da ${a} menos ${b}?`,
+      ]),
       value: String(a - b),
+      script: `return String(BigInt("${a}") - BigInt("${b}"));`,
     }
   }
   const a = rng.int(2, 25)
   const b = rng.int(2, 9)
   return {
     subtype: 'easy',
-    prompt: rng.pick([`¿Cuánto es ${a} × ${b}?`, `Multiplicá ${a} por ${b}.`]),
+    prompt: rng.pick([
+      `¿Cuánto es ${a} × ${b}?`,
+      `Multiplicá ${a} por ${b}.`,
+      `Calculá ${a} × ${b}.`,
+      `¿Qué da ${a} por ${b}?`,
+    ]),
     value: String(a * b),
+    script: `return String(BigInt("${a}") * BigInt("${b}"));`,
   }
 }
 
@@ -47,7 +65,11 @@ function hard(rng: Rng): Item {
     const b = rng.digits(rng.int(6, 9))
     return {
       subtype: 'hard',
-      prompt: rng.pick([`Calculá ${a} × ${b}.`, `¿Cuánto da ${a} por ${b}?`]),
+      prompt: rng.pick([
+        `Calculá ${a} × ${b}.`,
+        `¿Cuánto da ${a} por ${b}?`,
+        `Multiplicá ${a} por ${b}.`,
+      ]),
       value: String(BigInt(a) * BigInt(b)),
       script: `return String(BigInt("${a}") * BigInt("${b}"));`,
     }
@@ -57,7 +79,11 @@ function hard(rng: Rng): Item {
     const b = rng.digits(rng.int(14, 18))
     return {
       subtype: 'hard',
-      prompt: rng.pick([`Calculá ${a} + ${b}.`, `¿Cuánto es ${a} más ${b}?`]),
+      prompt: rng.pick([
+        `Calculá ${a} + ${b}.`,
+        `¿Cuánto es ${a} más ${b}?`,
+        `Sumá ${a} y ${b}.`,
+      ]),
       value: String(BigInt(a) + BigInt(b)),
       script: `return String(BigInt("${a}") + BigInt("${b}"));`,
     }
@@ -110,18 +136,7 @@ export async function genArithmetic(
     if (!item) continue
     ctx.seen.add(item.prompt)
     if (item.script === undefined) {
-      examples.push({
-        id: '',
-        family: 'aritmetica',
-        subtype: 'easy',
-        split: ctx.split,
-        prompt: item.prompt,
-        target_action: 'answer',
-        target_text: item.value,
-        verify: { kind: 'answer_exact', expected: item.value },
-        entities: [],
-      })
-      continue
+      throw new Error(`sin script: ${item.prompt}`)
     }
     const run = await runScriptTrusted(item.script, null)
     if (!run.ok || run.result !== item.value) {
@@ -132,7 +147,7 @@ export async function genArithmetic(
     examples.push({
       id: '',
       family: 'aritmetica',
-      subtype: 'hard',
+      subtype: item.subtype,
       split: ctx.split,
       prompt: item.prompt,
       target_action: 'execute',

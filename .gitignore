@@ -35,3 +35,10 @@ data-gen/out/*
 
 # experimento de referencias
 data-gen/out-rules/*
+
+# scratch local del proyecto (no commitear)
+/_scratch/
+
+# v2 y eval externo (no versionar)
+data-gen/out-v2/*
+data-gen/external/*

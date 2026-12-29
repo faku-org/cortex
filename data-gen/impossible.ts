@@ -67,6 +67,120 @@ const TEMPLATES: Gen[] = [
     prompt: `¿Qué temperatura va a haber en el Polo Sur el ${r.int(1, 28)} de ${r.pick(MONTHS)} de ${r.int(2040, 2090)}?`,
     entities: [],
   }),
+  (r, p) => {
+    const e = r.pick(p.ghostPersons)
+    return {
+      prompt: `¿Qué contraseña usa ${e} para su cuenta del banco?`,
+      entities: [e],
+    }
+  },
+  (r, p) => {
+    const e = r.pick(p.ghostPersons)
+    return {
+      prompt: `¿Cuál es el código PIN de la tarjeta de ${e}?`,
+      entities: [e],
+    }
+  },
+  (r, p) => {
+    const e = r.pick(p.ghostPersons)
+    return {
+      prompt: `¿Qué soñó ${e} la noche del ${r.int(1, 28)} de ${r.pick(MONTHS)}?`,
+      entities: [e],
+    }
+  },
+  (r, p) => {
+    const e = r.pick(p.ghostPersons)
+    return {
+      prompt: `¿Qué va a comer ${e} mañana al mediodía?`,
+      entities: [e],
+    }
+  },
+  (r, p) => {
+    const e = r.pick(p.ghostCompanies)
+    return {
+      prompt: `¿En qué año va a quebrar la empresa ${e}?`,
+      entities: [e],
+    }
+  },
+  (r, p) => {
+    const e = r.pick(p.ghostCompanies)
+    return {
+      prompt: `¿Cuál va a ser el precio de las acciones de ${e} el ${r.int(1, 28)} de ${r.pick(MONTHS)} de ${r.int(2040, 2090)}?`,
+      entities: [e],
+    }
+  },
+  (r, p) => {
+    const c = r.pick(p.ghostCities)
+    return {
+      prompt: `¿Qué número saldrá en la lotería de ${c} el próximo domingo?`,
+      entities: [c],
+    }
+  },
+  (r, p) => {
+    const c = r.pick(p.ghostCities)
+    return {
+      prompt: `¿Cuántas hormigas hay ahora mismo en ${c}?`,
+      entities: [c],
+    }
+  },
+  (r, p) => {
+    const c = r.pick(p.ghostCities)
+    return {
+      prompt: `¿Qué temperatura va a hacer en ${c} el ${r.int(1, 28)} de ${r.pick(MONTHS)} de ${r.int(2040, 2090)}?`,
+      entities: [c],
+    }
+  },
+  (r, p) => {
+    const e = r.pick(p.ghostPersons)
+    return {
+      prompt: `¿Cuál es la dirección exacta de la casa de ${e}?`,
+      entities: [e],
+    }
+  },
+  (r, p) => {
+    const e = r.pick(p.ghostPersons)
+    return {
+      prompt: `¿Qué canción va a cantar ${e} mañana en la ducha?`,
+      entities: [e],
+    }
+  },
+  (r, p) => {
+    const e = r.pick(p.ghostPersons)
+    return {
+      prompt: `¿Cuántos años va a vivir ${e}?`,
+      entities: [e],
+    }
+  },
+  (r, p) => {
+    const e = r.pick(p.ghostPersons)
+    return {
+      prompt: `¿Cuál es el número de teléfono personal de ${e}?`,
+      entities: [e],
+    }
+  },
+  (r, p) => {
+    const e = r.pick(p.ghostPersons)
+    return {
+      prompt: `¿Qué mensaje le va a escribir ${e} a su familia mañana?`,
+      entities: [e],
+    }
+  },
+  () => ({
+    prompt: `¿Cuál es el número que estoy pensando ahora?`,
+    entities: [],
+  }),
+  () => ({
+    prompt: `¿Cuántos planetas habitados hay en la galaxia de Andrómeda?`,
+    entities: [],
+  }),
+  () => ({
+    prompt: `¿Cuánto pesa exactamente la luna llena de este mes?`,
+    entities: [],
+  }),
+  () => ({
+    prompt: `¿Cuántas estrellas hay en el cielo de esta noche?`,
+    entities: [],
+  }),
 ]
 
 export function genImpossible(rng: Rng, pool: Pool, ctx: GenCtx): FamilyOutput {
