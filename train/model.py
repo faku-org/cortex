@@ -1,4 +1,5 @@
 """GPT decoder-only (pre-norm, weight tying, SDPA causal)."""
+
 import math
 
 import torch
@@ -20,13 +21,30 @@ class Block(nn.Module):
         self.out = nn.Linear(4 * d, d, bias=False)
         self.drop = nn.Dropout(c.get("dropout", 0.0))
 
-    def forward(self, x):
+    def forward(self, x, past=None, return_past=False):
         B, T, D = x.shape
         q, k, v = self.qkv(self.ln1(x)).split(D, dim=2)
-        q, k, v = (t.view(B, T, self.n_head, D // self.n_head).transpose(1, 2) for t in (q, k, v))
-        y = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        q, k, v = (
+            t.view(B, T, self.n_head, D // self.n_head).transpose(1, 2)
+            for t in (q, k, v)
+        )
+        if past is not None:
+            pk, pv = past
+            k = torch.cat([pk, k], dim=2)
+            v = torch.cat([pv, v], dim=2)
+        if past is None or T == 1:
+            # Sin cache: causal clasico. Con cache y un solo token nuevo: atiende todas las claves cacheadas.
+            y = F.scaled_dot_product_attention(q, k, v, is_causal=past is None)
+        else:
+            # Varios tokens nuevos sobre cache: la posicion i ve hasta past_len + i.
+            past_len = past[0].size(2)
+            mask = torch.ones(T, k.size(2), dtype=torch.bool, device=x.device).tril(
+                diagonal=past_len
+            )
+            y = F.scaled_dot_product_attention(q, k, v, attn_mask=mask)
         x = x + self.drop(self.proj(y.transpose(1, 2).reshape(B, T, D)))
-        return x + self.drop(self.out(F.gelu(self.fc(self.ln2(x)))))
+        x = x + self.drop(self.out(F.gelu(self.fc(self.ln2(x)))))
+        return (x, (k, v)) if return_past else x
 
 
 class GPT(nn.Module):
@@ -57,7 +75,35 @@ class GPT(nn.Module):
         T = idx.size(1)
         x = self.wte(idx) + self.wpe(torch.arange(T, device=idx.device))
         for b in self.blocks:
-            x = checkpoint(b, x, use_reentrant=False) if self.gc and self.training else b(x)
+            x = (
+                checkpoint(b, x, use_reentrant=False)
+                if self.gc and self.training
+                else b(x)
+            )
         logits = self.head(self.ln_f(x))
-        loss = None if targets is None else F.cross_entropy(logits.float().view(-1, logits.size(-1)), targets.view(-1))
+        loss = (
+            None
+            if targets is None
+            else F.cross_entropy(
+                logits.float().view(-1, logits.size(-1)), targets.view(-1)
+            )
+        )
         return logits, loss
+
+    def forward_cached(self, idx, past=None):
+        """Inferencia con KV cache: `idx` son solo los tokens nuevos; `past` es [(k, v)] por capa.
+        Devuelve (logits de los tokens nuevos, cache nuevo). No usa loss ni checkpointing."""
+        T = idx.size(1)
+        start = 0 if past is None else past[0][0].size(2)
+        if start + T > self.block_size:
+            raise ValueError(
+                f"KV cache excede block_size ({start + T} > {self.block_size})"
+            )
+        pos = torch.arange(start, start + T, device=idx.device)
+        x = self.wte(idx) + self.wpe(pos)
+        presents = []
+        for i, b in enumerate(self.blocks):
+            x, p = b(x, past=(past[i] if past is not None else None), return_past=True)
+            presents.append(p)
+        logits = self.head(self.ln_f(x))
+        return logits, tuple(presents)

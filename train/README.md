@@ -82,16 +82,18 @@ Parar: `taskkill /PID <pid> /T /F` (el PID es el del launcher del venv; `/T` mat
 
 Todo corre desde `train/` con `PYTHONPATH=.` y el venv; necesita `bun` (el runtime llama al sandbox de `data-gen/` por subprocess). Carga cualquier checkpoint con el formato de `train.py` (`{model, config, ...}`), incluido `runs/base-125m-v1/ckpt/best.pt`.
 
-| Archivo             | Qué hace                                                                                                                          |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `actions.py`        | Ids de los tokens especiales y carga de checkpoints (extiende wte/head si el vocab es chico).                                     |
-| `sft_format.py`     | Formato SFT, máscara de loss y peso extra en el token de acción.                                                                  |
-| `sft.py`            | Fine-tuning desde `--init`; mezcla `sft` + `corpus` + `stories`; loguea `train`/`val`/`router`.                                   |
-| `router.py`         | Softmax restringido a las 4 acciones, ECE (10 bins), precision/recall, temperature scaling.                                       |
-| `calibrate.py`      | Ajusta la temperatura sobre `val.jsonl` y escribe `runs/<id>/calibration.json`.                                                   |
-| `runtime.py`        | Loop de acciones: router -> texto -> `search` (BM25 sobre `graph.json`) / `execute` (valida + sandbox) -> resultado -> respuesta. |
-| `copyconstraint.py` | Máscaras de copia (`ScriptCopy`, `QueryCopy`) para `--copy-constraint`.                                                           |
-| `eval_router.py`    | Corre el runtime sobre `test.jsonl`, puntúa con `data-gen/verify.ts`, escribe `runs/<id>/eval.json`.                              |
+| Archivo                            | Qué hace                                                                                                                                   |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `actions.py`                       | Ids de los tokens especiales y carga de checkpoints (extiende wte/head si el vocab es chico).                                              |
+| `sft_format.py`                    | Formato SFT, máscara de loss y peso extra en el token de acción.                                                                           |
+| `sft.py`                           | Fine-tuning desde `--init`; mezcla `sft` + `corpus` + `stories`; loguea `train`/`val`/`router`.                                            |
+| `router.py`                        | Softmax restringido a las 4 acciones, ECE (10 bins), precision/recall, temperature scaling.                                                |
+| `calibrate.py`                     | Ajusta la temperatura sobre `val.jsonl` y escribe `runs/<id>/calibration.json`.                                                            |
+| `runtime.py`                       | Loop de acciones: router -> texto -> `search` (BM25 local o WeGraph) / `execute` (gramática + valida + QuickJS) -> resultado -> respuesta. |
+| `copyconstraint.py`                | Máscaras de copia (`ScriptCopy`, `QueryCopy`) para `--copy-constraint`.                                                                    |
+| `wegraph.py`                       | Cliente MCP real (`search_graph`, `get_node`) y retriever para `--retrieval wegraph`.                                                      |
+| `grammar.py` / `grammar-oracle.ts` | Máscara de gramática de JavaScript por token (oráculo Babel persistente en Bun) para `execute`; se combina con la copia.                   |
+| `eval_router.py`                   | Corre el runtime sobre `test.jsonl`, puntúa con `data-gen/verify.ts`, escribe `runs/<id>/eval.json`.                                       |
 
 ### Tokens y formato
 
@@ -102,9 +104,10 @@ answer : P <|answer|> T <|end|>
 abstain: P <|abstain|> <|end|>
 search : P <|search|> Q <|end|> <|result|> R <|answer|> A <|end|>
 execute: P <|execute|> S <|end|> <|result|> R <|answer|> A <|end|>
+not_found: P <|search|> Q <|end|> <|result|> not_found <|abstain|> <|end|>
 ```
 
-El primer token generado es la acción. Loss sobre acción, Q/S/T, `<|end|>` y `<|answer|> A <|end|>`; sin loss sobre el prompt ni sobre `<|result|> R` (lo inyecta el runtime). `--action-weight` (default 5) pesa la posición de la acción. En `search`, R son 3 tarjetas `[id] contenido` (la esperada + 2 distractores) y A es el contenido de la esperada; en `execute`, R es el resultado JSON y A ese valor como texto.
+El primer token generado es la acción. Loss sobre acción, Q/S/T, `<|end|>` y `<|answer|> A <|end|>`; sin loss sobre el prompt ni sobre `<|result|> R` (lo inyecta el runtime). `--action-weight` (default 5) pesa la posición de la acción. `--copy-weight` (default 1) multiplica el loss de los tokens de literales/consulta que copian texto del prompt (`sft_format.Sample.copy`, misma regla que `copyconstraint`). `--not-found-frac` (default 0) mezcla en SFT (modo router) una fracción de trazas `not_found` armadas desde `hechos/unknown` para que el modelo aprenda a abstenerse tras un `search` sin resultado. En `search`, R son 3 tarjetas `[id] contenido` (la esperada + 2 distractores) y A es el contenido de la esperada; en `execute`, R es el resultado JSON y A ese valor como texto.
 
 ### SFT real
 
@@ -116,7 +119,7 @@ $env:PYTHONPATH="."
 .venv/Scripts/python.exe eval_router.py --ckpt ../runs/router-125m-v1/ckpt/best.pt
 ```
 
-Mezcla por secuencia `--mix sft=0.6,corpus=0.25,stories=0.15`; `--stories-n 0` apaga TinyStories. El `corpus.jsonl` entra como LM plano (los hechos `in_weights` tienen que quedar en los pesos). Las líneas `split: "router"` de `metrics.jsonl` (`acc_action`, `ece`, `per_action`, `temperature`, `ece_calibrated`) las ignora `isMetric`; tipos en `shared/types.ts` (`RouterMetric`).
+Mezcla por secuencia `--mix sft=0.6,corpus=0.25,stories=0.15`; `--stories-n 0` apaga TinyStories. El `corpus.jsonl` entra como LM plano (los hechos `in_weights` tienen que quedar en los pesos). Las líneas `split: "router"` de `metrics.jsonl` (`acc_action`, `ece`, `per_action`, `temperature`, `ece_calibrated`) las ignora `isMetric`; tipos en `shared/types.ts` (`RouterMetric`). El run v2 con copia y `not_found` aprendidos es `router-125m-v2-copy` (`--copy-weight 2 --not-found-frac 0.05`).
 
 ### Fase 6: router vs línea base (comparación justa)
 
@@ -148,14 +151,16 @@ Qué es `answer_only`:
 
 ### Runtime
 
-`python runtime.py --ckpt <best.pt> "pregunta"` imprime el ciclo completo. Decodificación restringida v1 (sin gramática): la primera posición se limita a las 4 acciones, los tokens especiales (salvo `<|end|>`) quedan prohibidos en el texto, y el script de `execute` se valida después de generar (`data-gen/exec-cli.ts`: parsea como cuerpo de función async y solo admite `codemode.*` de `client.d.ts`). Un script inválido no se ejecuta: el runtime se abstiene y lo cuenta en `invalid_scripts`. Greedy, sin KV cache.
+`python runtime.py --ckpt <best.pt> "pregunta"` imprime el ciclo completo. La primera posición se limita a las 4 acciones y los tokens especiales (salvo `<|end|>`) quedan prohibidos en el texto. `execute` se decodifica con gramática (prefijos válidos de JavaScript vía `@babel/parser`, `--no-grammar` para desactivarla) y se valida además contra `client.d.ts` antes de correrlo en QuickJS (`data-gen/exec-cli.ts`); un script inválido no se ejecuta: el runtime se abstiene y lo cuenta en `invalid_scripts`. El KV cache está activo por defecto (`GPT.forward_cached`; `--no-kv-cache` para comparar). Greedy.
+
+`search` usa BM25 sobre `graph.json` por defecto o WeGraph real con `--retrieval wegraph` (`WEGRAPH_URL` + `WEGRAPH_TOKEN`, o `--wegraph-url`/`--wegraph-token`; `/mcp` con `search_graph` + `get_node`). El gate de entidad se evalúa siempre: si el top-1 no nombra la entidad o no hay tarjetas, el resultado inyectado es `not_found` y el modelo elige la siguiente acción (aprendido: `abstain`); `--search-check` conserva el atajo legacy de abstenerse en el runtime.
 
 ### Inferencia restringida (sin reentrenar)
 
-Dos flags opcionales, en `runtime.py` y `eval_router.py`; apagados, el comportamiento es el de v1.
+Flags opcionales, en `runtime.py` y `eval_router.py`; apagados, el comportamiento es el del modelo.
 
 - `--copy-constraint`: máscara sobre el tokenizer GPT-2 (a nivel de bytes, maneja tokens que cruzan la comilla de cierre). En `execute`, el contenido de un string `"..."` tiene que ser un span del prompt que empiece y termine en límite de palabra, y un número tiene que aparecer en el prompt (constantes 0-10 siempre permitidas). En `search`, cada palabra de la consulta es del prompt o del vocabulario de relaciones (sacado de los search de train). Si el modelo quiere un token prohibido, el greedy cae en el mejor permitido.
-- `--search-check`: tras BM25, si el top-1 no nombra la entidad de la consulta (sin acentos ni mayúsculas) el runtime devuelve `<|result|>not_found` y el resultado final es `abstain`. `res` lleva `not_found` y `final_action`; `eval.json` puntúa `<|abstain|>` y cuenta `not_found`. El umbral de score (`search_min_score`, default 0) no se calibró: el chequeo de entidad lo subsume.
+- `--search-check`: tras BM25, si el top-1 no nombra la entidad de la consulta (sin acentos ni mayúsculas) el runtime devuelve `<|result|>not_found` y se abstiene inmediatamente. `res` lleva `not_found` y `final_action`; `eval.json` puntúa `<|abstain|>` y cuenta `not_found`.
 - `eval_router.py --out <archivo>` evita pisar `eval.json`; `--variant` queda registrado (`base`, `copy`, `check`, `copy+check`) y `compare.py` lo muestra en el encabezado.
 - No toca la política: `acc_action` no cambia. No hay `--force-execute-arith`.
 
@@ -180,9 +185,12 @@ train/.venv/Scripts/python.exe train/tests/test_runtime.py     # ciclos execute 
 train/.venv/Scripts/python.exe train/tests/test_copy_constraint.py # máscaras de copia y search-check
 train/.venv/Scripts/python.exe train/tests/test_eval_router.py # genera eval.json (router y answer_only)
 train/.venv/Scripts/python.exe train/tests/test_compare.py     # tabla compare.py con dos eval.json falsos
+train/.venv/Scripts/python.exe train/tests/test_wegraph.py     # cliente MCP WeGraph y retriever (servidor fake local)
+train/.venv/Scripts/python.exe train/tests/test_kv_cache.py    # equivalencia y latencia del KV cache
+train/.venv/Scripts/python.exe train/tests/test_grammar.py     # gramática de execute (oráculo Babel) y combinación con copia
 ```
 
-`test_sft.py` también corre 20 pasos de `--mode answer_only` y `--mode answer_abstain`.
+`test_sft.py` también corre 20 pasos de `--mode answer_only` y `--mode answer_abstain`, y verifica el formato de copia (`--copy-weight`) y `not_found`. `test_runtime.py` prueba el gate `not_found` con y sin `--search-check`.
 
 Fuerzan CPU (`CUDA_VISIBLE_DEVICES=""`) y escriben en un directorio temporal (`CORTEX_RUNS_DIR`), nunca en `runs/`. `test_runtime.py` usa un modelo stub que emite una traza fija para probar el loop sin un modelo entrenado.
 

@@ -20,11 +20,14 @@ Opciones de inferencia (sin reentrenar, default apagadas):
   on_event         callback(dict) para ver el loop en vivo (live.py, vista "En vivo" de la UI): `route`, `call`,
                    `token`, `search`, `validate`, `exec`, `next`, `answering`, `final`. Sin callback no cambia nada.
   search_check     tras BM25, si el top-1 no nombra a la entidad de la consulta (o su score es < search_min_score)
-                   el resultado inyectado es `not_found` y el desenlace es abstain (`final_action` = abstain).
+                   el resultado inyectado es `not_found` y el desenlace es abstain inmediato (`final_action` = abstain).
+                   Sin el flag, el gate de entidad se evalua igual: se inyecta `not_found` y el modelo elige la
+                   siguiente accion (abstain | execute | answer; lo aprendido en SFT).
 """
 
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -45,6 +48,7 @@ from actions import (
     SPECIAL_IDS,
 )
 from copyconstraint import QueryCopy, ScriptCopy, relation_words
+from grammar import Grammar, combine
 from sft_format import (
     ANSWER_SEP,
     GEN_OUT,
@@ -82,9 +86,14 @@ def run_bun(script: Path, payload, timeout=30):
     return json.loads(r.stdout)
 
 
-def exec_script(code: str, world=None, mode="run") -> dict:
-    """Sandbox de data-gen via subprocess. mode="validate": solo parsea + chequea identificadores."""
-    return run_bun(EXEC_CLI, {"mode": mode, "code": code, "world": world})
+def exec_script(code: str, world=None, mode="run", wegraph=None) -> dict:
+    """Sandbox de data-gen via subprocess. mode="validate": solo parsea + chequea identificadores.
+    Con `wegraph` (estado WgState), el script puede usar `codemode.wegraph.*` y el estado actualizado
+    vuelve en la clave `wegraph` del resultado."""
+    payload = {"mode": mode, "code": code, "world": world}
+    if wegraph is not None:
+        payload["wegraph"] = wegraph
+    return run_bun(EXEC_CLI, payload)
 
 
 def _toks(s: str) -> list[str]:
@@ -170,6 +179,10 @@ class Router:
         search_min_score=0.0,
         max_calls=3,
         no_search=False,
+        memory=None,
+        retriever=None,
+        kv_cache=True,
+        grammar=True,
     ):
         self.model, self.T, self.device, self.autocast, self.k = (
             model,
@@ -185,8 +198,20 @@ class Router:
         )
         self.max_calls = max_calls
         self.no_search = no_search  # ablacion router sin grafo: search no se elige
+        # Estado WeGraph de memoria (dict WgState): si se pasa, `execute` puede escribir con
+        # `codemode.wegraph.proposals.update` / `proposals.confirm` y el estado se actualiza in place.
+        self.memory = memory
+        self.kv_cache = kv_cache  # reutiliza KV cache entre pasos de decodificacion
+        # Gramatica de execute: valida durante la decodificacion (grammar.py, oraculo Babel).
+        self.grammar = Grammar() if grammar else None
         self.on_event = None  # callback(dict): eventos del loop para la vista en vivo
-        self.bm25 = BM25(graph if graph is not None else load_graph())
+        # Retriever de `search`: BM25 local sobre graph.json (default) o WeGraph real (wegraph.py).
+        self.retriever = (
+            retriever
+            if retriever is not None
+            else BM25(graph if graph is not None else load_graph())
+        )
+        self.bm25 = self.retriever  # alias historico
         self.model.eval()
         self.banned = torch.zeros(model.wte.weight.size(0), dtype=torch.bool)
         self.banned[EOT] = True  # <|endoftext|> no es parte del formato
@@ -207,23 +232,60 @@ class Router:
             lg, _ = self.model(x)
         return lg[0, -1].float().cpu()
 
+    @torch.no_grad()
+    def _cached_step(self, toks, past):
+        """Logits del ultimo token y cache nuevo con `GPT.forward_cached`."""
+        x = torch.tensor([toks], device=self.device)
+        with torch.autocast(
+            self.device, dtype=self.autocast, enabled=self.autocast is not None
+        ):
+            lg, new_past = self.model.forward_cached(x, past)
+        return lg[0, -1].float().cpu(), new_past
+
+    def _pick(self, lg, proc, out):
+        lg = lg.clone()
+        lg[self.banned] = -float("inf")
+        if proc is not None:
+            ok = proc.allowed(out)
+            if ok is not None:
+                n = min(len(ok), len(lg))
+                keep = torch.zeros(len(lg), dtype=torch.bool)
+                keep[:n] = ok[:n]
+                if bool(
+                    (keep & ~self.banned).any()
+                ):  # si la mascara no deja nada, se cae a la v1
+                    lg[~keep] = -float("inf")
+        return int(lg.argmax())
+
     def _decode(self, ids, max_new, proc=None, stream=False):
-        """Greedy hasta `<|end|>`; devuelve los ids generados (sin el end). `proc.allowed(out)` -> mascara bool o None."""
+        """Greedy hasta `<|end|>`; devuelve los ids generados (sin el end). `proc.allowed(out)` -> mascara bool o None.
+        Con `kv_cache` (y un modelo con `forward_cached`, p. ej. GPT) cada token nuevo reutiliza el KV
+        cache en vez de recalcular toda la secuencia."""
         out = []
+        use_cache = self.kv_cache and hasattr(self.model, "forward_cached")
+        if use_cache:
+            bs = int(self.model.block_size)
+            window = list(ids)[-bs:]
+            lg, past = self._cached_step(window, None)
+            clen = len(window)
+            for _ in range(max_new):
+                t = self._pick(lg, proc, out)
+                if t == END_ID:
+                    break
+                out.append(t)
+                if stream:
+                    self._emit("token", text=decode(out))
+                window.append(t)
+                if clen >= bs:  # ventana llena: se re-prefija la ultima ventana
+                    window = window[-bs:]
+                    lg, past = self._cached_step(window, None)
+                    clen = len(window)
+                else:
+                    lg, past = self._cached_step([t], past)
+                    clen += 1
+            return out
         for _ in range(max_new):
-            lg = self._logits(ids + out)
-            lg[self.banned] = -float("inf")
-            if proc is not None:
-                ok = proc.allowed(out)
-                if ok is not None:
-                    n = min(len(ok), len(lg))
-                    keep = torch.zeros(len(lg), dtype=torch.bool)
-                    keep[:n] = ok[:n]
-                    if bool(
-                        (keep & ~self.banned).any()
-                    ):  # si la mascara no deja nada, se cae a la v1
-                        lg[~keep] = -float("inf")
-            t = int(lg.argmax())
+            t = self._pick(self._logits(ids + out), proc, out)
             if t == END_ID:
                 break
             out.append(t)
@@ -309,25 +371,23 @@ class Router:
             gen = encode(text) + [END_ID]
             call = {"action": act, "text": text, "result": None, "valid": True}
             res["calls"].append(call)
+            nf_inject = False
             if act == "search":
-                scored = self.bm25.search_scored(text, self.k)
+                scored = self.retriever.search_scored(text, self.k)
                 cards = [n for n, _ in scored]
                 res["retrieved"] = [n["id"] for n in cards]
-                gate = (
-                    n_call == 1
-                    and self.search_check
-                    and (
-                        not cards
-                        or scored[0][1] < self.search_min_score
-                        or not entity_in_card(query_entity(text), cards[0])
-                    )
+                nf = n_call == 1 and (
+                    not cards
+                    or scored[0][1] < self.search_min_score
+                    or not entity_in_card(query_entity(text), cards[0])
                 )
+                gate = nf and self.search_check
                 self._emit(
                     "search",
                     query=text,
                     entity=query_entity(text),
                     check=self.search_check and n_call == 1,
-                    not_found=bool(gate),
+                    not_found=bool(nf),
                     cards=[
                         {
                             "id": n["id"],
@@ -351,7 +411,12 @@ class Router:
                     call["result"] = "not_found"
                     self._emit_final(res)
                     return res
-                r = render_cards(cards) if cards else "(sin resultados)"
+                nf_inject = nf and not self.search_check
+                r = (
+                    "not_found"
+                    if nf_inject
+                    else (render_cards(cards) if cards else "(sin resultados)")
+                )
             else:
                 v = exec_script(text, None, "validate")
                 self._emit("validate", ok=bool(v["ok"]), error=v.get("error"))
@@ -360,7 +425,10 @@ class Router:
                     call["valid"] = False
                     self._emit_final(res)
                     return res
-                run = exec_script(text, world, "run")
+                run = exec_script(text, world, "run", self.memory)
+                if self.memory is not None and isinstance(run.get("wegraph"), dict):
+                    self.memory.clear()
+                    self.memory.update(run["wegraph"])
                 self._emit(
                     "exec",
                     ok=bool(run["ok"]),
@@ -376,6 +444,31 @@ class Router:
             results.append(r)
             room = self.model.block_size - len(ids) - len(gen) - 1 - 96
             ids = ids + gen + [RESULT_ID] + encode(r)[: max(room, 8)]
+            # search sin entidad (not_found): el modelo decide abstain / execute / answer (aprendido sin flag)
+            if nf_inject:
+                res["not_found"] = True
+                nxt = self._next_action(ids)
+                if nxt == "abstain":
+                    res.update(
+                        outcome="abstain",
+                        final_action="abstain",
+                        raw=ACTION_TOKENS["abstain"],
+                        raw_final=ACTION_TOKENS["abstain"],
+                        raw_call=ACTION_TOKENS["search"] + text,
+                    )
+                    self._emit_final(res)
+                    return res
+                if nxt == "execute" and n_call < self.max_calls:
+                    act = "execute"
+                    ids = ids + [SPECIAL_IDS[ACTION_TOKENS[act]]]
+                    self._emit(
+                        "call", n=n_call + 1, action=act, copy=self.copy_constraint
+                    )
+                    text = self._call_text(ids, act, 320, prompt, results)
+                    res["raw_final"] = ACTION_TOKENS[act] + text
+                    res["final_action"] = "execute"
+                    continue
+                break
             # tras un resultado: responder o seguir con un execute (se fuerza responder tras la ultima llamada)
             if n_call < self.max_calls and self._next_is_execute(ids):
                 act = "execute"
@@ -404,13 +497,28 @@ class Router:
         )
 
     def _call_text(self, ids, act, budget, prompt, results) -> str:
-        """Texto de una llamada. Con copy_constraint, los literales de un execute salen del prompt + resultados previos."""
-        proc = None
+        """Texto de una llamada. Con copy_constraint, los literales de un execute salen del prompt + resultados previos.
+        Con grammar, execute se restringe a prefijos válidos de JavaScript durante la decodificación."""
+        procs = []
         if self.copy_constraint and act == "execute":
-            proc = ScriptCopy("\n".join([prompt, *results]))
-        elif self.copy_constraint and act == "search":
-            proc = QueryCopy(prompt)
+            procs.append(ScriptCopy("\n".join([prompt, *results])))
+        if self.grammar is not None and act == "execute":
+            procs.append(self.grammar)
+        if self.copy_constraint and act == "search":
+            procs.append(QueryCopy(prompt))
+        proc = combine(*procs) if procs else None
         return decode(self._decode(ids, budget, proc, stream=True))
+
+    def _next_action(self, ids) -> str:
+        """Tras `<|result|> not_found`: argmax entre abstain, execute y answer (el modelo lo aprendio en SFT)."""
+        lg = self._logits(ids)
+        ids_by = {
+            "abstain": SPECIAL_IDS[ACTION_TOKENS["abstain"]],
+            "execute": SPECIAL_IDS[ACTION_TOKENS["execute"]],
+            "answer": ANSWER_ID,
+        }
+        vals = {k: float(lg[i]) for k, i in ids_by.items()}
+        return max(vals, key=vals.get)
 
     def _next_is_execute(self, ids) -> bool:
         """Tras `<|result|> R`: argmax entre `<|answer|>` y `<|execute|>` (empate: responder)."""
@@ -428,6 +536,7 @@ class Router:
 
 
 def load_router(ckpt, device="cpu", temperature=None, graph=None, **opts) -> Router:
+    """Carga checkpoint + Router. `opts` pasa a Router (retriever, memory, copy_constraint, ...)."""
     from actions import load_model
 
     model, _, _ = load_model(ckpt, device)
@@ -464,9 +573,40 @@ if __name__ == "__main__":
         action="store_true",
         help="search: si el top-1 no nombra la entidad -> not_found + abstain",
     )
+    ap.add_argument(
+        "--retrieval",
+        choices=["local", "wegraph"],
+        default="local",
+        help="search: BM25 sobre graph.json (local) o WeGraph real (wegraph)",
+    )
+    ap.add_argument("--wegraph-url", default=os.environ.get("WEGRAPH_URL"))
+    ap.add_argument("--wegraph-token", default=os.environ.get("WEGRAPH_TOKEN"))
+    ap.add_argument(
+        "--no-kv-cache",
+        action="store_true",
+        help="desactiva el KV cache (para medir antes/despues)",
+    )
+    ap.add_argument(
+        "--no-grammar",
+        action="store_true",
+        help="desactiva la gramatica de execute (validar despues de generar, v1)",
+    )
     ap.add_argument("prompt")
     a = ap.parse_args()
+    from wegraph import make_retriever
+
+    retriever = (
+        make_retriever(a.retrieval, [], a.wegraph_url, a.wegraph_token)
+        if a.retrieval != "local"
+        else None
+    )
     r = load_router(
-        a.ckpt, a.device, copy_constraint=a.copy_constraint, search_check=a.search_check
+        a.ckpt,
+        a.device,
+        copy_constraint=a.copy_constraint,
+        search_check=a.search_check,
+        retriever=retriever,
+        kv_cache=not a.no_kv_cache,
+        grammar=not a.no_grammar,
     )
     print(json.dumps(r.run(a.prompt), indent=2, ensure_ascii=False))

@@ -18,7 +18,9 @@
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "erasableSyntaxOnly": true,
+    // @wefaber/codemode-sandbox-quickjs 0.4.1 publica fuentes TS con parameter properties;
+    // mantener false aca permite typechequear ese paquete sin tocar node_modules.
+    "erasableSyntaxOnly": false,
     "noFallthroughCasesInSwitch": true
   },
   "include": [

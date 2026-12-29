@@ -38,6 +38,7 @@ from sft_format import (
     RUNS_DIR,
     Sample,
     build_answer_only_sample,
+    build_not_found_sample,
     build_sample,
     lm_sample,
     load_graph,
@@ -58,8 +59,14 @@ def parse_mix(s: str) -> dict:
     return {k: v / tot for k, v in mix.items() if v > 0}
 
 
-def collate(samples: list[Sample], max_len: int, action_weight: float, device):
-    rows = [to_xy(s, max_len, action_weight) for s in samples]
+def collate(
+    samples: list[Sample],
+    max_len: int,
+    action_weight: float,
+    device,
+    copy_weight: float = 1.0,
+):
+    rows = [to_xy(s, max_len, action_weight, copy_weight) for s in samples]
     n = max(len(x) for x, _, _ in rows)
     X = torch.tensor([x + [EOT] * (n - len(x)) for x, _, _ in rows])
     Y = torch.tensor([y + [0] * (n - len(y)) for _, y, _ in rows])
@@ -94,6 +101,18 @@ def main():
     ap.add_argument("--weight-decay", type=float, default=0.01)
     ap.add_argument("--grad-clip", type=float, default=1.0)
     ap.add_argument("--action-weight", type=float, default=5.0)
+    ap.add_argument(
+        "--copy-weight",
+        type=float,
+        default=1.0,
+        help="peso extra de loss en tokens de literales/consulta copiados del prompt",
+    )
+    ap.add_argument(
+        "--not-found-frac",
+        type=float,
+        default=0.0,
+        help="fraccion de draws SFT con traza search->not_found->abstain (ejemplos unknown)",
+    )
     ap.add_argument("--mix", default="sft=0.6,corpus=0.25,stories=0.15")
     ap.add_argument("--stories-n", type=int, default=40000, help="0 = sin TinyStories")
     ap.add_argument("--stories-len", type=int, default=256)
@@ -129,6 +148,8 @@ def main():
             sc["data_dir"],
             sc["action_weight"],
         )
+        a.copy_weight = sc.get("copy_weight", 1.0)
+        a.not_found_frac = sc.get("not_found_frac", 0.0)
         a.max_len, a.stories_n = sc["max_len"], sc["stories_n"]
         a.stories_len = sc.get("stories_len", a.stories_len)
         a.mix = ",".join(f"{k}={v}" for k, v in sc["mix"].items())
@@ -200,6 +221,15 @@ def main():
     elif no_tools:
         train_ex = [to_no_tools(e, gb) for e in train_ex]
         val_ex = [to_no_tools(e, gb) for e in val_ex]
+    nf_ex = (
+        [
+            e
+            for e in train_ex
+            if e["subtype"] == "unknown" and e["target_action"] == "abstain"
+        ]
+        if a.not_found_frac > 0 and a.mode == "router"
+        else []
+    )
     stories = None
     if a.stories_n > 0 and "stories" in mix:
         import data
@@ -214,12 +244,14 @@ def main():
         if src == "sft":
             if answer_only:
                 return build_answer_only_sample(rng.choice(train_ex), gb)
+            if nf_ex and rng.random() < a.not_found_frac:
+                return build_not_found_sample(rng.choice(nf_ex))
             return build_sample(rng.choice(train_ex), gb, graph, rng)
         if src == "corpus":
             return lm_sample(rng.choice(corpus))
         i = int(nprng.integers(0, len(stories) - a.stories_len - 2))
         ids = stories[i : i + a.stories_len + 1].astype(np.int64).tolist()
-        return Sample(ids, [0] + [1] * (len(ids) - 1), -1, None)
+        return Sample(ids, [0] + [1] * (len(ids) - 1), -1, None, [0] * len(ids))
 
     val_samples = (
         [build_answer_only_sample(e, gb) for e in val_ex]
@@ -249,6 +281,9 @@ def main():
         "init": str(a.init),
         "mix": mix,
         "action_weight": a.action_weight,
+        "copy_weight": a.copy_weight,
+        "not_found_frac": a.not_found_frac,
+        "n_not_found": len(nf_ex),
         "max_len": T,
         "stories_n": a.stories_n,
         "stories_len": a.stories_len,
@@ -359,7 +394,11 @@ def main():
         tot, ntok = 0.0, 0
         for _ in range(a.grad_accum):
             x, y, w = collate(
-                [draw() for _ in range(a.batch_size)], T, a.action_weight, dev
+                [draw() for _ in range(a.batch_size)],
+                T,
+                a.action_weight,
+                dev,
+                a.copy_weight,
             )
             with torch.autocast("cuda", dtype=dtype, enabled=use_cuda):
                 logits, _ = model(x)

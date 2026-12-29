@@ -88,7 +88,10 @@ export async function verify(
       if (text === '') return { ok: false, reason: 'script vacío', action }
       const bad = checkOps(text)
       if (bad) return { ok: false, reason: bad, action }
-      const run = await runScript(text, v.expected.world)
+      const run = await runScript(
+        text,
+        v.expected.world ? structuredClone(v.expected.world) : null,
+      )
       if (!run.ok)
         return { ok: false, reason: `el script falló: ${run.error}`, action }
       return JSON.stringify(run.result) === JSON.stringify(v.expected.value)

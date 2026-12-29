@@ -1,7 +1,11 @@
 /**
  * Mundo sintético de `mychecklist` y su host mock. Implementa el subconjunto de solo
  * lectura de `server/mcp/generated/client.d.ts` de mychecklist (ver `client.d.ts`).
+ * Opcionalmente incluye un grafo WeGraph (`wegraph`) con sus operaciones de lectura y
+ * escritura (`proposals.update` / `proposals.confirm`, ver `wegraph.ts`).
  */
+import { createWegraphHost, WEGRAPH_OPS } from './wegraph.ts'
+import type { WgState } from './wegraph.ts'
 export interface ItemRec {
   id: string
   number: number
@@ -32,6 +36,8 @@ export interface World {
   }
   lists: ListRec[]
   items: ItemRec[]
+  /** Grafo WeGraph sintético (si está, el host expone `codemode.wegraph`). */
+  wegraph?: WgState
 }
 
 export const EMPTY_WORLD: World = {
@@ -40,8 +46,8 @@ export const EMPTY_WORLD: World = {
   items: [],
 }
 
-/** Operaciones del client.d.ts que el host mock implementa (y por lo tanto el verificador acepta). */
-export const ALLOWED_OPS = [
+/** Operaciones de mychecklist que el host mock implementa (y por lo tanto el verificador acepta). */
+export const CHECKLIST_OPS = [
   'checklist.org.get',
   'checklist.lists.list',
   'checklist.lists.get',
@@ -49,6 +55,9 @@ export const ALLOWED_OPS = [
   'checklist.items.get',
   'checklist.items.search',
 ] as const
+
+/** Operaciones de WeGraph (lectura + escritura con confirmación) que el host implementa. */
+export const ALLOWED_OPS = [...CHECKLIST_OPS, ...WEGRAPH_OPS] as const
 
 /**
  * Host `codemode`. IMPORTANTE: tiene que ser autocontenida (sin referencias a nada de
@@ -66,7 +75,7 @@ export function createHost(world: World) {
     }
   }
   const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v))
-  return {
+  const host = {
     checklist: {
       org: { get: async () => clone(world.org) },
       lists: {
@@ -118,4 +127,7 @@ export function createHost(world: World) {
       },
     },
   }
+  return world.wegraph
+    ? { ...host, wegraph: createWegraphHost(world.wegraph) }
+    : host
 }

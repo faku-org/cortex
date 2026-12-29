@@ -18,10 +18,11 @@ class Stub:
 
     block_size = 1024
 
-    def __init__(self, prompt, action, call):
+    def __init__(self, prompt, action, call, after_result="answer"):
         self.n = len(encode(prompt))
         self.act = SPECIAL_IDS[ACTION_TOKENS[action]]
         self.call = encode(call)
+        self.after_result = after_result
         self.wte = torch.nn.Embedding(50304, 2)
 
     def eval(self):
@@ -38,7 +39,10 @@ class Stub:
             r = ctx.index(RESULT_ID)
             tail = ctx[r + 1 :]
             a = tail.index(ANS) if ANS in tail else None
-            if a is None:
+            if self.after_result == "abstain" and a is None:
+                ab = SPECIAL_IDS[ACTION_TOKENS["abstain"]]
+                nxt = ab if ab not in tail else END_ID
+            elif a is None:
                 nxt = ANS
             else:
                 res, done = tail[:a], tail[a + 1 :]
@@ -120,6 +124,39 @@ hits = sum(
 )
 check(hits == len(qs), f"BM25 top-1 correcto en {hits}/{len(qs)} consultas de test")
 
+# --- search sin entidad (not_found): se inyecta y el modelo aprende abstain sin flag --------------
+unk = next(e for e in test if e["family"] == "hechos" and e["subtype"] == "unknown")
+q = unk["entities"][0]
+out = Router(Stub(unk["prompt"], "search", q, after_result="abstain"), graph=graph).run(
+    unk["prompt"]
+)
+check(
+    out["action"] == "search"
+    and out["not_found"]
+    and out["outcome"] == "abstain"
+    and out["final_action"] == "abstain"
+    and out["final"] is None
+    and out["tool_result"] == "not_found"
+    and out["raw"] == ACTION_TOKENS["abstain"],
+    f"not_found: search sin entidad -> result not_found -> abstain ({out['final_action']})",
+)
+out = Router(Stub(unk["prompt"], "search", q), graph=graph).run(unk["prompt"])
+check(
+    out["not_found"]
+    and out["final_action"] == "search"
+    and out["final"] == "not_found",
+    "not_found: si el modelo elige answer tras el resultado, se inyecta not_found",
+)
+out = Router(Stub(unk["prompt"], "search", q), graph=graph, search_check=True).run(
+    unk["prompt"]
+)
+check(
+    out["not_found"]
+    and out["final_action"] == "abstain"
+    and out["raw_call"].startswith(ACTION_TOKENS["search"]),
+    "search_check legacy: not_found -> abstain inmediato",
+)
+
 # --- router sin grafo (ablacion): search no se elige ----------------------------------------------
 r_ns = Router(Stub("q", "search", "x"), graph=graph, no_search=True)
 act_ns, probs_ns, _ = r_ns.route("q")
@@ -137,6 +174,48 @@ out = Router(Stub("q", "answer", "Vatriaxor"), graph=graph).run("q")
 check(
     out["raw"] == "<|answer|>Vatriaxor" and out["final"] == "Vatriaxor",
     "answer: texto directo",
+)
+
+# --- memoria WeGraph: execute puede llamar propose_update / confirm_update -------------------------
+memory = {
+    "org": "eternum",
+    "snapshot_version": 1,
+    "clock": 0,
+    "nodes": [
+        {
+            "id": "cerro.base",
+            "type": "Conocimiento",
+            "label": "Cerro base",
+            "content": "Un hecho.",
+            "org": "eternum",
+            "tags": [],
+            "certainty": 1,
+            "version": 1,
+            "updated_at": "2026-01-01T00:00:00.000Z",
+            "attrs": {},
+        }
+    ],
+    "edges": [],
+    "candidates": [],
+    "audit": [],
+}
+script = (
+    'const c = await codemode.wegraph.proposals.update({ rationale: "tool", op: { op: "add_node", node: { id: "cerro.nuevo", type: "Conocimiento", label: "Nuevo", content: "Desde el runtime" } } });\n'
+    "const d = await codemode.wegraph.proposals.confirm({ candidate_id: c.id, accepted: true });\n"
+    "return d.snapshot.version;"
+)
+out = Router(Stub("p", "execute", script), graph=graph, memory=memory).run("p")
+check(
+    not out["invalid_script"]
+    and not out["exec_error"]
+    and json.loads(out["tool_result"]) == 2,
+    f"memoria: execute propone y confirma por tool -> {out.get('tool_result')}",
+)
+check(
+    [n["id"] for n in memory["nodes"]] == ["cerro.base", "cerro.nuevo"]
+    and memory["snapshot_version"] == 2
+    and [a["action"] for a in memory["audit"]] == ["proposed", "accepted"],
+    "memoria: el grafo y su auditoria quedan actualizados en el estado del router",
 )
 
 # --- humo con el modelo diminuto real ------------------------------------------------------------

@@ -19,7 +19,10 @@ from sft_format import (
     ANSWER_SEP,
     GEN_OUT,
     build_answer_only_sample,
+    build_not_found_sample,
     build_sample,
+    copy_flags,
+    copy_spans,
     encode,
     expected_answer,
     fact_value,
@@ -32,8 +35,9 @@ from sft_format import (
 # --- formato -----------------------------------------------------------------------------------
 graph = load_graph()
 gb = {n["id"]: n for n in graph}
+train_ex = read_jsonl(GEN_OUT / "train.jsonl")
 by = {}
-for e in read_jsonl(GEN_OUT / "train.jsonl"):
+for e in train_ex:
     by.setdefault(e["target_action"], e)
 for act, e in by.items():
     s = build_sample(e, gb, graph, random.Random(0))
@@ -59,12 +63,83 @@ for act, e in by.items():
     )
     check(s.ids[-1] == END_ID, f"{act}: termina en <|end|>")
 
+# --- copia de literales: flags por token y peso extra --------------------------------------------
+ex_copy = next(
+    e for e in train_ex if e["family"] == "aritmetica" and e["subtype"] == "easy"
+)
+spans = copy_spans(ex_copy["target_text"], ex_copy["prompt"], "execute")
+check(
+    bool(spans)
+    and all(0 <= a < b <= len(ex_copy["target_text"].encode()) for a, b in spans),
+    "copy_spans: rangos de bytes validos en execute",
+)
+q_ex = next(e for e in train_ex if e["target_action"] == "search")
+check(
+    bool(copy_spans(q_ex["target_text"], q_ex["prompt"], "search")),
+    "copy_spans: la consulta de search copia palabras del prompt",
+)
+check(copy_flags(encode("abc"), []) == [0], "copy_flags: sin spans = ceros")
+s_copy = build_sample(ex_copy, gb, graph, random.Random(0))
+check(
+    any(s_copy.copy) and len(s_copy.copy) == len(s_copy.ids),
+    "copia: el script de aritmetica marca los literales copiados del prompt",
+)
+check(
+    all(m == 1 for c, m in zip(s_copy.copy, s_copy.mask) if c),
+    "copia: los tokens copiados son siempre tokens target",
+)
+x, y, w = to_xy(s_copy, 512, 5.0, copy_weight=3.0)
+for i, c in enumerate(s_copy.copy):
+    tok = s_copy.ids[i]
+    pos = i - 1  # w[pos] predice ids[i]
+    if (
+        0 <= pos < len(w)
+        and c
+        and tok
+        not in (
+            SPECIAL_IDS[ACTION_TOKENS[a]]
+            for a in ("answer", "search", "execute", "abstain")
+        )
+    ):
+        check(w[pos] == 3.0, f"copia: peso copy_weight en token {tok}")
+        break
+else:
+    raise AssertionError("copia: no encontre token copiado en el target")
+x, y, w = to_xy(s_copy, 512, 5.0)
+check(3.0 not in w, "copia: copy_weight=1 no cambia los pesos")
+
+# --- not_found en search: trace search -> not_found -> abstain ----------------------------------
+unknown = next(e for e in train_ex if e["subtype"] == "unknown")
+snf = build_not_found_sample(unknown)
+rpos = snf.ids.index(RESULT_ID)
+abst = snf.ids.index(SPECIAL_IDS[ACTION_TOKENS["abstain"]], rpos)
+check(
+    snf.ids[snf.action_pos] == SPECIAL_IDS[ACTION_TOKENS["search"]]
+    and snf.ids[-1] == END_ID
+    and abst == rpos + 1 + len(encode("not_found"))
+    and snf.mask[abst] == 1
+    and all(m == 0 for m in snf.mask[rpos:abst]),
+    "not_found: search -> <|result|> not_found -> <|abstain|> <|end|>",
+)
+check(sum(snf.copy) > 0, "not_found: la consulta copia la entidad del prompt")
+check(
+    snf.ids[-2] == SPECIAL_IDS[ACTION_TOKENS["abstain"]]
+    and snf.ids[-1] == END_ID
+    and all(m == 0 for m in snf.mask[: snf.action_pos]),
+    "not_found: loss de abstain, sin loss en el prompt",
+)
+
 # --- formato answer_only (linea base) ------------------------------------------------------------
 check(
     all(fact_value(n) for n in graph),
     "fact_value recupera el valor de todos los enunciados del grafo",
 )
 train_ex = read_jsonl(GEN_OUT / "train.jsonl")
+check(
+    bool(copy_spans(ex_copy["target_text"], ex_copy["prompt"], "execute"))
+    and copy_flags(encode("abc"), []) == [0],
+    "copy_spans/copy_flags: literales del prompt y fallback sin spans",
+)
 ao = {}
 for e in train_ex:
     ao.setdefault((e["family"], e["subtype"]), e)
@@ -145,6 +220,10 @@ cmd = [
     "0",
     "--mix",
     "sft=0.7,corpus=0.3",
+    "--copy-weight",
+    "2.0",
+    "--not-found-frac",
+    "0.15",
     "--dtype",
     "float32",
 ]
@@ -178,6 +257,13 @@ check(
 check(
     (run / "ckpt" / "best.pt").exists() and (run / "ckpt" / "last.pt").exists(),
     "ckpt best.pt y last.pt",
+)
+cfg = json.loads((run / "config.json").read_text())
+check(
+    cfg["sft"]["copy_weight"] == 2.0
+    and cfg["sft"]["not_found_frac"] == 0.15
+    and cfg["sft"]["n_not_found"] > 0,
+    "config.json: copy_weight y not_found_frac guardados",
 )
 
 # --- 20 pasos de SFT answer_only ------------------------------------------------------------------
