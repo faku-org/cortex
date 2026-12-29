@@ -45,10 +45,25 @@ Se corrigió el generador para que los 4 nodos sin salida aparezcan todos como o
 | `loop1x2` | 0,242 | 0,240 | 0,22 (promedio) |
 | `loop1x4` | 0,267 | 0,240 | 0,24 (promedio) |
 
-Train loss ≈ 1,38–1,39 ≈ ln 4 (25% del atajo de 4 candidatos): a 8k pasos **ningún modelo aprendió** la tarea corregida; empatados cerca del azar estructural. No sirve para decidir looped vs estándar, sí confirma que no hay ventaja gratis. Correr 20k×3 sobre la tarea corregida queda pendiente si se quiere una señal más limpia (más tiempo de GPU).
+Train loss ≈ 1,38–1,39 ≈ ln 4 (25% del atajo de 4 candidatos): a 8k pasos **ningún modelo aprendió** la tarea corregida; empatados cerca del azar estructural.
+
+### Corrida 3: tarea corregida, 20.000 pasos × 3 seeds
+
+Crudos: `runs/looped-probe/corrected-20k-seed{0,1,2}.json`. Step, batch, lr y datos iguales a la corrida 2; solo cambia a 20k pasos.
+
+| Modelo    | Bloques/loops |  Params |               k 1–4 (in-dist) | k 5–8 (extrap) |                      loops ×8 | tiempo/seed |
+| --------- | ------------- | ------: | ----------------------------: | -------------: | ----------------------------: | ----------: |
+| `std2`    | 2 distintos   | 227.712 | 0,259 (0,268 / 0,251 / 0,259) |          0,248 |                             — |       128 s |
+| `std4`    | 4 distintos   | 449.664 | 0,259 (0,268 / 0,256 / 0,254) |          0,248 |                             — |       210 s |
+| `loop1x2` | 1 bloque ×2   | 116.736 | 0,263 (0,257 / 0,267 / 0,264) |          0,252 | 0,178 (0,231 / 0,239 / 0,065) |       127 s |
+| `loop1x4` | 1 bloque ×4   | 116.736 | 0,262 (0,268 / 0,250 / 0,269) |          0,250 | 0,254 (0,254 / 0,258 / 0,251) |       218 s |
+
+- Train loss final 1,36–1,38 ≈ ln 4: tampoco a 20k pasos ningún modelo **aprende** la tarea corregida; los cuatro quedan en el azar estructural (25%) tanto en k 1–4 como en k 5–8.
+- `loop1x4` con 8 loops en test queda en 0,25; `loop1x2` baja a 0,18 (una seed 0,065): forzar más loops no ayuda.
+- La corrección eliminó el atajo de la corrida 1, pero dejó una tarea demasiado difícil para este tamaño/entrenamiento (el modelo no pasa de predecir uno de los 4 nodos sink). La sonda no puede comparar looped vs estándar sobre esta tarea; para decidir haría falta un curriculum (k=1 primero, más datos o modelo más grande) o una tarea más fácil donde ambas arquitecturas aprendan.
 
 ## Lectura
 
 1. **El paper no dice que entrenar looped sea mejor**: dice que un bloque looped puede representar algoritmos iterativos, que los pesos se pueden escribir sin gradientes y que generaliza largo cuando el algoritmo está escrito. Entrenar desde cero es el cuello (0% en su experimento).
-2. **En nuestra sonda** inicial looped empató al estándar con menos parámetros pero no extrapoló; forzar más loops en test falló. En la tarea corregida (más difícil) ambos quedaron sin aprender en 8k pasos.
+2. **En nuestra sonda** inicial looped empató al estándar con menos parámetros pero no extrapoló; forzar más loops en test falló. En la tarea corregida (más difícil) ambos quedaron sin aprender a 8k y tampoco a 20k×3: a igual cómputo no hay evidencia de ventaja looped.
 3. **Para Hive v3.0**: no usar looped en tronco ni router. Mantener transformer estándar + KV cache. Los módulos de razonamiento iterativo (multi-hop, pasos matemáticos, planificación) pueden probar looped más adelante con curriculum de loops y comparación a iguales FLOPs; y los transformers WSP escritos por LLM tienen sentido como **tool/plugin especializado por tarea** (manifest, eval, límites), no como conocimiento general.
