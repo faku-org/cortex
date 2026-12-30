@@ -6,8 +6,8 @@ Escribe runs/<id>/calibration.json (la lee runtime.py / eval_router.py). ECE con
 Domain router head (Hive H1):
   python calibrate.py --domain-head runs/<id>/router_head.pt \
       --val runs/<id>/domain_val.jsonl --out runs/<id>/router_calibration.json
-Calibrates the 2-class math vs biology adapter router over val rows carrying a
-`domain` field (`math` or `biology`).
+Calibrates the domain router over val rows carrying a `domain` field (`math`,
+`biology` or `other` for the base/no-adapter class).
 """
 
 import argparse
@@ -17,7 +17,7 @@ from pathlib import Path
 import torch
 
 from actions import load_model
-from domain_router import DOMAIN_IDS, domain_logits, load_head
+from domain_router import DOMAIN_IDS, HEAD_IDS, domain_logits, load_head
 from router import action_logits, fit_temperature, labels_of, router_metrics
 from sft_format import GEN_OUT, load_graph, read_jsonl, to_no_tools
 
@@ -43,6 +43,8 @@ def domain_label(row: dict) -> int:
     domain = row.get("domain")
     if domain is None:
         domain = "biology" if row.get("family") == "biologia" else "math"
+    if domain == "other":
+        return HEAD_IDS["other"]
     if domain not in DOMAIN_IDS:
         raise ValueError(f"unknown domain: {domain}")
     return DOMAIN_IDS[domain]
@@ -53,7 +55,7 @@ def main():
     ap.add_argument("--ckpt")
     ap.add_argument(
         "--domain-head",
-        help="domain router head checkpoint; uses its base model and 2-class head",
+        help="domain router head checkpoint; uses its base model and 2/3-class head",
     )
     ap.add_argument(
         "--val",

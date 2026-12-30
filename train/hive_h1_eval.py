@@ -391,6 +391,34 @@ def _domain_metrics(rows, temperature, labels, logits, calibration):
     }
 
 
+def _gate_metrics(labels, logits, temperature, calibration):
+    """Three-class gate metrics (math, biology, other)."""
+    labels_t = torch.tensor(labels)
+    raw = router_metrics(logits, labels_t)
+    cal = router_metrics(logits, labels_t, temperature)
+    pred = F.softmax(logits / temperature, -1).argmax(-1)
+    confusion = [
+        [int(((pred == i) & (labels_t == j)).sum()) for j in range(3)] for i in range(3)
+    ]
+    return {
+        "n": len(labels),
+        "acc": cal["acc_action"],
+        "ece_raw": raw["ece"],
+        "ece_calibrated": cal["ece"],
+        "temperature": temperature,
+        "ece_before_fit": calibration.get("ece_before") if calibration else None,
+        "ece_after_fit": calibration.get("ece_after") if calibration else None,
+        "confusion": confusion,
+        "other_rate": float((pred == 2).float().mean().item()) if len(labels) else None,
+    }
+
+
+def _route_names(preds, n_domains):
+    return [
+        "base" if (n_domains >= 3 and int(p) == 2) else DOMAINS[int(p)] for p in preds
+    ]
+
+
 def _batched_answer_ids(prompt, model, max_new, device, autocast):
     model.eval()
     bs = int(model.block_size)
@@ -480,11 +508,14 @@ def _measure_latency_modular(base_model, head, T, models, prompts, device):
     use_cuda = device.startswith("cuda")
     ac = _autocast(device)
     head = head.to(device)
+    n_domains = int(head.proj.out_features)
 
     def route(p):
         feat = extract_features(base_model, [p], device, autocast=ac)
         logits = head(feat.to(device)).float().cpu()
         pred = int(logits.argmax())
+        if n_domains >= 3 and pred == 2:
+            return "base"
         return DOMAINS[pred]
 
     for p, _ in prompts[:5]:
@@ -493,9 +524,8 @@ def _measure_latency_modular(base_model, head, T, models, prompts, device):
     total_times, router_times, gen_times, toks = [], [], [], []
     for p, _ in prompts:
         rms, chosen = _timed(lambda: route(p), use_cuda)
-        ms, (_, n) = _timed(
-            lambda: generate_answer(models[chosen], p, device), use_cuda
-        )
+        gen_model = base_model if chosen == "base" else models[chosen]
+        ms, (_, n) = _timed(lambda: generate_answer(gen_model, p, device), use_cuda)
         total_times.append(rms + ms)
         router_times.append(rms)
         gen_times.append(ms)
@@ -681,6 +711,7 @@ def evaluate_modular(args, device):
         val_rows = val_rows[: args.limit]
 
     head, hcfg = load_head(args.router_head, device)
+    n_domains = int(hcfg.get("n_domains", 2))
     T_domain = 1.0
     cal_path = Path(args.router_calibration)
     calibration = None
@@ -708,104 +739,160 @@ def evaluate_modular(args, device):
         base_model, head, T_domain, [e["prompt"] for e in val_rows], device
     )
     domain_logits_all = torch.cat([math_logits, bio_logits], 0)
-    domain_labels = torch.tensor([0] * len(math_ex) + [1] * len(bio_ex))
-    domain_router = _domain_metrics(
-        [], T_domain, domain_labels, domain_logits_all, calibration
-    )
+    domain_labels = [0] * len(math_ex) + [1] * len(bio_ex)
+    if n_domains >= 3:
+        domain_router = _gate_metrics(
+            domain_labels, domain_logits_all, T_domain, calibration
+        )
+    else:
+        domain_router = _domain_metrics(
+            [],
+            T_domain,
+            torch.tensor(domain_labels),
+            domain_logits_all,
+            calibration,
+        )
 
     models = {
         "math": _load_adapter_model(args.base, args.math_adapter, device),
         "biology": _load_adapter_model(args.base, args.biology_adapter, device),
     }
+    all_models = {**models, "base": base_model}
+    action_bypass = bool(getattr(args, "action_bypass", False))
 
-    # Domain tests: architecture allows sharing rows between A and C when the
-    # router chooses the correct adapter.
-    math_ids = {e["id"] for e in math_ex}
-    bio_ids = {e["id"] for e in bio_ex}
-    code_ids = {e["id"] for e in codemode}
-    math_by_id = {e["id"]: e for e in math_ex}
-    bio_by_id = {e["id"]: e for e in bio_ex}
-    code_by_id = {e["id"]: e for e in codemode}
-    v2_rows = {}
-    for adapter in DOMAINS:
-        examples = []
-        if adapter == "math":
-            examples.extend(math_ex)
-            examples.extend(e for e, p in zip(bio_ex, bio_pred) if DOMAINS[p] == "math")
-        else:
-            examples.extend(bio_ex)
-            examples.extend(
-                e for e, p in zip(math_ex, math_pred) if DOMAINS[p] == "biology"
-            )
-        if not examples:
-            continue
-        examples.extend(e for e, p in zip(codemode, code_pred) if DOMAINS[p] == adapter)
+    def action_model_for(model_name):
+        return base_model if action_bypass else None
+
+    math_routes = _route_names(math_pred, n_domains)
+    bio_routes = _route_names(bio_pred, n_domains)
+    code_routes = _route_names(code_pred, n_domains)
+    ext_routes = _route_names(ext_pred, n_domains)
+    val_routes = _route_names(val_pred, n_domains)
+
+    # Collect every (model, dataset) pair needed by A (gate) and C (forced oracle).
+    needed: dict[tuple[str, str], dict[str, dict]] = {}
+
+    def need(model_name, dataset, ex):
+        needed.setdefault((model_name, dataset), {})[ex["id"]] = ex
+
+    for ex, route in zip(math_ex, math_routes):
+        need(route, "v2", ex)
+        need("math", "v2", ex)
+    for ex, route in zip(bio_ex, bio_routes):
+        need(route, "v2", ex)
+        need("biology", "v2", ex)
+    for ex, route in zip(codemode, code_routes):
+        need(route, "v2", ex)
+    if not args.skip_external:
+        for ex, route in zip(ext_ex, ext_routes):
+            need(route, "external", ex)
+
+    rows_map = {}
+    for (model_name, dataset), by_id in sorted(needed.items()):
+        examples = list(by_id.values())
+        graph_path = (
+            Path(args.v2_dir) / "graph.json"
+            if dataset == "v2"
+            else Path(args.external_graph)
+        )
         print(
-            f"[eval] modular {adapter} adapter on {len(examples)} v2 examples "
-            f"(domain test + misroutes + codemode)",
+            f"[eval] modular {model_name} on {len(examples)} {dataset} examples",
             flush=True,
         )
         rows = _eval_rows(
-            models[adapter],
+            all_models[model_name],
             examples,
-            Path(args.v2_dir) / "graph.json",
+            graph_path,
             T_action,
             device,
             grammar=not args.no_grammar,
-            action_model=base_model,
+            action_model=action_model_for(model_name),
         )
-        v2_rows[adapter] = {r["id"]: r for r in rows}
+        rows_map[(model_name, dataset)] = {r["id"]: r for r in rows}
 
-    def row_for(ex, adapter):
-        return v2_rows[adapter].get(ex["id"])
+    def row_for(ex, model_name, dataset="v2"):
+        return rows_map[(model_name, dataset)][ex["id"]]
 
-    a_math_rows = [row_for(e, DOMAINS[p]) for e, p in zip(math_ex, math_pred)]
-    a_bio_rows = [row_for(e, DOMAINS[p]) for e, p in zip(bio_ex, bio_pred)]
+    a_math_rows = [row_for(e, r) for e, r in zip(math_ex, math_routes)]
+    a_bio_rows = [row_for(e, r) for e, r in zip(bio_ex, bio_routes)]
+    a_code_rows = [row_for(e, r) for e, r in zip(codemode, code_routes)]
     c_math_rows = [row_for(e, "math") for e in math_ex]
     c_bio_rows = [row_for(e, "biology") for e in bio_ex]
-    a_code_rows = [row_for(e, DOMAINS[p]) for e, p in zip(codemode, code_pred)]
-    if any(r is None for r in a_math_rows + a_bio_rows + a_code_rows):
-        raise RuntimeError("missing evaluated row for modular assembly")
 
     a_math_ar = [r for r in a_math_rows if r["family"] == "aritmetica"]
     a_math_theory = [r for r in a_math_rows if r["family"] == "matematica"]
     c_math_ar = [r for r in c_math_rows if r["family"] == "aritmetica"]
     c_math_theory = [r for r in c_math_rows if r["family"] == "matematica"]
 
-    # External eval n=386, grouped by router choice.
     if args.skip_external:
         ext_summary = {"skipped": True}
+        a_ext_rows = []
     else:
-        ext_rows = []
-        for adapter in DOMAINS:
-            group = [e for e, p in zip(ext_ex, ext_pred) if DOMAINS[p] == adapter]
-            if not group:
-                continue
-            print(
-                f"[eval] modular {adapter} external n={len(group)}",
-                flush=True,
-            )
-            rows = _eval_rows(
-                models[adapter],
-                group,
-                Path(args.external_graph),
-                T_action,
-                device,
-                grammar=not args.no_grammar,
-                action_model=base_model,
-            )
-            ext_rows.extend(rows)
-        ext_by_id = {r["id"]: r for r in ext_rows}
-        a_ext_rows = [ext_by_id[e["id"]] for e in ext_ex]
+        a_ext_rows = [
+            row_for(e, r, "external") for e, r in zip(ext_ex, ext_routes)
+        ]
         ext_summary = _summarize_rows(a_ext_rows)
 
-    # Replay router actions: action decisions always use the frozen base model.
-    val_logits = action_logits(
-        base_model,
-        [r["prompt"] for r in val_rows],
-        device,
-        autocast=_autocast(device),
-    )
+    # Replay router actions under the actual action path.
+    if action_bypass:
+        val_logits = action_logits(
+            base_model,
+            [r["prompt"] for r in val_rows],
+            device,
+            autocast=_autocast(device),
+        )
+    else:
+        val_logits = None
+        for model_name in ("math", "biology", "base"):
+            idx = [i for i, r in enumerate(val_routes) if r == model_name]
+            if not idx:
+                continue
+            prompts = [val_rows[i]["prompt"] for i in idx]
+            lg = action_logits(
+                all_models[model_name], prompts, device, autocast=_autocast(device)
+            )
+            if val_logits is None:
+                val_logits = torch.zeros(len(val_rows), lg.size(1))
+            for k, i in enumerate(idx):
+                val_logits[i] = lg[k]
+        if val_logits is None:
+            val_logits = torch.zeros(len(val_rows), 4)
+
+    gate_block = None
+    if n_domains >= 3:
+        def other_rate(routes):
+            return (
+                sum(1 for r in routes if r == "base") / len(routes)
+                if routes
+                else None
+            )
+
+        ar_indices = [
+            i for i, e in enumerate(math_ex) if e["family"] == "aritmetica"
+        ]
+        ar_routes = [math_routes[i] for i in ar_indices]
+        gate_block = {
+            "n_domains": 3,
+            "domain_test": domain_router,
+            "replay_other_rate": {
+                "math_arithmetic": {
+                    "n": len(ar_routes),
+                    "other_rate": other_rate(ar_routes),
+                },
+                "codemode": {
+                    "n": len(code_routes),
+                    "other_rate": other_rate(code_routes),
+                },
+                "external": {
+                    "n": len(ext_routes),
+                    "other_rate": other_rate(ext_routes),
+                },
+                "router_actions": {
+                    "n": len(val_routes),
+                    "other_rate": other_rate(val_routes),
+                },
+            },
+        }
 
     latency_a = {"skipped": True}
     latency_c = {"skipped": True}
@@ -820,9 +907,7 @@ def evaluate_modular(args, device):
     bio_adapter_ck = Path(args.biology_adapter)
     p_math = _adapter_params(math_adapter_ck)
     p_bio = _adapter_params(bio_adapter_ck)
-    p_head = int(hcfg.get("hidden_size", 0)) * int(hcfg.get("n_domains", 2)) + int(
-        hcfg.get("n_domains", 2)
-    )
+    p_head = int(hcfg.get("hidden_size", 0)) * n_domains + n_domains
 
     def modular_domain_block(rows_math, rows_bio, theory_rows, ar_rows):
         return {
@@ -887,7 +972,9 @@ def evaluate_modular(args, device):
             "path": str(Path(args.router_head).resolve()),
             "temperature": T_domain,
             "calibration": calibration,
+            "n_domains": n_domains,
             "domain_test": domain_router,
+            "gate": gate_block,
             "trainable_params": p_head,
         },
         "trainable_params": {
@@ -902,8 +989,13 @@ def evaluate_modular(args, device):
         "router_gap_pts": {"math": gap_math, "biology": gap_bio},
         "baseline_action_temperature": T_action,
         "architecture": {
-            "action_model": "frozen_base",
-            "adapter_applied": "answer_generation_only",
+            "action_model": "frozen_base" if action_bypass else "gate_selected",
+            "adapter_applied": (
+                "answer_generation_only"
+                if action_bypass
+                else "full_router_when_adapter_selected"
+            ),
+            "gate_classes": n_domains,
         },
     }
 
@@ -948,6 +1040,11 @@ def main():
         "--no-grammar",
         action="store_true",
         help="disable execute grammar oracle (H1 uses this for all arms)",
+    )
+    ap.add_argument(
+        "--action-bypass",
+        action="store_true",
+        help="use frozen base for action decisions and non-answer calls (step 1 ablation)",
     )
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()

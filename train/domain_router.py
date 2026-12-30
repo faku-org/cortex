@@ -19,6 +19,9 @@ from sft_format import encode
 
 DOMAINS = ("math", "biology")
 DOMAIN_IDS = {d: i for i, d in enumerate(DOMAINS)}
+OTHER = "other"
+HEAD_DOMAINS = ("math", "biology", OTHER)
+HEAD_IDS = {d: i for i, d in enumerate(HEAD_DOMAINS)}
 
 
 class DomainHead(nn.Module):
@@ -81,12 +84,13 @@ def save_head(
 ) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    domains = list(HEAD_DOMAINS) if n_domains == len(HEAD_DOMAINS) else list(DOMAINS)
     cfg = {
         "arch": "linear",
         "base": str(Path(base).resolve()),
         "hidden_size": hidden_size,
         "n_domains": n_domains,
-        "domains": list(DOMAINS),
+        "domains": domains[:n_domains],
         "seed": seed,
         **(extra or {}),
     }
@@ -139,12 +143,13 @@ def train_head(
     weight_decay: float = 0.01,
     seed: int = 0,
     device="cpu",
+    n_domains: int = len(DOMAINS),
     log=None,
 ) -> dict:
     """Train the domain head on cached frozen-base features; select best val loss."""
     torch.manual_seed(seed)
     rng = random.Random(seed)
-    head = DomainHead(hidden_size).to(device)
+    head = DomainHead(hidden_size, n_domains).to(device)
     opt = torch.optim.AdamW(head.parameters(), lr=lr, weight_decay=weight_decay)
     tr_x, tr_y = train_features.to(device), train_labels.to(device)
     va_x, va_y = val_features.to(device), val_labels.to(device)

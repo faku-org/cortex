@@ -94,6 +94,84 @@ check(
     "loaded head reproduces logits",
 )
 
+# Three-class gate head: math, biology, other.
+yf3 = torch.tensor([0, 1, 2, 1, 2, 0] * 7)[:40]
+head3 = DomainHead(TINY["n_embd"], 3)
+check(head3(feats).shape == (4, 3), "three-class head returns three logits")
+res3 = train_head(
+    xf,
+    yf3,
+    xf,
+    yf3,
+    hidden_size=TINY["n_embd"],
+    steps=5,
+    batch=12,
+    seed=0,
+    n_domains=3,
+)
+check(res3["head"](xf).shape == (40, 3), "trained gate returns three logits")
+save_head(
+    tmp / "head3.pt",
+    res3["head"],
+    base=str(tiny_ckpt),
+    hidden_size=TINY["n_embd"],
+    n_domains=3,
+    seed=0,
+)
+head3_loaded, cfg3 = load_head(tmp / "head3.pt", "cpu")
+check(cfg3["n_domains"] == 3, "three-class head config saved")
+check(cfg3["domains"] == ["math", "biology", "other"], "gate domains saved")
+check(
+    torch.allclose(res3["head"](xf), head3_loaded(xf)),
+    "loaded three-class head reproduces logits",
+)
+val3_path = tmp / "domain_val3.jsonl"
+rows3 = [
+    {"prompt": "cuanto es dos mas dos", "domain": "math"},
+    {"prompt": "que organulo produce ATP", "domain": "biology"},
+    {"prompt": "Mike juega al ping pong", "domain": "other"},
+    {"prompt": "cuanto es tres mas tres", "domain": "math"},
+    {"prompt": "que organo bombea sangre", "domain": "biology"},
+    {"prompt": "Un adulto camina 3 km", "domain": "other"},
+] * 3
+val3_path.write_text("\n".join(json.dumps(r) for r in rows3) + "\n", encoding="utf-8")
+cal3_out = tmp / "router_calibration3.json"
+r = subprocess.run(
+    [
+        sys.executable,
+        str(TRAIN / "calibrate.py"),
+        "--domain-head",
+        str(tmp / "head3.pt"),
+        "--val",
+        str(val3_path),
+        "--out",
+        str(cal3_out),
+        "--device",
+        "cpu",
+    ],
+    cwd=TRAIN,
+    capture_output=True,
+    text=True,
+    timeout=120,
+)
+if r.returncode != 0:
+    print(r.stdout[-1000:])
+    print(r.stderr[-1000:])
+check(r.returncode == 0, "calibrate.py handles three-class gate")
+cal3 = json.loads(cal3_out.read_text(encoding="utf-8"))
+check(cal3["n"] == len(rows3), "three-class calibration n matches")
+
+from hive_h1_eval import _route_names  # noqa: E402
+
+check(
+    _route_names([0, 1, 2], 3) == ["math", "biology", "base"],
+    "three-class route names map other to base",
+)
+check(
+    _route_names([0, 1], 2) == ["math", "biology"],
+    "two-class route names keep binary compatibility",
+)
+
 # --- Router action path uses frozen base; answer generation uses active model ------------------
 from actions import ACTION_TOKENS, SPECIAL_IDS  # noqa: E402
 from runtime import Router  # noqa: E402
@@ -311,6 +389,7 @@ for name in (
     "modular-biology.json",
     "monolithic.json",
     "router.json",
+    "router-gate.json",
     "experiment.json",
 ):
     check((cfg_dir / name).is_file(), f"config exists: {name}")
