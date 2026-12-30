@@ -258,14 +258,14 @@ train/.venv/bin/python train/eval_router.py --ckpt runs/router-125m-v2/ckpt/best
 
 This repository is a research proof of concept.
 
-Done on the local GPU: 124M TinyStories bases v1 and v2, synthetic traces (five families including WeGraph Code Mode), QuickJS sandbox, Router v1 and v2 SFT plus a copy + `not_found` SFT, calibration, runtime with KV cache and decoding grammar, live WeGraph MCP retrieval, proposal/confirm writes with audit, ablations (`answer_only + abstain`, router without graph), local d1-Omni baselines, the looped transformer probe, and the Hive v3 design with the math LoRA adapter smoke (`hive-math-v0`). Also done against the OpenCode Go API: the `jev-1.16` and `gemini-decision-2` d1 baselines. The debug UI covers live loss curves, run comparison, a step-by-step live router view, and internal visualizations.
+Done on the local GPU: 124M TinyStories bases v1 and v2, synthetic traces (five families including WeGraph Code Mode), QuickJS sandbox, Router v1 and v2 SFT plus a copy + `not_found` SFT, calibration, runtime with KV cache and decoding grammar, live WeGraph MCP retrieval, proposal/confirm writes with audit, ablations (`answer_only + abstain`, router without graph), local d1-Omni baselines, the looped transformer probe, and the Hive v3 design with the math LoRA adapter smoke (`hive-math-v0`). Phase 6 adds a natural-format SFT/dev augmentation (`router-125m-v2-ext`): external action accuracy 39.4% → 69.4% (GSM8K-es 2.0% → 52.7%, PopQA 65.0% → 85.8%, KUQ unknown 59.2% → 73.3%), external action ECE 0.209 → 0.116, result confidence calibrated (ECE 0.475 → 0.028 synthetic / 0.274 external), and the WeGraph evaluator runs end-to-end with Cortex as `RESPONDER=local` (`train/serve_openai.py`). Also done against the OpenCode Go API: the `jev-1.16` and `gemini-decision-2` d1 baselines. The debug UI covers live loss curves, run comparison, a step-by-step live router view, and internal visualizations.
 
 Still open, from [`docs/README.md`](docs/README.md), the run log, and the results notes:
 
-- Generalization beyond the synthetic set: copy + `not_found` SFT raises external action to 39.4% on GSM8K-es/PopQA/KUQ (from 32.4%), still far from synthetic, and calibration does not transfer (action ECE 0.209)
-- WeGraph evaluator integration (`RESPONDER=local`) and the real WeGraph Code Mode gateway (the node rejects direct `/codemode/execute` with `HOST_ERROR`)
+- External world accuracy is still flat (30.1%) on GSM8K-es/PopQA: routing is fixed, but the 124M cannot solve word problems and PopQA retrieval recall is low
+- The real WeGraph Code Mode gateway (the node rejects direct `/codemode/execute` with `HOST_ERROR`)
 - `d1.2` hosted baseline (waiting on `LIQUID_API_KEY`) and the `fakusys/cortex-demo` Space restart (#42)
-- Hive v3 implementation and open design decisions (#37), adapter vs full SFT and a second domain (#38), DDP/FSDP (#39)
+- Hive v3 execution ([`docs/hive-v3-plan.md`](docs/hive-v3-plan.md)): open decisions (#37), adapter vs full SFT and a second domain (#38), DDP/FSDP (#39)
 - Scaling past 124M (350M/1B) and the MI300X ROCm benchmark need external compute (#40, #41; [`docs/applications/`](docs/applications/README.md); drafts, not submitted)
 
 ## Documentation
@@ -276,7 +276,8 @@ Still open, from [`docs/README.md`](docs/README.md), the run log, and the result
 - [`docs/results-2026-12-27.md`](docs/results-2026-12-27.md): v2 base and router, synthetic and external control
 - [`docs/results-2026-12-29-ablaciones.md`](docs/results-2026-12-29-ablaciones.md): answer+abstain and no-graph ablations, d1 baseline
 - [`docs/results-2026-12-29-fase4-5.md`](docs/results-2026-12-29-fase4-5.md): QuickJS, WeGraph retrieval/traces/writes, KV cache, grammar, copy + `not_found` training
-- [`docs/hive-v3.md`](docs/hive-v3.md): Hive v3 architecture design
+- [`docs/results-2026-12-29-fase6.md`](docs/results-2026-12-29-fase6.md): external generalization, external calibration, result confidence, WeGraph `RESPONDER=local`
+- [`docs/hive-v3.md`](docs/hive-v3.md): Hive v3 architecture design · [`docs/hive-v3-plan.md`](docs/hive-v3-plan.md): execution plan and proposed decisions
 - [`docs/experiments/looped-probe.md`](docs/experiments/looped-probe.md): looped vs standard transformer probe
 - [`docs/experiments/referencias.md`](docs/experiments/referencias.md): invented-rules experiment
 - [`train/README.md`](train/README.md): training, SFT, eval, tests

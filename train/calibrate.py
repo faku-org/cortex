@@ -36,17 +36,26 @@ def calibrate_logits(logits, labels) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
-    ap.add_argument("--val", default=str(GEN_OUT / "val.jsonl"))
+    ap.add_argument(
+        "--val",
+        action="append",
+        default=None,
+        help="jsonl de validacion; repetible para calibrar con mas formatos (default: out/val.jsonl)",
+    )
     ap.add_argument("--out", help="default: <dir del run>/calibration.json")
     ap.add_argument("--mode", choices=["router", "answer_abstain"], default="router")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()
     model, _, _ = load_model(a.ckpt, a.device)
-    ex = read_jsonl(a.val)
-    if a.mode == "answer_abstain":
-        nodes = load_graph(Path(a.val).parent / "graph.json")
-        gb = {n["id"]: n for n in nodes}
-        ex = [to_no_tools(e, gb) for e in ex]
+    vals = [Path(v) for v in (a.val or [str(GEN_OUT / "val.jsonl")])]
+    ex = []
+    for v in vals:
+        rows = read_jsonl(v)
+        if a.mode == "answer_abstain":
+            nodes = load_graph(v.parent / "graph.json")
+            gb = {n["id"]: n for n in nodes}
+            rows = [to_no_tools(e, gb) for e in rows]
+        ex.extend(rows)
     ac = torch.bfloat16 if a.device == "cuda" else None
     res = calibrate_logits(
         action_logits(model, [e["prompt"] for e in ex], a.device, autocast=ac),

@@ -9,6 +9,7 @@ fails = 0
 for t in [
     "test_sft.py",
     "test_calibrate.py",
+    "test_result_cal.py",
     "test_runtime.py",
     "test_copy_constraint.py",
     "test_chain.py",
@@ -19,6 +20,7 @@ for t in [
     "test_wegraph.py",
     "test_kv_cache.py",
     "test_grammar.py",
+    "test_serve_openai.py",
 ]:
     print(f"=== {t}", flush=True)
     r = subprocess.run([sys.executable, t], cwd=here)
