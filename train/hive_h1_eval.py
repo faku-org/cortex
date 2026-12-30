@@ -419,6 +419,25 @@ def _route_names(preds, n_domains):
     ]
 
 
+# Explicit output contracts used as a conservative guard: the learned domain
+# head alone misroutes natural OOD prompts (for example external GSM8K/PopQA)
+# to the math adapter. Only activate an adapter when both the head and the
+# prompt contract agree; otherwise fall back to the frozen base model.
+CONTRACT_DOMAINS = {
+    "biology": (
+        "Respondé solo con el número.",
+        "Respondé con una sola palabra.",
+    ),
+}
+
+
+def _apply_contract_guard(prompt: str, route: str) -> str:
+    patterns = CONTRACT_DOMAINS.get(route)
+    if patterns and any(p in prompt for p in patterns):
+        return route
+    return "base"
+
+
 def _batched_answer_ids(prompt, model, max_new, device, autocast):
     model.eval()
     bs = int(model.block_size)
@@ -738,8 +757,9 @@ def evaluate_modular(args, device):
     val_logits_head, val_pred, _ = _predict_group(
         base_model, head, T_domain, [e["prompt"] for e in val_rows], device
     )
-    domain_logits_all = torch.cat([math_logits, bio_logits], 0)
-    domain_labels = [0] * len(math_ex) + [1] * len(bio_ex)
+    theory_idx = [i for i, e in enumerate(math_ex) if e["family"] == "matematica"]
+    domain_logits_all = torch.cat([math_logits[theory_idx], bio_logits], 0)
+    domain_labels = [0] * len(theory_idx) + [1] * len(bio_ex)
     if n_domains >= 3:
         domain_router = _gate_metrics(
             domain_labels, domain_logits_all, T_domain, calibration
@@ -763,11 +783,37 @@ def evaluate_modular(args, device):
     def action_model_for(model_name):
         return base_model if action_bypass else None
 
-    math_routes = _route_names(math_pred, n_domains)
-    bio_routes = _route_names(bio_pred, n_domains)
-    code_routes = _route_names(code_pred, n_domains)
-    ext_routes = _route_names(ext_pred, n_domains)
-    val_routes = _route_names(val_pred, n_domains)
+    raw_math_routes = _route_names(math_pred, n_domains)
+    raw_bio_routes = _route_names(bio_pred, n_domains)
+    raw_code_routes = _route_names(code_pred, n_domains)
+    raw_ext_routes = _route_names(ext_pred, n_domains)
+    raw_val_routes = _route_names(val_pred, n_domains)
+    contract_guard = bool(getattr(args, "contract_guard", False))
+    if contract_guard:
+        math_routes = [
+            _apply_contract_guard(e["prompt"], r)
+            for e, r in zip(math_ex, raw_math_routes)
+        ]
+        bio_routes = [
+            _apply_contract_guard(e["prompt"], r)
+            for e, r in zip(bio_ex, raw_bio_routes)
+        ]
+        code_routes = [
+            _apply_contract_guard(e["prompt"], r)
+            for e, r in zip(codemode, raw_code_routes)
+        ]
+        ext_routes = [
+            _apply_contract_guard(e["prompt"], r)
+            for e, r in zip(ext_ex, raw_ext_routes)
+        ]
+        val_routes = [
+            _apply_contract_guard(e["prompt"], r)
+            for e, r in zip(val_rows, raw_val_routes)
+        ]
+    else:
+        math_routes, bio_routes = raw_math_routes, raw_bio_routes
+        code_routes, ext_routes = raw_code_routes, raw_ext_routes
+        val_routes = raw_val_routes
 
     # Collect every (model, dataset) pair needed by A (gate) and C (forced oracle).
     needed: dict[tuple[str, str], dict[str, dict]] = {}
@@ -828,9 +874,7 @@ def evaluate_modular(args, device):
         ext_summary = {"skipped": True}
         a_ext_rows = []
     else:
-        a_ext_rows = [
-            row_for(e, r, "external") for e, r in zip(ext_ex, ext_routes)
-        ]
+        a_ext_rows = [row_for(e, r, "external") for e, r in zip(ext_ex, ext_routes)]
         ext_summary = _summarize_rows(a_ext_rows)
 
     # Replay router actions under the actual action path.
@@ -860,37 +904,41 @@ def evaluate_modular(args, device):
 
     gate_block = None
     if n_domains >= 3:
+
         def other_rate(routes):
             return (
-                sum(1 for r in routes if r == "base") / len(routes)
-                if routes
-                else None
+                sum(1 for r in routes if r == "base") / len(routes) if routes else None
             )
 
-        ar_indices = [
-            i for i, e in enumerate(math_ex) if e["family"] == "aritmetica"
-        ]
-        ar_routes = [math_routes[i] for i in ar_indices]
+        ar_indices = [i for i, e in enumerate(math_ex) if e["family"] == "aritmetica"]
+        ar_routes = [raw_math_routes[i] for i in ar_indices]
         gate_block = {
             "n_domains": 3,
             "domain_test": domain_router,
-            "replay_other_rate": {
+            "contract_guard": contract_guard,
+            "replay_other_rate_raw": {
                 "math_arithmetic": {
                     "n": len(ar_routes),
                     "other_rate": other_rate(ar_routes),
                 },
                 "codemode": {
-                    "n": len(code_routes),
-                    "other_rate": other_rate(code_routes),
+                    "n": len(raw_code_routes),
+                    "other_rate": other_rate(raw_code_routes),
                 },
                 "external": {
-                    "n": len(ext_routes),
-                    "other_rate": other_rate(ext_routes),
+                    "n": len(raw_ext_routes),
+                    "other_rate": other_rate(raw_ext_routes),
                 },
                 "router_actions": {
-                    "n": len(val_routes),
-                    "other_rate": other_rate(val_routes),
+                    "n": len(raw_val_routes),
+                    "other_rate": other_rate(raw_val_routes),
                 },
+            },
+            "adapter_rate_after_guard": {
+                "external": 1.0
+                - other_rate([r for r in ext_routes if r == "base"]),
+                "router_actions": 1.0
+                - other_rate([r for r in val_routes if r == "base"]),
             },
         }
 
@@ -996,6 +1044,7 @@ def evaluate_modular(args, device):
                 else "full_router_when_adapter_selected"
             ),
             "gate_classes": n_domains,
+            "contract_guard": contract_guard,
         },
     }
 
@@ -1045,6 +1094,11 @@ def main():
         "--action-bypass",
         action="store_true",
         help="use frozen base for action decisions and non-answer calls (step 1 ablation)",
+    )
+    ap.add_argument(
+        "--contract-guard",
+        action="store_true",
+        help="activate adapters only when head and explicit output contract agree",
     )
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     a = ap.parse_args()

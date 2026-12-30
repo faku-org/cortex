@@ -32,20 +32,20 @@ check(
 check(
     len(full["math"]["train_pools"]) == 2
     and full["math"]["train_pools"][0][0] == "theory"
-    and len(full["math"]["train_pools"][0][1]) == 24
+    and len(full["math"]["train_pools"][0][1]) == 96
     and len(full["math"]["train_pools"][1][1]) == 1000,
-    "math train pools: 24 theory + 1000 arithmetic",
+    "math train pools: 96 theory + 1000 arithmetic",
 )
 check(
     len(full["biology"]["train_pools"]) == 1
-    and len(full["biology"]["train_pools"][0][1]) == 172,
-    "biology train pool: 172 exact answer examples",
+    and len(full["biology"]["train_pools"][0][1]) == 344,
+    "biology train pool: 344 exact answer examples",
 )
 frac = load_domain_data(fraction=0.01, seed=0)
 check(
     len(frac["math"]["train_pools"][0][1]) == 1
     and len(frac["math"]["train_pools"][1][1]) == 10
-    and len(frac["biology"]["train_pools"][0][1]) == 2,
+    and len(frac["biology"]["train_pools"][0][1]) == 3,
     "fraction 0.01 takes at least one example per pool",
 )
 check(

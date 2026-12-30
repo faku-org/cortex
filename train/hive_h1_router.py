@@ -142,10 +142,17 @@ def main():
         seed=data_seed,
     )
 
+    include_other = bool(cfg.get("include_other"))
+
     def split_prompts(split):
         prompts, domains = [], []
         for d in DOMAINS:
-            for p in data[d][f"{split}_prompts"]:
+            key = (
+                f"{split}_theory_prompts"
+                if (include_other and d == "math")
+                else f"{split}_prompts"
+            )
+            for p in data[d][key]:
                 prompts.append(p)
                 domains.append(DOMAIN_IDS[d])
         return prompts, domains
@@ -154,7 +161,6 @@ def main():
     va_prompts, va_labels = split_prompts("val")
     te_prompts, te_labels = split_prompts("test")
 
-    include_other = bool(cfg.get("include_other"))
     n_domains = len(HEAD_DOMAINS) if include_other else len(DOMAINS)
     other_eval_sets = {}
     if include_other:
@@ -169,11 +175,23 @@ def main():
                 other_prompts[i]
                 for i in sorted(rng.sample(range(len(other_prompts)), n))
             ]
+        # Prompts already labeled math/bio in the same split must not also be
+        # labeled other; drop them from other and dedupe other itself.
+        train_forbidden = set(tr_prompts)
+        val_forbidden = set(va_prompts)
+        other_prompts = [
+            p for p in dict.fromkeys(other_prompts) if p not in train_forbidden
+        ]
         rng.shuffle(other_prompts)
         val_frac = float(cfg["data"].get("other_val_fraction", 0.2))
         n_other_val = max(1, round(len(other_prompts) * val_frac))
-        other_val = other_prompts[:n_other_val]
-        other_train = other_prompts[n_other_val:]
+        other_val = [p for p in other_prompts[:n_other_val] if p not in val_forbidden]
+        other_train = [
+            p for p in other_prompts[n_other_val:] if p not in train_forbidden
+        ]
+        for name, prompts in (("train", tr_prompts), ("val", va_prompts)):
+            if len(prompts) != len(set(prompts)):
+                raise ValueError(f"duplicate prompts in {name} domain labels")
         other_id = HEAD_IDS["other"]
         tr_prompts = tr_prompts + other_train
         tr_labels = tr_labels + [other_id] * len(other_train)
