@@ -17,7 +17,14 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint
 
-SELECT_MODES = ("theory-targets", "theory-all", "math-targets", "math-all")
+SELECT_MODES = (
+    "theory-targets",
+    "theory-all",
+    "math-targets",
+    "math-all",
+    "bio-targets",
+    "bio-all",
+)
 BASE_PARAM_COUNT = 123_999_744
 
 
@@ -34,9 +41,13 @@ def _unique_ids(samples, targets_only: bool) -> list[int]:
 
 
 def select_row_ids(data: dict, mode: str) -> list[int]:
-    """Choose trainable embedding rows from math training data only."""
+    """Choose trainable embedding rows from the matching domain train split only."""
     if mode not in SELECT_MODES:
         raise ValueError(f"unknown row select mode: {mode}")
+    if mode == "bio-targets":
+        return _unique_ids(data["biology"]["train_pools"][0][1], targets_only=True)
+    if mode == "bio-all":
+        return _unique_ids(data["biology"]["train_pools"][0][1], targets_only=False)
     theory = data["math"]["train_pools"][0][1]
     arithmetic = data["math"]["train_pools"][1][1]
     if mode == "theory-targets":
@@ -45,7 +56,9 @@ def select_row_ids(data: dict, mode: str) -> list[int]:
         return _unique_ids(theory, targets_only=False)
     if mode == "math-targets":
         return _unique_ids(theory + arithmetic, targets_only=True)
-    return _unique_ids(theory + arithmetic, targets_only=False)
+    if mode == "math-all":
+        return _unique_ids(theory + arithmetic, targets_only=False)
+    raise ValueError(f"unknown row select mode: {mode}")
 
 
 def target_token_ids(samples) -> set[int]:

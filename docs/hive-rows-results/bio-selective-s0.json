@@ -1,0 +1,299 @@
+{
+  "arm": "selective",
+  "seed": 0,
+  "adapter": "E:\\Proyectos\\faku-org\\cortex\\runs\\hive-rows\\bio-selective-s0\\adapter.pt",
+  "monolithic_ckpt": null,
+  "n_selected_rows": 157,
+  "wte_mode": "selective",
+  "n_base_params": 123999744,
+  "n_lora_params": 4718592,
+  "n_row_params": 120576,
+  "n_trainable": 4839168,
+  "trainable_share_of_base": 0.0390256289561372,
+  "splits": {
+    "train": {
+      "n": 344,
+      "n_ok": 344,
+      "exact": 1.0,
+      "numeric": {
+        "n": 100,
+        "n_ok": 100,
+        "exact": 1.0
+      },
+      "word": {
+        "n": 244,
+        "n_ok": 244,
+        "exact": 1.0
+      },
+      "action_counts": {
+        "answer": 344
+      },
+      "tf_loss": 0.00043819509239058737,
+      "tf_tok_acc": 1.0,
+      "tf_seq_acc": 1.0,
+      "tf_tok_ok": 1548,
+      "tf_tok_n": 1548,
+      "oov": {
+        "n_target_tokens": 157,
+        "n_outside_selected": 0,
+        "outside_ids": [],
+        "coverage": "selected-rows"
+      },
+      "fail_head": []
+    },
+    "val": {
+      "n": 86,
+      "n_ok": 40,
+      "exact": 0.46511627906976744,
+      "numeric": {
+        "n": 25,
+        "n_ok": 23,
+        "exact": 0.92
+      },
+      "word": {
+        "n": 61,
+        "n_ok": 17,
+        "exact": 0.2786885245901639
+      },
+      "action_counts": {
+        "answer": 86
+      },
+      "tf_loss": 0.6643775353444022,
+      "tf_tok_acc": 0.8733850129198967,
+      "tf_seq_acc": 0.46511627906976744,
+      "tf_tok_ok": 338,
+      "tf_tok_n": 387,
+      "oov": {
+        "n_target_tokens": 157,
+        "n_outside_selected": 0,
+        "outside_ids": [],
+        "coverage": "selected-rows"
+      },
+      "fail_head": [
+        {
+          "id": "biologia-val-dientes-permanentes-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "2",
+          "gold_answer": "32",
+          "reason": "respuesta \"2\", se esperaba \"32\""
+        },
+        {
+          "id": "biologia-val-cromosomas-mosca-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "48",
+          "gold_answer": "8",
+          "reason": "respuesta \"48\", se esperaba \"8\""
+        },
+        {
+          "id": "biologia-val-mitocondria-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "membrana",
+          "gold_answer": "mitocondria",
+          "reason": "respuesta \"membrana\", se esperaba \"mitocondria\""
+        },
+        {
+          "id": "biologia-val-cloroplasto-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "clorofila",
+          "gold_answer": "cloroplasto",
+          "reason": "respuesta \"clorofila\", se esperaba \"cloroplasto\""
+        },
+        {
+          "id": "biologia-val-ribosoma-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "raiz",
+          "gold_answer": "ribosoma",
+          "reason": "respuesta \"raiz\", se esperaba \"ribosoma\""
+        },
+        {
+          "id": "biologia-val-nucleo-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "lisosoma",
+          "gold_answer": "nucleo",
+          "reason": "respuesta \"lisosoma\", se esperaba \"nucleo\""
+        },
+        {
+          "id": "biologia-val-vacuola-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "hoja",
+          "gold_answer": "vacuola",
+          "reason": "respuesta \"hoja\", se esperaba \"vacuola\""
+        },
+        {
+          "id": "biologia-val-golgi-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "ribosoma",
+          "gold_answer": "Golgi",
+          "reason": "respuesta \"ribosoma\", se esperaba \"Golgi\""
+        },
+        {
+          "id": "biologia-val-membrana-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "aminoacido",
+          "gold_answer": "membrana",
+          "reason": "respuesta \"aminoacido\", se esperaba \"membrana\""
+        },
+        {
+          "id": "biologia-val-pared-celular-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "aminoacido",
+          "gold_answer": "pared",
+          "reason": "respuesta \"aminoacido\", se esperaba \"pared\""
+        },
+        {
+          "id": "biologia-val-timina-adenina-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "uracilo",
+          "gold_answer": "adenina",
+          "reason": "respuesta \"uracilo\", se esperaba \"adenina\""
+        },
+        {
+          "id": "biologia-val-uracilo-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "desoxirribosa",
+          "gold_answer": "uracilo",
+          "reason": "respuesta \"desoxirribosa\", se esperaba \"uracilo\""
+        }
+      ]
+    },
+    "test": {
+      "n": 86,
+      "n_ok": 46,
+      "exact": 0.5348837209302325,
+      "numeric": {
+        "n": 25,
+        "n_ok": 23,
+        "exact": 0.92
+      },
+      "word": {
+        "n": 61,
+        "n_ok": 23,
+        "exact": 0.3770491803278688
+      },
+      "action_counts": {
+        "answer": 86
+      },
+      "tf_loss": 0.5537443456723709,
+      "tf_tok_acc": 0.8940568475452196,
+      "tf_seq_acc": 0.5348837209302325,
+      "tf_tok_ok": 346,
+      "tf_tok_n": 387,
+      "oov": {
+        "n_target_tokens": 157,
+        "n_outside_selected": 0,
+        "outside_ids": [],
+        "coverage": "selected-rows"
+      },
+      "fail_head": [
+        {
+          "id": "biologia-test-patas-insecto-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "8",
+          "gold_answer": "6",
+          "reason": "respuesta \"8\", se esperaba \"6\""
+        },
+        {
+          "id": "biologia-test-alas-mariposa-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "8",
+          "gold_answer": "4",
+          "reason": "respuesta \"8\", se esperaba \"4\""
+        },
+        {
+          "id": "biologia-test-mitocondria-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "procariota",
+          "gold_answer": "mitocondria",
+          "reason": "respuesta \"procariota\", se esperaba \"mitocondria\""
+        },
+        {
+          "id": "biologia-test-nucleo-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "membrana",
+          "gold_answer": "nucleo",
+          "reason": "respuesta \"membrana\", se esperaba \"nucleo\""
+        },
+        {
+          "id": "biologia-test-lisosoma-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "membrana",
+          "gold_answer": "lisosoma",
+          "reason": "respuesta \"membrana\", se esperaba \"lisosoma\""
+        },
+        {
+          "id": "biologia-test-peroxisoma-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "lisosoma",
+          "gold_answer": "peroxisoma",
+          "reason": "respuesta \"lisosoma\", se esperaba \"peroxisoma\""
+        },
+        {
+          "id": "biologia-test-pared-celular-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "mitosis",
+          "gold_answer": "pared",
+          "reason": "respuesta \"mitosis\", se esperaba \"pared\""
+        },
+        {
+          "id": "biologia-test-adenina-timina-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "uracilo",
+          "gold_answer": "timina",
+          "reason": "respuesta \"uracilo\", se esperaba \"timina\""
+        },
+        {
+          "id": "biologia-test-citosina-guanina-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "adenina",
+          "gold_answer": "guanina",
+          "reason": "respuesta \"adenina\", se esperaba \"guanina\""
+        },
+        {
+          "id": "biologia-test-transcripcion-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "desoxirribosa",
+          "gold_answer": "transcripcion",
+          "reason": "respuesta \"desoxirribosa\", se esperaba \"transcripcion\""
+        },
+        {
+          "id": "biologia-test-traduccion-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "espermatozoide",
+          "gold_answer": "traduccion",
+          "reason": "respuesta \"espermatozoide\", se esperaba \"traduccion\""
+        },
+        {
+          "id": "biologia-test-gen-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "aminoacido",
+          "gold_answer": "gen",
+          "reason": "respuesta \"aminoacido\", se esperaba \"gen\""
+        }
+      ]
+    }
+  }
+}

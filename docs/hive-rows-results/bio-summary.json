@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-30",
+  "recipe": {
+    "domain": "biology",
+    "rank": 32,
+    "steps": 300,
+    "lora_lr": 0.001,
+    "embed_lr": 0.001,
+    "row_select": "bio-targets",
+    "n_selected_rows": 157,
+    "tuned_on": "val seed 0; first recipe already beat LoRA val, no alternative run"
+  },
+  "n_base_params": 123999744,
+  "selective": {
+    "n_trainable": 4839168,
+    "n_row_params": 120576,
+    "trainable_share_of_base": 0.0390256289561372,
+    "peak_vram_gb": 2.162623488,
+    "seeds": {
+      "0": {
+        "best_step": 300,
+        "elapsed_s": 55.78,
+        "train_exact": 1.0,
+        "val_exact": 0.46511627906976744,
+        "test_exact": 0.5348837209302325,
+        "train_numeric": 1.0,
+        "train_word": 1.0,
+        "val_numeric": 0.92,
+        "val_word": 0.2786885245901639,
+        "test_numeric": 0.92,
+        "test_word": 0.3770491803278688,
+        "train_tf_tok": 1.0,
+        "val_tf_tok": 0.8733850129198967,
+        "test_tf_tok": 0.8940568475452196,
+        "oov_val": 0,
+        "oov_test": 0
+      },
+      "1": {
+        "best_step": 200,
+        "elapsed_s": 56.47,
+        "train_exact": 0.9825581395348837,
+        "val_exact": 0.4069767441860465,
+        "test_exact": 0.43023255813953487,
+        "train_numeric": 1.0,
+        "train_word": 0.9754098360655737,
+        "val_numeric": 0.76,
+        "val_word": 0.26229508196721313,
+        "test_numeric": 0.8,
+        "test_word": 0.2786885245901639,
+        "train_tf_tok": 0.9961240310077519,
+        "val_tf_tok": 0.8630490956072352,
+        "test_tf_tok": 0.8682170542635659,
+        "oov_val": 0,
+        "oov_test": 0
+      },
+      "2": {
+        "best_step": 250,
+        "elapsed_s": 55.59,
+        "train_exact": 0.997093023255814,
+        "val_exact": 0.3953488372093023,
+        "test_exact": 0.4883720930232558,
+        "train_numeric": 1.0,
+        "train_word": 0.9959016393442623,
+        "val_numeric": 0.72,
+        "val_word": 0.26229508196721313,
+        "test_numeric": 0.8,
+        "test_word": 0.36065573770491804,
+        "train_tf_tok": 0.9993540051679587,
+        "val_tf_tok": 0.8630490956072352,
+        "test_tf_tok": 0.8811369509043928,
+        "oov_val": 0,
+        "oov_test": 0
+      }
+    }
+  },
+  "combined_forced_adapters_excluding_routing": {
+    "math_trainable": 4880640,
+    "biology_trainable": 4839168,
+    "combined_trainable": 9719808,
+    "combined_share_of_base": 0.078386,
+    "criterion_10pct": "PASS",
+    "seeds": {
+      "0": {
+        "selective_math": 0.5459770114942529,
+        "selective_biology": 0.5348837209302325,
+        "monolithic_math": 0.47126436781609193,
+        "monolithic_biology": 0.4418604651162791
+      },
+      "1": {
+        "selective_math": 0.5459770114942529,
+        "selective_biology": 0.43023255813953487,
+        "monolithic_math": 0.4942528735632184,
+        "monolithic_biology": 0.4418604651162791
+      },
+      "2": {
+        "selective_math": 0.5,
+        "selective_biology": 0.4883720930232558,
+        "monolithic_math": 0.5057471264367817,
+        "monolithic_biology": 0.45348837209302323
+      }
+    }
+  }
+}
