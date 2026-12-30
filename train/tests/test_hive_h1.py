@@ -94,6 +94,38 @@ check(
     "loaded head reproduces logits",
 )
 
+# --- Router action path uses frozen base; answer generation uses active model ------------------
+from actions import ACTION_TOKENS, SPECIAL_IDS  # noqa: E402
+from runtime import Router  # noqa: E402
+from sft_format import encode  # noqa: E402
+
+torch.manual_seed(1)
+base_r = GPT(TINY).eval()
+torch.manual_seed(2)
+adapt_r = GPT(TINY).eval()
+rt_base = Router(base_r, graph=[], device="cpu", grammar=False)
+rt_split = Router(adapt_r, graph=[], device="cpu", grammar=False, action_model=base_r)
+p_test = "cuanto es dos mas dos"
+act_b, probs_b, ids_b = rt_base.route(p_test)
+act_s, probs_s, ids_s = rt_split.route(p_test)
+check(act_b == act_s and ids_b == ids_s, "action choice uses frozen base model")
+check(
+    all(abs(probs_b[k] - probs_s[k]) < 1e-6 for k in probs_b),
+    "route probabilities match frozen base model",
+)
+ids_call = ids_b + [SPECIAL_IDS[ACTION_TOKENS["execute"]]]
+txt_exec_base = rt_base._call_text(ids_call, "execute", 2, p_test, [])
+txt_exec_split = rt_split._call_text(ids_call, "execute", 2, p_test, [])
+check(
+    txt_exec_split == txt_exec_base,
+    "non-answer call text uses frozen base model",
+)
+ids_ans = ids_b + [SPECIAL_IDS[ACTION_TOKENS["answer"]]]
+rt_adapt = Router(adapt_r, graph=[], device="cpu", grammar=False)
+txt_ans_adapt = rt_adapt._call_text(ids_ans, "answer", 2, p_test, [])
+txt_ans_split = rt_split._call_text(ids_ans, "answer", 2, p_test, [])
+check(txt_ans_split == txt_ans_adapt, "answer call text uses active adapter model")
+
 # calibrate.py --domain-head CLI
 val_path = tmp / "domain_val.jsonl"
 rows = [

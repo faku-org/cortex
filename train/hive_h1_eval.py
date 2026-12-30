@@ -194,10 +194,19 @@ def _batched_generate(model, prompts, acts, device, budget_map, batch_size=32):
     return out_texts
 
 
-def _eval_rows(model, examples, graph_path, temperature, device, grammar=True):
+def _eval_rows(
+    model,
+    examples,
+    graph_path,
+    temperature,
+    device,
+    grammar=True,
+    action_model=None,
+):
     t0 = time.time()
     nodes = load_graph(graph_path)
     gb = {n["id"]: n for n in nodes}
+    decision_model = action_model if action_model is not None else model
     router = Router(
         model,
         temperature=temperature,
@@ -205,6 +214,7 @@ def _eval_rows(model, examples, graph_path, temperature, device, grammar=True):
         device=device,
         autocast=_autocast(device),
         grammar=grammar,
+        action_model=action_model,
     )
     outs = [None] * len(examples)
     if grammar:
@@ -226,7 +236,7 @@ def _eval_rows(model, examples, graph_path, temperature, device, grammar=True):
     else:
         prompts = [ex["prompt"] for ex in examples]
         ac = _autocast(device)
-        raw_logits = action_logits(model, prompts, device, autocast=ac)
+        raw_logits = action_logits(decision_model, prompts, device, autocast=ac)
         probs_t = F.softmax(raw_logits / temperature, -1)
         acts = [ACTIONS[int(i)] for i in probs_t.argmax(-1).tolist()]
         probs_list = [
@@ -256,8 +266,9 @@ def _eval_rows(model, examples, graph_path, temperature, device, grammar=True):
             if group_act == "abstain":
                 texts = [""] * len(idx)
             else:
+                gen_model = model if group_act == "answer" else decision_model
                 texts = _batched_generate(
-                    model,
+                    gen_model,
                     [prompts[i] for i in idx],
                     [group_act] * len(idx),
                     device,
@@ -741,6 +752,7 @@ def evaluate_modular(args, device):
             T_action,
             device,
             grammar=not args.no_grammar,
+            action_model=base_model,
         )
         v2_rows[adapter] = {r["id"]: r for r in rows}
 
@@ -780,24 +792,20 @@ def evaluate_modular(args, device):
                 T_action,
                 device,
                 grammar=not args.no_grammar,
+                action_model=base_model,
             )
             ext_rows.extend(rows)
         ext_by_id = {r["id"]: r for r in ext_rows}
         a_ext_rows = [ext_by_id[e["id"]] for e in ext_ex]
         ext_summary = _summarize_rows(a_ext_rows)
 
-    # Replay router actions: action logits with router-chosen adapter active.
-    val_logits = None
-    for adapter in DOMAINS:
-        idx = [i for i, p in enumerate(val_pred) if DOMAINS[p] == adapter]
-        if not idx:
-            continue
-        prompts = [val_rows[i]["prompt"] for i in idx]
-        lg = action_logits(models[adapter], prompts, device, autocast=_autocast(device))
-        if val_logits is None:
-            val_logits = torch.zeros(len(val_rows), lg.size(1))
-        for k, i in enumerate(idx):
-            val_logits[i] = lg[k]
+    # Replay router actions: action decisions always use the frozen base model.
+    val_logits = action_logits(
+        base_model,
+        [r["prompt"] for r in val_rows],
+        device,
+        autocast=_autocast(device),
+    )
 
     latency_a = {"skipped": True}
     latency_c = {"skipped": True}
@@ -893,6 +901,10 @@ def evaluate_modular(args, device):
         "C_oracle": c_block,
         "router_gap_pts": {"math": gap_math, "biology": gap_bio},
         "baseline_action_temperature": T_action,
+        "architecture": {
+            "action_model": "frozen_base",
+            "adapter_applied": "answer_generation_only",
+        },
     }
 
 
