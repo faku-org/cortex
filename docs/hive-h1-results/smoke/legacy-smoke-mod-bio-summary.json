@@ -1,0 +1,15 @@
+{
+  "run": "smoke-mod-bio",
+  "arm": "modular",
+  "domain": "biology",
+  "seed": 0,
+  "steps": 50,
+  "tokens_per_step": 2048,
+  "tokens_seen": 102400,
+  "n_trainable": 1179648,
+  "n_total_params": 125179392,
+  "best_step": 50,
+  "best_val": 4.693185806274414,
+  "elapsed_s": 6.2,
+  "peak_vram_gb": 1.933523968
+}

@@ -1,0 +1,16 @@
+{
+  "run": "hive-h1-router-s2",
+  "init": "E:\\Proyectos\\faku-org\\cortex\\runs\\router-125m-v2-ext\\ckpt\\best.pt",
+  "seed": 2,
+  "fraction": 1.0,
+  "n_train": 1196,
+  "n_val": 260,
+  "n_test": 260,
+  "hidden_size": 768,
+  "best_step": 125,
+  "best_val_loss": 0.0018001479329541326,
+  "best_val_acc": 1.0,
+  "test_acc": 1.0,
+  "elapsed_s": 4.18,
+  "n_trainable": 1538
+}

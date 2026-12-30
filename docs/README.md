@@ -73,6 +73,7 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 
 - [runs.md](runs.md): bitácora de runs (qué cambió, métricas y comparación).
 - [results-2026-12-30-hive-h1.md](results-2026-12-30-hive-h1.md): H1 modular adapters vs monolithic fine-tune and domain router results (#38).
+- [hive-h1-results/](hive-h1-results/README.md): JSON outputs, summaries and per-seed evals behind the Hive H1 results.
 - [results-2026-12-29-ablaciones.md](results-2026-12-29-ablaciones.md): ablaciones `answer_only + abstain` y router sin grafo (#33), baseline d1-Omni (#34).
 - [fixes-2026-12-29-v0.9.0/README.md](fixes-2026-12-29-v0.9.0/README.md): brechas abiertas de Cortex (herramientas, router, experimentos, escala).
 - [fixes-2026-12-27-v0.8.0/README.md](fixes-2026-12-27-v0.8.0/README.md): el orbe para la marca y su issue.

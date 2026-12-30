@@ -1,0 +1,15 @@
+{
+  "run": "smoke-final-mono",
+  "arm": "monolithic",
+  "domain": "union",
+  "seed": 0,
+  "steps": 50,
+  "tokens_per_step": 2048,
+  "tokens_seen": 102400,
+  "n_trainable": 123999744,
+  "n_total_params": 123999744,
+  "best_step": 50,
+  "best_val": 4.627404111745406,
+  "elapsed_s": 7.35,
+  "peak_vram_gb": 3.402473472
+}

@@ -1,0 +1,15 @@
+{
+  "run": "hive-h1-monolithic-s2",
+  "arm": "monolithic",
+  "domain": "union",
+  "seed": 2,
+  "steps": 600,
+  "tokens_per_step": 2048,
+  "tokens_seen": 1228800,
+  "n_trainable": 123999744,
+  "n_total_params": 123999744,
+  "best_step": 600,
+  "best_val": 1.1531184980285683,
+  "elapsed_s": 102.14,
+  "peak_vram_gb": 3.402473472
+}

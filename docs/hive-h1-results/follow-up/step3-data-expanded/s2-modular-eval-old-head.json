@@ -1,0 +1,174 @@
+{
+  "mode": "modular",
+  "run_id": "phase3-eval-mod-s2",
+  "limited": null,
+  "base": "E:\\Proyectos\\faku-org\\cortex\\runs\\router-125m-v2-ext\\ckpt\\best.pt",
+  "router_head": {
+    "path": "E:\\Proyectos\\faku-org\\cortex\\runs\\hive-h1-router-s2\\router_head.pt",
+    "temperature": 0.05000000074505806,
+    "calibration": {
+      "temperature": 0.05000000074505806,
+      "n": 260,
+      "ece_before": 0.0014384070281086986,
+      "ece_after": 1.1920928955078125e-7,
+      "nll_before": 0.001800148282200098,
+      "nll_after": 1.2287530637422606e-7,
+      "acc_action": 1.0
+    },
+    "n_domains": 2,
+    "domain_test": {
+      "n": 110,
+      "acc": 1.0,
+      "ece_raw": 4.172325134277344e-7,
+      "ece_calibrated": 0.0,
+      "temperature": 0.05000000074505806,
+      "ece_before_fit": 0.0014384070281086986,
+      "ece_after_fit": 1.1920928955078125e-7,
+      "confusion": {
+        "math": {
+          "math": 24,
+          "biology": 0
+        },
+        "biology": {
+          "math": 0,
+          "biology": 86
+        }
+      }
+    },
+    "gate": null,
+    "trainable_params": 1538
+  },
+  "trainable_params": {
+    "math_adapter": 4718592,
+    "biology_adapter": 4718592,
+    "router_head": 1538,
+    "total": 9438722
+  },
+  "training_summary": {
+    "math": {
+      "run": "hive-h1-data2-modular-s2-math",
+      "arm": "modular",
+      "domain": "math",
+      "seed": 2,
+      "steps": 300,
+      "tokens_per_step": 2048,
+      "tokens_seen": 614400,
+      "n_trainable": 4718592,
+      "n_total_params": 128718336,
+      "best_step": 300,
+      "best_val": 0.9745123589528983,
+      "elapsed_s": 45.74,
+      "peak_vram_gb": 1.999547392
+    },
+    "biology": {
+      "run": "hive-h1-data2-modular-s2-bio",
+      "arm": "modular",
+      "domain": "biology",
+      "seed": 2,
+      "steps": 300,
+      "tokens_per_step": 2048,
+      "tokens_seen": 614400,
+      "n_trainable": 4718592,
+      "n_total_params": 128718336,
+      "best_step": 300,
+      "best_val": 1.9189597309713833,
+      "elapsed_s": 43.49,
+      "peak_vram_gb": 1.999547392
+    }
+  },
+  "A_modular": {
+    "domain_accuracy": {
+      "math": 0.4367816091954023,
+      "biology": 0.3372093023255814,
+      "math_theory": 0.0,
+      "math_arithmetic": 0.5066666666666667
+    },
+    "sys_metrics": {
+      "domain_router": {
+        "n": 110,
+        "acc": 1.0,
+        "ece_raw": 4.172325134277344e-7,
+        "ece_calibrated": 0.0,
+        "temperature": 0.05000000074505806,
+        "ece_before_fit": 0.0014384070281086986,
+        "ece_after_fit": 1.1920928955078125e-7,
+        "confusion": {
+          "math": {
+            "math": 24,
+            "biology": 0
+          },
+          "biology": {
+            "math": 0,
+            "biology": 86
+          }
+        }
+      },
+      "replay": {
+        "arithmetic": {
+          "n": 150,
+          "accuracy": 0.5066666666666667,
+          "acc_action": 1.0,
+          "hallucination_rate": 0.0,
+          "abstain_correct": null,
+          "invalid_scripts": 0,
+          "ece_action": 0.023909500012916363,
+          "ece_outcome": 0.4694238305621814
+        },
+        "codemode": {
+          "n": 150,
+          "accuracy": 0.46,
+          "acc_action": 0.9933333333333333,
+          "hallucination_rate": 0.006666666666666667,
+          "abstain_correct": null,
+          "invalid_scripts": 0,
+          "ece_action": 0.0912686337762795,
+          "ece_outcome": 0.4483231903439162
+        },
+        "external": {
+          "n": 386,
+          "accuracy": 0.0025906735751295338,
+          "acc_action": 0.0,
+          "hallucination_rate": 0.9948186528497409,
+          "abstain_correct": 0.008333333333333333,
+          "invalid_scripts": 0,
+          "ece_action": 0.9209604825627403,
+          "ece_outcome": 0.9200785280977941
+        },
+        "router_actions": {
+          "n": 820,
+          "acc_action": 0.43414634466171265,
+          "ece_raw": 0.5600022001588844,
+          "ece_base_T": 0.49798872737692024,
+          "base_temperature": 2.376302480697632,
+          "nll_raw": 4.832046031951904,
+          "nll_base_T": 2.1041653156280518
+        }
+      }
+    },
+    "latency": {
+      "skipped": true
+    }
+  },
+  "C_oracle": {
+    "domain_accuracy": {
+      "math": 0.4367816091954023,
+      "biology": 0.3372093023255814,
+      "math_theory": 0.0,
+      "math_arithmetic": 0.5066666666666667
+    },
+    "latency": {
+      "skipped": true
+    }
+  },
+  "router_gap_pts": {
+    "math": 0.0,
+    "biology": 0.0
+  },
+  "baseline_action_temperature": 2.376302480697632,
+  "architecture": {
+    "action_model": "gate_selected",
+    "adapter_applied": "full_router_when_adapter_selected",
+    "gate_classes": 2
+  },
+  "seconds": 65.1
+}

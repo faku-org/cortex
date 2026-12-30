@@ -1,0 +1,28 @@
+{
+  "phase": 5,
+  "task": "CPU regression test for replay with active adapters on OOD prompts",
+  "files_added": ["train/tests/test_hive_h1_replay.py"],
+  "files_changed": ["train/tests/run_all.py"],
+  "tests_added": [
+    "distinct base and adapter tiny checkpoints with different weights",
+    "Router(adapt, action_model=base) matches Router(base) on route() action, probs and ids for 7 OOD Spanish arithmetic and codemode prompts",
+    "_next_action and _next_is_execute use frozen base model",
+    "_call_text for execute and search matches frozen base model",
+    "_call_text for answer matches active adapter model",
+    "_route_names([2], 3) == [\"base\"] and three-class gate maps other to base, math and biology preserved, two-class compatibility",
+    "gate base route uses base model for action and non-answer calls",
+    "gate math and biology routes generate answers with active adapter"
+  ],
+  "not_covered": "_eval_rows requires run_bun (bun sandbox) to verify outputs, so it is not called in this CPU-only test",
+  "commands": [
+    {
+      "cmd": "OMP_NUM_THREADS=1 train/.venv/Scripts/python.exe train/tests/test_hive_h1_replay.py",
+      "result": "PASS test_hive_h1_replay"
+    },
+    {
+      "cmd": "OMP_NUM_THREADS=1 train/.venv/Scripts/python.exe -m py_compile train/hive_h1_eval.py train/runtime.py train/tests/test_hive_h1_replay.py",
+      "result": "COMPILE_OK"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,15 @@
+{
+  "run": "smoke-mod-math",
+  "arm": "modular",
+  "domain": "math",
+  "seed": 0,
+  "steps": 50,
+  "tokens_per_step": 2048,
+  "tokens_seen": 102400,
+  "n_trainable": 1179648,
+  "n_total_params": 125179392,
+  "best_step": 50,
+  "best_val": 1.991341999598912,
+  "elapsed_s": 14.48,
+  "peak_vram_gb": 1.933523968
+}
