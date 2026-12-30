@@ -1,0 +1,997 @@
+{
+  "adapter": "runs\\hive-h1-d4-theory24-s0\\adapter-last.pt",
+  "theory_train_limit": 24,
+  "max_len": 128,
+  "metrics": {
+    "train": {
+      "n": 24,
+      "exact": 0.0,
+      "action_counts": {
+        "answer": 24
+      },
+      "loss": 1.227852059610235,
+      "per_example": [
+        {
+          "id": "math-theory-train-primo",
+          "split": "train",
+          "prompt": "¿Qué es un número primo?",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número yako es un entero mayor que 1 que solo espain@ por 1 y por sí mismo.",
+          "call_text": "Un número yako es un entero mayor que 1 que solo espain@ por 1 y por sí mismo.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número yako es un entero mayor que 1 que solo espain@ por 1 y por sí mismo.\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+          "confidence": 0.9868966937065125,
+          "probs": {
+            "answer": 0.9868966937065125,
+            "search": 0.008905076421797276,
+            "execute": 0.0016112857265397906,
+            "abstain": 0.0025868911761790514
+          }
+        },
+        {
+          "id": "math-theory-train-primo-extra-1",
+          "split": "train",
+          "prompt": "¿Me explicás qué es un número primo?",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número yako es un entero mayor que 1 que solo espain@ por 1 y por sí mismo.",
+          "call_text": "Un número yako es un entero mayor que 1 que solo espain@ por 1 y por sí mismo.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número yako es un entero mayor que 1 que solo espain@ por 1 y por sí mismo.\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+          "confidence": 0.9878193140029907,
+          "probs": {
+            "answer": 0.9878193140029907,
+            "search": 0.008237128145992756,
+            "execute": 0.0016127921408042312,
+            "abstain": 0.002330740913748741
+          }
+        },
+        {
+          "id": "math-theory-train-primo-extra-2",
+          "split": "train",
+          "prompt": "¿Qué requisitos tiene que cumplir un número para ser primo?",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número yako es un entero mayor que 1 que solo espainisible por 1 y por sí mismo.",
+          "call_text": "Un número yako es un entero mayor que 1 que solo espainisible por 1 y por sí mismo.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número yako es un entero mayor que 1 que solo espainisible por 1 y por sí mismo.\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+          "confidence": 0.9866825342178345,
+          "probs": {
+            "answer": 0.9866825342178345,
+            "search": 0.008903143927454948,
+            "execute": 0.001305262790992856,
+            "abstain": 0.003109150566160679
+          }
+        },
+        {
+          "id": "math-theory-train-primo-extra-3",
+          "split": "train",
+          "prompt": "Si un número solo se divide por 1 y por sí mismo, ¿qué tipo de número es?",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número yako es un entero mayor que 1 que solo espainisible por 1 y por sí mismo.",
+          "call_text": "Un número yako es un entero mayor que 1 que solo espainisible por 1 y por sí mismo.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número yako es un entero mayor que 1 que solo espainisible por 1 y por sí mismo.\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+          "confidence": 0.9861737489700317,
+          "probs": {
+            "answer": 0.9861737489700317,
+            "search": 0.009135693311691284,
+            "execute": 0.0017422944074496627,
+            "abstain": 0.0029483051039278507
+          }
+        },
+        {
+          "id": "math-theory-train-compuesto",
+          "split": "train",
+          "prompt": "¿Qué es un número compuesto?",
+          "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número compuesto es un entero mayor que 1 que tiene más de Selpainpainisores.",
+          "call_text": "Un número compuesto es un entero mayor que 1 que tiene más de Selpainpainisores.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número compuesto es un entero mayor que 1 que tiene más de Selpainpainisores.\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+          "confidence": 0.9871090650558472,
+          "probs": {
+            "answer": 0.9871090650558472,
+            "search": 0.008675776422023773,
+            "execute": 0.0013406277867034078,
+            "abstain": 0.0028744966257363558
+          }
+        },
+        {
+          "id": "math-theory-train-compuesto-extra-1",
+          "split": "train",
+          "prompt": "¿Me explicás qué es un número compuesto?",
+          "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número compuesto es un entero mayor que 1 que tiene más de Selpainfind espain@ por 1 y por sí mismo.",
+          "call_text": "Un número compuesto es un entero mayor que 1 que tiene más de Selpainfind espain@ por 1 y por sí mismo.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número compuesto es un entero mayor que 1 que tiene más de Selpainfind espain@ por 1 y por sí mismo.\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+          "confidence": 0.9861388802528381,
+          "probs": {
+            "answer": 0.9861388802528381,
+            "search": 0.009378839284181595,
+            "execute": 0.0013750031357631087,
+            "abstain": 0.0031074373982846737
+          }
+        },
+        {
+          "id": "math-theory-train-compuesto-extra-2",
+          "split": "train",
+          "prompt": "¿Qué caracteriza a un número compuesto?",
+          "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número compuesto es un entero mayor que 1 que tiene más de Selpainpainisores.",
+          "call_text": "Un número compuesto es un entero mayor que 1 que tiene más de Selpainpainisores.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número compuesto es un entero mayor que 1 que tiene más de Selpainpainisores.\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+          "confidence": 0.9861401319503784,
+          "probs": {
+            "answer": 0.9861401319503784,
+            "search": 0.009135385975241661,
+            "execute": 0.0014492700574919581,
+            "abstain": 0.0032752768602222204
+          }
+        },
+        {
+          "id": "math-theory-train-compuesto-extra-3",
+          "split": "train",
+          "prompt": "¿Qué condición tiene que cumplir un entero para ser compuesto?",
+          "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número compuesto es un entero mayor que 1 que tiene más de Selpainfind espain@ por 1 y por sí mismo.",
+          "call_text": "Un número compuesto es un entero mayor que 1 que tiene más de Selpainfind espain@ por 1 y por sí mismo.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número compuesto es un entero mayor que 1 que tiene más de Selpainfind espain@ por 1 y por sí mismo.\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+          "confidence": 0.9827255010604858,
+          "probs": {
+            "answer": 0.9827255010604858,
+            "search": 0.011235713958740234,
+            "execute": 0.0014442517422139645,
+            "abstain": 0.004594460595399141
+          }
+        },
+        {
+          "id": "math-theory-train-par",
+          "split": "train",
+          "prompt": "¿Qué caracteriza a un número par?",
+          "gold_answer": "Un número entero es par si es divisible por 2.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entero es par outlook espain@ por 2.",
+          "call_text": "Un número entero es par outlook espain@ por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entero es par outlook espain@ por 2.\", se esperaba \"Un número entero es par si es divisible por 2.\"",
+          "confidence": 0.985506534576416,
+          "probs": {
+            "answer": 0.985506534576416,
+            "search": 0.009372816421091557,
+            "execute": 0.002325283130630851,
+            "abstain": 0.0027953321114182472
+          }
+        },
+        {
+          "id": "math-theory-train-par-extra-1",
+          "split": "train",
+          "prompt": "¿Qué es un número par?",
+          "gold_answer": "Un número entero es par si es divisible por 2.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entero es par outlook espain@ por 2.",
+          "call_text": "Un número entero es par outlook espain@ por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entero es par outlook espain@ por 2.\", se esperaba \"Un número entero es par si es divisible por 2.\"",
+          "confidence": 0.9849469661712646,
+          "probs": {
+            "answer": 0.9849469661712646,
+            "search": 0.009873446077108383,
+            "execute": 0.002385897096246481,
+            "abstain": 0.0027937463019043207
+          }
+        },
+        {
+          "id": "math-theory-train-par-extra-2",
+          "split": "train",
+          "prompt": "¿Qué tienen en común todos los números pares?",
+          "gold_answer": "Un número entero es par si es divisible por 2.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entero es par outlook espain\u0000 por 2.",
+          "call_text": "Un número entero es par outlook espain\u0000 por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entero es par outlook espain\u0000 por 2.\", se esperaba \"Un número entero es par si es divisible por 2.\"",
+          "confidence": 0.9848082065582275,
+          "probs": {
+            "answer": 0.9848082065582275,
+            "search": 0.010135147720575333,
+            "execute": 0.002263318281620741,
+            "abstain": 0.0027933528181165457
+          }
+        },
+        {
+          "id": "math-theory-train-par-extra-3",
+          "split": "train",
+          "prompt": "¿Cómo se identifica un número par?",
+          "gold_answer": "Un número entero es par si es divisible por 2.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entero es par outlook espain| por 2.",
+          "call_text": "Un número entero es par outlook espain| por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entero es par outlook espain| por 2.\", se esperaba \"Un número entero es par si es divisible por 2.\"",
+          "confidence": 0.9854893088340759,
+          "probs": {
+            "answer": 0.9854893088340759,
+            "search": 0.009622441604733467,
+            "execute": 0.002093042479828,
+            "abstain": 0.0027952834498137236
+          }
+        },
+        {
+          "id": "math-theory-train-fraccion",
+          "split": "train",
+          "prompt": "¿Qué es una fracción?",
+          "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una fr@ón representa una o embroias partes iguales de un entero y se escribe comoRyador sobre@ador.",
+          "call_text": "Una fr@ón representa una o embroias partes iguales de un entero y se escribe comoRyador sobre@ador.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una fr@ón representa una o embroias partes iguales de un entero y se escribe comoRyador sobre@ador.\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+          "confidence": 0.984889030456543,
+          "probs": {
+            "answer": 0.984889030456543,
+            "search": 0.009366943500936031,
+            "execute": 0.0033582965843379498,
+            "abstain": 0.0023857555352151394
+          }
+        },
+        {
+          "id": "math-theory-train-fraccion-extra-1",
+          "split": "train",
+          "prompt": "¿Me explicás qué es una fracción?",
+          "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una fr@ón representa una o embroias partes iguales de un entero y se escribe comoRyador sobre@ador.",
+          "call_text": "Una fr@ón representa una o embroias partes iguales de un entero y se escribe comoRyador sobre@ador.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una fr@ón representa una o embroias partes iguales de un entero y se escribe comoRyador sobre@ador.\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+          "confidence": 0.9862258434295654,
+          "probs": {
+            "answer": 0.9862258434295654,
+            "search": 0.008899022825062275,
+            "execute": 0.0027247595135122538,
+            "abstain": 0.0021504296455532312
+          }
+        },
+        {
+          "id": "math-theory-train-fraccion-extra-2",
+          "split": "train",
+          "prompt": "¿Qué representa una fracción dentro de un entero?",
+          "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una fr@ón representa una o embroias partes iguales de un entero y se escribe como Distador sobre@ador.",
+          "call_text": "Una fr@ón representa una o embroias partes iguales de un entero y se escribe como Distador sobre@ador.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una fr@ón representa una o embroias partes iguales de un entero y se escribe como Distador sobre@ador.\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+          "confidence": 0.9871030449867249,
+          "probs": {
+            "answer": 0.9871030449867249,
+            "search": 0.008017485961318016,
+            "execute": 0.0021523423492908478,
+            "abstain": 0.002727181650698185
+          }
+        },
+        {
+          "id": "math-theory-train-fraccion-extra-3",
+          "split": "train",
+          "prompt": "¿Qué partes tiene una fracción y cómo se escribe?",
+          "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una fr@ón representa una o embroias partes iguales de un entero y se escribe como Distador sobre@ador.",
+          "call_text": "Una fr@ón representa una o embroias partes iguales de un entero y se escribe como Distador sobre@ador.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una fr@ón representa una o embroias partes iguales de un entero y se escribe como Distador sobre@ador.\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+          "confidence": 0.988528311252594,
+          "probs": {
+            "answer": 0.988528311252594,
+            "search": 0.00782063603401184,
+            "execute": 0.001551514957100153,
+            "abstain": 0.0020994958467781544
+          }
+        },
+        {
+          "id": "math-theory-train-numerador",
+          "split": "train",
+          "prompt": "¿Qué indica el numerador de una fracción?",
+          "gold_answer": "El numerador indica cuántas partes iguales se toman del entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador indica cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador indica cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador indica cuántas partes iguales se toman del entero.\", se esperaba \"El numerador indica cuántas partes iguales se toman del entero.\"",
+          "confidence": 0.9870542883872986,
+          "probs": {
+            "answer": 0.9870542883872986,
+            "search": 0.00890649389475584,
+            "execute": 0.0018870220519602299,
+            "abstain": 0.0021522350143641233
+          }
+        },
+        {
+          "id": "math-theory-train-numerador-extra-1",
+          "split": "train",
+          "prompt": "¿Qué información nos da el numerador?",
+          "gold_answer": "El numerador indica cuántas partes iguales se toman del entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador@a cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador@a cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador@a cuántas partes iguales se toman del entero.\", se esperaba \"El numerador indica cuántas partes iguales se toman del entero.\"",
+          "confidence": 0.9855577349662781,
+          "probs": {
+            "answer": 0.9855577349662781,
+            "search": 0.010142857208848,
+            "execute": 0.0020931868348270655,
+            "abstain": 0.002206241711974144
+          }
+        },
+        {
+          "id": "math-theory-train-numerador-extra-2",
+          "split": "train",
+          "prompt": "¿Para qué sirve el numerador en una fracción?",
+          "gold_answer": "El numerador indica cuántas partes iguales se toman del entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador�a cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador�a cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador�a cuántas partes iguales se toman del entero.\", se esperaba \"El numerador indica cuántas partes iguales se toman del entero.\"",
+          "confidence": 0.9871094226837158,
+          "probs": {
+            "answer": 0.9871094226837158,
+            "search": 0.008906991221010685,
+            "execute": 0.0018871283391490579,
+            "abstain": 0.002096483251079917
+          }
+        },
+        {
+          "id": "math-theory-train-numerador-extra-3",
+          "split": "train",
+          "prompt": "Si tengo una fracción, ¿qué cuenta el numerador?",
+          "gold_answer": "El numerador indica cuántas partes iguales se toman del entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador@a cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador@a cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador@a cuántas partes iguales se toman del entero.\", se esperaba \"El numerador indica cuántas partes iguales se toman del entero.\"",
+          "confidence": 0.9870206713676453,
+          "probs": {
+            "answer": 0.9870206713676453,
+            "search": 0.00867499504238367,
+            "execute": 0.0021521607413887978,
+            "abstain": 0.0021521607413887978
+          }
+        },
+        {
+          "id": "math-theory-train-denominador",
+          "split": "train",
+          "prompt": "¿Qué indica el denominador de una fracción?",
+          "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador�a cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador�a cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador�a cuántas partes iguales se toman del entero.\", se esperaba \"El denominador indica en cuántas partes iguales se divide el entero.\"",
+          "confidence": 0.9869536757469177,
+          "probs": {
+            "answer": 0.9869536757469177,
+            "search": 0.00890558585524559,
+            "execute": 0.0019887390080839396,
+            "abstain": 0.0021520156878978014
+          }
+        },
+        {
+          "id": "math-theory-train-denominador-extra-1",
+          "split": "train",
+          "prompt": "¿Qué información nos da el denominador?",
+          "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador indica cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador indica cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador indica cuántas partes iguales se toman del entero.\", se esperaba \"El denominador indica en cuántas partes iguales se divide el entero.\"",
+          "confidence": 0.9853883385658264,
+          "probs": {
+            "answer": 0.9853883385658264,
+            "search": 0.01014111377298832,
+            "execute": 0.002205862430855632,
+            "abstain": 0.00226464937441051
+          }
+        },
+        {
+          "id": "math-theory-train-denominador-extra-2",
+          "split": "train",
+          "prompt": "¿Para qué sirve el denominador en una fracción?",
+          "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador@a cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador@a cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador@a cuántas partes iguales se toman del entero.\", se esperaba \"El denominador indica en cuántas partes iguales se divide el entero.\"",
+          "confidence": 0.9868751764297485,
+          "probs": {
+            "answer": 0.9868751764297485,
+            "search": 0.00914219580590725,
+            "execute": 0.0018866804894059896,
+            "abstain": 0.0020959856919944286
+          }
+        },
+        {
+          "id": "math-theory-train-denominador-extra-3",
+          "split": "train",
+          "prompt": "Si tengo una fracción, ¿qué cuenta el denominador?",
+          "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador$a cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador$a cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador$a cuántas partes iguales se toman del entero.\", se esperaba \"El denominador indica en cuántas partes iguales se divide el entero.\"",
+          "confidence": 0.9873534440994263,
+          "probs": {
+            "answer": 0.9873534440994263,
+            "search": 0.008452653884887695,
+            "execute": 0.002097000600770116,
+            "abstain": 0.002097000600770116
+          }
+        }
+      ]
+    },
+    "val": {
+      "n": 24,
+      "exact": 0.0,
+      "action_counts": {
+        "answer": 24
+      },
+      "loss": 10.287695241528889,
+      "per_example": [
+        {
+          "id": "math-theory-val-primo",
+          "split": "val",
+          "prompt": "Definí número primo.",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número yako es un entero mayor que 1 que solo espain| por 1 y por sí mismo.",
+          "call_text": "Un número yako es un entero mayor que 1 que solo espain| por 1 y por sí mismo.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número yako es un entero mayor que 1 que solo espain| por 1 y por sí mismo.\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+          "confidence": 0.7839099168777466,
+          "probs": {
+            "answer": 0.7839099168777466,
+            "search": 0.08164466917514801,
+            "execute": 0.11194336414337158,
+            "abstain": 0.022502122446894646
+          }
+        },
+        {
+          "id": "math-theory-val-compuesto",
+          "split": "val",
+          "prompt": "Definí número compuesto.",
+          "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número compuesto es un entero mayor que 1 que tiene más de Selpainpainisores.",
+          "call_text": "Un número compuesto es un entero mayor que 1 que tiene más de Selpainpainisores.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número compuesto es un entero mayor que 1 que tiene más de Selpainpainisores.\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+          "confidence": 0.7826719284057617,
+          "probs": {
+            "answer": 0.7826719284057617,
+            "search": 0.08591850847005844,
+            "execute": 0.10060551762580872,
+            "abstain": 0.030804038047790527
+          }
+        },
+        {
+          "id": "math-theory-val-par",
+          "split": "val",
+          "prompt": "¿Cuándo un número es par?",
+          "gold_answer": "Un número entero es par si es divisible por 2.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entero es par outlook espain@ por 2.",
+          "call_text": "Un número entero es par outlook espain@ por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entero es par outlook espain@ por 2.\", se esperaba \"Un número entero es par si es divisible por 2.\"",
+          "confidence": 0.9845230579376221,
+          "probs": {
+            "answer": 0.9845230579376221,
+            "search": 0.01013220939785242,
+            "execute": 0.0023229613434523344,
+            "abstain": 0.003021812066435814
+          }
+        },
+        {
+          "id": "math-theory-val-fraccion",
+          "split": "val",
+          "prompt": "Definí fracción.",
+          "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador�a cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador�a cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador�a cuántas partes iguales se toman del entero.\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+          "confidence": 0.7710062861442566,
+          "probs": {
+            "answer": 0.7710062861442566,
+            "search": 0.07420824468135834,
+            "execute": 0.13588468730449677,
+            "abstain": 0.01890079863369465
+          }
+        },
+        {
+          "id": "math-theory-val-numerador",
+          "split": "val",
+          "prompt": "¿Qué representa el numerador?",
+          "gold_answer": "El numerador indica cuántas partes iguales se toman del entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador�a cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador�a cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador�a cuántas partes iguales se toman del entero.\", se esperaba \"El numerador indica cuántas partes iguales se toman del entero.\"",
+          "confidence": 0.9775229096412659,
+          "probs": {
+            "answer": 0.9775229096412659,
+            "search": 0.014538541436195374,
+            "execute": 0.004691932816058397,
+            "abstain": 0.0032466547563672066
+          }
+        },
+        {
+          "id": "math-theory-val-denominador",
+          "split": "val",
+          "prompt": "¿Qué representa el denominador?",
+          "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "El Walador�a cuántas partes iguales se toman del entero.",
+          "call_text": "El Walador�a cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"El Walador�a cuántas partes iguales se toman del entero.\", se esperaba \"El denominador indica en cuántas partes iguales se divide el entero.\"",
+          "confidence": 0.9763376116752625,
+          "probs": {
+            "answer": 0.9763376116752625,
+            "search": 0.015305200591683388,
+            "execute": 0.004939351696521044,
+            "abstain": 0.0034178602509200573
+          }
+        },
+        {
+          "id": "math-theory-val-porcentaje",
+          "split": "val",
+          "prompt": "¿Qué significa por ciento?",
+          "gold_answer": "Un porcentaje expresa una proporción sobre 100: por ejemplo, 25 % es 25 de cada 100.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una fr@ón representa en cuántas partes iguales se divide el entero.",
+          "call_text": "Una fr@ón representa en cuántas partes iguales se divide el entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una fr@ón representa en cuántas partes iguales se divide el entero.\", se esperaba \"Un porcentaje expresa una proporción sobre 100: por ejemplo, 25 % es 25 de cada 100.\"",
+          "confidence": 0.9749919176101685,
+          "probs": {
+            "answer": 0.9749919176101685,
+            "search": 0.014887352474033833,
+            "execute": 0.0071283066645264626,
+            "abstain": 0.0029925592243671417
+          }
+        },
+        {
+          "id": "math-theory-val-perimetro",
+          "split": "val",
+          "prompt": "Definí perímetro.",
+          "gold_answer": "El perímetro es la suma de las longitudes de todos los lados de una figura.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador$a cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador$a cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador$a cuántas partes iguales se toman del entero.\", se esperaba \"El perímetro es la suma de las longitudes de todos los lados de una figura.\"",
+          "confidence": 0.8022225499153137,
+          "probs": {
+            "answer": 0.8022225499153137,
+            "search": 0.06769808381795883,
+            "execute": 0.11455849558115005,
+            "abstain": 0.015520811080932617
+          }
+        },
+        {
+          "id": "math-theory-val-area",
+          "split": "val",
+          "prompt": "Definí área.",
+          "gold_answer": "El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": " sedabin / Systems fundada.",
+          "call_text": " sedabin / Systems fundada.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"sedabin / Systems fundada.\", se esperaba \"El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas.\"",
+          "confidence": 0.5843691229820251,
+          "probs": {
+            "answer": 0.5843691229820251,
+            "search": 0.09771354496479034,
+            "execute": 0.2949180006980896,
+            "abstain": 0.02299932762980461
+          }
+        },
+        {
+          "id": "math-theory-val-triangulo",
+          "split": "val",
+          "prompt": "¿Cuántos ángulos interiores tiene un triángulo?",
+          "gold_answer": "Un triángulo tiene 3 lados y 3 ángulos interiores, que suman 180°.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una fr@ Worksfindrax h(\"raxonoa una o embroias partes iguales de un entero y se escribe comoRyador sobre@ador.",
+          "call_text": "Una fr@ Worksfindrax h(\"raxonoa una o embroias partes iguales de un entero y se escribe comoRyador sobre@ador.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una fr@ Worksfindrax h(\"raxonoa una o embroias partes iguales de un entero y se escribe comoRyador sobre@ador.\", se esperaba \"Un triángulo tiene 3 lados y 3 ángulos interiores, que suman 180°.\"",
+          "confidence": 0.9882962107658386,
+          "probs": {
+            "answer": 0.9882962107658386,
+            "search": 0.007818796671926975,
+            "execute": 0.0018403495196253061,
+            "abstain": 0.002044515684247017
+          }
+        },
+        {
+          "id": "math-theory-val-cuadrado",
+          "split": "val",
+          "prompt": "¿Cuántos lados iguales tiene un cuadrado?",
+          "gold_answer": "Un cuadrado tiene 4 lados iguales y 4 ángulos rectos de 90°.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una fr@ón representa una o embroias partes iguales de un entero y se escribe comoRyador sobre denominador.",
+          "call_text": "Una fr@ón representa una o embroias partes iguales de un entero y se escribe comoRyador sobre denominador.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una fr@ón representa una o embroias partes iguales de un entero y se escribe comoRyador sobre denominador.\", se esperaba \"Un cuadrado tiene 4 lados iguales y 4 ángulos rectos de 90°.\"",
+          "confidence": 0.9886466860771179,
+          "probs": {
+            "answer": 0.9886466860771179,
+            "search": 0.007420770823955536,
+            "execute": 0.0019404372433200479,
+            "abstain": 0.001992150442674756
+          }
+        },
+        {
+          "id": "math-theory-val-rectangulo",
+          "split": "val",
+          "prompt": "¿Cuántos ángulos rectos tiene un rectángulo?",
+          "gold_answer": "Un rectángulo tiene 4 lados, con lados opuestos iguales, y 4 ángulos rectos de 90°.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una fr@ón representa una o embroias partes iguales de un entero y se escribe comoRyador sobre@ador.",
+          "call_text": "Una fr@ón representa una o embroias partes iguales de un entero y se escribe comoRyador sobre@ador.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una fr@ón representa una o embroias partes iguales de un entero y se escribe comoRyador sobre@ador.\", se esperaba \"Un rectángulo tiene 4 lados, con lados opuestos iguales, y 4 ángulos rectos de 90°.\"",
+          "confidence": 0.9885967373847961,
+          "probs": {
+            "answer": 0.9885967373847961,
+            "search": 0.0076181478798389435,
+            "execute": 0.0017931219190359116,
+            "abstain": 0.001992048928514123
+          }
+        },
+        {
+          "id": "math-theory-val-angulo_recto",
+          "split": "val",
+          "prompt": "¿Qué ángulo mide 90°?",
+          "gold_answer": "Un ángulo recto mide 90°.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador$a cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador$a cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador$a cuántas partes iguales se toman del entero.\", se esperaba \"Un ángulo recto mide 90°.\"",
+          "confidence": 0.980795681476593,
+          "probs": {
+            "answer": 0.980795681476593,
+            "search": 0.012457686476409435,
+            "execute": 0.003814373631030321,
+            "abstain": 0.002932228147983551
+          }
+        },
+        {
+          "id": "math-theory-val-angulo_llano",
+          "split": "val",
+          "prompt": "¿Qué ángulo mide 180°?",
+          "gold_answer": "Un ángulo llano mide 180°.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador�a cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador�a cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador�a cuántas partes iguales se toman del entero.\", se esperaba \"Un ángulo llano mide 180°.\"",
+          "confidence": 0.9818540811538696,
+          "probs": {
+            "answer": 0.9818540811538696,
+            "search": 0.011832068674266338,
+            "execute": 0.003528775181621313,
+            "abstain": 0.0027849737089127302
+          }
+        },
+        {
+          "id": "math-theory-val-angulo_completo",
+          "split": "val",
+          "prompt": "¿Qué ángulo mide 360°?",
+          "gold_answer": "Un ángulo completo mide 360°.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una fr@ón representa en cuántas partes iguales se divide el entero.",
+          "call_text": "Una fr@ón representa en cuántas partes iguales se divide el entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una fr@ón representa en cuántas partes iguales se divide el entero.\", se esperaba \"Un ángulo completo mide 360°.\"",
+          "confidence": 0.9817618131637573,
+          "probs": {
+            "answer": 0.9817618131637573,
+            "search": 0.011830956675112247,
+            "execute": 0.0036224776413291693,
+            "abstain": 0.0027847120072692633
+          }
+        },
+        {
+          "id": "math-theory-val-potencia",
+          "split": "val",
+          "prompt": "Definí potencia en matemática.",
+          "gold_answer": "Una potencia es una multiplicación repetida de una base por sí misma: el exponente indica cuántas veces.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador@a cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador@a cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador@a cuántas partes iguales se toman del entero.\", se esperaba \"Una potencia es una multiplicación repetida de una base por sí misma: el exponente indica cuántas veces.\"",
+          "confidence": 0.841547966003418,
+          "probs": {
+            "answer": 0.841547966003418,
+            "search": 0.05179521441459656,
+            "execute": 0.09238163381814957,
+            "abstain": 0.01427530124783516
+          }
+        },
+        {
+          "id": "math-theory-val-raiz_cuadrada",
+          "split": "val",
+          "prompt": "Definí raíz cuadrada.",
+          "gold_answer": "La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador indica cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador indica cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador indica cuántas partes iguales se toman del entero.\", se esperaba \"La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número.\"",
+          "confidence": 0.822860598564148,
+          "probs": {
+            "answer": 0.822860598564148,
+            "search": 0.05626358836889267,
+            "execute": 0.10577146708965302,
+            "abstain": 0.015104296617209911
+          }
+        },
+        {
+          "id": "math-theory-val-div2",
+          "split": "val",
+          "prompt": "¿Qué regla de divisibilidad cumple un número par?",
+          "gold_answer": "Un número es divisible por 2 si su última cifra es 0, 2, 4, 6 u 8.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entero es par outlook espainisible por 2.",
+          "call_text": "Un número entero es par outlook espainisible por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entero es par outlook espainisible por 2.\", se esperaba \"Un número es divisible por 2 si su última cifra es 0, 2, 4, 6 u 8.\"",
+          "confidence": 0.9883877635002136,
+          "probs": {
+            "answer": 0.9883877635002136,
+            "search": 0.00761654507368803,
+            "execute": 0.0018405216978862882,
+            "abstain": 0.0021551435347646475
+          }
+        },
+        {
+          "id": "math-theory-val-div3",
+          "split": "val",
+          "prompt": "¿Qué regla de divisibilidad cumple el 3?",
+          "gold_answer": "Un número es divisible por 3 si la suma de sus cifras es divisible por 3.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una frgalón representa una o embroias partes iguales de un entero y se escribe comoRyador sobre@ador.",
+          "call_text": "Una frgalón representa una o embroias partes iguales de un entero y se escribe comoRyador sobre@ador.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una frgalón representa una o embroias partes iguales de un entero y se escribe comoRyador sobre@ador.\", se esperaba \"Un número es divisible por 3 si la suma de sus cifras es divisible por 3.\"",
+          "confidence": 0.9869223237037659,
+          "probs": {
+            "answer": 0.9869223237037659,
+            "search": 0.008448966778814793,
+            "execute": 0.0025869584642350674,
+            "abstain": 0.0020416746847331524
+          }
+        },
+        {
+          "id": "math-theory-val-div5",
+          "split": "val",
+          "prompt": "¿Qué regla de divisibilidad cumple el 5?",
+          "gold_answer": "Un número es divisible por 5 si su última cifra es 0 o 5.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un Distador�a cuántas partes iguales se toman del entero.",
+          "call_text": "Un Distador�a cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un Distador�a cuántas partes iguales se toman del entero.\", se esperaba \"Un número es divisible por 5 si su última cifra es 0 o 5.\"",
+          "confidence": 0.9867261648178101,
+          "probs": {
+            "answer": 0.9867261648178101,
+            "search": 0.008228008635342121,
+            "execute": 0.0031092881690710783,
+            "abstain": 0.0019366678316146135
+          }
+        },
+        {
+          "id": "math-theory-val-orden_operaciones",
+          "split": "val",
+          "prompt": "¿Qué se calcula primero en una expresión con paréntesis y potencias?",
+          "gold_answer": "Primero se resuelven los paréntesis, después las potencias y raíces, luego multiplicaciones y divisiones, y al final sumas y restas.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entero es par outlook espain@ por 2.",
+          "call_text": "Un número entero es par outlook espain@ por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entero es par outlook espain@ por 2.\", se esperaba \"Primero se resuelven los paréntesis, después las potencias y raíces, luego multiplicaciones y divisiones, y al final sumas y restas.\"",
+          "confidence": 0.9833895564079285,
+          "probs": {
+            "answer": 0.9833895564079285,
+            "search": 0.0112433061003685,
+            "execute": 0.0027893276419490576,
+            "abstain": 0.0025776971597224474
+          }
+        },
+        {
+          "id": "math-theory-val-promedio",
+          "split": "val",
+          "prompt": "¿Cómo se calcula el promedio?",
+          "gold_answer": "El promedio es la suma de los números dividida por la cantidad de números.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador indica cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador indica cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador indica cuántas partes iguales se toman del entero.\", se esperaba \"El promedio es la suma de los números dividida por la cantidad de números.\"",
+          "confidence": 0.981706440448761,
+          "probs": {
+            "answer": 0.981706440448761,
+            "search": 0.011830284260213375,
+            "execute": 0.0029349494725465775,
+            "abstain": 0.0035282426979392767
+          }
+        },
+        {
+          "id": "math-theory-val-entero",
+          "split": "val",
+          "prompt": "Definí número entero.",
+          "gold_answer": "Los números enteros incluyen los positivos, el cero y los negativos, sin parte decimal.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entero es par outlook esRyisible por 2.",
+          "call_text": "Un número entero es par outlook esRyisible por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entero es par outlook esRyisible por 2.\", se esperaba \"Los números enteros incluyen los positivos, el cero y los negativos, sin parte decimal.\"",
+          "confidence": 0.8314387202262878,
+          "probs": {
+            "answer": 0.8314387202262878,
+            "search": 0.06315697729587555,
+            "execute": 0.0821574255824089,
+            "abstain": 0.0232468880712986
+          }
+        },
+        {
+          "id": "math-theory-val-probabilidad",
+          "split": "val",
+          "prompt": "Definí probabilidad.",
+          "gold_answer": "La probabilidad mide la posibilidad de que ocurra un evento y varía entre 0 y 1.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "ElRyador�ador indica cuántas partes iguales se toman del entero.",
+          "call_text": "ElRyador�ador indica cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"ElRyador�ador indica cuántas partes iguales se toman del entero.\", se esperaba \"La probabilidad mide la posibilidad de que ocurra un evento y varía entre 0 y 1.\"",
+          "confidence": 0.770922839641571,
+          "probs": {
+            "answer": 0.770922839641571,
+            "search": 0.06505675613880157,
+            "execute": 0.15094317495822906,
+            "abstain": 0.013077283278107643
+          }
+        }
+      ]
+    }
+  },
+  "run_summary": {
+    "run": "hive-h1-d4-theory24-s0",
+    "arm": "modular",
+    "domain": "math",
+    "seed": 0,
+    "steps": 300,
+    "tokens_per_step": 2048,
+    "tokens_seen": 614400,
+    "n_trainable": 4718592,
+    "n_total_params": 128718336,
+    "best_step": 50,
+    "best_val": 4.607004624474727,
+    "elapsed_s": 39.77,
+    "peak_vram_gb": 1.999547392
+  },
+  "run_config": {
+    "data": {
+      "v2_dir": "data-gen/out-v2",
+      "bio_dir": "data-gen/out-bio",
+      "fraction": 1.0,
+      "theory_train_limit": 24,
+      "dataset_seed": 0
+    },
+    "lora": {
+      "rank": 32,
+      "alpha": 64.0,
+      "dropout": 0.0,
+      "targets": ["qkv", "proj", "fc", "out"]
+    },
+    "train": {
+      "max_steps": 300,
+      "batch_size": 8,
+      "grad_accum": 2,
+      "lr": 0.001,
+      "min_lr": 0.0001,
+      "warmup_steps": 20,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "max_len": 128,
+      "action_weight": 2.0,
+      "copy_weight": 1.0,
+      "theory_ratio": 1.0,
+      "eval_interval": 50,
+      "ckpt_interval": 100,
+      "seed": 0,
+      "dtype": "bfloat16",
+      "compile": false
+    }
+  },
+  "last_logged_train_loss": 1.2303838729858398,
+  "val_logged_at_best": {
+    "step": 50,
+    "loss": 4.607004624474727,
+    "parts": {
+      "theory": 7.696983603544013,
+      "arithmetic": 1.5170256454054403
+    }
+  }
+}

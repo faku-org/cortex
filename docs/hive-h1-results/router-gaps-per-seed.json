@@ -1,0 +1,80 @@
+{
+  "note": "Per-seed domain accuracy and oracle gap for expanded data. Under the contract guard, math prompts always fall back to base, so gap_math compares forced math adapter (C) against base behavior (A); router_gap is not informative under guard.",
+  "seeds": {
+    "0": {
+      "guard_variant": {
+        "A_math": 0.4482758620689655,
+        "A_math_theory": 0.0,
+        "A_math_arithmetic": 0.52,
+        "A_biology": 0.313953488372093,
+        "C_math": 0.45977011494252873,
+        "C_biology": 0.313953488372093,
+        "gap_math_pts": 1.1494252873563204,
+        "gap_biology_pts": 0.0,
+        "gate_test_acc": 1.0,
+        "gate_confusion": [
+          [24, 0, 0],
+          [0, 86, 0],
+          [0, 0, 0]
+        ]
+      },
+      "gate_only_variant": {
+        "A_math": 0.4482758620689655,
+        "A_biology": 0.313953488372093,
+        "gap_math_pts": 1.1494252873563204,
+        "gap_biology_pts": 0.0,
+        "raw_external_other_rate": 0.3290155440414508
+      }
+    },
+    "1": {
+      "guard_variant": {
+        "A_math": 0.4482758620689655,
+        "A_math_theory": 0.0,
+        "A_math_arithmetic": 0.52,
+        "A_biology": 0.37209302325581395,
+        "C_math": 0.4482758620689655,
+        "C_biology": 0.37209302325581395,
+        "gap_math_pts": 0.0,
+        "gap_biology_pts": 0.0,
+        "gate_test_acc": 0.9090909361839294,
+        "gate_confusion": [
+          [14, 0, 0],
+          [0, 86, 0],
+          [10, 0, 0]
+        ]
+      },
+      "gate_only_variant": {
+        "A_math": 0.4482758620689655,
+        "A_biology": 0.37209302325581395,
+        "gap_math_pts": 0.0,
+        "gap_biology_pts": 0.0,
+        "raw_external_other_rate": 0.27202072538860106
+      }
+    },
+    "2": {
+      "guard_variant": {
+        "A_math": 0.4482758620689655,
+        "A_math_theory": 0.0,
+        "A_math_arithmetic": 0.52,
+        "A_biology": 0.3372093023255814,
+        "C_math": 0.4367816091954023,
+        "C_biology": 0.3372093023255814,
+        "gap_math_pts": -1.1494252873563204,
+        "gap_biology_pts": 0.0,
+        "gate_test_acc": 0.8999999761581421,
+        "gate_confusion": [
+          [13, 0, 0],
+          [0, 86, 0],
+          [11, 0, 0]
+        ]
+      },
+      "gate_only_variant": {
+        "A_math": 0.4482758620689655,
+        "A_biology": 0.3372093023255814,
+        "gap_math_pts": -1.1494252873563204,
+        "gap_biology_pts": 0.0,
+        "raw_external_other_rate": 0.4637305699481865
+      }
+    }
+  }
+}

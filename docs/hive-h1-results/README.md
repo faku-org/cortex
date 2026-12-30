@@ -22,4 +22,13 @@ outputs.
   smoke runs (rank 32 / 3-class gate).
 - `phase2-summary.json`, `phase2b-summary.json`, `phase2b-ext-diagnostics.json`,
   `phase3-summary.json`, `phase3-error-taxonomy.json`, `phase4-summary.json`,
-  `phase5-summary.json`: aggregated phase reports.
+  `phase5-summary.json`: aggregated phase reports. `phase3-error-taxonomy.json`
+  is the legacy pre-expansion seed 0 taxonomy (original adapter), not the
+  expanded adapter.
+- `router-gaps-per-seed.json`: per-seed domain accuracy and oracle gap for
+  expanded data, with the guard caveat that `router_gap` is not informative
+  under the contract guard.
+- `theory-diagnosis/`: D1 per-example theory predictions on train/val/test for
+  expanded math adapters forced and expanded monolithic B, all 3 seeds; D1-D3
+  `summary.json`; and D4 theory-only rank 32 run/eval artifacts. See
+  `theory-diagnosis/README.md`.

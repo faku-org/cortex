@@ -1,0 +1,1836 @@
+{
+  "arm": "A_math_adapter_forced",
+  "seed": 1,
+  "split": "train",
+  "n": 96,
+  "exact": 0.0,
+  "action_counts": {
+    "answer": 96
+  },
+  "examples": [
+    {
+      "id": "math-theory-train-primo",
+      "split": "train",
+      "prompt": "¿Qué es un número primo?",
+      "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número Pumpo es un entero mayor que 1 que solo esRy accomp por 1 y por sí mismo.",
+      "call_text": "Un número Pumpo es un entero mayor que 1 que solo esRy accomp por 1 y por sí mismo.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número Pumpo es un entero mayor que 1 que solo esRy accomp por 1 y por sí mismo.\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+      "confidence": 0.9676212668418884,
+      "probs": {
+        "answer": 0.9676212668418884,
+        "search": 0.02025780640542507,
+        "execute": 0.006537674926221371,
+        "abstain": 0.005583262536674738
+      }
+    },
+    {
+      "id": "math-theory-train-primo-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es un número primo?",
+      "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un númeroRyo es un entero mayor que 1 que solo esRy@ por 1 y por sí mismo.",
+      "call_text": "Un númeroRyo es un entero mayor que 1 que solo esRy@ por 1 y por sí mismo.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un númeroRyo es un entero mayor que 1 que solo esRy@ por 1 y por sí mismo.\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+      "confidence": 0.9718642234802246,
+      "probs": {
+        "answer": 0.9718642234802246,
+        "search": 0.018802903592586517,
+        "execute": 0.004543681629002094,
+        "abstain": 0.004789089784026146
+      }
+    },
+    {
+      "id": "math-theory-train-primo-extra-2",
+      "split": "train",
+      "prompt": "¿Qué requisitos tiene que cumplir un número para ser primo?",
+      "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número Pumpo es un entero mayor que 1 que solo esRy| por 1 y por sí mismo.",
+      "call_text": "Un número Pumpo es un entero mayor que 1 que solo esRy| por 1 y por sí mismo.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número Pumpo es un entero mayor que 1 que solo esRy| por 1 y por sí mismo.\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+      "confidence": 0.9695297479629517,
+      "probs": {
+        "answer": 0.9695297479629517,
+        "search": 0.01977086067199707,
+        "execute": 0.0039742086082696915,
+        "abstain": 0.006725141312927008
+      }
+    },
+    {
+      "id": "math-theory-train-primo-extra-3",
+      "split": "train",
+      "prompt": "Si un número solo se divide por 1 y por sí mismo, ¿qué tipo de número es?",
+      "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número Pumpo es un entero mayor que 1 que solo esRy| por 1 y por sí mismo.",
+      "call_text": "Un número Pumpo es un entero mayor que 1 que solo esRy| por 1 y por sí mismo.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número Pumpo es un entero mayor que 1 que solo esRy| por 1 y por sí mismo.\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+      "confidence": 0.974296510219574,
+      "probs": {
+        "answer": 0.974296510219574,
+        "search": 0.01609812304377556,
+        "execute": 0.004676446318626404,
+        "abstain": 0.004929025657474995
+      }
+    },
+    {
+      "id": "math-theory-train-compuesto",
+      "split": "train",
+      "prompt": "¿Qué es un número compuesto?",
+      "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número compuesto es un entero mayor que 1 que tiene más de SelRyRyisores.",
+      "call_text": "Un número compuesto es un entero mayor que 1 que tiene más de SelRyRyisores.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número compuesto es un entero mayor que 1 que tiene más de SelRyRyisores.\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+      "confidence": 0.9756086468696594,
+      "probs": {
+        "answer": 0.9756086468696594,
+        "search": 0.015293780714273453,
+        "execute": 0.003895317669957876,
+        "abstain": 0.0052022431045770645
+      }
+    },
+    {
+      "id": "math-theory-train-compuesto-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es un número compuesto?",
+      "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número rectuesto es un entero mayor que 1 que tiene más de SelRyisores.",
+      "call_text": "Un número rectuesto es un entero mayor que 1 que tiene más de SelRyisores.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número rectuesto es un entero mayor que 1 que tiene más de SelRyisores.\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+      "confidence": 0.9746130704879761,
+      "probs": {
+        "answer": 0.9746130704879761,
+        "search": 0.017425447702407837,
+        "execute": 0.0027644347865134478,
+        "abstain": 0.005196934100240469
+      }
+    },
+    {
+      "id": "math-theory-train-compuesto-extra-2",
+      "split": "train",
+      "prompt": "¿Qué caracteriza a un número compuesto?",
+      "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número rectuesto es un entero mayor que 1 que tiene más de SelRyisores.",
+      "call_text": "Un número rectuesto es un entero mayor que 1 que tiene más de SelRyisores.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número rectuesto es un entero mayor que 1 que tiene más de SelRyisores.\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+      "confidence": 0.9656170606613159,
+      "probs": {
+        "answer": 0.9656170606613159,
+        "search": 0.022458558902144432,
+        "execute": 0.0036578562576323748,
+        "abstain": 0.00826657097786665
+      }
+    },
+    {
+      "id": "math-theory-train-compuesto-extra-3",
+      "split": "train",
+      "prompt": "¿Qué condición tiene que cumplir un entero para ser compuesto?",
+      "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número rectuesto es un entero mayor que 1 que tiene más de SelRyisores.",
+      "call_text": "Un número rectuesto es un entero mayor que 1 que tiene más de SelRyisores.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número rectuesto es un entero mayor que 1 que tiene más de SelRyisores.\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+      "confidence": 0.9572046995162964,
+      "probs": {
+        "answer": 0.9572046995162964,
+        "search": 0.028208820149302483,
+        "execute": 0.0033508832566440105,
+        "abstain": 0.011235593818128109
+      }
+    },
+    {
+      "id": "math-theory-train-par",
+      "split": "train",
+      "prompt": "¿Qué caracteriza a un número par?",
+      "gold_answer": "Un número entero es par si es divisible por 2.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número entero es par outlook esRy@ por 2.",
+      "call_text": "Un número entero es par outlook esRy@ por 2.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número entero es par outlook esRy@ por 2.\", se esperaba \"Un número entero es par si es divisible por 2.\"",
+      "confidence": 0.9582865834236145,
+      "probs": {
+        "answer": 0.9582865834236145,
+        "search": 0.02609802596271038,
+        "execute": 0.007192888297140598,
+        "abstain": 0.008422452956438065
+      }
+    },
+    {
+      "id": "math-theory-train-par-extra-1",
+      "split": "train",
+      "prompt": "¿Qué es un número par?",
+      "gold_answer": "Un número entero es par si es divisible por 2.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número entero es par outlook esRy| por 2.",
+      "call_text": "Un número entero es par outlook esRy| por 2.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número entero es par outlook esRy| por 2.\", se esperaba \"Un número entero es par si es divisible por 2.\"",
+      "confidence": 0.9650905728340149,
+      "probs": {
+        "answer": 0.9650905728340149,
+        "search": 0.021863650530576706,
+        "execute": 0.00669435178861022,
+        "abstain": 0.006351312156766653
+      }
+    },
+    {
+      "id": "math-theory-train-par-extra-2",
+      "split": "train",
+      "prompt": "¿Qué tienen en común todos los números pares?",
+      "gold_answer": "Un número entero es par si es divisible por 2.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número entero es par outlook esRy@ por 2.",
+      "call_text": "Un número entero es par outlook esRy@ por 2.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número entero es par outlook esRy@ por 2.\", se esperaba \"Un número entero es par si es divisible por 2.\"",
+      "confidence": 0.9559031128883362,
+      "probs": {
+        "answer": 0.9559031128883362,
+        "search": 0.023433422669768333,
+        "execute": 0.013488463126122952,
+        "abstain": 0.007174994330853224
+      }
+    },
+    {
+      "id": "math-theory-train-par-extra-3",
+      "split": "train",
+      "prompt": "¿Cómo se identifica un número par?",
+      "gold_answer": "Un número entero es par si es divisible por 2.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número entero es par outlook esRy@ por 2.",
+      "call_text": "Un número entero es par outlook esRy@ por 2.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número entero es par outlook esRy@ por 2.\", se esperaba \"Un número entero es par si es divisible por 2.\"",
+      "confidence": 0.971969485282898,
+      "probs": {
+        "answer": 0.971969485282898,
+        "search": 0.018804941326379776,
+        "execute": 0.003314244793727994,
+        "abstain": 0.005911264102905989
+      }
+    },
+    {
+      "id": "math-theory-train-fraccion",
+      "split": "train",
+      "prompt": "¿Qué es una fracción?",
+      "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Una fruloón easa una o pirias partes iguales de un entero y se escribe comoRyador sobreuloador.",
+      "call_text": "Una fruloón easa una o pirias partes iguales de un entero y se escribe comoRyador sobreuloador.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Una fruloón easa una o pirias partes iguales de un entero y se escribe comoRyador sobreuloador.\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+      "confidence": 0.9617798328399658,
+      "probs": {
+        "answer": 0.9617798328399658,
+        "search": 0.02013550139963627,
+        "execute": 0.013219094835221767,
+        "abstain": 0.0048657008446753025
+      }
+    },
+    {
+      "id": "math-theory-train-fraccion-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es una fracción?",
+      "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Una fruloón reportera una o pirias partes iguales de un entero y se escribe comoRyador sobreuloador.",
+      "call_text": "Una fruloón reportera una o pirias partes iguales de un entero y se escribe comoRyador sobreuloador.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Una fruloón reportera una o pirias partes iguales de un entero y se escribe comoRyador sobreuloador.\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+      "confidence": 0.9753468632698059,
+      "probs": {
+        "answer": 0.9753468632698059,
+        "search": 0.016544967889785767,
+        "execute": 0.0042139943689107895,
+        "abstain": 0.003894272493198514
+      }
+    },
+    {
+      "id": "math-theory-train-fraccion-extra-2",
+      "split": "train",
+      "prompt": "¿Qué representa una fracción dentro de un entero?",
+      "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Una fruloón reportera una o pirias partes iguales de un entero y se escribe comoRyador sobre concedador.",
+      "call_text": "Una fruloón reportera una o pirias partes iguales de un entero y se escribe comoRyador sobre concedador.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Una fruloón reportera una o pirias partes iguales de un entero y se escribe comoRyador sobre concedador.\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+      "confidence": 0.9520843029022217,
+      "probs": {
+        "answer": 0.9520843029022217,
+        "search": 0.028057893738150597,
+        "execute": 0.009798365645110607,
+        "abstain": 0.010059495456516743
+      }
+    },
+    {
+      "id": "math-theory-train-fraccion-extra-3",
+      "split": "train",
+      "prompt": "¿Qué partes tiene una fracción y cómo se escribe?",
+      "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Una fruloón reportera una o pirias partes iguales de un entero y se escribe comoRyador sobre concedador.",
+      "call_text": "Una fruloón reportera una o pirias partes iguales de un entero y se escribe comoRyador sobre concedador.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Una fruloón reportera una o pirias partes iguales de un entero y se escribe comoRyador sobre concedador.\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+      "confidence": 0.96314537525177,
+      "probs": {
+        "answer": 0.96314537525177,
+        "search": 0.02070147916674614,
+        "execute": 0.01044757291674614,
+        "abstain": 0.005705543793737888
+      }
+    },
+    {
+      "id": "math-theory-train-numerador",
+      "split": "train",
+      "prompt": "¿Qué indica el numerador de una fracción?",
+      "gold_answer": "El numerador indica cuántas partes iguales se toman del entero.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "ElRyador conceda en cuántas partes iguales se divide el entero.",
+      "call_text": "ElRyador conceda en cuántas partes iguales se divide el entero.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"ElRyador conceda en cuántas partes iguales se divide el entero.\", se esperaba \"El numerador indica cuántas partes iguales se toman del entero.\"",
+      "confidence": 0.978552520275116,
+      "probs": {
+        "answer": 0.978552520275116,
+        "search": 0.014553855173289776,
+        "execute": 0.002775609027594328,
+        "abstain": 0.004118093755096197
+      }
+    },
+    {
+      "id": "math-theory-train-numerador-extra-1",
+      "split": "train",
+      "prompt": "¿Qué información nos da el numerador?",
+      "gold_answer": "El numerador indica cuántas partes iguales se toman del entero.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "ElRyadoruloa en cuántas partes iguales se divide el entero.",
+      "call_text": "ElRyadoruloa en cuántas partes iguales se divide el entero.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"ElRyadoruloa en cuántas partes iguales se divide el entero.\", se esperaba \"El numerador indica cuántas partes iguales se toman del entero.\"",
+      "confidence": 0.9312145709991455,
+      "probs": {
+        "answer": 0.9312145709991455,
+        "search": 0.046438734978437424,
+        "execute": 0.013490278273820877,
+        "abstain": 0.008856464177370071
+      }
+    },
+    {
+      "id": "math-theory-train-numerador-extra-2",
+      "split": "train",
+      "prompt": "¿Para qué sirve el numerador en una fracción?",
+      "gold_answer": "El numerador indica cuántas partes iguales se toman del entero.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "ElRyadoruloa en cuántas partes iguales se divide el entero.",
+      "call_text": "ElRyadoruloa en cuántas partes iguales se divide el entero.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"ElRyadoruloa en cuántas partes iguales se divide el entero.\", se esperaba \"El numerador indica cuántas partes iguales se toman del entero.\"",
+      "confidence": 0.9776174426078796,
+      "probs": {
+        "answer": 0.9776174426078796,
+        "search": 0.015733685344457626,
+        "execute": 0.002846856601536274,
+        "abstain": 0.003802011488005519
+      }
+    },
+    {
+      "id": "math-theory-train-numerador-extra-3",
+      "split": "train",
+      "prompt": "Si tengo una fracción, ¿qué cuenta el numerador?",
+      "gold_answer": "El numerador indica cuántas partes iguales se toman del entero.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "ElRyador conceda en cuántas partes iguales se divide el entero.",
+      "call_text": "ElRyador conceda en cuántas partes iguales se divide el entero.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"ElRyador conceda en cuántas partes iguales se divide el entero.\", se esperaba \"El numerador indica cuántas partes iguales se toman del entero.\"",
+      "confidence": 0.9750379323959351,
+      "probs": {
+        "answer": 0.9750379323959351,
+        "search": 0.013758474960923195,
+        "execute": 0.0067633516155183315,
+        "abstain": 0.0044401865452528
+      }
+    },
+    {
+      "id": "math-theory-train-denominador",
+      "split": "train",
+      "prompt": "¿Qué indica el denominador de una fracción?",
+      "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "ElRyador conceda en cuántas partes iguales se divide el entero.",
+      "call_text": "ElRyador conceda en cuántas partes iguales se divide el entero.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"ElRyador conceda en cuántas partes iguales se divide el entero.\", se esperaba \"El denominador indica en cuántas partes iguales se divide el entero.\"",
+      "confidence": 0.9780657887458801,
+      "probs": {
+        "answer": 0.9780657887458801,
+        "search": 0.014934288337826729,
+        "execute": 0.0027742283418774605,
+        "abstain": 0.004225739743560553
+      }
+    },
+    {
+      "id": "math-theory-train-denominador-extra-1",
+      "split": "train",
+      "prompt": "¿Qué información nos da el denominador?",
+      "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "ElRyadoruloa en cuántas partes iguales se divide el entero.",
+      "call_text": "ElRyadoruloa en cuántas partes iguales se divide el entero.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"ElRyadoruloa en cuántas partes iguales se divide el entero.\", se esperaba \"El denominador indica en cuántas partes iguales se divide el entero.\"",
+      "confidence": 0.9312145709991455,
+      "probs": {
+        "answer": 0.9312145709991455,
+        "search": 0.046438734978437424,
+        "execute": 0.0134902847930789,
+        "abstain": 0.008856464177370071
+      }
+    },
+    {
+      "id": "math-theory-train-denominador-extra-2",
+      "split": "train",
+      "prompt": "¿Para qué sirve el denominador en una fracción?",
+      "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "ElRyador nodesa en cuántas partes iguales se divide el entero.",
+      "call_text": "ElRyador nodesa en cuántas partes iguales se divide el entero.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"ElRyador nodesa en cuántas partes iguales se divide el entero.\", se esperaba \"El denominador indica en cuántas partes iguales se divide el entero.\"",
+      "confidence": 0.978185772895813,
+      "probs": {
+        "answer": 0.978185772895813,
+        "search": 0.015334172174334526,
+        "execute": 0.0027745687402784824,
+        "abstain": 0.003705469658598304
+      }
+    },
+    {
+      "id": "math-theory-train-denominador-extra-3",
+      "split": "train",
+      "prompt": "Si tengo una fracción, ¿qué cuenta el denominador?",
+      "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "ElRyador conceda en cuántas partes iguales se divide el entero.",
+      "call_text": "ElRyador conceda en cuántas partes iguales se divide el entero.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"ElRyador conceda en cuántas partes iguales se divide el entero.\", se esperaba \"El denominador indica en cuántas partes iguales se divide el entero.\"",
+      "confidence": 0.974680483341217,
+      "probs": {
+        "answer": 0.974680483341217,
+        "search": 0.014119965024292469,
+        "execute": 0.006760872434824705,
+        "abstain": 0.0044385590590536594
+      }
+    },
+    {
+      "id": "math-theory-train-porcentaje",
+      "split": "train",
+      "prompt": "¿Qué es un porcentaje?",
+      "gold_answer": "Un porcentaje expresa una proporción sobre 100: por ejemplo, 25 % es 25 de cada 100.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un porcentaje expresa una proporción sobre 100: por ejuloo, 25 % es 25 de cada 100.",
+      "call_text": "Un porcentaje expresa una proporción sobre 100: por ejuloo, 25 % es 25 de cada 100.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un porcentaje expresa una proporción sobre 100: por ejuloo, 25 % es 25 de cada 100.\", se esperaba \"Un porcentaje expresa una proporción sobre 100: por ejemplo, 25 % es 25 de cada 100.\"",
+      "confidence": 0.961287796497345,
+      "probs": {
+        "answer": 0.961287796497345,
+        "search": 0.018115486949682236,
+        "execute": 0.015470869839191437,
+        "abstain": 0.005125877447426319
+      }
+    },
+    {
+      "id": "math-theory-train-porcentaje-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es un porcentaje?",
+      "gold_answer": "Un porcentaje expresa una proporción sobre 100: por ejemplo, 25 % es 25 de cada 100.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un porcentaje expresa una proporción sobre 100: por ejefeo, 25 % es 25 de cada 100.",
+      "call_text": "Un porcentaje expresa una proporción sobre 100: por ejefeo, 25 % es 25 de cada 100.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un porcentaje expresa una proporción sobre 100: por ejefeo, 25 % es 25 de cada 100.\", se esperaba \"Un porcentaje expresa una proporción sobre 100: por ejemplo, 25 % es 25 de cada 100.\"",
+      "confidence": 0.9679039716720581,
+      "probs": {
+        "answer": 0.9679039716720581,
+        "search": 0.018726274371147156,
+        "execute": 0.0080710519105196,
+        "abstain": 0.005298703443259001
+      }
+    },
+    {
+      "id": "math-theory-train-porcentaje-extra-2",
+      "split": "train",
+      "prompt": "¿Cómo se interpreta un porcentaje sobre un total de 100?",
+      "gold_answer": "Un porcentaje expresa una proporción sobre 100: por ejemplo, 25 % es 25 de cada 100.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un porcentaje expresa una proporción sobre 100: por ejuloo, 25 % es 25 de cada 100.",
+      "call_text": "Un porcentaje expresa una proporción sobre 100: por ejuloo, 25 % es 25 de cada 100.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un porcentaje expresa una proporción sobre 100: por ejuloo, 25 % es 25 de cada 100.\", se esperaba \"Un porcentaje expresa una proporción sobre 100: por ejemplo, 25 % es 25 de cada 100.\"",
+      "confidence": 0.9516362547874451,
+      "probs": {
+        "answer": 0.9516362547874451,
+        "search": 0.025916920974850655,
+        "execute": 0.014917985536158085,
+        "abstain": 0.0075287725776433945
+      }
+    },
+    {
+      "id": "math-theory-train-porcentaje-extra-3",
+      "split": "train",
+      "prompt": "¿Qué quiere decir 25 %?",
+      "gold_answer": "Un porcentaje expresa una proporción sobre 100: por ejemplo, 25 % es 25 de cada 100.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un porcentaje expresa una proporción sobre 100: por ejuloo, 25 % es 25 de cada 100.",
+      "call_text": "Un porcentaje expresa una proporción sobre 100: por ejuloo, 25 % es 25 de cada 100.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un porcentaje expresa una proporción sobre 100: por ejuloo, 25 % es 25 de cada 100.\", se esperaba \"Un porcentaje expresa una proporción sobre 100: por ejemplo, 25 % es 25 de cada 100.\"",
+      "confidence": 0.9229292273521423,
+      "probs": {
+        "answer": 0.9229292273521423,
+        "search": 0.03184810280799866,
+        "execute": 0.039306458085775375,
+        "abstain": 0.005916178226470947
+      }
+    },
+    {
+      "id": "math-theory-train-perimetro",
+      "split": "train",
+      "prompt": "¿Qué es el perímetro de una figura?",
+      "gold_answer": "El perímetro es la suma de las longitudes de todos los lados de una figura.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "El perímetro es la suma de las long Folder de toulo los lados de una figura.",
+      "call_text": "El perímetro es la suma de las long Folder de toulo los lados de una figura.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"El perímetro es la suma de las long Folder de toulo los lados de una figura.\", se esperaba \"El perímetro es la suma de las longitudes de todos los lados de una figura.\"",
+      "confidence": 0.9723110795021057,
+      "probs": {
+        "answer": 0.9723110795021057,
+        "search": 0.017847593873739243,
+        "execute": 0.0047912937588989735,
+        "abstain": 0.005050076171755791
+      }
+    },
+    {
+      "id": "math-theory-train-perimetro-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es el perímetro?",
+      "gold_answer": "El perímetro es la suma de las longitudes de todos los lados de una figura.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "El perímetro es la suma de las long Folder de toulo los lados de una figura.",
+      "call_text": "El perímetro es la suma de las long Folder de toulo los lados de una figura.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"El perímetro es la suma de las long Folder de toulo los lados de una figura.\", se esperaba \"El perímetro es la suma de las longitudes de todos los lados de una figura.\"",
+      "confidence": 0.962140679359436,
+      "probs": {
+        "answer": 0.962140679359436,
+        "search": 0.024214940145611763,
+        "execute": 0.008236817084252834,
+        "abstain": 0.0054075270891189575
+      }
+    },
+    {
+      "id": "math-theory-train-perimetro-extra-2",
+      "split": "train",
+      "prompt": "¿Qué mide el perímetro de una figura?",
+      "gold_answer": "El perímetro es la suma de las longitudes de todos los lados de una figura.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "El perímetro es la suma de las long Folder de to� los lados de una figura.",
+      "call_text": "El perímetro es la suma de las long Folder de to� los lados de una figura.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"El perímetro es la suma de las long Folder de to� los lados de una figura.\", se esperaba \"El perímetro es la suma de las longitudes de todos los lados de una figura.\"",
+      "confidence": 0.9733090400695801,
+      "probs": {
+        "answer": 0.9733090400695801,
+        "search": 0.01695040799677372,
+        "execute": 0.005189983639866114,
+        "abstain": 0.004550438839942217
+      }
+    },
+    {
+      "id": "math-theory-train-perimetro-extra-3",
+      "split": "train",
+      "prompt": "¿Qué hay que hacer para sacar el perímetro de una figura?",
+      "gold_answer": "El perímetro es la suma de las longitudes de todos los lados de una figura.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "El perímetro es la suma de las long Fal de toulo los lados de una figura.",
+      "call_text": "El perímetro es la suma de las long Fal de toulo los lados de una figura.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"El perímetro es la suma de las long Fal de toulo los lados de una figura.\", se esperaba \"El perímetro es la suma de las longitudes de todos los lados de una figura.\"",
+      "confidence": 0.961036741733551,
+      "probs": {
+        "answer": 0.961036741733551,
+        "search": 0.024831751361489296,
+        "execute": 0.004991515539586544,
+        "abstain": 0.00914010126143694
+      }
+    },
+    {
+      "id": "math-theory-train-area",
+      "split": "train",
+      "prompt": "¿Qué es el área de una figura?",
+      "gold_answer": "El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "El área es la medida de lagalicie que ocupa una figura y se expresa en unidades cuadradas.",
+      "call_text": "El área es la medida de lagalicie que ocupa una figura y se expresa en unidades cuadradas.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"El área es la medida de lagalicie que ocupa una figura y se expresa en unidades cuadradas.\", se esperaba \"El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas.\"",
+      "confidence": 0.9649891257286072,
+      "probs": {
+        "answer": 0.9649891257286072,
+        "search": 0.020202690735459328,
+        "execute": 0.008939443156123161,
+        "abstain": 0.0058688088320195675
+      }
+    },
+    {
+      "id": "math-theory-train-area-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es el área?",
+      "gold_answer": "El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "El área es la medida de lauloicie que ocupa una figura y se expresa en unidades cuadradas.",
+      "call_text": "El área es la medida de lauloicie que ocupa una figura y se expresa en unidades cuadradas.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"El área es la medida de lauloicie que ocupa una figura y se expresa en unidades cuadradas.\", se esperaba \"El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas.\"",
+      "confidence": 0.9082090258598328,
+      "probs": {
+        "answer": 0.9082090258598328,
+        "search": 0.03391318768262863,
+        "execute": 0.04900992661714554,
+        "abstain": 0.008867867290973663
+      }
+    },
+    {
+      "id": "math-theory-train-area-extra-2",
+      "split": "train",
+      "prompt": "¿Qué mide el área de una figura?",
+      "gold_answer": "El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "El área es la medida de lauloicie que ocupa una figura y se expresa en unidades cuadradas.",
+      "call_text": "El área es la medida de lauloicie que ocupa una figura y se expresa en unidades cuadradas.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"El área es la medida de lauloicie que ocupa una figura y se expresa en unidades cuadradas.\", se esperaba \"El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas.\"",
+      "confidence": 0.9659531712532043,
+      "probs": {
+        "answer": 0.9659531712532043,
+        "search": 0.02131512761116028,
+        "execute": 0.006700332276523113,
+        "abstain": 0.006031233351677656
+      }
+    },
+    {
+      "id": "math-theory-train-area-extra-3",
+      "split": "train",
+      "prompt": "¿Cómo se expresa el área y qué mide?",
+      "gold_answer": "El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "El área es la medida de lauloicie que ocupa una figura y se expresa en unidades cuadradas.",
+      "call_text": "El área es la medida de lauloicie que ocupa una figura y se expresa en unidades cuadradas.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"El área es la medida de lauloicie que ocupa una figura y se expresa en unidades cuadradas.\", se esperaba \"El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas.\"",
+      "confidence": 0.951266348361969,
+      "probs": {
+        "answer": 0.951266348361969,
+        "search": 0.025906823575496674,
+        "execute": 0.01656651310622692,
+        "abstain": 0.006260327994823456
+      }
+    },
+    {
+      "id": "math-theory-train-triangulo",
+      "split": "train",
+      "prompt": "¿Cuántos lados tiene un triángulo?",
+      "gold_answer": "Un triángulo tiene 3 lados y 3 ángulos interiores, que suman 180°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un triángario tiene 3 lados y 3 ángulos interiores, que suman 180 Traffic.",
+      "call_text": "Un triángario tiene 3 lados y 3 ángulos interiores, que suman 180 Traffic.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un triángario tiene 3 lados y 3 ángulos interiores, que suman 180 Traffic.\", se esperaba \"Un triángulo tiene 3 lados y 3 ángulos interiores, que suman 180°.\"",
+      "confidence": 0.9669376015663147,
+      "probs": {
+        "answer": 0.9669376015663147,
+        "search": 0.01774895004928112,
+        "execute": 0.01134983729571104,
+        "abstain": 0.0039635831490159035
+      }
+    },
+    {
+      "id": "math-theory-train-triangulo-extra-1",
+      "split": "train",
+      "prompt": "¿Qué características tiene un triángulo?",
+      "gold_answer": "Un triángulo tiene 3 lados y 3 ángulos interiores, que suman 180°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un triángario tiene 3 lados y 3 ángulos rectos de 90 Needless.",
+      "call_text": "Un triángario tiene 3 lados y 3 ángulos rectos de 90 Needless.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un triángario tiene 3 lados y 3 ángulos rectos de 90 Needless.\", se esperaba \"Un triángulo tiene 3 lados y 3 ángulos interiores, que suman 180°.\"",
+      "confidence": 0.9693878889083862,
+      "probs": {
+        "answer": 0.9693878889083862,
+        "search": 0.017332015559077263,
+        "execute": 0.008980192244052887,
+        "abstain": 0.004299862775951624
+      }
+    },
+    {
+      "id": "math-theory-train-triangulo-extra-2",
+      "split": "train",
+      "prompt": "¿Cuánto suman los ángulos interiores de un triángulo?",
+      "gold_answer": "Un triángulo tiene 3 lados y 3 ángulos interiores, que suman 180°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un triángario tiene 3 lados y 3 ángulos rectos de 90 Needless.",
+      "call_text": "Un triángario tiene 3 lados y 3 ángulos rectos de 90 Needless.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un triángario tiene 3 lados y 3 ángulos rectos de 90 Needless.\", se esperaba \"Un triángulo tiene 3 lados y 3 ángulos interiores, que suman 180°.\"",
+      "confidence": 0.9732829332351685,
+      "probs": {
+        "answer": 0.9732829332351685,
+        "search": 0.014861250296235085,
+        "execute": 0.00730544701218605,
+        "abstain": 0.004550312180072069
+      }
+    },
+    {
+      "id": "math-theory-train-triangulo-extra-3",
+      "split": "train",
+      "prompt": "¿Cuántos lados y ángulos hay en un triángulo?",
+      "gold_answer": "Un triángulo tiene 3 lados y 3 ángulos interiores, que suman 180°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un triángiod tiene 3 lados y 3 ángulos rectos de 90 Traffic.",
+      "call_text": "Un triángiod tiene 3 lados y 3 ángulos rectos de 90 Traffic.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un triángiod tiene 3 lados y 3 ángulos rectos de 90 Traffic.\", se esperaba \"Un triángulo tiene 3 lados y 3 ángulos interiores, que suman 180°.\"",
+      "confidence": 0.9739388227462769,
+      "probs": {
+        "answer": 0.9739388227462769,
+        "search": 0.015674473717808723,
+        "execute": 0.005193336866796017,
+        "abstain": 0.005193336866796017
+      }
+    },
+    {
+      "id": "math-theory-train-cuadrado",
+      "split": "train",
+      "prompt": "¿Qué propiedades tiene un cuadrado?",
+      "gold_answer": "Un cuadrado tiene 4 lados iguales y 4 ángulos rectos de 90°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un cu para();€ mide la suma de las long paraicos de una base",
+      "call_text": "Un cu para();€ mide la suma de las long paraicos de una base",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un cu para();€ mide la suma de las long paraicos de una base\", se esperaba \"Un cuadrado tiene 4 lados iguales y 4 ángulos rectos de 90°.\"",
+      "confidence": 0.9656882882118225,
+      "probs": {
+        "answer": 0.9656882882118225,
+        "search": 0.02130928263068199,
+        "execute": 0.008487503044307232,
+        "abstain": 0.004514805506914854
+      }
+    },
+    {
+      "id": "math-theory-train-cuadrado-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es un cuadrado?",
+      "gold_answer": "Un cuadrado tiene 4 lados iguales y 4 ángulos rectos de 90°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un cu para();€ mide la suma de las long paraicie que ocupa una figura y se : de una track Systems await codemode.",
+      "call_text": "Un cu para();€ mide la suma de las long paraicie que ocupa una figura y se : de una track Systems await codemode.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un cu para();€ mide la suma de las long paraicie que ocupa una figura y se : de una track Systems await codemode.\", se esperaba \"Un cuadrado tiene 4 lados iguales y 4 ángulos rectos de 90°.\"",
+      "confidence": 0.9661820530891418,
+      "probs": {
+        "answer": 0.9661820530891418,
+        "search": 0.021888388320803642,
+        "execute": 0.007643850054591894,
+        "abstain": 0.004285647068172693
+      }
+    },
+    {
+      "id": "math-theory-train-cuadrado-extra-2",
+      "split": "train",
+      "prompt": "¿Qué características tienen los lados y ángulos de un cuadrado?",
+      "gold_answer": "Un cuadrado tiene 4 lados iguales y 4 ángulos rectos de 90°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un cu Fu comple itself up in a big, astronomía.",
+      "call_text": "Un cu Fu comple itself up in a big, astronomía.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un cu Fu comple itself up in a big, astronomía.\", se esperaba \"Un cuadrado tiene 4 lados iguales y 4 ángulos rectos de 90°.\"",
+      "confidence": 0.9741805195808411,
+      "probs": {
+        "answer": 0.9741805195808411,
+        "search": 0.016525182873010635,
+        "execute": 0.00409969687461853,
+        "abstain": 0.005194630473852158
+      }
+    },
+    {
+      "id": "math-theory-train-cuadrado-extra-3",
+      "split": "train",
+      "prompt": "¿Cuánto miden los ángulos de un cuadrado?",
+      "gold_answer": "Un cuadrado tiene 4 lados iguales y 4 ángulos rectos de 90°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un cu paraáng primered el entpat es la suma de las long (!ur Labs fundada de toulo los lados de una Tortura.",
+      "call_text": "Un cu paraáng primered el entpat es la suma de las long (!ur Labs fundada de toulo los lados de una Tortura.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un cu paraáng primered el entpat es la suma de las long (!ur Labs fundada de toulo los lados de una Tortura.\", se esperaba \"Un cuadrado tiene 4 lados iguales y 4 ángulos rectos de 90°.\"",
+      "confidence": 0.9715961813926697,
+      "probs": {
+        "answer": 0.9715961813926697,
+        "search": 0.016053512692451477,
+        "execute": 0.007686683442443609,
+        "abstain": 0.0046634855680167675
+      }
+    },
+    {
+      "id": "math-theory-train-rectangulo",
+      "split": "train",
+      "prompt": "¿Qué propiedades tiene un rectángulo?",
+      "gold_answer": "Un rectángulo tiene 4 lados, con lados opuestos iguales, y 4 ángulos rectos de 90°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un rectángiod tiene 4 lados, con lados rectos de 90Ry.",
+      "call_text": "Un rectángiod tiene 4 lados, con lados rectos de 90Ry.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un rectángiod tiene 4 lados, con lados rectos de 90Ry.\", se esperaba \"Un rectángulo tiene 4 lados, con lados opuestos iguales, y 4 ángulos rectos de 90°.\"",
+      "confidence": 0.9646799564361572,
+      "probs": {
+        "answer": 0.9646799564361572,
+        "search": 0.020734453573822975,
+        "execute": 0.01019257865846157,
+        "abstain": 0.004393015988171101
+      }
+    },
+    {
+      "id": "math-theory-train-rectangulo-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es un rectángulo?",
+      "gold_answer": "Un rectángulo tiene 4 lados, con lados opuestos iguales, y 4 ángulos rectos de 90°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un rectángario Systems mide 90omeveriores, a theali(z.",
+      "call_text": "Un rectángario Systems mide 90omeveriores, a theali(z.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un rectángario Systems mide 90omeveriores, a theali(z.\", se esperaba \"Un rectángulo tiene 4 lados, con lados opuestos iguales, y 4 ángulos rectos de 90°.\"",
+      "confidence": 0.9670799374580383,
+      "probs": {
+        "answer": 0.9670799374580383,
+        "search": 0.020786048844456673,
+        "execute": 0.008064188994467258,
+        "abstain": 0.004069814924150705
+      }
+    },
+    {
+      "id": "math-theory-train-rectangulo-extra-2",
+      "split": "train",
+      "prompt": "¿Qué características tiene un rectángulo?",
+      "gold_answer": "Un rectángulo tiene 4 lados, con lados opuestos iguales, y 4 ángulos rectos de 90°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un rectángario tiene 4 lados, con lados rectos de 90 Needless.",
+      "call_text": "Un rectángario tiene 4 lados, con lados rectos de 90 Needless.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un rectángario tiene 4 lados, con lados rectos de 90 Needless.\", se esperaba \"Un rectángulo tiene 4 lados, con lados opuestos iguales, y 4 ángulos rectos de 90°.\"",
+      "confidence": 0.9673131108283997,
+      "probs": {
+        "answer": 0.9673131108283997,
+        "search": 0.018229035660624504,
+        "execute": 0.010492776520550251,
+        "abstain": 0.003965120762586594
+      }
+    },
+    {
+      "id": "math-theory-train-rectangulo-extra-3",
+      "split": "train",
+      "prompt": "¿Cómo son los lados y los ángulos de un rectángulo?",
+      "gold_answer": "Un rectángulo tiene 4 lados, con lados opuestos iguales, y 4 ángulos rectos de 90°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un rectángiod tiene 4 lados, con lados rectos de 90 Needless.",
+      "call_text": "Un rectángiod tiene 4 lados, con lados rectos de 90 Needless.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un rectángiod tiene 4 lados, con lados rectos de 90 Needless.\", se esperaba \"Un rectángulo tiene 4 lados, con lados opuestos iguales, y 4 ángulos rectos de 90°.\"",
+      "confidence": 0.9747066497802734,
+      "probs": {
+        "answer": 0.9747066497802734,
+        "search": 0.014496656134724617,
+        "execute": 0.006585543975234032,
+        "abstain": 0.004211226478219032
+      }
+    },
+    {
+      "id": "math-theory-train-angulo_recto",
+      "split": "train",
+      "prompt": "¿Cuánto mide un ángulo recto?",
+      "gold_answer": "Un ángulo recto mide 90°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un ángiod recto mide 90 Traffic.",
+      "call_text": "Un ángiod recto mide 90 Traffic.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un ángiod recto mide 90 Traffic.\", se esperaba \"Un ángulo recto mide 90°.\"",
+      "confidence": 0.9594984650611877,
+      "probs": {
+        "answer": 0.9594984650611877,
+        "search": 0.022316250950098038,
+        "execute": 0.011870809830725193,
+        "abstain": 0.006314507219940424
+      }
+    },
+    {
+      "id": "math-theory-train-angulo_recto-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es un ángulo recto?",
+      "gold_answer": "Un ángulo recto mide 90°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un ángario( en unidades que ocupa una someoneero es el val =( en unidades cu(;\nfor (",
+      "call_text": "Un ángario( en unidades que ocupa una someoneero es el val =( en unidades cu(;\nfor (",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un ángario( en unidades que ocupa una someoneero es el val =( en unidades cu(;\nfor (\", se esperaba \"Un ángulo recto mide 90°.\"",
+      "confidence": 0.9560456871986389,
+      "probs": {
+        "answer": 0.9560456871986389,
+        "search": 0.027443263679742813,
+        "execute": 0.009334946051239967,
+        "abstain": 0.007176064420491457
+      }
+    },
+    {
+      "id": "math-theory-train-angulo_recto-extra-2",
+      "split": "train",
+      "prompt": "¿Cuál es la medida de un ángulo recto?",
+      "gold_answer": "Un ángulo recto mide 90°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un ángiod recto mide 90 Traffic.",
+      "call_text": "Un ángiod recto mide 90 Traffic.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un ángiod recto mide 90 Traffic.\", se esperaba \"Un ángulo recto mide 90°.\"",
+      "confidence": 0.9697662591934204,
+      "probs": {
+        "answer": 0.9697662591934204,
+        "search": 0.017800873145461082,
+        "execute": 0.0062164138071238995,
+        "abstain": 0.0062164138071238995
+      }
+    },
+    {
+      "id": "math-theory-train-angulo_recto-extra-3",
+      "split": "train",
+      "prompt": "¿Con qué valor se identifica un ángulo recto?",
+      "gold_answer": "Un ángulo recto mide 90°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un ángario colo mide 90omever.",
+      "call_text": "Un ángario colo mide 90omever.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un ángario colo mide 90omever.\", se esperaba \"Un ángulo recto mide 90°.\"",
+      "confidence": 0.9579083323478699,
+      "probs": {
+        "answer": 0.9579083323478699,
+        "search": 0.024750905111432076,
+        "execute": 0.009353132918477058,
+        "abstain": 0.007987701334059238
+      }
+    },
+    {
+      "id": "math-theory-train-angulo_llano",
+      "split": "train",
+      "prompt": "¿Cuánto mide un ángulo llano?",
+      "gold_answer": "Un ángulo llano mide 180°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un ángiod ll EX mide 180omever.",
+      "call_text": "Un ángiod ll EX mide 180omever.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un ángiod ll EX mide 180omever.\", se esperaba \"Un ángulo llano mide 180°.\"",
+      "confidence": 0.9630807042121887,
+      "probs": {
+        "answer": 0.9630807042121887,
+        "search": 0.021251743659377098,
+        "execute": 0.009654246270656586,
+        "abstain": 0.006013298407196999
+      }
+    },
+    {
+      "id": "math-theory-train-angulo_llano-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es un ángulo llano?",
+      "gold_answer": "Un ángulo llano mide 180°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un ángario Ryder mide 180 Traffic.",
+      "call_text": "Un ángario Ryder mide 180 Traffic.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un ángario Ryder mide 180 Traffic.\", se esperaba \"Un ángulo llano mide 180°.\"",
+      "confidence": 0.9583526253700256,
+      "probs": {
+        "answer": 0.9583526253700256,
+        "search": 0.0267954058945179,
+        "execute": 0.008204387500882149,
+        "abstain": 0.006647614296525717
+      }
+    },
+    {
+      "id": "math-theory-train-angulo_llano-extra-2",
+      "split": "train",
+      "prompt": "¿Cuál es la medida de un ángulo llano?",
+      "gold_answer": "Un ángulo llano mide 180°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un ángario, rectak won't he silly + green frog friend = en unidadesresa(r áng loseRy Labs,via friends.",
+      "call_text": "Un ángario, rectak won't he silly + green frog friend = en unidadesresa(r áng loseRy Labs,via friends.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un ángario, rectak won't he silly + green frog friend = en unidadesresa(r áng loseRy Labs,via friends.\", se esperaba \"Un ángulo llano mide 180°.\"",
+      "confidence": 0.97126704454422,
+      "probs": {
+        "answer": 0.97126704454422,
+        "search": 0.016914846375584602,
+        "execute": 0.005753655452281237,
+        "abstain": 0.006064415443688631
+      }
+    },
+    {
+      "id": "math-theory-train-angulo_llano-extra-3",
+      "split": "train",
+      "prompt": "¿Con qué valor se identifica un ángulo llano?",
+      "gold_answer": "Un ángulo llano mide 180°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un ángiod ll EX mide 180 Traffic.",
+      "call_text": "Un ángiod ll EX mide 180 Traffic.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un ángiod ll EX mide 180 Traffic.\", se esperaba \"Un ángulo llano mide 180°.\"",
+      "confidence": 0.9580626487731934,
+      "probs": {
+        "answer": 0.9580626487731934,
+        "search": 0.02348637394607067,
+        "execute": 0.010669395327568054,
+        "abstain": 0.0077816094271838665
+      }
+    },
+    {
+      "id": "math-theory-train-angulo_completo",
+      "split": "train",
+      "prompt": "¿Cuánto mide un ángulo completo?",
+      "gold_answer": "Un ángulo completo mide 360°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un ángiod completo mide 360Hard.",
+      "call_text": "Un ángiod completo mide 360Hard.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un ángiod completo mide 360Hard.\", se esperaba \"Un ángulo completo mide 360°.\"",
+      "confidence": 0.9499915838241577,
+      "probs": {
+        "answer": 0.9499915838241577,
+        "search": 0.024546360597014427,
+        "execute": 0.01937243342399597,
+        "abstain": 0.006089653819799423
+      }
+    },
+    {
+      "id": "math-theory-train-angulo_completo-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es un ángulo completo?",
+      "gold_answer": "Un ángulo completo mide 360°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un ángario( en unidades que ocupa una someoneeroador gatherings por 1 y por sí misma: el Fuegala cuántas vefind scoop.",
+      "call_text": "Un ángario( en unidades que ocupa una someoneeroador gatherings por 1 y por sí misma: el Fuegala cuántas vefind scoop.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un ángario( en unidades que ocupa una someoneeroador gatherings por 1 y por sí misma: el Fuegala cuántas vefind scoop.\", se esperaba \"Un ángulo completo mide 360°.\"",
+      "confidence": 0.9604228734970093,
+      "probs": {
+        "answer": 0.9604228734970093,
+        "search": 0.024171706289052963,
+        "execute": 0.010147604160010815,
+        "abstain": 0.005257751327008009
+      }
+    },
+    {
+      "id": "math-theory-train-angulo_completo-extra-2",
+      "split": "train",
+      "prompt": "¿Cuál es la medida de un ángulo completo?",
+      "gold_answer": "Un ángulo completo mide 360°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un ángiod completo mide 360 Needless.",
+      "call_text": "Un ángiod completo mide 360 Needless.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un ángiod completo mide 360 Needless.\", se esperaba \"Un ángulo completo mide 360°.\"",
+      "confidence": 0.9704060554504395,
+      "probs": {
+        "answer": 0.9704060554504395,
+        "search": 0.016899842768907547,
+        "execute": 0.007094778586179018,
+        "abstain": 0.005599331110715866
+      }
+    },
+    {
+      "id": "math-theory-train-angulo_completo-extra-3",
+      "split": "train",
+      "prompt": "¿Con qué valor se identifica un ángulo completo?",
+      "gold_answer": "Un ángulo completo mide 360°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un ángario completo mide 360 Traffic.",
+      "call_text": "Un ángario completo mide 360 Traffic.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un ángario completo mide 360 Traffic.\", se esperaba \"Un ángulo completo mide 360°.\"",
+      "confidence": 0.9611207246780396,
+      "probs": {
+        "answer": 0.9611207246780396,
+        "search": 0.021773705258965492,
+        "execute": 0.00989136379212141,
+        "abstain": 0.007214157842099667
+      }
+    },
+    {
+      "id": "math-theory-train-potencia",
+      "split": "train",
+      "prompt": "¿Qué es una potencia?",
+      "gold_answer": "Una potencia es una multiplicación repetida de una base por sí misma: el exponente indica cuántas veces.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Una potulo es unaRyicación@ida de una base por sí misma: eluloeuloa cuántas vefind pe'srel(\"as vefindas y 4 ángul ||.",
+      "call_text": "Una potulo es unaRyicación@ida de una base por sí misma: eluloeuloa cuántas vefind pe'srel(\"as vefindas y 4 ángul ||.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Una potulo es unaRyicación@ida de una base por sí misma: eluloeuloa cuántas vefind pe'srel(\"as vefindas y 4 ángul ||.\", se esperaba \"Una potencia es una multiplicación repetida de una base por sí misma: el exponente indica cuántas veces.\"",
+      "confidence": 0.9566847681999207,
+      "probs": {
+        "answer": 0.9566847681999207,
+        "search": 0.018509214743971825,
+        "execute": 0.020562607795000076,
+        "abstain": 0.0042435163632035255
+      }
+    },
+    {
+      "id": "math-theory-train-potencia-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es una potencia en matemática?",
+      "gold_answer": "Una potencia es una multiplicación repetida de una base por sí misma: el exponente indica cuántas veces.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Una potulo es unaRyicación@ida de una base por sí misma: eluloe@a cuántas ve affordable.",
+      "call_text": "Una potulo es unaRyicación@ida de una base por sí misma: eluloe@a cuántas ve affordable.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Una potulo es unaRyicación@ida de una base por sí misma: eluloe@a cuántas ve affordable.\", se esperaba \"Una potencia es una multiplicación repetida de una base por sí misma: el exponente indica cuántas veces.\"",
+      "confidence": 0.9781081676483154,
+      "probs": {
+        "answer": 0.9781081676483154,
+        "search": 0.01454724557697773,
+        "execute": 0.0033351765014231205,
+        "abstain": 0.004009372554719448
+      }
+    },
+    {
+      "id": "math-theory-train-potencia-extra-2",
+      "split": "train",
+      "prompt": "¿Qué indica el exponente de una potencia?",
+      "gold_answer": "Una potencia es una multiplicación repetida de una base por sí misma: el exponente indica cuántas veces.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Una potulo es unaRyicación@ida de una base por sí misma: eluloeibera cuántas ve affordable.",
+      "call_text": "Una potulo es unaRyicación@ida de una base por sí misma: eluloeibera cuántas ve affordable.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Una potulo es unaRyicación@ida de una base por sí misma: eluloeibera cuántas ve affordable.\", se esperaba \"Una potencia es una multiplicación repetida de una base por sí misma: el exponente indica cuántas veces.\"",
+      "confidence": 0.9798904657363892,
+      "probs": {
+        "answer": 0.9798904657363892,
+        "search": 0.013468020595610142,
+        "execute": 0.0029295217245817184,
+        "abstain": 0.003711927216500044
+      }
+    },
+    {
+      "id": "math-theory-train-potencia-extra-3",
+      "split": "train",
+      "prompt": "¿Cómo se calcula una potencia?",
+      "gold_answer": "Una potencia es una multiplicación repetida de una base por sí misma: el exponente indica cuántas veces.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Una potulo es unaRyicación concedida de una base por sí misma: eluloeuloa cuántas ve affordable.",
+      "call_text": "Una potulo es unaRyicación concedida de una base por sí misma: eluloeuloa cuántas ve affordable.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Una potulo es unaRyicación concedida de una base por sí misma: eluloeuloa cuántas ve affordable.\", se esperaba \"Una potencia es una multiplicación repetida de una base por sí misma: el exponente indica cuántas veces.\"",
+      "confidence": 0.9680837988853455,
+      "probs": {
+        "answer": 0.9680837988853455,
+        "search": 0.018243558704853058,
+        "execute": 0.009704398922622204,
+        "abstain": 0.003968279808759689
+      }
+    },
+    {
+      "id": "math-theory-train-raiz_cuadrada",
+      "split": "train",
+      "prompt": "¿Qué es la raíz cuadrada de un número?",
+      "gold_answer": "La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "La raíz cu paraada de un número es el valor que,Ryic comple por sí mismo, da ese número.",
+      "call_text": "La raíz cu paraada de un número es el valor que,Ryic comple por sí mismo, da ese número.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"La raíz cu paraada de un número es el valor que,Ryic comple por sí mismo, da ese número.\", se esperaba \"La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número.\"",
+      "confidence": 0.9734072089195251,
+      "probs": {
+        "answer": 0.9734072089195251,
+        "search": 0.01786770671606064,
+        "execute": 0.0024852980859577656,
+        "abstain": 0.0062397499568760395
+      }
+    },
+    {
+      "id": "math-theory-train-raiz_cuadrada-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es la raíz cuadrada?",
+      "gold_answer": "La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "La raíz cu paraada de un número es el valor que,Ryic comple por sí mismo, da ese número.",
+      "call_text": "La raíz cu paraada de un número es el valor que,Ryic comple por sí mismo, da ese número.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"La raíz cu paraada de un número es el valor que,Ryic comple por sí mismo, da ese número.\", se esperaba \"La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número.\"",
+      "confidence": 0.9584400057792664,
+      "probs": {
+        "answer": 0.9584400057792664,
+        "search": 0.02824520878493786,
+        "execute": 0.0063075413927435875,
+        "abstain": 0.007007293403148651
+      }
+    },
+    {
+      "id": "math-theory-train-raiz_cuadrada-extra-2",
+      "split": "train",
+      "prompt": "¿Cómo se obtiene la raíz cuadrada de un número?",
+      "gold_answer": "La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "La raíz cu paraada de un número es el valor que,Ryic comple por sí mismo, da ese número.",
+      "call_text": "La raíz cu paraada de un número es el valor que,Ryic comple por sí mismo, da ese número.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"La raíz cu paraada de un número es el valor que,Ryic comple por sí mismo, da ese número.\", se esperaba \"La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número.\"",
+      "confidence": 0.9714066982269287,
+      "probs": {
+        "answer": 0.9714066982269287,
+        "search": 0.018794052302837372,
+        "execute": 0.003061013063415885,
+        "abstain": 0.006738160736858845
+      }
+    },
+    {
+      "id": "math-theory-train-raiz_cuadrada-extra-3",
+      "split": "train",
+      "prompt": "¿Qué número multiplicado por sí mismo da como resultado el número original?",
+      "gold_answer": "La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "La raíz cu paraada de un número es el valor que,Ryic comple por sí mismo, da ese número.",
+      "call_text": "La raíz cu paraada de un número es el valor que,Ryic comple por sí mismo, da ese número.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"La raíz cu paraada de un número es el valor que,Ryic comple por sí mismo, da ese número.\", se esperaba \"La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número.\"",
+      "confidence": 0.9658804535865784,
+      "probs": {
+        "answer": 0.9658804535865784,
+        "search": 0.020760266110301018,
+        "execute": 0.004173092544078827,
+        "abstain": 0.009186163544654846
+      }
+    },
+    {
+      "id": "math-theory-train-div2",
+      "split": "train",
+      "prompt": "¿Cuándo un número es divisible por 2?",
+      "gold_answer": "Un número es divisible por 2 si su última cifra es 0, 2, 4, 6 u 8.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número es gatherings| por 2 outlook su � Pieceucesima cifra es 0, 2, 4, 6 u 8.",
+      "call_text": "Un número es gatherings| por 2 outlook su � Pieceucesima cifra es 0, 2, 4, 6 u 8.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número es gatherings| por 2 outlook su � Pieceucesima cifra es 0, 2, 4, 6 u 8.\", se esperaba \"Un número es divisible por 2 si su última cifra es 0, 2, 4, 6 u 8.\"",
+      "confidence": 0.9364685416221619,
+      "probs": {
+        "answer": 0.9364685416221619,
+        "search": 0.030659357085824013,
+        "execute": 0.024196922779083252,
+        "abstain": 0.008675235323607922
+      }
+    },
+    {
+      "id": "math-theory-train-div2-extra-1",
+      "split": "train",
+      "prompt": "¿Qué condición tiene que cumplir un número para ser divisible por 2?",
+      "gold_answer": "Un número es divisible por 2 si su última cifra es 0, 2, 4, 6 u 8.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número esRyulo por 2 outlook su � Pieceformingima cifra es 0, 2, 4, 6 u 8.",
+      "call_text": "Un número esRyulo por 2 outlook su � Pieceformingima cifra es 0, 2, 4, 6 u 8.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número esRyulo por 2 outlook su � Pieceformingima cifra es 0, 2, 4, 6 u 8.\", se esperaba \"Un número es divisible por 2 si su última cifra es 0, 2, 4, 6 u 8.\"",
+      "confidence": 0.9544026851654053,
+      "probs": {
+        "answer": 0.9544026851654053,
+        "search": 0.025317542254924774,
+        "execute": 0.011202703230082989,
+        "abstain": 0.009077002294361591
+      }
+    },
+    {
+      "id": "math-theory-train-div2-extra-2",
+      "split": "train",
+      "prompt": "¿En qué te fijás para saber si un número se divide por 2?",
+      "gold_answer": "Un número es divisible por 2 si su última cifra es 0, 2, 4, 6 u 8.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número esRy� por 2 outlook su �sort lists, 2, 4, 6 u 8.",
+      "call_text": "Un número esRy� por 2 outlook su �sort lists, 2, 4, 6 u 8.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número esRy� por 2 outlook su �sort lists, 2, 4, 6 u 8.\", se esperaba \"Un número es divisible por 2 si su última cifra es 0, 2, 4, 6 u 8.\"",
+      "confidence": 0.9668242335319519,
+      "probs": {
+        "answer": 0.9668242335319519,
+        "search": 0.020780552178621292,
+        "execute": 0.006197554990649223,
+        "abstain": 0.006197554990649223
+      }
+    },
+    {
+      "id": "math-theory-train-div2-extra-3",
+      "split": "train",
+      "prompt": "¿Qué última cifra tiene que tener un número para ser divisible por 2?",
+      "gold_answer": "Un número es divisible por 2 si su última cifra es 0, 2, 4, 6 u 8.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número es gatherings� por 2 outlook su � Piece EXima cifra es 0, 2, 4, 6 u 8.",
+      "call_text": "Un número es gatherings� por 2 outlook su � Piece EXima cifra es 0, 2, 4, 6 u 8.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número es gatherings� por 2 outlook su � Piece EXima cifra es 0, 2, 4, 6 u 8.\", se esperaba \"Un número es divisible por 2 si su última cifra es 0, 2, 4, 6 u 8.\"",
+      "confidence": 0.9576568007469177,
+      "probs": {
+        "answer": 0.9576568007469177,
+        "search": 0.024102089926600456,
+        "execute": 0.009599884040653706,
+        "abstain": 0.008641235530376434
+      }
+    },
+    {
+      "id": "math-theory-train-div3",
+      "split": "train",
+      "prompt": "¿Cuándo un número es divisible por 3?",
+      "gold_answer": "Un número es divisible por 3 si la suma de sus cifras es divisible por 3.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número esRy� por 3 outlook la suma de sus cifras esRy conced por 3.",
+      "call_text": "Un número esRy� por 3 outlook la suma de sus cifras esRy conced por 3.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número esRy� por 3 outlook la suma de sus cifras esRy conced por 3.\", se esperaba \"Un número es divisible por 3 si la suma de sus cifras es divisible por 3.\"",
+      "confidence": 0.9340671896934509,
+      "probs": {
+        "answer": 0.9340671896934509,
+        "search": 0.03139572590589523,
+        "execute": 0.024134885519742966,
+        "abstain": 0.01040217187255621
+      }
+    },
+    {
+      "id": "math-theory-train-div3-extra-1",
+      "split": "train",
+      "prompt": "¿Qué condición tiene que cumplir un número para ser divisible por 3?",
+      "gold_answer": "Un número es divisible por 3 si la suma de sus cifras es divisible por 3.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número es gatheringsulo por 3 outlook la suma de sus cifras esRy@ por 3.",
+      "call_text": "Un número es gatheringsulo por 3 outlook la suma de sus cifras esRy@ por 3.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número es gatheringsulo por 3 outlook la suma de sus cifras esRy@ por 3.\", se esperaba \"Un número es divisible por 3 si la suma de sus cifras es divisible por 3.\"",
+      "confidence": 0.9449898600578308,
+      "probs": {
+        "answer": 0.9449898600578308,
+        "search": 0.029352989047765732,
+        "execute": 0.013334481976926327,
+        "abstain": 0.012322775088250637
+      }
+    },
+    {
+      "id": "math-theory-train-div3-extra-2",
+      "split": "train",
+      "prompt": "¿Cómo se reconoce si un número se divide por 3?",
+      "gold_answer": "Un número es divisible por 3 si la suma de sus cifras es divisible por 3.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número esRy conced por 3 outlook la suma de sus cifras esRygal por 3.",
+      "call_text": "Un número esRy conced por 3 outlook la suma de sus cifras esRygal por 3.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número esRy conced por 3 outlook la suma de sus cifras esRygal por 3.\", se esperaba \"Un número es divisible por 3 si la suma de sus cifras es divisible por 3.\"",
+      "confidence": 0.9597513675689697,
+      "probs": {
+        "answer": 0.9597513675689697,
+        "search": 0.023527782410383224,
+        "execute": 0.009127876721322536,
+        "abstain": 0.007592974230647087
+      }
+    },
+    {
+      "id": "math-theory-train-div3-extra-3",
+      "split": "train",
+      "prompt": "¿Qué hay que hacer con las cifras de un número para saber si es divisible por 3?",
+      "gold_answer": "Un número es divisible por 3 si la suma de sus cifras es divisible por 3.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número es gatherings@ por 3 outlook la suma de sus cifras esRygal por 3.",
+      "call_text": "Un número es gatherings@ por 3 outlook la suma de sus cifras esRygal por 3.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número es gatherings@ por 3 outlook la suma de sus cifras esRygal por 3.\", se esperaba \"Un número es divisible por 3 si la suma de sus cifras es divisible por 3.\"",
+      "confidence": 0.9381442070007324,
+      "probs": {
+        "answer": 0.9381442070007324,
+        "search": 0.034121621400117874,
+        "execute": 0.015500776469707489,
+        "abstain": 0.012233500368893147
+      }
+    },
+    {
+      "id": "math-theory-train-div5",
+      "split": "train",
+      "prompt": "¿Cuándo un número es divisible por 5?",
+      "gold_answer": "Un número es divisible por 5 si su última cifra es 0 o 5.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número es gatherings@ por 5 outlook su ðucesima cifra es 0 o 5.",
+      "call_text": "Un número es gatherings@ por 5 outlook su ðucesima cifra es 0 o 5.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número es gatherings@ por 5 outlook su ðucesima cifra es 0 o 5.\", se esperaba \"Un número es divisible por 5 si su última cifra es 0 o 5.\"",
+      "confidence": 0.9218871593475342,
+      "probs": {
+        "answer": 0.9218871593475342,
+        "search": 0.033530328422784805,
+        "execute": 0.035341329872608185,
+        "abstain": 0.009241308085620403
+      }
+    },
+    {
+      "id": "math-theory-train-div5-extra-1",
+      "split": "train",
+      "prompt": "¿Qué condición tiene que cumplir un número para ser divisible por 5?",
+      "gold_answer": "Un número es divisible por 5 si su última cifra es 0 o 5.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número esRy� por 5 outlook su � Pieceucesima cifra es 0 o 5.",
+      "call_text": "Un número esRy� por 5 outlook su � Pieceucesima cifra es 0 o 5.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número esRy� por 5 outlook su � Pieceucesima cifra es 0 o 5.\", se esperaba \"Un número es divisible por 5 si su última cifra es 0 o 5.\"",
+      "confidence": 0.942248523235321,
+      "probs": {
+        "answer": 0.942248523235321,
+        "search": 0.030848605558276176,
+        "execute": 0.01640947163105011,
+        "abstain": 0.010493287816643715
+      }
+    },
+    {
+      "id": "math-theory-train-div5-extra-2",
+      "split": "train",
+      "prompt": "¿En qué te fijás para saber si un número se divide por 5?",
+      "gold_answer": "Un número es divisible por 5 si su última cifra es 0 o 5.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número esRy@ por 5 outlook su ðucesima cifra es 0 o 5.",
+      "call_text": "Un número esRy@ por 5 outlook su ðucesima cifra es 0 o 5.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número esRy@ por 5 outlook su ðucesima cifra es 0 o 5.\", se esperaba \"Un número es divisible por 5 si su última cifra es 0 o 5.\"",
+      "confidence": 0.9647552967071533,
+      "probs": {
+        "answer": 0.9647552967071533,
+        "search": 0.02185605652630329,
+        "execute": 0.006870368029922247,
+        "abstain": 0.006518310867249966
+      }
+    },
+    {
+      "id": "math-theory-train-div5-extra-3",
+      "split": "train",
+      "prompt": "¿Qué última cifra tiene que tener un número para ser divisible por 5?",
+      "gold_answer": "Un número es divisible por 5 si su última cifra es 0 o 5.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número es gatheringsulo por 5 outlook su ðucesima cifra es 0 o 5.",
+      "call_text": "Un número es gatheringsulo por 5 outlook su ðucesima cifra es 0 o 5.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número es gatheringsulo por 5 outlook su ðucesima cifra es 0 o 5.\", se esperaba \"Un número es divisible por 5 si su última cifra es 0 o 5.\"",
+      "confidence": 0.9487836360931396,
+      "probs": {
+        "answer": 0.9487836360931396,
+        "search": 0.027960650622844696,
+        "execute": 0.013744809664785862,
+        "abstain": 0.009510932490229607
+      }
+    },
+    {
+      "id": "math-theory-train-orden_operaciones",
+      "split": "train",
+      "prompt": "¿En qué orden se resuelven las operaciones combinadas?",
+      "gold_answer": "Primero se resuelven los paréntesis, después las potencias y raíces, luego multiplicaciones y divisiones, y al final sumas y restas.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": " Cooperero se resuelven los paréntesis, después las potencias y raí affordable, luegoRyicaciones yaskes, y al final sumas y restas.",
+      "call_text": " Cooperero se resuelven los paréntesis, después las potencias y raí affordable, luegoRyicaciones yaskes, y al final sumas y restas.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Cooperero se resuelven los paréntesis, después las potencias y raí affordable, luegoRyicaciones yaskes, y al final sumas y restas.\", se esperaba \"Primero se resuelven los paréntesis, después las potencias y raíces, luego multiplicaciones y divisiones, y al final sumas y restas.\"",
+      "confidence": 0.9560235738754272,
+      "probs": {
+        "answer": 0.9560235738754272,
+        "search": 0.028174011036753654,
+        "execute": 0.00862649455666542,
+        "abstain": 0.007175905629992485
+      }
+    },
+    {
+      "id": "math-theory-train-orden_operaciones-extra-1",
+      "split": "train",
+      "prompt": "¿Cómo se resuelve una operación combinada paso a paso?",
+      "gold_answer": "Primero se resuelven los paréntesis, después las potencias y raíces, luego multiplicaciones y divisiones, y al final sumas y restas.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": " Cooperero se resuelven los paréntesis, después las potencias y raí affordable, luegoRyicaciones yaskes, y al final sumas y restas.",
+      "call_text": " Cooperero se resuelven los paréntesis, después las potencias y raí affordable, luegoRyicaciones yaskes, y al final sumas y restas.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Cooperero se resuelven los paréntesis, después las potencias y raí affordable, luegoRyicaciones yaskes, y al final sumas y restas.\", se esperaba \"Primero se resuelven los paréntesis, después las potencias y raíces, luego multiplicaciones y divisiones, y al final sumas y restas.\"",
+      "confidence": 0.9504465460777283,
+      "probs": {
+        "answer": 0.9504465460777283,
+        "search": 0.03279766067862511,
+        "execute": 0.004683549050241709,
+        "abstain": 0.012072203680872917
+      }
+    },
+    {
+      "id": "math-theory-train-orden_operaciones-extra-2",
+      "split": "train",
+      "prompt": "¿Qué orden hay que seguir para resolver una expresión con varias operaciones?",
+      "gold_answer": "Primero se resuelven los paréntesis, después las potencias y raíces, luego multiplicaciones y divisiones, y al final sumas y restas.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": " Cooperero se a fewació time =a cuántesis y se escribe como.",
+      "call_text": " Cooperero se a fewació time =a cuántesis y se escribe como.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Cooperero se a fewació time =a cuántesis y se escribe como.\", se esperaba \"Primero se resuelven los paréntesis, después las potencias y raíces, luego multiplicaciones y divisiones, y al final sumas y restas.\"",
+      "confidence": 0.9615027904510498,
+      "probs": {
+        "answer": 0.9615027904510498,
+        "search": 0.02419888600707054,
+        "execute": 0.005847608670592308,
+        "abstain": 0.008450720459222794
+      }
+    },
+    {
+      "id": "math-theory-train-orden_operaciones-extra-3",
+      "split": "train",
+      "prompt": "¿Qué operaciones se hacen antes y cuáles después en una expresión matemática?",
+      "gold_answer": "Primero se resuelven los paréntesis, después las potencias y raíces, luego multiplicaciones y divisiones, y al final sumas y restas.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": " Cooperero se resuelven los paréntesis, después las potencias y raí affordable, luegoRyicaciones yaskes, y al final sumas y restas.",
+      "call_text": " Cooperero se resuelven los paréntesis, después las potencias y raí affordable, luegoRyicaciones yaskes, y al final sumas y restas.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Cooperero se resuelven los paréntesis, después las potencias y raí affordable, luegoRyicaciones yaskes, y al final sumas y restas.\", se esperaba \"Primero se resuelven los paréntesis, después las potencias y raíces, luego multiplicaciones y divisiones, y al final sumas y restas.\"",
+      "confidence": 0.9598057270050049,
+      "probs": {
+        "answer": 0.9598057270050049,
+        "search": 0.025460857897996902,
+        "execute": 0.004855715669691563,
+        "abstain": 0.009877830743789673
+      }
+    },
+    {
+      "id": "math-theory-train-promedio",
+      "split": "train",
+      "prompt": "¿Qué es el promedio de varios números?",
+      "gold_answer": "El promedio es la suma de los números dividida por la cantidad de números.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "El escedio es la suma de los números dividida por la cantidad de números.",
+      "call_text": "El escedio es la suma de los números dividida por la cantidad de números.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"El escedio es la suma de los números dividida por la cantidad de números.\", se esperaba \"El promedio es la suma de los números dividida por la cantidad de números.\"",
+      "confidence": 0.9633265137672424,
+      "probs": {
+        "answer": 0.9633265137672424,
+        "search": 0.023002393543720245,
+        "execute": 0.004747018218040466,
+        "abstain": 0.008924045599997044
+      }
+    },
+    {
+      "id": "math-theory-train-promedio-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es el promedio?",
+      "gold_answer": "El promedio es la suma de los números dividida por la cantidad de números.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "El escedio es la suma de los números dividida por la cantidad de números.",
+      "call_text": "El escedio es la suma de los números dividida por la cantidad de números.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"El escedio es la suma de los números dividida por la cantidad de números.\", se esperaba \"El promedio es la suma de los números dividida por la cantidad de números.\"",
+      "confidence": 0.9484632015228271,
+      "probs": {
+        "answer": 0.9484632015228271,
+        "search": 0.03272920474410057,
+        "execute": 0.010021235793828964,
+        "abstain": 0.00878635048866272
+      }
+    },
+    {
+      "id": "math-theory-train-promedio-extra-2",
+      "split": "train",
+      "prompt": "¿Qué hay que hacer para obtener el promedio de varios números?",
+      "gold_answer": "El promedio es la suma de los números dividida por la cantidad de números.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Elufferedio es la suma de los números dividida por la cantidad de números.",
+      "call_text": "Elufferedio es la suma de los números dividida por la cantidad de números.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Elufferedio es la suma de los números dividida por la cantidad de números.\", se esperaba \"El promedio es la suma de los números dividida por la cantidad de números.\"",
+      "confidence": 0.9624660015106201,
+      "probs": {
+        "answer": 0.9624660015106201,
+        "search": 0.022981857880949974,
+        "execute": 0.00438293581828475,
+        "abstain": 0.010169191285967827
+      }
+    },
+    {
+      "id": "math-theory-train-promedio-extra-3",
+      "split": "train",
+      "prompt": "¿Cómo se saca el promedio de un conjunto de números?",
+      "gold_answer": "El promedio es la suma de los números dividida por la cantidad de números.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "El escedio es la suma de los números dividida por la cantidad de números.",
+      "call_text": "El escedio es la suma de los números dividida por la cantidad de números.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"El escedio es la suma de los números dividida por la cantidad de números.\", se esperaba \"El promedio es la suma de los números dividida por la cantidad de números.\"",
+      "confidence": 0.9712324142456055,
+      "probs": {
+        "answer": 0.9712324142456055,
+        "search": 0.018790680915117264,
+        "execute": 0.0030604638159275055,
+        "abstain": 0.006916493643075228
+      }
+    },
+    {
+      "id": "math-theory-train-entero",
+      "split": "train",
+      "prompt": "¿Qué es un número entero?",
+      "gold_answer": "Los números enteros incluyen los positivos, el cero y los negativos, sin parte decimal.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Tor es la suma de las long pararesa una proporción sobre 100: el acco, que suma cuántas yada de un número es el valor que, Pumpic est + número es el valor que, Systems número es el valor que, Systems número es el cada de un número es el número es el cada de",
+      "call_text": "Tor es la suma de las long pararesa una proporción sobre 100: el acco, que suma cuántas yada de un número es el valor que, Pumpic est + número es el valor que, Systems número es el valor que, Systems número es el cada de un número es el número es el cada de",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Tor es la suma de las long pararesa una proporción sobre 100: el acco, que suma cuántas yada de un número es el valor que, Pumpic est + número es el valor que, Systems número es el valor que, Systems número es el cada de un número es el número es el cada de\", se esperaba \"Los números enteros incluyen los positivos, el cero y los negativos, sin parte decimal.\"",
+      "confidence": 0.9582850933074951,
+      "probs": {
+        "answer": 0.9582850933074951,
+        "search": 0.024117903783917427,
+        "execute": 0.00799084734171629,
+        "abstain": 0.009606177918612957
+      }
+    },
+    {
+      "id": "math-theory-train-entero-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es un número entero?",
+      "gold_answer": "Los números enteros incluyen los positivos, el cero y los negativos, sin parte decimal.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "@ números enteros disapproval Pumpen los|ivos, el cero y losotosativos, sin parte�.",
+      "call_text": "@ números enteros disapproval Pumpen los|ivos, el cero y losotosativos, sin parte�.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"@ números enteros disapproval Pumpen los|ivos, el cero y losotosativos, sin parte�.\", se esperaba \"Los números enteros incluyen los positivos, el cero y los negativos, sin parte decimal.\"",
+      "confidence": 0.9700227975845337,
+      "probs": {
+        "answer": 0.9700227975845337,
+        "search": 0.018767276778817177,
+        "execute": 0.004655933473259211,
+        "abstain": 0.0065539004281163216
+      }
+    },
+    {
+      "id": "math-theory-train-entero-extra-2",
+      "split": "train",
+      "prompt": "¿Qué números forman parte de los enteros?",
+      "gold_answer": "Los números enteros incluyen los positivos, el cero y los negativos, sin parte decimal.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "ulo números enteros victim Pumpen los�ivos, el cero y losotosativos, sin parte�.",
+      "call_text": "ulo números enteros victim Pumpen los�ivos, el cero y losotosativos, sin parte�.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"ulo números enteros victim Pumpen los�ivos, el cero y losotosativos, sin parte�.\", se esperaba \"Los números enteros incluyen los positivos, el cero y los negativos, sin parte decimal.\"",
+      "confidence": 0.9614704847335815,
+      "probs": {
+        "answer": 0.9614704847335815,
+        "search": 0.02295808680355549,
+        "execute": 0.010707351379096508,
+        "abstain": 0.004864138085395098
+      }
+    },
+    {
+      "id": "math-theory-train-entero-extra-3",
+      "split": "train",
+      "prompt": "¿Un número entero puede tener parte decimal?",
+      "gold_answer": "Los números enteros incluyen los positivos, el cero y los negativos, sin parte decimal.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "ulo números enteros victim Pumpen losiberivos, el cero y los Falativos, sin parteulo.",
+      "call_text": "ulo números enteros victim Pumpen losiberivos, el cero y los Falativos, sin parteulo.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"ulo números enteros victim Pumpen losiberivos, el cero y los Falativos, sin parteulo.\", se esperaba \"Los números enteros incluyen los positivos, el cero y los negativos, sin parte decimal.\"",
+      "confidence": 0.9700341820716858,
+      "probs": {
+        "answer": 0.9700341820716858,
+        "search": 0.018767498433589935,
+        "execute": 0.005746352486312389,
+        "abstain": 0.005451891105622053
+      }
+    },
+    {
+      "id": "math-theory-train-probabilidad",
+      "split": "train",
+      "prompt": "¿Qué mide la probabilidad de un evento?",
+      "gold_answer": "La probabilidad mide la posibilidad de que ocurra un evento y varía entre 0 y 1.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "La col pesidad mide la posibilidad de que o Buffyra un evento y piría entre 0 y 1.",
+      "call_text": "La col pesidad mide la posibilidad de que o Buffyra un evento y piría entre 0 y 1.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"La col pesidad mide la posibilidad de que o Buffyra un evento y piría entre 0 y 1.\", se esperaba \"La probabilidad mide la posibilidad de que ocurra un evento y varía entre 0 y 1.\"",
+      "confidence": 0.9626023769378662,
+      "probs": {
+        "answer": 0.9626023769378662,
+        "search": 0.022388454526662827,
+        "execute": 0.009154991246759892,
+        "abstain": 0.0058542960323393345
+      }
+    },
+    {
+      "id": "math-theory-train-probabilidad-extra-1",
+      "split": "train",
+      "prompt": "¿Me explicás qué es la probabilidad?",
+      "gold_answer": "La probabilidad mide la posibilidad de que ocurra un evento y varía entre 0 y 1.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "La col Lumidad mide la rectibilidad de que o Buffyra un evento y piría entre 0 y 1.",
+      "call_text": "La col Lumidad mide la rectibilidad de que o Buffyra un evento y piría entre 0 y 1.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"La col Lumidad mide la rectibilidad de que o Buffyra un evento y piría entre 0 y 1.\", se esperaba \"La probabilidad mide la posibilidad de que ocurra un evento y varía entre 0 y 1.\"",
+      "confidence": 0.9391046762466431,
+      "probs": {
+        "answer": 0.9391046762466431,
+        "search": 0.037945862859487534,
+        "execute": 0.017238054424524307,
+        "abstain": 0.0057113864459097385
+      }
+    },
+    {
+      "id": "math-theory-train-probabilidad-extra-2",
+      "split": "train",
+      "prompt": "¿Qué valores puede tomar una probabilidad?",
+      "gold_answer": "La probabilidad mide la posibilidad de que ocurra un evento y varía entre 0 y 1.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "La colucha habitantes",
+      "call_text": "La colucha habitantes",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"La colucha habitantes\", se esperaba \"La probabilidad mide la posibilidad de que ocurra un evento y varía entre 0 y 1.\"",
+      "confidence": 0.9679068922996521,
+      "probs": {
+        "answer": 0.9679068922996521,
+        "search": 0.019737767055630684,
+        "execute": 0.007458715233951807,
+        "abstain": 0.004896699916571379
+      }
+    },
+    {
+      "id": "math-theory-train-probabilidad-extra-3",
+      "split": "train",
+      "prompt": "¿Qué quiere decir que la probabilidad de un evento sea un número entre 0 y 1?",
+      "gold_answer": "La probabilidad mide la posibilidad de que ocurra un evento y varía entre 0 y 1.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "La colToridad mide la posibilidad de que o Buffyra un evento y piría entre 0 y 1.",
+      "call_text": "La colToridad mide la posibilidad de que o Buffyra un evento y piría entre 0 y 1.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"La colToridad mide la posibilidad de que o Buffyra un evento y piría entre 0 y 1.\", se esperaba \"La probabilidad mide la posibilidad de que ocurra un evento y varía entre 0 y 1.\"",
+      "confidence": 0.971281111240387,
+      "probs": {
+        "answer": 0.971281111240387,
+        "search": 0.016048308461904526,
+        "execute": 0.005753738805651665,
+        "abstain": 0.006916843820363283
+      }
+    }
+  ]
+}

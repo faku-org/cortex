@@ -1,0 +1,120 @@
+{
+  "run": "hive-h1-d4-theory24-s0",
+  "summary": {
+    "run": "hive-h1-d4-theory24-s0",
+    "arm": "modular",
+    "domain": "math",
+    "seed": 0,
+    "steps": 300,
+    "tokens_per_step": 2048,
+    "tokens_seen": 614400,
+    "n_trainable": 4718592,
+    "n_total_params": 128718336,
+    "best_step": 50,
+    "best_val": 4.607004624474727,
+    "elapsed_s": 39.77,
+    "peak_vram_gb": 1.999547392
+  },
+  "config": {
+    "run": "hive-h1-d4-theory24-s0",
+    "arm": "modular",
+    "domain": "math",
+    "init": "E:\\Proyectos\\faku-org\\cortex\\runs\\router-125m-v2-ext\\ckpt\\best.pt",
+    "model": {
+      "n_layer": 12,
+      "n_head": 12,
+      "n_embd": 768,
+      "block_size": 512,
+      "vocab_size": 50304,
+      "dropout": 0.0
+    },
+    "data": {
+      "v2_dir": "data-gen/out-v2",
+      "bio_dir": "data-gen/out-bio",
+      "fraction": 1.0,
+      "theory_train_limit": 24,
+      "dataset_seed": 0
+    },
+    "lora": {
+      "rank": 32,
+      "alpha": 64.0,
+      "dropout": 0.0,
+      "targets": ["qkv", "proj", "fc", "out"]
+    },
+    "train": {
+      "max_steps": 300,
+      "batch_size": 8,
+      "grad_accum": 2,
+      "lr": 0.001,
+      "min_lr": 0.0001,
+      "warmup_steps": 20,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "max_len": 128,
+      "action_weight": 2.0,
+      "copy_weight": 1.0,
+      "theory_ratio": 1.0,
+      "eval_interval": 50,
+      "ckpt_interval": 100,
+      "seed": 0,
+      "dtype": "bfloat16",
+      "compile": false
+    },
+    "tokens_per_step": 2048,
+    "n_trainable": 4718592,
+    "n_total_params": 128718336,
+    "device": "cuda"
+  },
+  "train_loss_first": 11.68942642211914,
+  "train_loss_last": 7.176740602339735,
+  "val_history": [
+    {
+      "step": 50,
+      "loss": 4.607004624474727,
+      "parts": {
+        "theory": 7.696983603544013,
+        "arithmetic": 1.5170256454054403
+      }
+    },
+    {
+      "step": 100,
+      "loss": 5.419601102345129,
+      "parts": {
+        "theory": 8.434543432191361,
+        "arithmetic": 2.404658772498896
+      }
+    },
+    {
+      "step": 150,
+      "loss": 5.782825631912737,
+      "parts": {
+        "theory": 8.736162052598111,
+        "arithmetic": 2.829489211227363
+      }
+    },
+    {
+      "step": 200,
+      "loss": 6.454617505346925,
+      "parts": {
+        "theory": 9.560260861418968,
+        "arithmetic": 3.3489741492748824
+      }
+    },
+    {
+      "step": 250,
+      "loss": 7.112586738945252,
+      "parts": {
+        "theory": 10.315858707871548,
+        "arithmetic": 3.9093147700189563
+      }
+    },
+    {
+      "step": 300,
+      "loss": 7.176740602339735,
+      "parts": {
+        "theory": 10.287695241528889,
+        "arithmetic": 4.0657859631505815
+      }
+    }
+  ]
+}

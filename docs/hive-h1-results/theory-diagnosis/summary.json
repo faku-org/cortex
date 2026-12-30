@@ -1,0 +1,566 @@
+{
+  "generated_at": "2026-12-30T13:28:59.911988",
+  "device": "cuda",
+  "d1_d2": {
+    "A_math_adapter_forced": {
+      "0": {
+        "train": {
+          "file": "seed0-A_math_adapter_forced-train.json",
+          "n": 96,
+          "exact": 0.0,
+          "action_counts": {
+            "answer": 96
+          }
+        },
+        "val": {
+          "file": "seed0-A_math_adapter_forced-val.json",
+          "n": 24,
+          "exact": 0.0,
+          "action_counts": {
+            "answer": 15,
+            "execute": 9
+          }
+        },
+        "test": {
+          "file": "seed0-A_math_adapter_forced-test.json",
+          "n": 24,
+          "exact": 0.0,
+          "action_counts": {
+            "answer": 13,
+            "execute": 11
+          }
+        }
+      },
+      "1": {
+        "train": {
+          "file": "seed1-A_math_adapter_forced-train.json",
+          "n": 96,
+          "exact": 0.0,
+          "action_counts": {
+            "answer": 96
+          }
+        },
+        "val": {
+          "file": "seed1-A_math_adapter_forced-val.json",
+          "n": 24,
+          "exact": 0.041666666666666664,
+          "action_counts": {
+            "answer": 15,
+            "execute": 9
+          }
+        },
+        "test": {
+          "file": "seed1-A_math_adapter_forced-test.json",
+          "n": 24,
+          "exact": 0.0,
+          "action_counts": {
+            "answer": 13,
+            "execute": 11
+          }
+        }
+      },
+      "2": {
+        "train": {
+          "file": "seed2-A_math_adapter_forced-train.json",
+          "n": 96,
+          "exact": 0.0,
+          "action_counts": {
+            "answer": 96
+          }
+        },
+        "val": {
+          "file": "seed2-A_math_adapter_forced-val.json",
+          "n": 24,
+          "exact": 0.041666666666666664,
+          "action_counts": {
+            "answer": 15,
+            "execute": 9
+          }
+        },
+        "test": {
+          "file": "seed2-A_math_adapter_forced-test.json",
+          "n": 24,
+          "exact": 0.0,
+          "action_counts": {
+            "answer": 13,
+            "execute": 11
+          }
+        }
+      }
+    },
+    "B_monolithic": {
+      "0": {
+        "train": {
+          "file": "seed0-B_monolithic-train.json",
+          "n": 96,
+          "exact": 1.0,
+          "action_counts": {
+            "answer": 96
+          }
+        },
+        "val": {
+          "file": "seed0-B_monolithic-val.json",
+          "n": 24,
+          "exact": 0.2916666666666667,
+          "action_counts": {
+            "answer": 17,
+            "execute": 7
+          }
+        },
+        "test": {
+          "file": "seed0-B_monolithic-test.json",
+          "n": 24,
+          "exact": 0.3333333333333333,
+          "action_counts": {
+            "answer": 13,
+            "execute": 11
+          }
+        }
+      },
+      "1": {
+        "train": {
+          "file": "seed1-B_monolithic-train.json",
+          "n": 96,
+          "exact": 1.0,
+          "action_counts": {
+            "answer": 96
+          }
+        },
+        "val": {
+          "file": "seed1-B_monolithic-val.json",
+          "n": 24,
+          "exact": 0.2916666666666667,
+          "action_counts": {
+            "answer": 16,
+            "execute": 8
+          }
+        },
+        "test": {
+          "file": "seed1-B_monolithic-test.json",
+          "n": 24,
+          "exact": 0.375,
+          "action_counts": {
+            "answer": 13,
+            "execute": 11
+          }
+        }
+      },
+      "2": {
+        "train": {
+          "file": "seed2-B_monolithic-train.json",
+          "n": 96,
+          "exact": 1.0,
+          "action_counts": {
+            "answer": 96
+          }
+        },
+        "val": {
+          "file": "seed2-B_monolithic-val.json",
+          "n": 24,
+          "exact": 0.25,
+          "action_counts": {
+            "answer": 16,
+            "execute": 8
+          }
+        },
+        "test": {
+          "file": "seed2-B_monolithic-test.json",
+          "n": 24,
+          "exact": 0.375,
+          "action_counts": {
+            "answer": 13,
+            "execute": 11
+          }
+        }
+      }
+    }
+  },
+  "d2_train_exact": {
+    "A_math_adapter_forced": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0
+    },
+    "B_monolithic": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0
+    }
+  },
+  "d3": {
+    "theory_lengths_and_mask": {
+      "train": {
+        "n": 96,
+        "prompt_tokens": {
+          "min": 10,
+          "max": 33,
+          "mean": 18.64
+        },
+        "response_tokens_action_answer_end": {
+          "min": 14,
+          "max": 47,
+          "mean": 28.67
+        },
+        "answer_tokens": {
+          "min": 12,
+          "max": 45,
+          "mean": 26.67
+        },
+        "total_ids": {
+          "min": 30,
+          "max": 80,
+          "mean": 47.3
+        },
+        "max_len": 128,
+        "truncation_threshold_ids": 129,
+        "truncated_count": 0,
+        "prompt_all_masked_count": 96,
+        "response_covered_count": 96,
+        "action_weight_ok_count": 96,
+        "full_coverage_count": 96
+      },
+      "val": {
+        "n": 24,
+        "prompt_tokens": {
+          "min": 7,
+          "max": 27,
+          "mean": 13.58
+        },
+        "response_tokens_action_answer_end": {
+          "min": 14,
+          "max": 47,
+          "mean": 28.67
+        },
+        "answer_tokens": {
+          "min": 12,
+          "max": 45,
+          "mean": 26.67
+        },
+        "total_ids": {
+          "min": 27,
+          "max": 74,
+          "mean": 42.25
+        },
+        "max_len": 128,
+        "truncation_threshold_ids": 129,
+        "truncated_count": 0,
+        "prompt_all_masked_count": 24,
+        "response_covered_count": 24,
+        "action_weight_ok_count": 24,
+        "full_coverage_count": 24
+      },
+      "test": {
+        "n": 24,
+        "prompt_tokens": {
+          "min": 6,
+          "max": 22,
+          "mean": 13.96
+        },
+        "response_tokens_action_answer_end": {
+          "min": 14,
+          "max": 47,
+          "mean": 28.67
+        },
+        "answer_tokens": {
+          "min": 12,
+          "max": 45,
+          "mean": 26.67
+        },
+        "total_ids": {
+          "min": 24,
+          "max": 60,
+          "mean": 42.62
+        },
+        "max_len": 128,
+        "truncation_threshold_ids": 129,
+        "truncated_count": 0,
+        "prompt_all_masked_count": 24,
+        "response_covered_count": 24,
+        "action_weight_ok_count": 24,
+        "full_coverage_count": 24
+      }
+    },
+    "sampled_theory_share": {
+      "A_math_adapter": {
+        "0": {
+          "seed": 0,
+          "steps": 300,
+          "batch_size": 8,
+          "grad_accum": 2,
+          "total_draws": 4800,
+          "theory_draws": 2382,
+          "theory_share": 0.49625,
+          "math_draws": 4800,
+          "theory_share_within_math": 0.49625,
+          "steps_with_zero_theory": 0
+        },
+        "1": {
+          "seed": 1,
+          "steps": 300,
+          "batch_size": 8,
+          "grad_accum": 2,
+          "total_draws": 4800,
+          "theory_draws": 2418,
+          "theory_share": 0.50375,
+          "math_draws": 4800,
+          "theory_share_within_math": 0.50375,
+          "steps_with_zero_theory": 0
+        },
+        "2": {
+          "seed": 2,
+          "steps": 300,
+          "batch_size": 8,
+          "grad_accum": 2,
+          "total_draws": 4800,
+          "theory_draws": 2478,
+          "theory_share": 0.51625,
+          "math_draws": 4800,
+          "theory_share_within_math": 0.51625,
+          "steps_with_zero_theory": 0
+        }
+      },
+      "B_monolithic": {
+        "0": {
+          "seed": 0,
+          "steps": 600,
+          "batch_size": 8,
+          "grad_accum": 2,
+          "total_draws": 9600,
+          "theory_draws": 2376,
+          "theory_share": 0.2475,
+          "math_draws": 4749,
+          "theory_share_within_math": 0.5003158559696779,
+          "steps_with_zero_theory": 3
+        },
+        "1": {
+          "seed": 1,
+          "steps": 600,
+          "batch_size": 8,
+          "grad_accum": 2,
+          "total_draws": 9600,
+          "theory_draws": 2413,
+          "theory_share": 0.25135416666666666,
+          "math_draws": 4847,
+          "theory_share_within_math": 0.4978337115741696,
+          "steps_with_zero_theory": 3
+        },
+        "2": {
+          "seed": 2,
+          "steps": 600,
+          "batch_size": 8,
+          "grad_accum": 2,
+          "total_draws": 9600,
+          "theory_draws": 2447,
+          "theory_share": 0.2548958333333333,
+          "math_draws": 4818,
+          "theory_share_within_math": 0.5078870900788709,
+          "steps_with_zero_theory": 6
+        }
+      }
+    },
+    "checkpoints": {
+      "A_math_adapter": {
+        "0": {
+          "run": "hive-h1-data2-modular-s0-math",
+          "best_step": 300,
+          "max_steps": 300,
+          "best_val": 0.9762769161745468,
+          "eval_interval": 50,
+          "max_len": 128,
+          "theory_ratio": 0.5,
+          "selected_at_last_eval": true,
+          "best_val_parts": {
+            "step": 300,
+            "loss": 0.9762769161745468,
+            "parts": {
+              "theory": 1.5520235993141351,
+              "arithmetic": 0.4005302330349584
+            }
+          },
+          "criterion": "lowest validation masked token CE, step 1..300 evaluated every 50 steps and at final step; modular metric is the mean of the math theory and math arithmetic validation parts (eval action_weight=1.0)"
+        },
+        "1": {
+          "run": "hive-h1-data2-modular-s1-math",
+          "best_step": 300,
+          "max_steps": 300,
+          "best_val": 1.0071742544655642,
+          "eval_interval": 50,
+          "max_len": 128,
+          "theory_ratio": 0.5,
+          "selected_at_last_eval": true,
+          "best_val_parts": {
+            "step": 300,
+            "loss": 1.0071742544655642,
+            "parts": {
+              "theory": 1.6011452342188635,
+              "arithmetic": 0.41320327471226487
+            }
+          },
+          "criterion": "lowest validation masked token CE, step 1..300 evaluated every 50 steps and at final step; modular metric is the mean of the math theory and math arithmetic validation parts (eval action_weight=1.0)"
+        },
+        "2": {
+          "run": "hive-h1-data2-modular-s2-math",
+          "best_step": 300,
+          "max_steps": 300,
+          "best_val": 0.9745123589528983,
+          "eval_interval": 50,
+          "max_len": 128,
+          "theory_ratio": 0.5,
+          "selected_at_last_eval": true,
+          "best_val_parts": {
+            "step": 300,
+            "loss": 0.9745123589528983,
+            "parts": {
+              "theory": 1.5411069115927054,
+              "arithmetic": 0.4079178063130912
+            }
+          },
+          "criterion": "lowest validation masked token CE, step 1..300 evaluated every 50 steps and at final step; modular metric is the mean of the math theory and math arithmetic validation parts (eval action_weight=1.0)"
+        }
+      },
+      "B_monolithic": {
+        "0": {
+          "run": "hive-h1-data2-monolithic-s0",
+          "best_step": 600,
+          "max_steps": 600,
+          "best_val": 0.6377260302201175,
+          "eval_interval": 100,
+          "max_len": 128,
+          "theory_ratio": 0.5,
+          "selected_at_last_eval": true,
+          "best_val_parts": {
+            "step": 600,
+            "loss": 0.6377260302201175,
+            "parts": {
+              "math/theory": 0.3567624757456225,
+              "math/arithmetic": 0.40695485001598847,
+              "biology/biology": 0.8935933975594297
+            }
+          },
+          "criterion": "lowest validation masked token CE, step 1..600 evaluated every 100 steps and at final step; metric is 0.5*(mean(math theory, math arithmetic) + biology) (eval action_weight=1.0)"
+        },
+        "1": {
+          "run": "hive-h1-data2-monolithic-s1",
+          "best_step": 600,
+          "max_steps": 600,
+          "best_val": 0.6251042493399488,
+          "eval_interval": 100,
+          "max_len": 128,
+          "theory_ratio": 0.5,
+          "selected_at_last_eval": true,
+          "best_val_parts": {
+            "step": 600,
+            "loss": 0.6251042493399488,
+            "parts": {
+              "math/theory": 0.36303260714508767,
+              "math/arithmetic": 0.37645203463461147,
+              "biology/biology": 0.8804661777900479
+            }
+          },
+          "criterion": "lowest validation masked token CE, step 1..600 evaluated every 100 steps and at final step; metric is 0.5*(mean(math theory, math arithmetic) + biology) (eval action_weight=1.0)"
+        },
+        "2": {
+          "run": "hive-h1-data2-monolithic-s2",
+          "best_step": 600,
+          "max_steps": 600,
+          "best_val": 0.6097165935899687,
+          "eval_interval": 100,
+          "max_len": 128,
+          "theory_ratio": 0.5,
+          "selected_at_last_eval": true,
+          "best_val_parts": {
+            "step": 600,
+            "loss": 0.6097165935899687,
+            "parts": {
+              "math/theory": 0.32384015238562297,
+              "math/arithmetic": 0.3843292407068403,
+              "biology/biology": 0.8653484906337058
+            }
+          },
+          "criterion": "lowest validation masked token CE, step 1..600 evaluated every 100 steps and at final step; metric is 0.5*(mean(math theory, math arithmetic) + biology) (eval action_weight=1.0)"
+        }
+      }
+    },
+    "theory_action_counts": {
+      "A_math_adapter_forced": {
+        "train": {
+          "n": 288,
+          "action_counts": {
+            "answer": 288
+          },
+          "execute_count": 0
+        },
+        "val": {
+          "n": 72,
+          "action_counts": {
+            "answer": 45,
+            "execute": 27
+          },
+          "execute_count": 27
+        },
+        "test": {
+          "n": 72,
+          "action_counts": {
+            "answer": 39,
+            "execute": 33
+          },
+          "execute_count": 33
+        }
+      },
+      "B_monolithic": {
+        "train": {
+          "n": 288,
+          "action_counts": {
+            "answer": 288
+          },
+          "execute_count": 0
+        },
+        "val": {
+          "n": 72,
+          "action_counts": {
+            "answer": 49,
+            "execute": 23
+          },
+          "execute_count": 23
+        },
+        "test": {
+          "n": 72,
+          "action_counts": {
+            "answer": 39,
+            "execute": 33
+          },
+          "execute_count": 33
+        }
+      }
+    },
+    "base_actions_on_theory": {
+      "train": {
+        "n": 96,
+        "exact": 0.0,
+        "action_counts": {
+          "abstain": 24,
+          "execute": 18,
+          "search": 54
+        }
+      },
+      "val": {
+        "n": 24,
+        "exact": 0.0,
+        "action_counts": {
+          "abstain": 1,
+          "execute": 10,
+          "search": 13
+        }
+      },
+      "test": {
+        "n": 24,
+        "exact": 0.0,
+        "action_counts": {
+          "abstain": 2,
+          "execute": 14,
+          "search": 8
+        }
+      }
+    }
+  }
+}

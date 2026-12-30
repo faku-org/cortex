@@ -7,10 +7,9 @@ Seeds: `0, 1, 2` for every trained arm.
 
 ## Verdict (original H1, before follow-up)
 
-The modular arm is far more parameter efficient and the domain router is not the
-bottleneck (domain routing accuracy was 99.87% in the original 2-class setup,
-and the 3-class gate reaches 100% on held-out theory + biology in seed 0; router
-gap vs oracle is 0.0 pt). The original H1 run does not meet all strict domain
+The modular arm is far more parameter efficient and the original 2-class domain
+router is not the bottleneck (domain routing accuracy was 99.87%, router gap
+vs oracle 0.0 pt). The original H1 run does not meet all strict domain
 criteria: A trails B by 1.92 pt on math and 1.16 pt on biology (criterion allows
 1 pt), and active adapters destroy replay behavior. The main measured problem in
 the original run is adapter interference with the frozen base's router and
@@ -18,24 +17,54 @@ action behavior, not domain routing classification.
 
 ## Follow-up verdict after review
 
-Fix 1 (an option to leave the adapter off) was implemented and evaluated in
-order together with data and capacity changes:
+Two modular variants are reported separately on expanded data:
 
-- **No-forgetting now passes.** With the conservative contract guard (frozen
-  base for everything except prompts that both match the learned domain head
-  and carry the explicit biology answer contract), replay returns exactly to the
-  starting checkpoint: arithmetic 52.00, Code Mode 70.00, router-actions action
-  accuracy 85.37, external accuracy 30.83, external hallucination 3.63, external
-  action accuracy 69.95; all deltas are 0.00 pt.
-- **Data expansion helps both arms and biology most.** Math theory train grows
-  from 24 to 96 examples and biology train from 172 to 344 while val/test stay
-  unchanged. Biology rises from 15.12 to 34.11 for A and from 16.28 to 44.57
-  for B; monolithic theory rises from 13.89 to 36.11. A theory stays at 0.00.
+- **A gate only**: the learned 3-class gate (math, biology, other/base) selects
+  the adapter per prompt, with no contract guard.
+- **A gate + guard**: the same learned gate plus a hand-written output-contract
+  heuristic in `train/hive_h1_eval.py` (`CONTRACT_DOMAINS`). The guard activates
+  the biology adapter only when the learned gate predicts biology and the
+  prompt contains the exact dataset template string "Respondé solo con el
+  número." or "Respondé con una sola palabra."; every math route and every
+  other prompt falls back to the frozen base. This is a hand-written dataset
+  template heuristic, not learned OOD routing.
+
+Measured consequences:
+
+- **Gate only still fails no-forgetting.** It returns arithmetic and Code Mode to
+  baseline, but 64.5% of external prompts are assigned to a domain adapter
+  (raw external `other_rate` 0.355 +/- 0.098), producing external hallucination
+  64.77 +/- 9.77% (baseline 3.63%), external accuracy 6.30% (baseline 30.83%)
+  and external action accuracy 25.65% (baseline 69.95%).
+- **Gate + guard passes no-forgetting by construction.** The guard falls back to
+  the frozen base on every replay prompt (none carries a biology answer
+  contract) and on all math prompts, so arithmetic 52.00, Code Mode 70.00,
+  router-actions action accuracy 85.37, external accuracy 30.83, external
+  hallucination 3.63 and external action accuracy 69.95 match baseline with
+  0.00 pt deltas. This PASS does not show that a learned router avoids
+  forgetting: it is guaranteed by the guard forcing base behavior.
+- **Final A math is base-model behavior.** With the guard, math prompts never
+  activate the math adapter: math theory 0.00, math arithmetic 52.00, math
+  domain 44.83 equal the frozen base. Biology rises from 15.12 to 34.11 for A
+  and from 16.28 to 44.57 for B with expanded data; monolithic theory rises
+  from 13.89 to 36.11. The biology improvement is the only domain change from
+  the guarded modular arm.
+- **External is no longer a clean held-out set for routing decisions.** The
+  external examples were inspected while diagnosing misroutes and choosing the
+  contract guard, so external replay numbers are regression checks, not an
+  unbiased routing generalization benchmark.
 - **Rank 64 is not the lever.** Rank 64 adds +0.38 math and +1.94 biology over
   rank 32 expanded (within 1-2 std) and doubles adapter parameters.
 - **Domain parity still fails.** With expanded data A trails B by 4.21 pt on
   math and 10.46 pt on biology (original gaps were 1.92 and 1.16 pt). Efficiency
-  and router-gap criteria still pass.
+  passes; `router_gap` is not informative under the guard (see per-seed table).
+- **Theory diagnosis points away from data mixing.** The expanded math adapter
+  forced on theory scores 0/96 exact on the theory train set for every seed
+  (garbled answer text), while expanded monolithic B memorizes 96/96 train and
+  reaches 29.17/29.17/25.00 val and 33.33/37.50/37.50 test. A rank-32
+  theory-only adapter trained on 24 examples for 300 steps at lr 1e-3 also does
+  not fit (0/24 train exact, token loss 1.48 at best step 50 and 1.23 at step
+  300).
 
 ## Data
 
@@ -105,10 +134,13 @@ Follow-up gate (`train/configs/hive-h1/router-gate.json`): linear 768 -> 3
 Training classes: math = math theory prompts, biology = biology prompts, other =
 all `out-v2/train.jsonl` + `augment-train.jsonl` prompts deduplicated with a
 20% validation holdout. `other` means run the frozen base model with no adapter.
-The contract guard is applied at inference in `hive_h1_eval.py`: activate an
-adapter only when the head predicts a class with a registered output contract
-(currently biology: "Respondé solo con el número." or "Respondé con una sola
-palabra.") and the prompt carries that contract; otherwise use the base model.
+The contract guard is a hand-written dataset-template heuristic applied at
+inference in `hive_h1_eval.py`: activate an adapter only when the head predicts
+a class with a registered output contract (currently biology: the exact strings
+"Respondé solo con el número." or "Respondé con una sola palabra.") and the
+prompt contains that template string; otherwise use the frozen base model. It
+is not learned routing, and math never has a registered contract, so guarded A
+always runs base for math prompts.
 
 Arm C (oracle) has no extra training: it forces the correct domain adapter and
 reuses the A adapters. Its trainable count equals A math + A biology adapters
@@ -235,6 +267,24 @@ train/.venv/Scripts/python.exe train/hive_h1_train.py \
   --config train/configs/hive-h1/modular-math.json \
   --run-id hive-h1-r64-s${S}-math --seed ${S} \
   --lora-rank 64 --lora-alpha 128 --lr 1e-3 --device cuda
+done
+# Theory diagnosis D1-D3: per-example predictions, train exact, static checks
+train/.venv/Scripts/python.exe train/hive_h1_theory_diag.py --mode d1 \
+  --out-dir docs/hive-h1-results/theory-diagnosis --device cuda
+# D4: theory-only rank 32 adapter, 24 train examples, 300 steps, lr 1e-3, seed 0
+train/.venv/Scripts/python.exe train/hive_h1_train.py \
+  --config train/configs/hive-h1/modular-math.json \
+  --run-id hive-h1-d4-theory24-s0 --seed 0 \
+  --theory-train-limit 24 --theory-ratio 1.0 --max-steps 300 \
+  --lr 1e-3 --device cuda
+train/.venv/Scripts/python.exe train/hive_h1_theory_diag.py --mode eval-theory \
+  --adapter runs/hive-h1-d4-theory24-s0/adapter.pt \
+  --run-dir runs/hive-h1-d4-theory24-s0 --theory-train-limit 24 \
+  --out docs/hive-h1-results/theory-diagnosis/d4-theory24-eval.json --device cuda
+train/.venv/Scripts/python.exe train/hive_h1_theory_diag.py --mode eval-theory \
+  --adapter runs/hive-h1-d4-theory24-s0/adapter-last.pt \
+  --run-dir runs/hive-h1-d4-theory24-s0 --theory-train-limit 24 \
+  --out docs/hive-h1-results/theory-diagnosis/d4-theory24-last-eval.json --device cuda
 ```
 
 Evaluation note: H1 runs used `--no-grammar` and a batched first-call scorer
@@ -302,30 +352,80 @@ tokens on these prompts and has no adapter switching or router pass.
 
 ### Follow-up measured results (seeds 0, 1, 2 unless noted)
 
-#### Architecture progression: replay and forgetting
+#### Two modular variants on expanded data: replay and forgetting
 
-| Metric                          | Baseline | Original A | Step 1: action bypass | Step 2b: raw gate | Final: guard + expanded data |
-| ------------------------------- | -------- | ---------- | --------------------- | ----------------- | ---------------------------- |
-| Math domain exact % (174)       | 44.83    | 44.44      | 44.83                 | 44.83             | 44.83                        |
-| Biology domain exact % (86)     | 0.00     | 15.12      | 0.00                  | 34.11             | 34.11                        |
-| Math theory exact % (24)        | 0.00     | 0.00       | 0.00                  | 0.00              | 0.00                         |
-| Replay arithmetic %             | 52.00    | 51.56      | 52.00                 | 52.00             | 52.00                        |
-| Replay Code Mode %              | 70.00    | 58.22      | 70.00                 | 70.00             | 70.00                        |
-| Replay router actions acc %     | 85.37    | 58.78      | 85.37                 | 84.39             | 85.37                        |
-| Replay external accuracy %      | 30.83    | 0.26       | 30.83                 | 6.30              | 30.83                        |
-| Replay external hallucination % | 3.63     | 97.93      | 3.63                  | 64.77             | 3.63                         |
-| Replay external action acc %    | 69.95    | 0.95       | 69.95                 | 25.6              | 69.95                        |
+Both modular columns below use the expanded adapters and data. They differ only
+by the contract guard: **gate only** (no guard) versus **gate + guard** (the
+hand-written dataset-template fallback described above).
+
+| Metric                          | Baseline | Original A (old data) | Step 1 action bypass (old data) | Gate only (expanded) | Gate + guard (expanded) |
+| ------------------------------- | -------- | --------------------- | ------------------------------- | -------------------- | ----------------------- |
+| Math domain exact % (174)       | 44.83    | 44.44                 | 44.83                           | 44.83                | 44.83                   |
+| Biology domain exact % (86)     | 0.00     | 15.12                 | 0.00                            | 34.11                | 34.11                   |
+| Math theory exact % (24)        | 0.00     | 0.00                  | 0.00                            | 0.00                 | 0.00                    |
+| Replay arithmetic %             | 52.00    | 51.56                 | 52.00                           | 52.00                | 52.00                   |
+| Replay Code Mode %              | 70.00    | 58.22                 | 70.00                           | 70.00                | 70.00                   |
+| Replay router actions acc %     | 85.37    | 58.78                 | 85.37                           | 84.39                | 85.37                   |
+| Replay external accuracy %      | 30.83    | 0.26                  | 30.83                           | 6.30                 | 30.83                   |
+| Replay external hallucination % | 3.63     | 97.93                 | 3.63                            | 64.77                | 3.63                    |
+| Replay external action acc %    | 69.95    | 0.95                  | 69.95                           | 25.65                | 69.95                   |
 
 Step 1 alone restored replay exactly (base action path) but killed biology
 (15.12 -> 0.00) because the base alone routes biology prompts to search/execute
-instead of answer. The raw learned 3-class gate fixed arithmetic and Code Mode
+instead of answer. The learned 3-class gate only fixed arithmetic and Code Mode
 but still misrouted 64.5% of external prompts to a domain adapter (raw external
-other_rate 0.355), so external hallucination stayed at 64.77%. The contract
-guard eliminated those false activations: external and router-actions adapter
-rates after guard are 0.000. The raw gate head itself has 93.64% +/- 5.50
-accuracy on the 110 gate test prompts (24 theory + 86 biology), calibrated ECE
-0.065 +/- 0.036; raw other_rate is 99.6% arithmetic, 100% Code Mode, 98.4%
-router actions and only 35.5% external.
+`other_rate` 0.355 +/- 0.098), so external hallucination stayed at 64.77%
++/- 9.77% and external action accuracy at 25.65% +/- 5.98%.
+
+The gate + guard variant eliminated those false activations: external and
+router-actions adapter rates after guard are 0.000, and every replay metric is
+identical to baseline. That PASS is by construction: the guard allows adapter
+activation only for biology prompts containing one of two exact template
+strings, and no replay prompt has that contract; math routes always fall back to
+the base. The learned gate head itself has 93.64% +/- 5.50 accuracy on the 110
+gate test prompts (24 theory + 86 biology), calibrated ECE 0.065 +/- 0.036, and
+raw other_rate 99.8% arithmetic, 100% Code Mode, 98.5% router actions and only
+35.5% external. On math theory test the gate sends 0/24, 10/24 and 11/24 prompts
+to other for seeds 0, 1 and 2; the guard sends all of them to base, so guarded A
+math is base behavior (theory 0.00, arithmetic 52.00, math 44.83).
+
+#### Per-seed router gaps (expanded data)
+
+Router gap is defined as C oracle minus A modular on domain accuracy (positive
+means oracle better). Per-seed values from `router-gaps-per-seed.json`:
+
+| Seed | A math % | C math % | Gap math (pt) | A biology % | C biology % | Gap biology (pt) | Gate test acc % |
+| ---- | -------- | -------- | ------------- | ----------- | ----------- | ---------------- | --------------- |
+| 0    | 44.83    | 45.98    | +1.149        | 31.40       | 31.40       | 0.000            | 100.00          |
+| 1    | 44.83    | 44.83    | 0.000         | 37.21       | 37.21       | 0.000            | 90.91           |
+| 2    | 44.83    | 43.68    | -1.149        | 33.72       | 33.72       | 0.000            | 90.00           |
+
+Mean gap: math 0.000 +/- 1.149 pt, biology 0.000 +/- 0.000 pt. Under the guard,
+`router_gap` is **not informative**: math prompts never use the math adapter, so
+A math is constant base behavior (44.83) and the "gap" only measures whether the
+forced math adapter (C) beats or trails the base on math (45.98, 44.83, 43.68).
+The zero biology gap comes from categorical gate agreement on all 86 biology
+test prompts plus the exact template guard matching all of them; it does not
+measure generalization to unseen OOD requests.
+
+#### Why external misrouting rose from phase 2 to phase 2b relabel
+
+Phase 2 and phase 2b differ in training labels, not only data size. Phase 2
+trained the 3-class head on 5,148 rows: math = 1,024 rows (24 theory + 1,000
+arithmetic; 97.7% arithmetic), biology = 172, other = 3,952. Phase 2b relabeled
+math as theory only (96 rows after expansion), biology as 344 rows, and moved
+all arithmetic/Code Mode/etc. into other (3,468 rows), for 3,908 train rows.
+This fixed in-domain classification: gate test accuracy rose 67.56% +/- 11.21
+to 93.64% +/- 5.50, and arithmetic/Code Mode raw other_rate rose 74.9% to 99.8%.
+But it also shrank the math class from mostly synthetic arithmetic to 96
+natural-language Spanish theory questions and made other mostly arithmetic/Code
+Mode. External GSM8K/PopQA/abstention prompts are natural-language questions, so
+they moved into the theory region instead of other: on seed 0, phase 2 routed
+external as base 267 / math 111 / biology 8 (misrouting 30.8%), while phase 2b
+routed base 127 / math 250 / biology 9 (misrouting 67.1%). Across seeds external
+`other_rate` fell from 0.766 +/- 0.065 to 0.355 +/- 0.098 (misrouting 23.4% ->
+64.5%) and external hallucination rose from 24.27% +/- 6.37 to 64.77% +/- 9.77.
+The relabel improved in-domain gate fit while hurting OOD rejection.
 
 #### Data expansion and rank 64
 
@@ -340,9 +440,97 @@ router actions and only 35.5% external.
 Trainable params: A rank 32 final = 9,439,491 (4,718,592 per adapter + 2,307
 gate; 7.612% of B); A rank 64 = 18,875,906 (15.23% of B, fails the <10%
 efficiency bar); B = 123,999,744. Peak training VRAM was 2.00 GB for adapters
-and 3.40 GB for monolithic. Error taxonomy on the old seed 0 artifacts: theory
-had 11 action errors and 13 wrong answers out of 24; biology had 0 action errors
-and 75 wrong answers out of 86. Rank 64 did not change theory (still 0.00).
+and 3.40 GB for monolithic. The committed `phase3-error-taxonomy.json` was
+computed from the original (pre-expansion) seed 0 adapter: theory had 11 action
+errors and 13 wrong answers out of 24; biology had 0 action errors and 75 wrong
+answers out of 86. It is a legacy artifact; D1 below regenerates per-example
+theory predictions for the expanded adapters and monolithic arm. Rank 64 did not
+change theory (still 0.00).
+
+### Theory diagnosis (D1-D4)
+
+All artifacts are under `docs/hive-h1-results/theory-diagnosis/`. D1 evaluates
+the expanded math adapter forced (equivalent to C oracle on math prompts) and
+the expanded monolithic B on all 96 train / 24 val / 24 test theory examples
+for seeds 0, 1, 2, with grammar off and the same verifier as H1. Each
+`seed{s}-{arm}-{split}.json` file holds prompt, gold answer, action, generated
+text, verifier result, confidence and verifier reason per example.
+
+#### D1/D2: per-example exact match and actions (seed 0, 1, 2)
+
+| Arm                   | Split      | Exact seed 0 | Exact seed 1 | Exact seed 2 | Actions (all seeds)         |
+| --------------------- | ---------- | ------------ | ------------ | ------------ | --------------------------- |
+| A math adapter forced | train (96) | 0.00%        | 0.00%        | 0.00%        | answer 288/288              |
+| A math adapter forced | val (24)   | 0.00%        | 4.17%        | 4.17%        | answer 45/72, execute 27/72 |
+| A math adapter forced | test (24)  | 0.00%        | 0.00%        | 0.00%        | answer 39/72, execute 33/72 |
+| B monolithic expanded | train (96) | 100.00%      | 100.00%      | 100.00%      | answer 288/288              |
+| B monolithic expanded | val (24)   | 29.17%       | 29.17%       | 25.00%       | answer 49/72, execute 23/72 |
+| B monolithic expanded | test (24)  | 33.33%       | 37.50%       | 37.50%       | answer 39/72, execute 33/72 |
+
+D2 theory train exact match (96 examples): A = 0.00% for all three seeds; B =
+100.00% for all three seeds. A's train generations are corrupted copies of the
+answers (for example `Un número Pumpo es un entero...` instead of `Un número
+primo es un entero...`), not refusals: all 96 train predictions chose `answer`
+but 0 verified. B memorized the 96 train answers exactly and still generalized
+partially to val/test (25.0-29.2% val, 33.3-37.5% test). This rules out "theory
+data missing from sampling" as the explanation for A: the adapter saw and
+selected the answer action on every train prompt yet failed to fit the text.
+
+#### D3: truncation, loss coverage, sampling, checkpoint, execute routing
+
+- **Length and truncation (`max_len` 128):** theory train total ids range
+  30-80 (mean 47.3), val 27-74 (42.25), test 24-60 (42.62). Action + answer +
+  end response spans 14-47 tokens (mean 28.67). Zero theory examples exceed the
+  truncation threshold `max_len + 1 = 129` in any split.
+- **Loss coverage:** for all 96/24/24 train/val/test theory samples, prompt
+  targets have weight 0, the action token has weight 2.0, and every action,
+  answer and end target is covered (`prompt_all_masked_count` = 96/24/24,
+  `response_covered_count` = 96/24/24, `action_weight_ok_count` = 96/24/24), so
+  the theory strings and `<|end|>` receive loss. Loss truncation is not the
+  cause of A theory 0%.
+- **Actual sampled theory share:** replaying the trainer draw order for 300
+  steps x 16 draws/step (4,800 draws) for A math gives theory share 0.4963,
+  0.5038, 0.5163 for seeds 0, 1, 2 (nominal 0.5), with 0 steps lacking theory.
+  For B over 600 steps x 16 draws (9,600 draws), overall theory share is
+  0.2475, 0.2514, 0.2549 (nominal 0.25 after 50/50 domain choice); 3, 3 and 6
+  steps respectively had zero theory draws. Theory was not starved in sampling.
+- **Selected checkpoint and criterion:** A math selected step 300/300 (best val
+  loss 0.9763, 1.0072, 0.9745; last evaluation) for seeds 0/1/2; B selected step
+  600/600 (best val 0.6377, 0.6251, 0.6097; last evaluation). Criterion is
+  lowest validation masked token CE with eval `action_weight=1.0`; A is the
+  mean of math theory + arithmetic val parts, B is
+  0.5*(mean(math theory, arithmetic) + biology). Eval every 50 steps for A /
+  100 for B and at the final step. No early best checkpoint caused the 0%.
+- **Theory prompts sent to execute:** on test, A forced adapter sends 11/24
+  theory prompts to `execute` on every seed (33/72 across seeds), and B sends
+  11/24 on every seed (33/72); both choose `answer` on the other 13/24 and
+  get 0% on the answer ones. On val: A 9/24 each seed (27/72), B 7, 8, 8 (23/72).
+  Train sends 0/96 to execute for both. For reference, the frozen base sends
+  14/24 test, 10/24 val and 18/96 train theory prompts to execute; the final
+  guarded A uses base actions on all theory prompts because the guard has no
+  math contract.
+
+#### D4: theory-only rank 32 adapter on 24 examples
+
+Setup: `hive-h1-d4-theory24-s0`, math LoRA rank 32 / alpha 64, train pool
+limited to the 24 original theory train examples (no arithmetic; `theory_ratio`
+1.0), 300 steps, lr 1e-3, seed 0, batch 8 x grad_accum 2, max_len 128.
+
+| Checkpoint                        | Train exact | Train token loss | Val exact | Val token loss |
+| --------------------------------- | ----------- | ---------------- | --------- | -------------- |
+| Best val (step 50, `adapter.pt`)  | 0/24 (0.0%) | 1.4805           | 0/24      | 7.6970         |
+| Last step 300 (`adapter-last.pt`) | 0/24 (0.0%) | 1.2279           | 0/24      | 10.2877        |
+
+Logged trainer train loss went 11.689 (step 1) -> 1.230 (step 300), using
+`action_weight=2.0`; the token losses above are recomputed on the 24 examples
+with eval `action_weight=1.0`. Validation metric chose step 50 (metric 4.607)
+because it averages theory 7.697 with untrained arithmetic 1.517; step 300 val
+theory degraded to 10.288. The adapter does **not** fit even 24 theory-only
+examples: train exact is 0/24 on both checkpoints and token loss stays around
+1.2-1.5 instead of approaching 0. Per the stop rule, the 96-example theory-only
+variant was not run. D4 eliminates data mixing with arithmetic and data volume
+as sufficient explanations; with this LoRA setup at lr 1e-3, even a single
+small theory-only subset is not memorized.
 
 ## Success criteria
 
@@ -355,14 +543,14 @@ Original H1 (before follow-up):
 | no_forgetting: replay drop <=1 pt for A                    | FAIL   | Arithmetic -0.44 pt; Code Mode -11.78 pt; router actions -26.59 pt; external accuracy -30.57 pt; external hallucination +94.30 pt. |
 | router_gap: A within 3 pt of C oracle                      | PASS   | 0.00 pt gap on math and biology; original router domain accuracy 99.87%.                                                           |
 
-Follow-up with expanded data and contract guard:
+Follow-up with expanded data, reported separately for the two modular variants:
 
-| Criterion                                                  | Result | Measured evidence                                                                                                         |
-| ---------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------- |
-| modular_wins_or_ties: A within 1 pt below B on each domain | FAIL   | Math A 44.83 vs B 49.04 (-4.21 pt). Biology A 34.11 vs B 44.57 (-10.46 pt).                                               |
-| efficiency: A trains <10% of B parameters                  | PASS   | A 9,439,491 vs B 123,999,744 = 7.612%.                                                                                    |
-| no_forgetting: replay drop <=1 pt for A                    | PASS   | Arithmetic 0.00 pt; Code Mode 0.00 pt; router actions 0.00 pt; external accuracy 0.00 pt; external hallucination 0.00 pt. |
-| router_gap: A within 3 pt of C oracle                      | PASS   | 0.00 pt, with forced oracle A/C domain accuracy matching (math 44.83, biology 34.11).                                     |
+| Criterion                                                  | Gate only       | Gate + guard           | Measured evidence                                                                                                                                                                                                                          |
+| ---------------------------------------------------------- | --------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| modular_wins_or_ties: A within 1 pt below B on each domain | FAIL            | FAIL                   | Math A 44.83 vs B 49.04 (-4.21 pt). Biology A 34.11 vs B 44.57 (-10.46 pt).                                                                                                                                                                |
+| efficiency: A trains <10% of B parameters                  | PASS            | PASS                   | A 9,439,491 vs B 123,999,744 = 7.612%.                                                                                                                                                                                                     |
+| no_forgetting: replay drop <=1 pt for A                    | FAIL            | PASS (by construction) | Gate only: external hallucination +61.14 pt, external accuracy -24.53 pt, external action -44.30 pt, router actions -0.98 pt; arithmetic/codemode 0.00 pt. Gate + guard: all replay deltas 0.00 pt because the guard forces base behavior. |
+| router_gap: A within 3 pt of C oracle                      | NOT INFORMATIVE | NOT INFORMATIVE        | Per-seed math gaps +1.149, 0.000, -1.149 pt; biology 0.000 all seeds. Under guard A math is base behavior (44.83) and C math is the forced adapter (45.98, 44.83, 43.68); this is not a routing error measurement.                         |
 
 ## Smoke test (measured)
 
@@ -401,33 +589,41 @@ the tables come from the full 1.0 runs.
 
 ## Findings
 
-1. Router domain classification is effectively solved for in-domain prompts:
-   the original 2-class router reached 99.87% accuracy with 0.00 pt gap to the
-   oracle; the 3-class gate reaches 100% on held-out theory + biology in seed 0
-   (mean 93.64% +/- 5.50 across seeds, with some theory prompts falling to
-   other). Improving the domain head alone is not the bottleneck.
-2. With equal steps and tokens on the original data, rank-32 LoRA matched
-   monolithic arithmetic (51.56% both) but trailed on biology and theory. Data
-   expansion is the strongest lever tested: biology rose by 18.99 pt for A and
-   28.29 pt for B; monolithic theory rose by 22.22 pt.
-3. The original A collapsed on replay because adapters changed action decisions
-   on out-of-domain prompts. A frozen-base action path (step 1) restores replay
-   exactly but prevents the adapter from fixing biology action routing, so
-   domain accuracy falls to 0.00 biology.
-4. A learned 3-class OOD gate is not reliable enough under distribution shift on
-   this 125M frozen base: even with corrected labels and expanded data, 64.5% of
-   external prompts are assigned to a domain adapter (raw external other_rate
-   0.355), causing external hallucination 64.77%. A conservative output-contract
-   guard is required to keep false adapter activation at 0.000.
-5. With the contract guard, the modular arm passes no-forgetting exactly (all
-   replay deltas 0.00 pt), keeps 7.61% trainable parameters and 2.00 GB peak
-   VRAM, and improves biology from 15.12% to 34.11%. It still loses domain
-   accuracy to the expanded monolithic model, and A theory remains at 0.00%
-   (11/24 action errors and 13/24 wrong answers in seed 0 taxonomy) while B
-   theory reaches 36.11%.
-6. Rank 64 only adds +0.38 math and +1.94 biology over rank 32 expanded, within
-   noise, while doubling parameters and failing the <10% efficiency bar
-   (15.23% of B). Keep rank 32 for the next iteration.
+1. Two modular variants must not be conflated. The learned 3-class gate only
+   still fails no-forgetting on external prompts (64.5% misrouted to an adapter,
+   external hallucination 64.77%). The gate + guard variant passes replay
+   exactly only because the guard is a hand-written dataset-template heuristic
+   that forces the frozen base on every prompt except biology prompts containing
+   one of two exact contract strings. That PASS is by construction, not evidence
+   of learned OOD routing; external was used during diagnosis and is no longer a
+   clean held-out routing set.
+2. Final guarded A math equals the base model (44.83% domain, 0.00% theory,
+   52.00% arithmetic) because math never has a guard contract. The only domain
+   gain from guarded A is biology (15.12% -> 34.11%). Expanded B reaches 49.04%
+   math, 36.11% theory, 51.11% arithmetic and 44.57% biology. Domain parity
+   still fails for both variants (-4.21 pt math, -10.46 pt biology).
+3. Per-seed router gap is math +1.149, 0.000, -1.149 pt and biology 0.000 pt.
+   It is not informative under the guard: A math is base behavior and C forces
+   the math adapter. Do not use the 0.00 mean gap as a routing pass.
+4. External misrouting rose from phase 2 to phase 2b because the relabel moved
+   1,000 arithmetic rows out of math and into other and shrank math to 96 theory
+   rows. In-domain gate test accuracy improved (67.56% -> 93.64%) and
+   arithmetic/Code Mode other_rate rose to 99.8%, but natural-language external
+   prompts moved into the theory region: external misrouting 23.4% -> 64.5%
+   (seed 0: 30.8% -> 67.1%), hallucination 24.27% -> 64.77%.
+5. Theory diagnosis: expanded A forced on theory scores 0/96 exact on train for
+   all seeds and produces corrupted answer text, while B memorizes 96/96 train
+   and reaches 25.0-29.2% val and 33.3-37.5% test. A and B both send 11/24 test
+   theory prompts to execute; the base sends 14/24. Theory max_len 128 causes
+   zero truncation; prompt tokens are masked, action/answer/end are covered, and
+   actual sampled theory share matches nominal (A ~0.50, B ~0.25). All main runs
+   selected their final checkpoint (A step 300, B step 600) by val loss.
+6. D4 rank-32 theory-only on 24 examples (300 steps, lr 1e-3, seed 0) does not
+   fit: train exact 0/24 at best step 50 (train token loss 1.48) and at step 300
+   (1.228); val exact 0/24 and val token loss worsens from 7.70 to 10.29. The
+   96-example theory-only run was not triggered. This points to the LoRA
+   optimization regime (LR/steps) rather than arithmetic mixing or data volume;
+   rank 64 remains rejected (+0.38 math/+1.94 biology for 2x params).
 
 ## Estimates
 
@@ -437,14 +633,14 @@ a qualitative recommendation, not a performance prediction.
 
 ## Recommended next step
 
-Keep the frozen-base contract guard and the expanded data. The remaining gap is
-domain accuracy, mostly theory (A 0.00% vs B 36.11%) and biology (A 34.11% vs B
-44.57%). Do not scale model size or rank yet. Run one controlled experiment on
-the math adapter: train only theory (or upweight theory loss) with a lower LR
-and more optimizer steps, evaluating theory exact-match on the untouched q2
-test, and compare against a theory-only full fine-tune. That isolates whether
-the 0.00% theory ceiling is a LoRA optimization/mixing problem or a capacity
-limit before changing the architecture again.
+Run one controlled follow-up to D4: keep the rank-32 LoRA, 24 theory-only train
+examples, 300 steps, seed 0 and everything else identical, and lower only the LR
+from 1e-3 to 5e-5 (the monolithic B LR). Report train exact/token loss and val
+exact/token loss as in D4. If it fits train, then scale the same recipe to all
+96 theory train examples and compare against expanded B; if it still does not
+fit, stop tuning LoRA and evaluate a theory-only full fine-tune or different
+adapter targets. Do not run an LR sweep, redesign the gate, or train a
+monolithic-with-replay control until this single test is reviewed.
 
 ## Tests
 
@@ -453,14 +649,18 @@ limit before changing the architecture again.
   unrelated untracked test files from other work; the clean PR tree excludes
   them. `bun test data-gen`: 40 passing tests across 4 files.
 - `train/.venv/Scripts/python.exe train/tests/run_all.py`: `TODOS OK` across all
-  16 test files, including `test_hive_h1.py` and new
-  `test_hive_h1_replay.py` (Router action bypass, base answer routing, gate
-  other route, and contract guard).
+  16 test files, including `test_hive_h1.py` (now also checks
+  `theory_train_limit` slicing) and `test_hive_h1_replay.py` (Router action
+  bypass, base answer routing, gate other route, and contract guard).
 
 ## Verification artifacts
 
 All JSON numbers used for these tables are committed under
 `docs/hive-h1-results/` so the results can be recomputed without access to the
 machine: per-seed `eval.json`, training `summary.json`, router summaries and
-calibrations for baseline, original H1 arms, step 1, step 2 raw/guarded gates,
-expanded data, rank 64, smoke tests, and the phase summaries/taxonomy.
+calibrations for baseline, original H1 arms, step 1, phase 2/2b gate variants,
+expanded data, rank 64, smoke tests, and the phase summaries. The guard
+reporting caveats and per-seed gaps are in `router-gaps-per-seed.json`.
+`theory-diagnosis/` contains the D1 per-example dumps, `summary.json` (D1-D3),
+and D4 run/eval artifacts; `phase3-error-taxonomy.json` is explicitly the legacy
+pre-expansion seed 0 taxonomy.
