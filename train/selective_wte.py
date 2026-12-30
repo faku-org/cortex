@@ -73,13 +73,18 @@ def target_token_ids(samples) -> set[int]:
 class SelectiveRows(nn.Module):
     """Trainable copies of selected tied wte/head rows."""
 
-    def __init__(self, row_ids: torch.Tensor, rows: torch.Tensor):
+    def __init__(self, row_ids: torch.Tensor, rows: torch.Tensor, vocab_size: int):
         super().__init__()
         if row_ids.ndim != 1:
             raise ValueError("row_ids must be 1-D")
         if rows.ndim != 2 or rows.size(0) != row_ids.numel():
             raise ValueError("rows must have shape [n_selected, dim]")
         self.register_buffer("row_ids", row_ids.to(dtype=torch.long))
+        mapping = torch.full((int(vocab_size),), -1, dtype=torch.long, device=row_ids.device)
+        mapping[row_ids.to(dtype=torch.long)] = torch.arange(
+            row_ids.numel(), device=row_ids.device, dtype=torch.long
+        )
+        self.register_buffer("id_to_sel", mapping)
         self.rows = nn.Parameter(rows.detach().clone())
 
     def compose(self, frozen_weight: torch.Tensor) -> torch.Tensor:
@@ -88,19 +93,42 @@ class SelectiveRows(nn.Module):
             0, self.row_ids, self.rows.to(dtype=frozen_weight.dtype)
         )
 
+    def embed(self, idx: torch.Tensor, frozen_weight: torch.Tensor) -> torch.Tensor:
+        """Look up frozen rows, then overwrite selected token ids with trained copies."""
+        hidden = F.embedding(idx, frozen_weight)
+        selected = self.id_to_sel[idx]
+        take = selected >= 0
+        gathered = F.embedding(selected.clamp(min=0), self.rows.to(dtype=hidden.dtype))
+        return torch.where(take.unsqueeze(-1), gathered, hidden)
+
+    def logits(self, hidden: torch.Tensor, frozen_weight: torch.Tensor) -> torch.Tensor:
+        """Project hidden states with the frozen table, then replace selected columns."""
+        logits = F.linear(hidden, frozen_weight)
+        chosen = F.linear(hidden, self.rows.to(dtype=hidden.dtype))
+        return logits.index_copy(-1, self.row_ids, chosen)
+
 
 def _composed_weight(model: nn.Module) -> torch.Tensor:
     return model.selective_rows.compose(model.wte.weight)
 
 
-def _patch_forwards(model: nn.Module) -> None:
+def _patch_forwards(model: nn.Module, efficient: bool = True) -> None:
     if getattr(model, "_selective_rows_patched", False):
         return
 
+    def _embed(self, idx):
+        if efficient:
+            return self.selective_rows.embed(idx, self.wte.weight)
+        return F.embedding(idx, _composed_weight(self))
+
+    def _logits(self, hidden):
+        if efficient:
+            return self.selective_rows.logits(hidden, self.wte.weight)
+        return F.linear(hidden, _composed_weight(self))
+
     def forward_features(self, idx):
         T = idx.size(1)
-        weight = _composed_weight(self)
-        x = F.embedding(idx, weight) + self.wpe(torch.arange(T, device=idx.device))
+        x = _embed(self, idx) + self.wpe(torch.arange(T, device=idx.device))
         for block in self.blocks:
             x = (
                 checkpoint(block, x, use_reentrant=False)
@@ -111,7 +139,7 @@ def _patch_forwards(model: nn.Module) -> None:
 
     def forward(self, idx, targets=None):
         x = self.forward_features(idx)
-        logits = F.linear(x, _composed_weight(self))
+        logits = _logits(self, x)
         loss = (
             None
             if targets is None
@@ -133,8 +161,7 @@ def _patch_forwards(model: nn.Module) -> None:
             if position_ids is None
             else position_ids
         )
-        weight = _composed_weight(self)
-        x = F.embedding(idx, weight) + self.wpe(pos)
+        x = _embed(self, idx) + self.wpe(pos)
         presents = []
         for i, block in enumerate(self.blocks):
             x, present = block(
@@ -144,16 +171,19 @@ def _patch_forwards(model: nn.Module) -> None:
                 attn_mask=attn_mask,
             )
             presents.append(present)
-        logits = F.linear(self.ln_f(x), weight)
+        logits = _logits(self, self.ln_f(x))
         return logits, tuple(presents)
 
     model.forward_features = forward_features.__get__(model, type(model))
     model.forward = forward.__get__(model, type(model))
     model.forward_cached = forward_cached.__get__(model, type(model))
     model._selective_rows_patched = True
+    model._selective_efficient = bool(efficient)
 
 
-def attach_selective_rows(model: nn.Module, row_ids, init_rows=None) -> SelectiveRows:
+def attach_selective_rows(
+    model: nn.Module, row_ids, init_rows=None, efficient: bool = True
+) -> SelectiveRows:
     """Freeze the tied table and train only the selected row copies."""
     device = model.wte.weight.device
     dtype = model.wte.weight.dtype
@@ -164,12 +194,12 @@ def attach_selective_rows(model: nn.Module, row_ids, init_rows=None) -> Selectiv
         rows = model.wte.weight.data.index_select(0, ids).clone()
     else:
         rows = torch.as_tensor(init_rows, device=device, dtype=dtype)
-    module = SelectiveRows(ids, rows)
+    module = SelectiveRows(ids, rows, vocab_size=model.wte.weight.size(0))
     model.add_module("selective_rows", module)
     model.wte.weight.requires_grad_(False)
     if model.head.weight is not model.wte.weight:
         model.head.weight.requires_grad_(False)
-    _patch_forwards(model)
+    _patch_forwards(model, efficient=efficient)
     return module
 
 
