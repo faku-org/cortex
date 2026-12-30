@@ -1,0 +1,850 @@
+{
+  "mode": "theory-targets",
+  "n": 211,
+  "rows": [
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 13,
+      "piece": "."
+    },
+    {
+      "id": 25,
+      "piece": ":"
+    },
+    {
+      "id": 52,
+      "piece": "U"
+    },
+    {
+      "id": 64,
+      "piece": "a"
+    },
+    {
+      "id": 68,
+      "piece": "e"
+    },
+    {
+      "id": 72,
+      "piece": "i"
+    },
+    {
+      "id": 73,
+      "piece": "j"
+    },
+    {
+      "id": 78,
+      "piece": "o"
+    },
+    {
+      "id": 84,
+      "piece": "u"
+    },
+    {
+      "id": 89,
+      "piece": "z"
+    },
+    {
+      "id": 94,
+      "piece": "�"
+    },
+    {
+      "id": 118,
+      "piece": "�"
+    },
+    {
+      "id": 260,
+      "piece": "re"
+    },
+    {
+      "id": 264,
+      "piece": " s"
+    },
+    {
+      "id": 265,
+      "piece": "at"
+    },
+    {
+      "id": 267,
+      "piece": " o"
+    },
+    {
+      "id": 268,
+      "piece": "en"
+    },
+    {
+      "id": 269,
+      "piece": " c"
+    },
+    {
+      "id": 271,
+      "piece": "is"
+    },
+    {
+      "id": 272,
+      "piece": "an"
+    },
+    {
+      "id": 273,
+      "piece": "or"
+    },
+    {
+      "id": 274,
+      "piece": "es"
+    },
+    {
+      "id": 276,
+      "piece": "ed"
+    },
+    {
+      "id": 284,
+      "piece": " to"
+    },
+    {
+      "id": 285,
+      "piece": " m"
+    },
+    {
+      "id": 291,
+      "piece": "ic"
+    },
+    {
+      "id": 292,
+      "piece": "as"
+    },
+    {
+      "id": 299,
+      "piece": " n"
+    },
+    {
+      "id": 300,
+      "piece": " l"
+    },
+    {
+      "id": 304,
+      "piece": " e"
+    },
+    {
+      "id": 305,
+      "piece": "ro"
+    },
+    {
+      "id": 312,
+      "piece": "id"
+    },
+    {
+      "id": 324,
+      "piece": "ad"
+    },
+    {
+      "id": 331,
+      "piece": " y"
+    },
+    {
+      "id": 334,
+      "piece": " u"
+    },
+    {
+      "id": 346,
+      "piece": "il"
+    },
+    {
+      "id": 352,
+      "piece": " 1"
+    },
+    {
+      "id": 361,
+      "piece": "if"
+    },
+    {
+      "id": 362,
+      "piece": " 2"
+    },
+    {
+      "id": 369,
+      "piece": " con"
+    },
+    {
+      "id": 377,
+      "piece": "ul"
+    },
+    {
+      "id": 384,
+      "piece": " se"
+    },
+    {
+      "id": 386,
+      "piece": " pro"
+    },
+    {
+      "id": 390,
+      "piece": " de"
+    },
+    {
+      "id": 395,
+      "piece": "est"
+    },
+    {
+      "id": 401,
+      "piece": " com"
+    },
+    {
+      "id": 418,
+      "piece": "os"
+    },
+    {
+      "id": 424,
+      "piece": " su"
+    },
+    {
+      "id": 429,
+      "piece": "nt"
+    },
+    {
+      "id": 430,
+      "piece": "ra"
+    },
+    {
+      "id": 435,
+      "piece": " al"
+    },
+    {
+      "id": 452,
+      "piece": "iv"
+    },
+    {
+      "id": 485,
+      "piece": "ide"
+    },
+    {
+      "id": 494,
+      "piece": "ie"
+    },
+    {
+      "id": 513,
+      "piece": " 3"
+    },
+    {
+      "id": 518,
+      "piece": "ue"
+    },
+    {
+      "id": 523,
+      "piece": " so"
+    },
+    {
+      "id": 551,
+      "piece": " en"
+    },
+    {
+      "id": 552,
+      "piece": " comp"
+    },
+    {
+      "id": 555,
+      "piece": " un"
+    },
+    {
+      "id": 571,
+      "piece": "ib"
+    },
+    {
+      "id": 574,
+      "piece": "ven"
+    },
+    {
+      "id": 581,
+      "piece": " res"
+    },
+    {
+      "id": 583,
+      "piece": " per"
+    },
+    {
+      "id": 604,
+      "piece": " 4"
+    },
+    {
+      "id": 636,
+      "piece": " part"
+    },
+    {
+      "id": 642,
+      "piece": " 5"
+    },
+    {
+      "id": 647,
+      "piece": "mer"
+    },
+    {
+      "id": 657,
+      "piece": " 0"
+    },
+    {
+      "id": 718,
+      "piece": " 6"
+    },
+    {
+      "id": 723,
+      "piece": "ual"
+    },
+    {
+      "id": 728,
+      "piece": "ces"
+    },
+    {
+      "id": 782,
+      "piece": "ng"
+    },
+    {
+      "id": 805,
+      "piece": "man"
+    },
+    {
+      "id": 807,
+      "piece": " 8"
+    },
+    {
+      "id": 890,
+      "piece": " long"
+    },
+    {
+      "id": 920,
+      "piece": " ent"
+    },
+    {
+      "id": 952,
+      "piece": "io"
+    },
+    {
+      "id": 979,
+      "piece": "ci"
+    },
+    {
+      "id": 987,
+      "piece": " inter"
+    },
+    {
+      "id": 1033,
+      "piece": " exp"
+    },
+    {
+      "id": 1034,
+      "piece": " op"
+    },
+    {
+      "id": 1087,
+      "piece": "cent"
+    },
+    {
+      "id": 1117,
+      "piece": " med"
+    },
+    {
+      "id": 1188,
+      "piece": " val"
+    },
+    {
+      "id": 1216,
+      "piece": " fr"
+    },
+    {
+      "id": 1224,
+      "piece": " comple"
+    },
+    {
+      "id": 1228,
+      "piece": "aj"
+    },
+    {
+      "id": 1288,
+      "piece": " el"
+    },
+    {
+      "id": 1333,
+      "piece": " tri"
+    },
+    {
+      "id": 1334,
+      "piece": " rest"
+    },
+    {
+      "id": 1401,
+      "piece": " var"
+    },
+    {
+      "id": 1426,
+      "piece": " pos"
+    },
+    {
+      "id": 1462,
+      "piece": "to"
+    },
+    {
+      "id": 1552,
+      "piece": " prom"
+    },
+    {
+      "id": 1569,
+      "piece": " ve"
+    },
+    {
+      "id": 1582,
+      "piece": " par"
+    },
+    {
+      "id": 1619,
+      "piece": " del"
+    },
+    {
+      "id": 1658,
+      "piece": " es"
+    },
+    {
+      "id": 1679,
+      "piece": " 25"
+    },
+    {
+      "id": 1734,
+      "piece": "ene"
+    },
+    {
+      "id": 1785,
+      "piece": " event"
+    },
+    {
+      "id": 1787,
+      "piece": " pot"
+    },
+    {
+      "id": 1802,
+      "piece": " 100"
+    },
+    {
+      "id": 1819,
+      "piece": "por"
+    },
+    {
+      "id": 1861,
+      "piece": " prob"
+    },
+    {
+      "id": 2160,
+      "piece": " sum"
+    },
+    {
+      "id": 2179,
+      "piece": " ra"
+    },
+    {
+      "id": 2188,
+      "piece": "go"
+    },
+    {
+      "id": 2336,
+      "piece": " fig"
+    },
+    {
+      "id": 2341,
+      "piece": " sus"
+    },
+    {
+      "id": 2367,
+      "piece": "ades"
+    },
+    {
+      "id": 2380,
+      "piece": " represent"
+    },
+    {
+      "id": 2457,
+      "piece": " final"
+    },
+    {
+      "id": 2469,
+      "piece": " neg"
+    },
+    {
+      "id": 2528,
+      "piece": "lt"
+    },
+    {
+      "id": 2616,
+      "piece": "na"
+    },
+    {
+      "id": 2634,
+      "piece": "é"
+    },
+    {
+      "id": 2659,
+      "piece": " div"
+    },
+    {
+      "id": 2684,
+      "piece": " prim"
+    },
+    {
+      "id": 2699,
+      "piece": " indic"
+    },
+    {
+      "id": 2731,
+      "piece": "uel"
+    },
+    {
+      "id": 2779,
+      "piece": " base"
+    },
+    {
+      "id": 2850,
+      "piece": "ores"
+    },
+    {
+      "id": 3118,
+      "piece": "Un"
+    },
+    {
+      "id": 3529,
+      "piece": "ero"
+    },
+    {
+      "id": 3671,
+      "piece": " esc"
+    },
+    {
+      "id": 3755,
+      "piece": "ida"
+    },
+    {
+      "id": 3802,
+      "piece": " enter"
+    },
+    {
+      "id": 4064,
+      "piece": " %"
+    },
+    {
+      "id": 4101,
+      "piece": " 90"
+    },
+    {
+      "id": 4164,
+      "piece": "met"
+    },
+    {
+      "id": 4448,
+      "piece": "ias"
+    },
+    {
+      "id": 4533,
+      "piece": "ado"
+    },
+    {
+      "id": 4669,
+      "piece": "uy"
+    },
+    {
+      "id": 4679,
+      "piece": "bre"
+    },
+    {
+      "id": 4763,
+      "piece": "ada"
+    },
+    {
+      "id": 4892,
+      "piece": "ribe"
+    },
+    {
+      "id": 5330,
+      "piece": "ura"
+    },
+    {
+      "id": 5470,
+      "piece": " numer"
+    },
+    {
+      "id": 5733,
+      "piece": "ano"
+    },
+    {
+      "id": 6184,
+      "piece": " �"
+    },
+    {
+      "id": 6335,
+      "piece": "rad"
+    },
+    {
+      "id": 6557,
+      "piece": "á"
+    },
+    {
+      "id": 7079,
+      "piece": "ador"
+    },
+    {
+      "id": 7200,
+      "piece": "°"
+    },
+    {
+      "id": 7297,
+      "piece": " division"
+    },
+    {
+      "id": 7813,
+      "piece": " sin"
+    },
+    {
+      "id": 8083,
+      "piece": "ima"
+    },
+    {
+      "id": 8358,
+      "piece": " que"
+    },
+    {
+      "id": 8591,
+      "piece": " la"
+    },
+    {
+      "id": 8836,
+      "piece": "í"
+    },
+    {
+      "id": 8847,
+      "piece": "ras"
+    },
+    {
+      "id": 9339,
+      "piece": "esis"
+    },
+    {
+      "id": 9527,
+      "piece": "El"
+    },
+    {
+      "id": 9591,
+      "piece": " mayor"
+    },
+    {
+      "id": 9717,
+      "piece": " lad"
+    },
+    {
+      "id": 10455,
+      "piece": "itudes"
+    },
+    {
+      "id": 11267,
+      "piece": " desp"
+    },
+    {
+      "id": 11470,
+      "piece": " 360"
+    },
+    {
+      "id": 11546,
+      "piece": " 180"
+    },
+    {
+      "id": 12199,
+      "piece": " solo"
+    },
+    {
+      "id": 12379,
+      "piece": " da"
+    },
+    {
+      "id": 12843,
+      "piece": "isible"
+    },
+    {
+      "id": 13358,
+      "piece": " incl"
+    },
+    {
+      "id": 13576,
+      "piece": " divid"
+    },
+    {
+      "id": 13621,
+      "piece": " rect"
+    },
+    {
+      "id": 14083,
+      "piece": " divide"
+    },
+    {
+      "id": 14625,
+      "piece": "resa"
+    },
+    {
+      "id": 14772,
+      "piece": "La"
+    },
+    {
+      "id": 14991,
+      "piece": "abil"
+    },
+    {
+      "id": 15082,
+      "piece": " multipl"
+    },
+    {
+      "id": 16964,
+      "piece": " por"
+    },
+    {
+      "id": 18548,
+      "piece": " cant"
+    },
+    {
+      "id": 18840,
+      "piece": "ón"
+    },
+    {
+      "id": 18856,
+      "piece": "empl"
+    },
+    {
+      "id": 18912,
+      "piece": " cu"
+    },
+    {
+      "id": 20954,
+      "piece": "és"
+    },
+    {
+      "id": 21176,
+      "piece": " superf"
+    },
+    {
+      "id": 21356,
+      "piece": "ú"
+    },
+    {
+      "id": 21468,
+      "piece": "rea"
+    },
+    {
+      "id": 22019,
+      "piece": "cur"
+    },
+    {
+      "id": 22346,
+      "piece": " los"
+    },
+    {
+      "id": 23430,
+      "piece": " dos"
+    },
+    {
+      "id": 23828,
+      "piece": "Prim"
+    },
+    {
+      "id": 25244,
+      "piece": "cup"
+    },
+    {
+      "id": 28622,
+      "piece": " exponent"
+    },
+    {
+      "id": 28903,
+      "piece": "Los"
+    },
+    {
+      "id": 29634,
+      "piece": "encia"
+    },
+    {
+      "id": 29690,
+      "piece": "ía"
+    },
+    {
+      "id": 31457,
+      "piece": " denomin"
+    },
+    {
+      "id": 32009,
+      "piece": "aci"
+    },
+    {
+      "id": 32465,
+      "piece": " decimal"
+    },
+    {
+      "id": 32482,
+      "piece": "idad"
+    },
+    {
+      "id": 32660,
+      "piece": " ll"
+    },
+    {
+      "id": 32691,
+      "piece": " mism"
+    },
+    {
+      "id": 33721,
+      "piece": " si"
+    },
+    {
+      "id": 37427,
+      "piece": "dos"
+    },
+    {
+      "id": 39990,
+      "piece": " las"
+    },
+    {
+      "id": 40138,
+      "piece": "ás"
+    },
+    {
+      "id": 41909,
+      "piece": "adr"
+    },
+    {
+      "id": 43348,
+      "piece": "ulo"
+    },
+    {
+      "id": 44456,
+      "piece": "acci"
+    },
+    {
+      "id": 45329,
+      "piece": " ig"
+    },
+    {
+      "id": 46152,
+      "piece": " repet"
+    },
+    {
+      "id": 46436,
+      "piece": " posit"
+    },
+    {
+      "id": 46668,
+      "piece": " ti"
+    },
+    {
+      "id": 49443,
+      "piece": "acion"
+    },
+    {
+      "id": 50258,
+      "piece": "<|answer|>"
+    },
+    {
+      "id": 50263,
+      "piece": "<|end|>"
+    }
+  ]
+}

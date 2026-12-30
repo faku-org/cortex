@@ -1,0 +1,98 @@
+{
+  "lora_s0_train_tf": {
+    "n": 96,
+    "tf_tok_acc": 0.8855377906976745,
+    "mean_bad_per_seq": 3.28125,
+    "min_bad": 1,
+    "max_bad": 6,
+    "seqs_with_1_to_4_bad": 69,
+    "n_fail_tokens": 315,
+    "fail_gold_mean_n_cos_ge_0.999": 29443.89523809524,
+    "top_fail_gold_ids": [
+      [
+        2659,
+        28
+      ],
+      [
+        7200,
+        24
+      ],
+      [
+        12843,
+        22
+      ],
+      [
+        43348,
+        20
+      ],
+      [
+        33721,
+        16
+      ],
+      [
+        2699,
+        12
+      ],
+      [
+        15082,
+        12
+      ],
+      [
+        1401,
+        8
+      ],
+      [
+        5470,
+        8
+      ],
+      [
+        31457,
+        8
+      ],
+      [
+        41909,
+        8
+      ],
+      [
+        4533,
+        8
+      ]
+    ]
+  },
+  "probe": [
+    {
+      "name": "lora_only_24",
+      "hist": [
+        {
+          "step": 200,
+          "train_loss": 1.2068392634391785,
+          "greedy_n_ok": 0,
+          "sample_gen": "Un número yako es un entero mayor que 1 que solo espain@ por 1 y por sí mismo."
+        }
+      ],
+      "final": {
+        "step": 200,
+        "train_loss": 1.2068392634391785,
+        "greedy_n_ok": 0,
+        "sample_gen": "Un número yako es un entero mayor que 1 que solo espain@ por 1 y por sí mismo."
+      }
+    },
+    {
+      "name": "lora_plus_full_wte_24",
+      "hist": [
+        {
+          "step": 200,
+          "train_loss": 0.047008927911520004,
+          "greedy_n_ok": 24,
+          "sample_gen": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo."
+        }
+      ],
+      "final": {
+        "step": 200,
+        "train_loss": 0.047008927911520004,
+        "greedy_n_ok": 24,
+        "sample_gen": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo."
+      }
+    }
+  ]
+}

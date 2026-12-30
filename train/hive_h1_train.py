@@ -36,6 +36,15 @@ from adapter import (
     trainable_params,
 )
 from hive_h1_data import load_domain_data
+from selective_wte import (
+    BASE_PARAM_COUNT,
+    SELECT_MODES,
+    assert_unselected_unchanged,
+    attach_selective_rows,
+    select_row_ids,
+    unfreeze_full_wte,
+    wte_payload,
+)
 from sft import collate, weighted_loss
 from sft_format import to_xy
 from train import atomic_save, lr_at, truncate_metrics
@@ -77,6 +86,12 @@ DEFAULTS = {
         "seed": 0,
         "dtype": "bfloat16",
         "compile": False,
+    },
+    "embed": {
+        "mode": "none",
+        "select": "theory-targets",
+        "lr": 5e-5,
+        "min_lr": 5e-6,
     },
 }
 
@@ -134,6 +149,16 @@ def load_config(args) -> dict:
                 "alpha": args.lora_alpha,
                 "dropout": args.lora_dropout,
                 "targets": args.lora_targets,
+            }.items()
+            if v is not None
+        },
+        "embed": {
+            k: v
+            for k, v in {
+                "mode": args.embed_mode,
+                "select": args.row_select,
+                "lr": args.embed_lr,
+                "min_lr": args.embed_min_lr,
             }.items()
             if v is not None
         },
@@ -238,6 +263,10 @@ def main():
     ap.add_argument("--lora-alpha", type=float)
     ap.add_argument("--lora-dropout", type=float)
     ap.add_argument("--lora-targets", nargs="+")
+    ap.add_argument("--embed-mode", choices=["none", "selective", "full"])
+    ap.add_argument("--row-select", choices=list(SELECT_MODES))
+    ap.add_argument("--embed-lr", type=float)
+    ap.add_argument("--embed-min-lr", type=float)
     ap.add_argument("--compile", dest="compile_override", action="store_true")
     ap.add_argument("--no-compile", dest="compile_override", action="store_false")
     ap.set_defaults(compile_override=None)
@@ -307,6 +336,10 @@ def main():
     model, base_cfg, _ = load_model(str(resolve_path(cfg["init"])), device, extend=True)
     if "sft" not in base_cfg:
         init_special_rows(model)
+    embed_cfg = cfg.get("embed") or {"mode": "none"}
+    embed_mode = embed_cfg.get("mode", "none") if arm == "modular" else "none"
+    row_ids = None
+    frozen_wte = model.wte.weight.detach().clone()
     if arm == "modular":
         lcfg = cfg["lora"]
         add_lora(
@@ -316,29 +349,103 @@ def main():
             dropout=float(lcfg["dropout"]),
             targets=tuple(lcfg["targets"]),
         )
+        if embed_mode == "selective":
+            row_ids = select_row_ids(data, embed_cfg.get("select", "theory-targets"))
+            attach_selective_rows(model, row_ids)
+        elif embed_mode == "full":
+            unfreeze_full_wte(model)
+        elif embed_mode != "none":
+            raise SystemExit(f"unknown embed mode: {embed_mode}")
     n_trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
     n_total = sum(p.numel() for p in model.parameters())
+    n_row_params = 0
+    if embed_mode == "selective":
+        n_row_params = int(model.selective_rows.rows.numel())
+    elif embed_mode == "full":
+        n_row_params = int(model.wte.weight.numel())
 
     T = int(tr["max_len"])
     tokens_per_step = int(tr["batch_size"]) * int(tr["grad_accum"]) * T
     train_part = model if n_trainable else model
     params = [p for p in train_part.parameters() if p.requires_grad]
-    decay = [p for p in params if p.dim() >= 2]
-    nodecay = [p for p in params if p.dim() < 2]
-    opt = torch.optim.AdamW(
-        [
-            {"params": decay, "weight_decay": float(tr["weight_decay"])},
-            {"params": nodecay, "weight_decay": 0.0},
-        ],
-        lr=float(tr["lr"]),
-        betas=(0.9, 0.95),
-        fused=use_cuda,
-    )
+    lora_params = [
+        p
+        for n, p in train_part.named_parameters()
+        if p.requires_grad and ".lora_" in n
+    ]
+    embed_params = [
+        p
+        for n, p in train_part.named_parameters()
+        if p.requires_grad and ".lora_" not in n
+    ]
+    if arm == "modular" and embed_mode != "none":
+        decay = [p for p in lora_params if p.dim() >= 2]
+        nodecay = [p for p in lora_params if p.dim() < 2]
+        groups = []
+        if decay:
+            groups.append(
+                {
+                    "params": decay,
+                    "weight_decay": float(tr["weight_decay"]),
+                    "base_lr": float(tr["lr"]),
+                    "base_min_lr": float(tr["min_lr"]),
+                }
+            )
+        if nodecay:
+            groups.append(
+                {
+                    "params": nodecay,
+                    "weight_decay": 0.0,
+                    "base_lr": float(tr["lr"]),
+                    "base_min_lr": float(tr["min_lr"]),
+                }
+            )
+        if embed_params:
+            groups.append(
+                {
+                    "params": embed_params,
+                    "weight_decay": float(tr["weight_decay"]),
+                    "base_lr": float(embed_cfg.get("lr", 5e-5)),
+                    "base_min_lr": float(embed_cfg.get("min_lr", 5e-6)),
+                }
+            )
+        opt = torch.optim.AdamW(
+            groups, lr=float(tr["lr"]), betas=(0.9, 0.95), fused=use_cuda
+        )
+    else:
+        decay = [p for p in params if p.dim() >= 2]
+        nodecay = [p for p in params if p.dim() < 2]
+        opt = torch.optim.AdamW(
+            [
+                {"params": decay, "weight_decay": float(tr["weight_decay"])},
+                {"params": nodecay, "weight_decay": 0.0},
+            ],
+            lr=float(tr["lr"]),
+            betas=(0.9, 0.95),
+            fused=use_cuda,
+        )
 
     start, best_val, best_step = 1, float("inf"), 0
     if resume_ck is not None:
         if arm == "modular":
             load_adapter_state(model, resume_ck["model"])
+            extra = resume_ck.get("wte")
+            if extra is not None:
+                if extra["mode"] == "selective":
+                    model.selective_rows.rows.data.copy_(
+                        extra["weight"].to(
+                            device=model.selective_rows.rows.device,
+                            dtype=model.selective_rows.rows.dtype,
+                        )
+                    )
+                elif extra["mode"] == "full":
+                    model.wte.weight.data.copy_(
+                        extra["weight"].to(
+                            device=model.wte.weight.device, dtype=model.wte.weight.dtype
+                        )
+                    )
+                else:
+                    raise SystemExit(f"unknown resume wte mode: {extra['mode']}")
         else:
             model.load_state_dict(resume_ck["model"])
         opt.load_state_dict(resume_ck["opt"])
@@ -362,10 +469,15 @@ def main():
             "theory_train_limit": theory_train_limit,
         },
         "lora": cfg["lora"] if arm == "modular" else None,
+        "embed": embed_cfg if arm == "modular" else None,
+        "n_selected_rows": 0 if row_ids is None else len(row_ids),
         "train": tr,
         "tokens_per_step": tokens_per_step,
         "n_trainable": n_trainable,
+        "n_row_params": n_row_params,
         "n_total_params": n_total,
+        "n_base_params": BASE_PARAM_COUNT,
+        "trainable_share_of_base": n_trainable / BASE_PARAM_COUNT,
         "device": device,
     }
     (out / "config.json").write_text(json.dumps(cfg_out, indent=2), encoding="utf-8")
@@ -430,6 +542,9 @@ def main():
             "dropout": float(lcfg["dropout"]),
             "data_dir": str(ROOT / "data-gen"),
             "theory_ratio": float(tr["theory_ratio"]),
+            "embed_mode": embed_mode,
+            "row_select": embed_cfg.get("select") if embed_mode == "selective" else None,
+            "n_selected_rows": 0 if row_ids is None else len(row_ids),
             "steps": step,
             "seed": seed,
             "val": metric,
@@ -443,6 +558,7 @@ def main():
         atomic_save(
             {
                 "model": state,
+                "wte": wte_payload(raw_model) if arm == "modular" else None,
                 "opt": opt.state_dict(),
                 "step": step,
                 "best_val": best_val,
@@ -477,7 +593,15 @@ def main():
             },
         )
         for g in opt.param_groups:
-            g["lr"] = lr
+            g["lr"] = lr_at(
+                step - 1,
+                {
+                    "warmup_steps": int(tr["warmup_steps"]),
+                    "max_steps": int(tr["max_steps"]),
+                    "lr": float(g.get("base_lr", tr["lr"])),
+                    "min_lr": float(g.get("base_min_lr", tr["min_lr"])),
+                },
+            )
         model.train()
         t0 = time.perf_counter()
         tot, ntok = 0.0, 0
@@ -495,6 +619,8 @@ def main():
         torch.nn.utils.clip_grad_norm_(params, float(tr["grad_clip"]))
         opt.step()
         opt.zero_grad(set_to_none=True)
+        if embed_mode == "selective":
+            assert_unselected_unchanged(raw_model.wte.weight.data, frozen_wte, row_ids)
         if use_cuda:
             torch.cuda.synchronize()
         tps = ntok / max(time.perf_counter() - t0, 1e-6)
@@ -559,7 +685,12 @@ def main():
         "tokens_per_step": tokens_per_step,
         "tokens_seen": int(tr["max_steps"]) * tokens_per_step,
         "n_trainable": n_trainable,
+        "n_row_params": n_row_params,
+        "n_selected_rows": 0 if row_ids is None else len(row_ids),
+        "embed_mode": embed_mode,
         "n_total_params": n_total,
+        "n_base_params": BASE_PARAM_COUNT,
+        "trainable_share_of_base": n_trainable / BASE_PARAM_COUNT,
         "best_step": best_step,
         "best_val": best_val,
         "elapsed_s": round(elapsed, 2),

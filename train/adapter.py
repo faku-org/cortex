@@ -19,6 +19,8 @@ from pathlib import Path
 import torch
 import torch.nn as nn
 
+from selective_wte import apply_wte_payload, wte_payload
+
 DEFAULT_TARGETS = ("qkv", "proj", "fc", "out")
 
 
@@ -103,7 +105,14 @@ def save_adapter(model: nn.Module, path, config: dict | None = None) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    torch.save({"adapter": state, "config": cfg}, tmp)
+    payload = {"adapter": state, "config": cfg}
+    extra = wte_payload(model)
+    if extra is not None:
+        payload["wte"] = extra
+        cfg["wte_mode"] = extra["mode"]
+        if extra["mode"] == "selective":
+            cfg["n_selected_rows"] = int(extra["row_ids"].numel())
+    torch.save(payload, tmp)
     tmp.replace(path)
 
 
@@ -130,6 +139,7 @@ def apply_adapter(model: nn.Module, adapter_ckpt: dict) -> nn.Module:
         targets=cfg.get("targets") or DEFAULT_TARGETS,
     )
     load_adapter_state(model, adapter_ckpt["adapter"])
+    apply_wte_payload(model, adapter_ckpt.get("wte"))
     return model
 
 

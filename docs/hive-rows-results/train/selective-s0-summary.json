@@ -1,0 +1,20 @@
+{
+  "run": "selective-theory-targets-s0",
+  "arm": "modular",
+  "domain": "math",
+  "seed": 0,
+  "steps": 300,
+  "tokens_per_step": 2048,
+  "tokens_seen": 614400,
+  "n_trainable": 4880640,
+  "n_row_params": 162048,
+  "n_selected_rows": 211,
+  "embed_mode": "selective",
+  "n_total_params": 128880384,
+  "n_base_params": 123999744,
+  "trainable_share_of_base": 0.0393600812595226,
+  "best_step": 300,
+  "best_val": 0.3079344074803233,
+  "elapsed_s": 55.03,
+  "peak_vram_gb": 2.163287552
+}

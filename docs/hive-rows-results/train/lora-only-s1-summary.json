@@ -1,0 +1,15 @@
+{
+  "run": "hive-h1-data2-modular-s1-math",
+  "arm": "modular",
+  "domain": "math",
+  "seed": 1,
+  "steps": 300,
+  "tokens_per_step": 2048,
+  "tokens_seen": 614400,
+  "n_trainable": 4718592,
+  "n_total_params": 128718336,
+  "best_step": 300,
+  "best_val": 1.0071742544655642,
+  "elapsed_s": 45.3,
+  "peak_vram_gb": 1.999547392
+}
