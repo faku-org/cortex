@@ -287,6 +287,6 @@ Still open, from [`docs/README.md`](docs/README.md), the run log, and the result
 
 [Apache License 2.0](LICENSE). See [NOTICE](NOTICE).
 
-The license covers the code in this repository only. Third-party models, weights and dependencies keep their own licenses.
+The license covers the code in this repository and the published [`wefaber/cortex-124m`](https://huggingface.co/wefaber/cortex-124m) weights. Third-party models, weights and dependencies keep their own licenses.
 
 The Archivo subset in [`src/fonts/`](src/fonts/OFL.txt) is under the SIL Open Font License 1.1.
