@@ -47,3 +47,6 @@ data-gen/external/*
 .env
 .claude/
 graphify-out/
+
+# hive h1 biology synthetic data
+data-gen/out-bio/*

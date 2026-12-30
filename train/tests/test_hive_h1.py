@@ -1,0 +1,300 @@
+"""CPU tests for Hive H1: data splits, domain router head, adapters, monolith, resume."""
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from common import TINY, TRAIN, TMP, check, make_tiny_ckpt
+
+import torch
+
+from domain_router import (
+    DOMAINS,
+    DomainHead,
+    extract_features,
+    load_head,
+    save_head,
+    train_head,
+)
+from hive_h1_data import load_domain_data
+
+# --- shared splits -----------------------------------------------------------------------------
+full = load_domain_data(fraction=1.0)
+check(set(full) == {"math", "biology"}, "two domains: math and biology")
+check(
+    len(full["math"]["test_examples"]) == 174
+    and len(full["biology"]["test_examples"]) == 86,
+    "math test has 24 theory + 150 arithmetic; biology test has 86",
+)
+check(
+    len(full["math"]["train_pools"]) == 2
+    and full["math"]["train_pools"][0][0] == "theory"
+    and len(full["math"]["train_pools"][0][1]) == 24
+    and len(full["math"]["train_pools"][1][1]) == 1000,
+    "math train pools: 24 theory + 1000 arithmetic",
+)
+check(
+    len(full["biology"]["train_pools"]) == 1
+    and len(full["biology"]["train_pools"][0][1]) == 172,
+    "biology train pool: 172 exact answer examples",
+)
+frac = load_domain_data(fraction=0.01, seed=0)
+check(
+    len(frac["math"]["train_pools"][0][1]) == 1
+    and len(frac["math"]["train_pools"][1][1]) == 10
+    and len(frac["biology"]["train_pools"][0][1]) == 2,
+    "fraction 0.01 takes at least one example per pool",
+)
+check(
+    all(
+        s.action == "answer" and s.action_pos < len(s.ids)
+        for s in full["biology"]["train_pools"][0][1][:5]
+    ),
+    "biology samples use the answer action at a valid position",
+)
+
+# --- domain router head on tiny model ----------------------------------------------------------
+torch.manual_seed(0)
+from model import GPT
+
+tiny_ckpt = make_tiny_ckpt("tiny-h1-base")
+model = GPT(TINY).eval()
+prompts = [
+    "pregunta de matematica",
+    "pregunta de biologia",
+    "otra de matematicas",
+    "otra de biologia",
+]
+feats = extract_features(model, prompts, "cpu", batch_size=2)
+check(feats.shape == (4, TINY["n_embd"]), f"features shape {tuple(feats.shape)}")
+head = DomainHead(TINY["n_embd"], len(DOMAINS))
+logits = head(feats)
+check(logits.shape == (4, 2), "head returns two domain logits")
+
+g = torch.Generator().manual_seed(0)
+xf = torch.randn(40, TINY["n_embd"], generator=g)
+yf = torch.tensor([0, 1] * 20)
+res = train_head(xf, yf, xf, yf, hidden_size=TINY["n_embd"], steps=5, batch=8, seed=0)
+check(res["head"](xf).shape == (40, 2), "trained head still returns two logits")
+tmp = Path(tempfile.mkdtemp(prefix="cortex-h1-"))
+save_head(
+    tmp / "head.pt",
+    res["head"],
+    base=str(tiny_ckpt),
+    hidden_size=TINY["n_embd"],
+    seed=0,
+)
+head2, cfg = load_head(tmp / "head.pt", "cpu")
+check(cfg["hidden_size"] == TINY["n_embd"], "head config saved")
+check(
+    torch.allclose(res["head"](xf), head2(xf)),
+    "loaded head reproduces logits",
+)
+
+# calibrate.py --domain-head CLI
+val_path = tmp / "domain_val.jsonl"
+rows = [
+    {"prompt": "cuanto es dos mas dos", "domain": "math"},
+    {"prompt": "que organulo produce ATP", "domain": "biology"},
+    {"prompt": "cuanto es tres mas tres", "domain": "math"},
+    {"prompt": "que organo bombea sangre", "domain": "biology"},
+] * 5
+val_path.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+cal_out = tmp / "router_calibration.json"
+r = subprocess.run(
+    [
+        sys.executable,
+        str(TRAIN / "calibrate.py"),
+        "--domain-head",
+        str(tmp / "head.pt"),
+        "--val",
+        str(val_path),
+        "--out",
+        str(cal_out),
+        "--device",
+        "cpu",
+    ],
+    cwd=TRAIN,
+    capture_output=True,
+    text=True,
+    timeout=120,
+)
+if r.returncode != 0:
+    print(r.stdout[-1000:])
+    print(r.stderr[-1000:])
+check(r.returncode == 0, "calibrate.py --domain-head exits 0")
+cal = json.loads(cal_out.read_text(encoding="utf-8"))
+check(0.05 <= cal["temperature"] <= 20, "domain calibration temperature in range")
+check(cal["n"] == len(rows), "domain calibration n matches val rows")
+
+# --- modular adapter training + resume ---------------------------------------------------------
+env = dict(os.environ, PYTHONPATH=str(TRAIN))
+base_args = [
+    sys.executable,
+    str(TRAIN / "hive_h1_train.py"),
+    "--arm",
+    "modular",
+    "--domain",
+    "biology",
+    "--init",
+    str(tiny_ckpt),
+    "--run-id",
+    "h1-mod-test",
+    "--fraction",
+    "0.02",
+    "--max-steps",
+    "2",
+    "--batch-size",
+    "2",
+    "--grad-accum",
+    "1",
+    "--max-len",
+    "64",
+    "--eval-interval",
+    "1",
+    "--ckpt-interval",
+    "1",
+    "--lora-rank",
+    "4",
+    "--lora-alpha",
+    "8",
+    "--device",
+    "cpu",
+    "--seed",
+    "0",
+]
+r = subprocess.run(
+    base_args, cwd=TRAIN, env=env, capture_output=True, text=True, timeout=300
+)
+if r.returncode != 0:
+    print(r.stdout[-1500:])
+    print(r.stderr[-1500:])
+check(r.returncode == 0, "hive_h1_train.py modular runs 2 CPU steps")
+mod_dir = TMP / "runs" / "h1-mod-test"
+check(
+    (mod_dir / "adapter.pt").is_file()
+    and (mod_dir / "adapter-last.pt").is_file()
+    and (mod_dir / "ckpt" / "last.pt").is_file(),
+    "modular trainer saves adapter and last checkpoint",
+)
+metrics = [
+    json.loads(l)
+    for l in (mod_dir / "metrics.jsonl").read_text().splitlines()
+    if l.strip()
+]
+check(any(m["split"] == "val" for m in metrics), "modular trainer logs val")
+check(max(m["step"] for m in metrics) == 2, "modular metrics stop at step 2")
+
+r = subprocess.run(
+    [
+        sys.executable,
+        str(TRAIN / "hive_h1_train.py"),
+        "--resume",
+        "--run-id",
+        "h1-mod-test",
+        "--max-steps",
+        "4",
+        "--device",
+        "cpu",
+    ],
+    cwd=TRAIN,
+    env=env,
+    capture_output=True,
+    text=True,
+    timeout=300,
+)
+if r.returncode != 0:
+    print(r.stdout[-1500:])
+    print(r.stderr[-1500:])
+check(r.returncode == 0, "modular trainer resumes to step 4")
+metrics = [
+    json.loads(l)
+    for l in (mod_dir / "metrics.jsonl").read_text().splitlines()
+    if l.strip()
+]
+train_steps = sorted({m["step"] for m in metrics if m["split"] == "train"})
+check(train_steps == [1, 2, 3, 4], f"resume continues without gaps: {train_steps}")
+summary = json.loads((mod_dir / "summary.json").read_text())
+check(
+    summary["steps"] == 4 and summary["tokens_seen"] == 4 * 2 * 64,
+    "resume summary counts tokens",
+)
+
+# --- monolithic full fine-tune on tiny model ----------------------------------------------------
+mono_args = [
+    sys.executable,
+    str(TRAIN / "hive_h1_train.py"),
+    "--arm",
+    "monolithic",
+    "--domain",
+    "union",
+    "--init",
+    str(tiny_ckpt),
+    "--run-id",
+    "h1-mono-test",
+    "--fraction",
+    "0.02",
+    "--max-steps",
+    "2",
+    "--batch-size",
+    "2",
+    "--grad-accum",
+    "1",
+    "--max-len",
+    "64",
+    "--eval-interval",
+    "1",
+    "--ckpt-interval",
+    "1",
+    "--lr",
+    "5e-5",
+    "--device",
+    "cpu",
+    "--seed",
+    "0",
+]
+r = subprocess.run(
+    mono_args, cwd=TRAIN, env=env, capture_output=True, text=True, timeout=300
+)
+if r.returncode != 0:
+    print(r.stdout[-1500:])
+    print(r.stderr[-1500:])
+check(r.returncode == 0, "hive_h1_train.py monolithic runs 2 CPU steps")
+mono_dir = TMP / "runs" / "h1-mono-test"
+check(
+    (mono_dir / "ckpt" / "best.pt").is_file()
+    and (mono_dir / "ckpt" / "last.pt").is_file(),
+    "monolithic trainer saves best and last checkpoints",
+)
+ck = torch.load(mono_dir / "ckpt" / "best.pt", map_location="cpu", weights_only=False)
+check("model" in ck and "config" in ck, "monolithic best.pt matches load_model format")
+
+# --- configs and helpers ------------------------------------------------------------------------
+cfg_dir = TRAIN / "configs" / "hive-h1"
+for name in (
+    "modular-math.json",
+    "modular-biology.json",
+    "monolithic.json",
+    "router.json",
+    "experiment.json",
+):
+    check((cfg_dir / name).is_file(), f"config exists: {name}")
+    json.loads((cfg_dir / name).read_text(encoding="utf-8"))
+exp = json.loads((cfg_dir / "experiment.json").read_text(encoding="utf-8"))
+check(exp["seeds"] == [0, 1, 2], "experiment seeds are [0, 1, 2]")
+check(
+    exp["tokens_per_step"] * exp["steps_per_adapter"] * 2 == exp["tokens_per_arm"],
+    "modular token budget matches two adapters",
+)
+from hive_h1_eval import _stat, _subset
+
+check(_stat([1.0, 2.0, 3.0])["median_ms"] == 2.0, "_stat median")
+check(
+    [r["id"] for r in _subset([{"id": "a"}, {"id": "b"}], ["b"])] == ["b"],
+    "_subset filters",
+)
+
+print("PASS test_hive_h1")

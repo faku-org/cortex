@@ -17,6 +17,7 @@ for t in [
     "test_compare.py",
     "test_adapter.py",
     "test_hive_math.py",
+    "test_hive_h1.py",
     "test_wegraph.py",
     "test_kv_cache.py",
     "test_grammar.py",

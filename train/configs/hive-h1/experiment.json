@@ -1,0 +1,30 @@
+{
+  "name": "hive-h1-modular-vs-monolithic",
+  "base": "runs/router-125m-v2-ext/ckpt/best.pt",
+  "seeds": [0, 1, 2],
+  "steps_per_adapter": 300,
+  "monolithic_steps": 600,
+  "tokens_per_step": 2048,
+  "tokens_per_arm": 1228800,
+  "arms": {
+    "A_modular": {
+      "configs": ["modular-math.json", "modular-biology.json"],
+      "router": "router.json"
+    },
+    "B_monolithic": { "config": "monolithic.json" },
+    "C_oracle": { "adapters": "same as A_modular, correct adapter forced" }
+  },
+  "replay": {
+    "synthetic_test": "data-gen/out-v2/test.jsonl",
+    "external_test": "data-gen/external/examples.jsonl",
+    "external_graph": "data-gen/external/graph.json",
+    "router_actions": [
+      "data-gen/out-v2/val.jsonl",
+      "data-gen/out-v2/augment-val.jsonl"
+    ],
+    "replay_arithmetic": 150,
+    "replay_codemode": 150,
+    "replay_router_actions": 820,
+    "replay_external": 386
+  }
+}
