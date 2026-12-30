@@ -1,0 +1,15 @@
+{
+  "run": "hive-h1-data2-modular-s2-bio",
+  "arm": "modular",
+  "domain": "biology",
+  "seed": 2,
+  "steps": 300,
+  "tokens_per_step": 2048,
+  "tokens_seen": 614400,
+  "n_trainable": 4718592,
+  "n_total_params": 128718336,
+  "best_step": 300,
+  "best_val": 1.9189597309713833,
+  "elapsed_s": 43.49,
+  "peak_vram_gb": 1.999547392
+}

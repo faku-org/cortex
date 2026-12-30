@@ -1,0 +1,87 @@
+{
+  "mode": "monolithic",
+  "run_id": "hive-h1-eval-s2-monolithic",
+  "ckpt": "E:\\Proyectos\\faku-org\\cortex\\runs\\hive-h1-monolithic-s2\\ckpt\\best.pt",
+  "limited": null,
+  "trainable_params": {
+    "monolithic": 123999744,
+    "total_params": 123999744
+  },
+  "training_summary": {
+    "run": "hive-h1-monolithic-s2",
+    "arm": "monolithic",
+    "domain": "union",
+    "seed": 2,
+    "steps": 600,
+    "tokens_per_step": 2048,
+    "tokens_seen": 1228800,
+    "n_trainable": 123999744,
+    "n_total_params": 123999744,
+    "best_step": 600,
+    "best_val": 1.1531184980285683,
+    "elapsed_s": 102.14,
+    "peak_vram_gb": 3.402473472
+  },
+  "B_monolithic": {
+    "domain_accuracy": {
+      "math": 0.4942528735632184,
+      "biology": 0.12790697674418605,
+      "math_theory": 0.16666666666666666,
+      "math_arithmetic": 0.5466666666666666
+    },
+    "replay": {
+      "arithmetic": {
+        "n": 150,
+        "accuracy": 0.5466666666666666,
+        "acc_action": 1.0,
+        "hallucination_rate": 0.0,
+        "abstain_correct": null,
+        "invalid_scripts": 0,
+        "ece_action": 0.013948559761047363,
+        "ece_outcome": 0.4393847584724426
+      },
+      "codemode": {
+        "n": 150,
+        "accuracy": 0.11333333333333333,
+        "acc_action": 0.9866666666666667,
+        "hallucination_rate": 0.013333333333333334,
+        "abstain_correct": null,
+        "invalid_scripts": 0,
+        "ece_action": 0.07297052422880734,
+        "ece_outcome": 0.809071830159928
+      },
+      "external": {
+        "n": 386,
+        "accuracy": 0.0,
+        "acc_action": 0.08808290155440414,
+        "hallucination_rate": 0.8989637305699482,
+        "abstain_correct": 0.0,
+        "invalid_scripts": 1,
+        "ece_action": 0.6587263622994514,
+        "ece_outcome": 0.7468092677278508
+      },
+      "router_actions": {
+        "n": 820,
+        "acc_action": 0.6865853667259216,
+        "ece_raw": 0.24458311258827004,
+        "ece_base_T": 0.16426462886709103,
+        "base_temperature": 2.376302480697632,
+        "nll_raw": 1.951087474822998,
+        "nll_base_T": 1.0138949155807495
+      }
+    },
+    "latency": {
+      "latency_ms": {
+        "n": 110,
+        "mean_ms": 60.26,
+        "median_ms": 37.169,
+        "p95_ms": 217.073
+      },
+      "tokens": {
+        "mean": 5.36
+      }
+    }
+  },
+  "baseline_action_temperature": 2.376302480697632,
+  "seconds": 38.2
+}

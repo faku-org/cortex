@@ -9,6 +9,7 @@ export type Family =
   | 'wegraph'
   | 'imposibles'
   | 'reglas'
+  | 'biologia'
 export const FAMILIES: readonly Family[] = [
   'hechos',
   'aritmetica',
@@ -16,6 +17,7 @@ export const FAMILIES: readonly Family[] = [
   'wegraph',
   'imposibles',
   'reglas',
+  'biologia',
 ]
 
 /** Cómo se decide si la salida del modelo es correcta. */

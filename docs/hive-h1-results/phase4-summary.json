@@ -1,0 +1,332 @@
+{
+  "phase": 4,
+  "description": "higher-capacity LoRA rank 64 alpha 128 on expanded data (math theory 96 train, biology 344 train), seeds 0-2, eval with old 2-class router heads",
+  "lora": {
+    "rank": 64,
+    "alpha": 128.0,
+    "lr": 0.001,
+    "targets": ["qkv", "proj", "fc", "out"],
+    "steps": 300
+  },
+  "params_trainable": {
+    "math_adapter": 9437184,
+    "biology_adapter": 9437184,
+    "router_head": 1538,
+    "total": 18875906
+  },
+  "adapters": {
+    "hive-h1-r64-s0-math": {
+      "n_trainable": 9437184,
+      "best_val": 0.9650392205444741,
+      "best_step": 300
+    },
+    "hive-h1-r64-s0-bio": {
+      "n_trainable": 9437184,
+      "best_val": 1.806413100363364,
+      "best_step": 300
+    },
+    "hive-h1-r64-s1-math": {
+      "n_trainable": 9437184,
+      "best_val": 0.9340864907634951,
+      "best_step": 300
+    },
+    "hive-h1-r64-s1-bio": {
+      "n_trainable": 9437184,
+      "best_val": 1.73194630571114,
+      "best_step": 300
+    },
+    "hive-h1-r64-s2-math": {
+      "n_trainable": 9437184,
+      "best_val": 0.932419007587352,
+      "best_step": 300
+    },
+    "hive-h1-r64-s2-bio": {
+      "n_trainable": 9437184,
+      "best_val": 1.7597120220963036,
+      "best_step": 300
+    }
+  },
+  "runs": {
+    "hive-h1-r64-s0-math": {
+      "run": "hive-h1-r64-s0-math",
+      "arm": "modular",
+      "domain": "math",
+      "seed": 0,
+      "steps": 300,
+      "tokens_per_step": 2048,
+      "tokens_seen": 614400,
+      "n_trainable": 9437184,
+      "n_total_params": 133436928,
+      "best_step": 300,
+      "best_val": 0.9650392205444741,
+      "elapsed_s": 50.47,
+      "peak_vram_gb": 2.087578624
+    },
+    "hive-h1-r64-s0-bio": {
+      "run": "hive-h1-r64-s0-bio",
+      "arm": "modular",
+      "domain": "biology",
+      "seed": 0,
+      "steps": 300,
+      "tokens_per_step": 2048,
+      "tokens_seen": 614400,
+      "n_trainable": 9437184,
+      "n_total_params": 133436928,
+      "best_step": 300,
+      "best_val": 1.806413100363364,
+      "elapsed_s": 43.49,
+      "peak_vram_gb": 2.087578624
+    },
+    "hive-h1-r64-s1-math": {
+      "run": "hive-h1-r64-s1-math",
+      "arm": "modular",
+      "domain": "math",
+      "seed": 1,
+      "steps": 300,
+      "tokens_per_step": 2048,
+      "tokens_seen": 614400,
+      "n_trainable": 9437184,
+      "n_total_params": 133436928,
+      "best_step": 300,
+      "best_val": 0.9340864907634951,
+      "elapsed_s": 57.22,
+      "peak_vram_gb": 2.087578624
+    },
+    "hive-h1-r64-s1-bio": {
+      "run": "hive-h1-r64-s1-bio",
+      "arm": "modular",
+      "domain": "biology",
+      "seed": 1,
+      "steps": 300,
+      "tokens_per_step": 2048,
+      "tokens_seen": 614400,
+      "n_trainable": 9437184,
+      "n_total_params": 133436928,
+      "best_step": 300,
+      "best_val": 1.73194630571114,
+      "elapsed_s": 44.07,
+      "peak_vram_gb": 2.087578624
+    },
+    "hive-h1-r64-s2-math": {
+      "run": "hive-h1-r64-s2-math",
+      "arm": "modular",
+      "domain": "math",
+      "seed": 2,
+      "steps": 300,
+      "tokens_per_step": 2048,
+      "tokens_seen": 614400,
+      "n_trainable": 9437184,
+      "n_total_params": 133436928,
+      "best_step": 300,
+      "best_val": 0.932419007587352,
+      "elapsed_s": 45.17,
+      "peak_vram_gb": 2.087578624
+    },
+    "hive-h1-r64-s2-bio": {
+      "run": "hive-h1-r64-s2-bio",
+      "arm": "modular",
+      "domain": "biology",
+      "seed": 2,
+      "steps": 300,
+      "tokens_per_step": 2048,
+      "tokens_seen": 614400,
+      "n_trainable": 9437184,
+      "n_total_params": 133436928,
+      "best_step": 300,
+      "best_val": 1.7597120220963036,
+      "elapsed_s": 54.63,
+      "peak_vram_gb": 2.087578624
+    }
+  },
+  "A_modular_domain_accuracy": {
+    "per_seed": {
+      "0": {
+        "math": 0.4540229885057471,
+        "theory": 0.0,
+        "arithmetic": 0.5266666666666666,
+        "biology": 0.36046511627906974,
+        "pct": {
+          "math": 45.4,
+          "theory": 0.0,
+          "arithmetic": 52.67,
+          "biology": 36.05
+        },
+        "seconds": 73.1
+      },
+      "1": {
+        "math": 0.45977011494252873,
+        "theory": 0.0,
+        "arithmetic": 0.5333333333333333,
+        "biology": 0.37209302325581395,
+        "pct": {
+          "math": 45.98,
+          "theory": 0.0,
+          "arithmetic": 53.33,
+          "biology": 37.21
+        },
+        "seconds": 83.1
+      },
+      "2": {
+        "math": 0.4425287356321839,
+        "theory": 0.0,
+        "arithmetic": 0.5133333333333333,
+        "biology": 0.3488372093023256,
+        "pct": {
+          "math": 44.25,
+          "theory": 0.0,
+          "arithmetic": 51.33,
+          "biology": 34.88
+        },
+        "seconds": 94.1
+      }
+    },
+    "mean_std": {
+      "math": {
+        "mean": 0.4521072796934866,
+        "std": 0.008778880641677844,
+        "n": 3,
+        "pct": {
+          "mean": 45.21,
+          "std": 0.88,
+          "n": 3
+        }
+      },
+      "theory": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3,
+        "pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3
+        }
+      },
+      "arithmetic": {
+        "mean": 0.5244444444444444,
+        "std": 0.010183501544346316,
+        "n": 3,
+        "pct": {
+          "mean": 52.44,
+          "std": 1.02,
+          "n": 3
+        }
+      },
+      "biology": {
+        "mean": 0.36046511627906974,
+        "std": 0.011627906976744179,
+        "n": 3,
+        "pct": {
+          "mean": 36.05,
+          "std": 1.16,
+          "n": 3
+        }
+      }
+    },
+    "mean_std_pct": {
+      "math": {
+        "mean": 45.21,
+        "std": 0.88,
+        "n": 3
+      },
+      "theory": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "arithmetic": {
+        "mean": 52.44,
+        "std": 1.02,
+        "n": 3
+      },
+      "biology": {
+        "mean": 36.05,
+        "std": 1.16,
+        "n": 3
+      }
+    },
+    "deltas_vs_rank32_expanded_pts": {
+      "math": {
+        "rank64_mean_pct": 45.21,
+        "rank32_expanded_mean_pct": 44.83,
+        "delta_pts": 0.38,
+        "improves": true
+      },
+      "theory": {
+        "rank64_mean_pct": 0.0,
+        "rank32_expanded_mean_pct": 0.0,
+        "delta_pts": 0.0,
+        "improves": false
+      },
+      "arithmetic": {
+        "rank64_mean_pct": 52.44,
+        "rank32_expanded_mean_pct": 52.0,
+        "delta_pts": 0.44,
+        "improves": true
+      },
+      "biology": {
+        "rank64_mean_pct": 36.05,
+        "rank32_expanded_mean_pct": 34.11,
+        "delta_pts": 1.94,
+        "improves": true
+      }
+    },
+    "deltas_vs_rank32_original_pts": {
+      "math": {
+        "rank64_mean_pct": 45.21,
+        "rank32_original_mean_pct": 44.44,
+        "delta_pts": 0.77,
+        "improves": true
+      },
+      "theory": {
+        "rank64_mean_pct": 0.0,
+        "rank32_original_mean_pct": 0.0,
+        "delta_pts": 0.0,
+        "improves": false
+      },
+      "arithmetic": {
+        "rank64_mean_pct": 52.44,
+        "rank32_original_mean_pct": 51.56,
+        "delta_pts": 0.88,
+        "improves": true
+      },
+      "biology": {
+        "rank64_mean_pct": 36.05,
+        "rank32_original_mean_pct": 15.12,
+        "delta_pts": 20.93,
+        "improves": true
+      }
+    },
+    "rank32_expanded_pct": {
+      "math": {
+        "mean": 44.83,
+        "std": 1.15,
+        "n": 3
+      },
+      "theory": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "arithmetic": {
+        "mean": 52.0,
+        "std": 1.33,
+        "n": 3
+      },
+      "biology": {
+        "mean": 34.11,
+        "std": 2.93,
+        "n": 3
+      }
+    },
+    "rank32_original_pct": {
+      "math": 44.44,
+      "theory": 0.0,
+      "arithmetic": 51.56,
+      "biology": 15.12
+    },
+    "verdict": {
+      "improves_vs_rank32_expanded": ["math", "arithmetic", "biology"],
+      "no_improvement_vs_rank32_expanded": ["theory"]
+    }
+  }
+}

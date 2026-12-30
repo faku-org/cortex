@@ -1,0 +1,29 @@
+{
+  "arm": "monolithic",
+  "domain": "union",
+  "init": "runs/router-125m-v2-ext/ckpt/best.pt",
+  "data": {
+    "v2_dir": "data-gen/out-v2",
+    "bio_dir": "data-gen/out-bio",
+    "fraction": 1.0
+  },
+  "train": {
+    "max_steps": 600,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "lr": 5e-5,
+    "min_lr": 5e-6,
+    "warmup_steps": 40,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "max_len": 128,
+    "action_weight": 2.0,
+    "copy_weight": 1.0,
+    "theory_ratio": 0.5,
+    "eval_interval": 100,
+    "ckpt_interval": 100,
+    "seed": 0,
+    "dtype": "bfloat16",
+    "compile": false
+  }
+}

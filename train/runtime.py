@@ -183,6 +183,7 @@ class Router:
         retriever=None,
         kv_cache=True,
         grammar=True,
+        action_model=None,
     ):
         self.model, self.T, self.device, self.autocast, self.k = (
             model,
@@ -191,6 +192,10 @@ class Router:
             autocast,
             k_cards,
         )
+        # Optional frozen/base model for action decisions and non-answer calls.
+        # When set, adapters on `model` only affect answer generation.
+        self.action_model = action_model if action_model is not None else model
+        self.action_model.eval()
         self.copy_constraint, self.search_check, self.search_min_score = (
             copy_constraint,
             search_check,
@@ -224,22 +229,24 @@ class Router:
             self.on_event({"type": type_, **data})
 
     @torch.no_grad()
-    def _logits(self, ids):
-        x = torch.tensor([ids[-self.model.block_size :]], device=self.device)
+    def _logits(self, ids, model=None):
+        mdl = model if model is not None else self.model
+        x = torch.tensor([ids[-mdl.block_size :]], device=self.device)
         with torch.autocast(
             self.device, dtype=self.autocast, enabled=self.autocast is not None
         ):
-            lg, _ = self.model(x)
+            lg, _ = mdl(x)
         return lg[0, -1].float().cpu()
 
     @torch.no_grad()
-    def _cached_step(self, toks, past):
+    def _cached_step(self, toks, past, model=None):
         """Logits del ultimo token y cache nuevo con `GPT.forward_cached`."""
+        mdl = model if model is not None else self.model
         x = torch.tensor([toks], device=self.device)
         with torch.autocast(
             self.device, dtype=self.autocast, enabled=self.autocast is not None
         ):
-            lg, new_past = self.model.forward_cached(x, past)
+            lg, new_past = mdl.forward_cached(x, past)
         return lg[0, -1].float().cpu(), new_past
 
     def _pick(self, lg, proc, out):
@@ -257,16 +264,18 @@ class Router:
                     lg[~keep] = -float("inf")
         return int(lg.argmax())
 
-    def _decode(self, ids, max_new, proc=None, stream=False):
+    def _decode(self, ids, max_new, proc=None, stream=False, model=None):
         """Greedy hasta `<|end|>`; devuelve los ids generados (sin el end). `proc.allowed(out)` -> mascara bool o None.
         Con `kv_cache` (y un modelo con `forward_cached`, p. ej. GPT) cada token nuevo reutiliza el KV
-        cache en vez de recalcular toda la secuencia."""
+        cache en vez de recalcular toda la secuencia. `model` permite separar el modelo de acciones
+        (base congelado) del modelo que genera la respuesta (adapter)."""
+        mdl = model if model is not None else self.model
         out = []
-        use_cache = self.kv_cache and hasattr(self.model, "forward_cached")
+        use_cache = self.kv_cache and hasattr(mdl, "forward_cached")
         if use_cache:
-            bs = int(self.model.block_size)
+            bs = int(mdl.block_size)
             window = list(ids)[-bs:]
-            lg, past = self._cached_step(window, None)
+            lg, past = self._cached_step(window, None, model=mdl)
             clen = len(window)
             for _ in range(max_new):
                 t = self._pick(lg, proc, out)
@@ -278,14 +287,14 @@ class Router:
                 window.append(t)
                 if clen >= bs:  # ventana llena: se re-prefija la ultima ventana
                     window = window[-bs:]
-                    lg, past = self._cached_step(window, None)
+                    lg, past = self._cached_step(window, None, model=mdl)
                     clen = len(window)
                 else:
-                    lg, past = self._cached_step([t], past)
+                    lg, past = self._cached_step([t], past, model=mdl)
                     clen += 1
             return out
         for _ in range(max_new):
-            t = self._pick(self._logits(ids + out), proc, out)
+            t = self._pick(self._logits(ids + out, model=mdl), proc, out)
             if t == END_ID:
                 break
             out.append(t)
@@ -296,7 +305,7 @@ class Router:
     def route(self, prompt: str):
         """(accion, probs calibradas {accion: p}, ids del prompt)."""
         ids = encode(prompt)[-(self.model.block_size - 1) :]
-        lg = self._logits(ids)[ACTION_IDS]
+        lg = self._logits(ids, model=self.action_model)[ACTION_IDS]
         if self.no_search:  # ablacion router sin grafo: search fuera del ruteo
             lg[ACTIONS.index("search")] = -float("inf")
         p = F.softmax(lg / self.T, -1)
@@ -507,11 +516,12 @@ class Router:
         if self.copy_constraint and act == "search":
             procs.append(QueryCopy(prompt))
         proc = combine(*procs) if procs else None
-        return decode(self._decode(ids, budget, proc, stream=True))
+        gen_model = self.model if act == "answer" else self.action_model
+        return decode(self._decode(ids, budget, proc, stream=True, model=gen_model))
 
     def _next_action(self, ids) -> str:
         """Tras `<|result|> not_found`: argmax entre abstain, execute y answer (el modelo lo aprendio en SFT)."""
-        lg = self._logits(ids)
+        lg = self._logits(ids, model=self.action_model)
         ids_by = {
             "abstain": SPECIAL_IDS[ACTION_TOKENS["abstain"]],
             "execute": SPECIAL_IDS[ACTION_TOKENS["execute"]],
@@ -522,7 +532,7 @@ class Router:
 
     def _next_is_execute(self, ids) -> bool:
         """Tras `<|result|> R`: argmax entre `<|answer|>` y `<|execute|>` (empate: responder)."""
-        lg = self._logits(ids)
+        lg = self._logits(ids, model=self.action_model)
         e, a = lg[SPECIAL_IDS[ACTION_TOKENS["execute"]]], lg[ANSWER_ID]
         if self.on_event is not None:
             pe = float(torch.sigmoid((e - a) / self.T))

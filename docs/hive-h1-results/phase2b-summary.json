@@ -1,0 +1,1210 @@
+{
+  "phase": "2b",
+  "seeds": [0, 1, 2],
+  "config": {
+    "init": "runs/router-125m-v2-ext/ckpt/best.pt",
+    "include_other": true,
+    "data": {
+      "v2_dir": "data-gen/out-v2",
+      "bio_dir": "data-gen/out-bio",
+      "fraction": 1.0,
+      "other_val_fraction": 0.2
+    },
+    "train": {
+      "max_steps": 300,
+      "batch_size": 64,
+      "lr": 0.01,
+      "weight_decay": 0.01,
+      "seed": 0
+    }
+  },
+  "commands": {
+    "train": "OMP_NUM_THREADS=1 train/.venv/Scripts/python.exe train/hive_h1_router.py --config train/configs/hive-h1/router-gate.json --run-id hive-h1-router3b-s${S} --seed $S --device cuda",
+    "calibrate": "OMP_NUM_THREADS=1 train/.venv/Scripts/python.exe train/calibrate.py --domain-head runs/hive-h1-router3b-s${S}/router_head.pt --val runs/hive-h1-router3b-s${S}/domain_val.jsonl --out runs/hive-h1-router3b-s${S}/router_calibration.json --device cuda",
+    "eval": "OMP_NUM_THREADS=1 train/.venv/Scripts/python.exe train/hive_h1_eval.py --mode modular --run-id hive-h1-eval-step2b-s${S}-modular --out runs/hive-h1-eval-step2b-s${S}-modular --math-adapter runs/hive-h1-data2-modular-s${S}-math/adapter.pt --biology-adapter runs/hive-h1-data2-modular-s${S}-bio/adapter.pt --router-head runs/hive-h1-router3b-s${S}/router_head.pt --router-calibration runs/hive-h1-router3b-s${S}/router_calibration.json --math-summary runs/hive-h1-data2-modular-s${S}-math/summary.json --biology-summary runs/hive-h1-data2-modular-s${S}-bio/summary.json --no-grammar --skip-latency --device cuda"
+  },
+  "gate_split_definition": {
+    "math": "theory only (train 96, val 24, test 24)",
+    "biology": "biology (train 344, val 86, test 86)",
+    "other": "v2 train.jsonl + augment-train.jsonl prompts deduped (4940 rows -> 4335 unique), 20% holdout for val",
+    "counts": {
+      "n_train": 3908,
+      "n_val": 977,
+      "n_test": 110
+    },
+    "eval_domain_test": "math_theory test (24) + biology test (86) = 110; arithmetic excluded",
+    "dedupe": "other prompts overlapping math/bio labels removed; other deduped before holdout split; no cross-label duplicates in train/val"
+  },
+  "runs": {
+    "0": {
+      "paths": {
+        "router_head": "runs/hive-h1-router3b-s0/router_head.pt",
+        "router_summary": "runs/hive-h1-router3b-s0/router_summary.json",
+        "router_calibration": "runs/hive-h1-router3b-s0/router_calibration.json",
+        "domain_val": "runs/hive-h1-router3b-s0/domain_val.jsonl",
+        "domain_test": "runs/hive-h1-router3b-s0/domain_test.jsonl",
+        "eval": "runs/hive-h1-eval-step2b-s0-modular/eval.json",
+        "log_train": "runs/hive-h1-router3b-s0.log",
+        "log_calibrate": "runs/hive-h1-router3b-s0-calibrate.log",
+        "log_eval": "runs/hive-h1-eval-step2b-s0-modular.log",
+        "math_adapter": "runs/hive-h1-data2-modular-s0-math/adapter.pt",
+        "biology_adapter": "runs/hive-h1-data2-modular-s0-bio/adapter.pt",
+        "math_summary": "runs/hive-h1-data2-modular-s0-math/summary.json",
+        "biology_summary": "runs/hive-h1-data2-modular-s0-bio/summary.json",
+        "external_diagnostics": "runs/phase2b-ext-diagnostics.json"
+      },
+      "router_summary": {
+        "test_acc": 1.0,
+        "best_val_acc": 0.9969293475151062,
+        "n_train": 3908,
+        "n_val": 977,
+        "n_test": 110,
+        "n_trainable": 2307,
+        "other_eval": {
+          "arithmetic_codemode": {
+            "n": 300,
+            "other_rate": 0.9933333396911621
+          },
+          "augment_val": {
+            "n": 220,
+            "other_rate": 0.9636363387107849
+          },
+          "external": {
+            "n": 386,
+            "other_rate": 0.3290155529975891
+          }
+        }
+      },
+      "calibration": {
+        "temperature": 0.8090238571166992,
+        "n": 977,
+        "ece_before": 0.0024577488697912764,
+        "ece_after": 0.0026111003380148157,
+        "nll_before": 0.011787197552621365,
+        "nll_after": 0.011303388513624668,
+        "acc_action": 0.9969293475151062
+      },
+      "eval": {
+        "domain_accuracy_A_modular": {
+          "math": 0.4482758620689655,
+          "biology": 0.313953488372093,
+          "math_theory": 0.0,
+          "math_arithmetic": 0.52
+        },
+        "domain_accuracy_C_oracle": {
+          "math": 0.45977011494252873,
+          "biology": 0.313953488372093,
+          "math_theory": 0.0,
+          "math_arithmetic": 0.5333333333333333
+        },
+        "replay_accuracy": {
+          "arithmetic": 0.52,
+          "arithmetic_acc_action": 1.0,
+          "codemode": 0.7,
+          "codemode_acc_action": 1.0,
+          "external": 0.05958549222797927,
+          "external_acc_action": 0.25129533678756477,
+          "router_actions": 0.8439024686813354,
+          "router_actions_ece_base_T": 0.04381391543495432
+        },
+        "external": {
+          "accuracy": 0.05958549222797927,
+          "acc_action": 0.25129533678756477,
+          "hallucination_rate": 0.6761658031088082,
+          "abstain_correct": 0.15833333333333333,
+          "invalid_scripts": 0
+        },
+        "gate": {
+          "domain_test": {
+            "n": 110,
+            "acc": 1.0,
+            "ece_raw": 0.026844677363727643,
+            "ece_calibrated": 0.024034188910847576,
+            "other_rate": 0.0,
+            "confusion": [
+              [24, 0, 0],
+              [0, 86, 0],
+              [0, 0, 0]
+            ]
+          },
+          "replay_other_rate": {
+            "math_arithmetic": {
+              "n": 150,
+              "other_rate": 0.9866666666666667
+            },
+            "codemode": {
+              "n": 150,
+              "other_rate": 1.0
+            },
+            "external": {
+              "n": 386,
+              "other_rate": 0.3290155440414508
+            },
+            "router_actions": {
+              "n": 820,
+              "other_rate": 0.9853658536585366
+            }
+          },
+          "n_domains": 3
+        },
+        "trainable_params": {
+          "math_adapter": 4718592,
+          "biology_adapter": 4718592,
+          "router_head": 2307,
+          "total": 9439491
+        },
+        "router_gap_pts": {
+          "math": 1.1494252873563204,
+          "biology": 0.0
+        }
+      },
+      "external_by_group": {
+        "gsm8k": {
+          "n": 146,
+          "route_counts": {
+            "math": 94,
+            "biology": 8,
+            "base": 44
+          },
+          "other_rate": 0.3013698630136986,
+          "accuracy": 0.0,
+          "acc_action": 0.1780821917808219,
+          "hallucination_rate": 0.7054794520547946,
+          "abstain_correct": null,
+          "invalid_scripts": 0,
+          "ece_action": 0.7895477414039648,
+          "ece_outcome": 0.9535791774050039
+        },
+        "popqa": {
+          "n": 120,
+          "route_counts": {
+            "math": 57,
+            "biology": 0,
+            "base": 63
+          },
+          "other_rate": 0.525,
+          "accuracy": 0.03333333333333333,
+          "acc_action": 0.4583333333333333,
+          "hallucination_rate": 0.475,
+          "abstain_correct": null,
+          "invalid_scripts": 0,
+          "ece_action": 0.6337806234543998,
+          "ece_outcome": 0.8212358257147796
+        },
+        "abstention": {
+          "n": 120,
+          "route_counts": {
+            "math": 99,
+            "biology": 1,
+            "base": 20
+          },
+          "other_rate": 0.16666666666666666,
+          "accuracy": 0.15833333333333333,
+          "acc_action": 0.13333333333333333,
+          "hallucination_rate": 0.8416666666666667,
+          "abstain_correct": 0.15833333333333333,
+          "invalid_scripts": 0,
+          "ece_action": 0.8471802749618537,
+          "ece_outcome": 0.8452964542329948
+        }
+      }
+    },
+    "1": {
+      "paths": {
+        "router_head": "runs/hive-h1-router3b-s1/router_head.pt",
+        "router_summary": "runs/hive-h1-router3b-s1/router_summary.json",
+        "router_calibration": "runs/hive-h1-router3b-s1/router_calibration.json",
+        "domain_val": "runs/hive-h1-router3b-s1/domain_val.jsonl",
+        "domain_test": "runs/hive-h1-router3b-s1/domain_test.jsonl",
+        "eval": "runs/hive-h1-eval-step2b-s1-modular/eval.json",
+        "log_train": "runs/hive-h1-router3b-s1.log",
+        "log_calibrate": "runs/hive-h1-router3b-s1-calibrate.log",
+        "log_eval": "runs/hive-h1-eval-step2b-s1-modular.log",
+        "math_adapter": "runs/hive-h1-data2-modular-s1-math/adapter.pt",
+        "biology_adapter": "runs/hive-h1-data2-modular-s1-bio/adapter.pt",
+        "math_summary": "runs/hive-h1-data2-modular-s1-math/summary.json",
+        "biology_summary": "runs/hive-h1-data2-modular-s1-bio/summary.json",
+        "external_diagnostics": "runs/phase2b-ext-diagnostics.json"
+      },
+      "router_summary": {
+        "test_acc": 0.9090909361839294,
+        "best_val_acc": 0.9866939187049866,
+        "n_train": 3908,
+        "n_val": 977,
+        "n_test": 110,
+        "n_trainable": 2307,
+        "other_eval": {
+          "arithmetic_codemode": {
+            "n": 300,
+            "other_rate": 1.0
+          },
+          "augment_val": {
+            "n": 220,
+            "other_rate": 0.949999988079071
+          },
+          "external": {
+            "n": 386,
+            "other_rate": 0.27202072739601135
+          }
+        }
+      },
+      "calibration": {
+        "temperature": 2.252983808517456,
+        "n": 977,
+        "ece_before": 0.012730128020539133,
+        "ece_after": 0.004740646879185961,
+        "nll_before": 0.09172411262989044,
+        "nll_after": 0.05493897199630737,
+        "acc_action": 0.9866939783096313
+      },
+      "eval": {
+        "domain_accuracy_A_modular": {
+          "math": 0.4482758620689655,
+          "biology": 0.37209302325581395,
+          "math_theory": 0.0,
+          "math_arithmetic": 0.52
+        },
+        "domain_accuracy_C_oracle": {
+          "math": 0.4482758620689655,
+          "biology": 0.37209302325581395,
+          "math_theory": 0.0,
+          "math_arithmetic": 0.52
+        },
+        "replay_accuracy": {
+          "arithmetic": 0.52,
+          "arithmetic_acc_action": 1.0,
+          "codemode": 0.7,
+          "codemode_acc_action": 1.0,
+          "external": 0.03367875647668394,
+          "external_acc_action": 0.19948186528497408,
+          "router_actions": 0.8414633870124817,
+          "router_actions_ece_base_T": 0.03867036630535013
+        },
+        "external": {
+          "accuracy": 0.03367875647668394,
+          "acc_action": 0.19948186528497408,
+          "hallucination_rate": 0.727979274611399,
+          "abstain_correct": 0.09166666666666666,
+          "invalid_scripts": 0
+        },
+        "gate": {
+          "domain_test": {
+            "n": 110,
+            "acc": 0.9090909361839294,
+            "ece_raw": 0.09259982236278108,
+            "ece_calibrated": 0.08682426801030146,
+            "other_rate": 0.09090909361839294,
+            "confusion": [
+              [14, 0, 0],
+              [0, 86, 0],
+              [10, 0, 0]
+            ]
+          },
+          "replay_other_rate": {
+            "math_arithmetic": {
+              "n": 150,
+              "other_rate": 1.0
+            },
+            "codemode": {
+              "n": 150,
+              "other_rate": 1.0
+            },
+            "external": {
+              "n": 386,
+              "other_rate": 0.27202072538860106
+            },
+            "router_actions": {
+              "n": 820,
+              "other_rate": 0.9817073170731707
+            }
+          },
+          "n_domains": 3
+        },
+        "trainable_params": {
+          "math_adapter": 4718592,
+          "biology_adapter": 4718592,
+          "router_head": 2307,
+          "total": 9439491
+        },
+        "router_gap_pts": {
+          "math": 0.0,
+          "biology": 0.0
+        }
+      },
+      "external_by_group": {
+        "gsm8k": {
+          "n": 146,
+          "route_counts": {
+            "math": 83,
+            "biology": 9,
+            "base": 54
+          },
+          "other_rate": 0.3698630136986301,
+          "accuracy": 0.0,
+          "acc_action": 0.23972602739726026,
+          "hallucination_rate": 0.6301369863013698,
+          "abstain_correct": null,
+          "invalid_scripts": 0,
+          "ece_action": 0.7145293656835577,
+          "ece_outcome": 0.9440861018120855
+        },
+        "popqa": {
+          "n": 120,
+          "route_counts": {
+            "math": 80,
+            "biology": 0,
+            "base": 40
+          },
+          "other_rate": 0.3333333333333333,
+          "accuracy": 0.016666666666666666,
+          "acc_action": 0.275,
+          "hallucination_rate": 0.6666666666666666,
+          "abstain_correct": null,
+          "invalid_scripts": 0,
+          "ece_action": 0.7764034951993072,
+          "ece_outcome": 0.8948288708413777
+        },
+        "abstention": {
+          "n": 120,
+          "route_counts": {
+            "math": 108,
+            "biology": 1,
+            "base": 11
+          },
+          "other_rate": 0.09166666666666666,
+          "accuracy": 0.09166666666666666,
+          "acc_action": 0.075,
+          "hallucination_rate": 0.9083333333333333,
+          "abstain_correct": 0.09166666666666666,
+          "invalid_scripts": 0,
+          "ece_action": 0.9103650424811764,
+          "ece_outcome": 0.9099715792861537
+        }
+      }
+    },
+    "2": {
+      "paths": {
+        "router_head": "runs/hive-h1-router3b-s2/router_head.pt",
+        "router_summary": "runs/hive-h1-router3b-s2/router_summary.json",
+        "router_calibration": "runs/hive-h1-router3b-s2/router_calibration.json",
+        "domain_val": "runs/hive-h1-router3b-s2/domain_val.jsonl",
+        "domain_test": "runs/hive-h1-router3b-s2/domain_test.jsonl",
+        "eval": "runs/hive-h1-eval-step2b-s2-modular/eval.json",
+        "log_train": "runs/hive-h1-router3b-s2.log",
+        "log_calibrate": "runs/hive-h1-router3b-s2-calibrate.log",
+        "log_eval": "runs/hive-h1-eval-step2b-s2-modular.log",
+        "math_adapter": "runs/hive-h1-data2-modular-s2-math/adapter.pt",
+        "biology_adapter": "runs/hive-h1-data2-modular-s2-bio/adapter.pt",
+        "math_summary": "runs/hive-h1-data2-modular-s2-math/summary.json",
+        "biology_summary": "runs/hive-h1-data2-modular-s2-bio/summary.json",
+        "external_diagnostics": "runs/phase2b-ext-diagnostics.json"
+      },
+      "router_summary": {
+        "test_acc": 0.8999999761581421,
+        "best_val_acc": 0.9887410402297974,
+        "n_train": 3908,
+        "n_val": 977,
+        "n_test": 110,
+        "n_trainable": 2307,
+        "other_eval": {
+          "arithmetic_codemode": {
+            "n": 300,
+            "other_rate": 1.0
+          },
+          "augment_val": {
+            "n": 220,
+            "other_rate": 0.9727272987365723
+          },
+          "external": {
+            "n": 386,
+            "other_rate": 0.4637305736541748
+          }
+        }
+      },
+      "calibration": {
+        "temperature": 2.133936882019043,
+        "n": 977,
+        "ece_before": 0.010302345033839082,
+        "ece_after": 0.0046396933791014935,
+        "nll_before": 0.06721879541873932,
+        "nll_after": 0.042830709367990494,
+        "acc_action": 0.9887410402297974
+      },
+      "eval": {
+        "domain_accuracy_A_modular": {
+          "math": 0.4482758620689655,
+          "biology": 0.3372093023255814,
+          "math_theory": 0.0,
+          "math_arithmetic": 0.52
+        },
+        "domain_accuracy_C_oracle": {
+          "math": 0.4367816091954023,
+          "biology": 0.3372093023255814,
+          "math_theory": 0.0,
+          "math_arithmetic": 0.5066666666666667
+        },
+        "replay_accuracy": {
+          "arithmetic": 0.52,
+          "arithmetic_acc_action": 1.0,
+          "codemode": 0.7,
+          "codemode_acc_action": 1.0,
+          "external": 0.09585492227979274,
+          "external_acc_action": 0.31865284974093266,
+          "router_actions": 0.8463414907455444,
+          "router_actions_ece_base_T": 0.045138667190684656
+        },
+        "external": {
+          "accuracy": 0.09585492227979274,
+          "acc_action": 0.31865284974093266,
+          "hallucination_rate": 0.538860103626943,
+          "abstain_correct": 0.2916666666666667,
+          "invalid_scripts": 1
+        },
+        "gate": {
+          "domain_test": {
+            "n": 110,
+            "acc": 0.8999999761581421,
+            "ece_raw": 0.09380505292340324,
+            "ece_calibrated": 0.08406295214469717,
+            "other_rate": 0.10000000149011612,
+            "confusion": [
+              [13, 0, 0],
+              [0, 86, 0],
+              [11, 0, 0]
+            ]
+          },
+          "replay_other_rate": {
+            "math_arithmetic": {
+              "n": 150,
+              "other_rate": 1.0
+            },
+            "codemode": {
+              "n": 150,
+              "other_rate": 1.0
+            },
+            "external": {
+              "n": 386,
+              "other_rate": 0.4637305699481865
+            },
+            "router_actions": {
+              "n": 820,
+              "other_rate": 0.9853658536585366
+            }
+          },
+          "n_domains": 3
+        },
+        "trainable_params": {
+          "math_adapter": 4718592,
+          "biology_adapter": 4718592,
+          "router_head": 2307,
+          "total": 9439491
+        },
+        "router_gap_pts": {
+          "math": -1.1494252873563204,
+          "biology": 0.0
+        }
+      },
+      "external_by_group": {
+        "gsm8k": {
+          "n": 146,
+          "route_counts": {
+            "math": 41,
+            "biology": 8,
+            "base": 97
+          },
+          "other_rate": 0.6643835616438356,
+          "accuracy": 0.0,
+          "acc_action": 0.363013698630137,
+          "hallucination_rate": 0.3424657534246575,
+          "abstain_correct": null,
+          "invalid_scripts": 0,
+          "ece_action": 0.5424781392385589,
+          "ece_outcome": 0.9054918336470962
+        },
+        "popqa": {
+          "n": 120,
+          "route_counts": {
+            "math": 73,
+            "biology": 0,
+            "base": 47
+          },
+          "other_rate": 0.39166666666666666,
+          "accuracy": 0.016666666666666666,
+          "acc_action": 0.31666666666666665,
+          "hallucination_rate": 0.6083333333333333,
+          "abstain_correct": null,
+          "invalid_scripts": 0,
+          "ece_action": 0.7299538985414044,
+          "ece_outcome": 0.8832116314785552
+        },
+        "abstention": {
+          "n": 120,
+          "route_counts": {
+            "math": 84,
+            "biology": 1,
+            "base": 35
+          },
+          "other_rate": 0.2916666666666667,
+          "accuracy": 0.2916666666666667,
+          "acc_action": 0.26666666666666666,
+          "hallucination_rate": 0.7083333333333334,
+          "abstain_correct": 0.2916666666666667,
+          "invalid_scripts": 1,
+          "ece_action": 0.7114867200503309,
+          "ece_outcome": 0.7137862343347872
+        }
+      }
+    }
+  },
+  "means_stds_across_seeds": {
+    "router.test_acc": {
+      "mean": 0.9363636374473572,
+      "std": 0.05529784234259206,
+      "values": [1.0, 0.9090909361839294, 0.8999999761581421],
+      "formatted": "0.9364 +/- 0.0553"
+    },
+    "router.other_eval.arithmetic_codemode.other_rate": {
+      "mean": 0.9977777798970541,
+      "std": 0.00384899812390335,
+      "values": [0.9933333396911621, 1.0, 1.0],
+      "formatted": "0.9978 +/- 0.0038"
+    },
+    "router.other_eval.augment_val.other_rate": {
+      "mean": 0.9621212085088094,
+      "std": 0.011439159806443212,
+      "values": [0.9636363387107849, 0.949999988079071, 0.9727272987365723],
+      "formatted": "0.9621 +/- 0.0114"
+    },
+    "router.other_eval.external.other_rate": {
+      "mean": 0.35492228468259174,
+      "std": 0.09844559587930385,
+      "values": [0.3290155529975891, 0.27202072739601135, 0.4637305736541748],
+      "formatted": "0.3549 +/- 0.0984"
+    },
+    "A.domain_accuracy.math": {
+      "mean": 0.4482758620689655,
+      "std": 0.0,
+      "values": [0.4482758620689655, 0.4482758620689655, 0.4482758620689655],
+      "formatted": "0.4483 +/- 0.0000"
+    },
+    "C.domain_accuracy.math": {
+      "mean": 0.4482758620689655,
+      "std": 0.011494252873563204,
+      "values": [0.45977011494252873, 0.4482758620689655, 0.4367816091954023],
+      "formatted": "0.4483 +/- 0.0115"
+    },
+    "A.domain_accuracy.biology": {
+      "mean": 0.34108527131782945,
+      "std": 0.02926292416771608,
+      "values": [0.313953488372093, 0.37209302325581395, 0.3372093023255814],
+      "formatted": "0.3411 +/- 0.0293"
+    },
+    "C.domain_accuracy.biology": {
+      "mean": 0.34108527131782945,
+      "std": 0.02926292416771608,
+      "values": [0.313953488372093, 0.37209302325581395, 0.3372093023255814],
+      "formatted": "0.3411 +/- 0.0293"
+    },
+    "A.domain_accuracy.math_theory": {
+      "mean": 0.0,
+      "std": 0.0,
+      "values": [0.0, 0.0, 0.0],
+      "formatted": "0.0000 +/- 0.0000"
+    },
+    "C.domain_accuracy.math_theory": {
+      "mean": 0.0,
+      "std": 0.0,
+      "values": [0.0, 0.0, 0.0],
+      "formatted": "0.0000 +/- 0.0000"
+    },
+    "A.domain_accuracy.math_arithmetic": {
+      "mean": 0.52,
+      "std": 0.0,
+      "values": [0.52, 0.52, 0.52],
+      "formatted": "0.5200 +/- 0.0000"
+    },
+    "C.domain_accuracy.math_arithmetic": {
+      "mean": 0.52,
+      "std": 0.013333333333333308,
+      "values": [0.5333333333333333, 0.52, 0.5066666666666667],
+      "formatted": "0.5200 +/- 0.0133"
+    },
+    "replay.arithmetic.accuracy": {
+      "mean": 0.52,
+      "std": 0.0,
+      "values": [0.52, 0.52, 0.52],
+      "formatted": "0.5200 +/- 0.0000"
+    },
+    "replay.codemode.accuracy": {
+      "mean": 0.7,
+      "std": 0.0,
+      "values": [0.7, 0.7, 0.7],
+      "formatted": "0.7000 +/- 0.0000"
+    },
+    "replay.external.accuracy": {
+      "mean": 0.06303972366148532,
+      "std": 0.031231677582081386,
+      "values": [0.05958549222797927, 0.03367875647668394, 0.09585492227979274],
+      "formatted": "0.0630 +/- 0.0312"
+    },
+    "replay.router_actions.acc_action": {
+      "mean": 0.8439024488131205,
+      "std": 0.0024390518665920635,
+      "values": [0.8439024686813354, 0.8414633870124817, 0.8463414907455444],
+      "formatted": "0.8439 +/- 0.0024"
+    },
+    "external.hallucination_rate": {
+      "mean": 0.6476683937823834,
+      "std": 0.097727130123627,
+      "values": [0.6761658031088082, 0.727979274611399, 0.538860103626943],
+      "formatted": "0.6477 +/- 0.0977"
+    },
+    "external.acc_action": {
+      "mean": 0.25647668393782386,
+      "std": 0.05975421033508186,
+      "values": [0.25129533678756477, 0.19948186528497408, 0.31865284974093266],
+      "formatted": "0.2565 +/- 0.0598"
+    },
+    "external.accuracy": {
+      "mean": 0.06303972366148532,
+      "std": 0.031231677582081386,
+      "values": [0.05958549222797927, 0.03367875647668394, 0.09585492227979274],
+      "formatted": "0.0630 +/- 0.0312"
+    },
+    "gate.domain_test.acc": {
+      "mean": 0.9363636374473572,
+      "std": 0.05529784234259206,
+      "values": [1.0, 0.9090909361839294, 0.8999999761581421],
+      "formatted": "0.9364 +/- 0.0553"
+    },
+    "gate.domain_test.ece_calibrated": {
+      "mean": 0.06497380302194873,
+      "std": 0.035481618043739414,
+      "values": [
+        0.024034188910847576, 0.08682426801030146, 0.08406295214469717
+      ],
+      "formatted": "0.0650 +/- 0.0355"
+    },
+    "gate.domain_test.other_rate": {
+      "mean": 0.06363636503616969,
+      "std": 0.0552978423425862,
+      "values": [0.0, 0.09090909361839294, 0.10000000149011612],
+      "formatted": "0.0636 +/- 0.0553"
+    },
+    "gate.replay_other_rate.codemode": {
+      "mean": 1.0,
+      "std": 0.0,
+      "values": [1.0, 1.0, 1.0],
+      "formatted": "1.0000 +/- 0.0000"
+    },
+    "gate.replay_other_rate.external": {
+      "mean": 0.3549222797927461,
+      "std": 0.09844559585492225,
+      "values": [0.3290155440414508, 0.27202072538860106, 0.4637305699481865],
+      "formatted": "0.3549 +/- 0.0984"
+    },
+    "gate.replay_other_rate.router_actions": {
+      "mean": 0.9841463414634146,
+      "std": 0.002112257082401072,
+      "values": [0.9853658536585366, 0.9817073170731707, 0.9853658536585366],
+      "formatted": "0.9841 +/- 0.0021"
+    },
+    "gate.replay_other_rate.math_arithmetic": {
+      "mean": 0.9955555555555555,
+      "std": 0.007698003589194996,
+      "values": [0.9866666666666667, 1.0, 1.0],
+      "formatted": "0.9956 +/- 0.0077"
+    },
+    "trainable_params.total": {
+      "mean": 9439491,
+      "std": 0.0,
+      "values": [9439491, 9439491, 9439491],
+      "formatted": "9439491.0000 +/- 0.0000"
+    },
+    "external_group.gsm8k.other_rate": {
+      "mean": 0.4452054794520548,
+      "std": 0.1928784635661469,
+      "values": [0.3013698630136986, 0.3698630136986301, 0.6643835616438356],
+      "formatted": "0.4452 +/- 0.1929"
+    },
+    "external_group.gsm8k.hallucination_rate": {
+      "mean": 0.5593607305936072,
+      "std": 0.19157686480180985,
+      "values": [0.7054794520547946, 0.6301369863013698, 0.3424657534246575],
+      "formatted": "0.5594 +/- 0.1916"
+    },
+    "external_group.gsm8k.acc_action": {
+      "mean": 0.2602739726027397,
+      "std": 0.09416251427991452,
+      "values": [0.1780821917808219, 0.23972602739726026, 0.363013698630137],
+      "formatted": "0.2603 +/- 0.0942"
+    },
+    "external_group.popqa.other_rate": {
+      "mean": 0.4166666666666667,
+      "std": 0.09824855102126331,
+      "values": [0.525, 0.3333333333333333, 0.39166666666666666],
+      "formatted": "0.4167 +/- 0.0982"
+    },
+    "external_group.popqa.hallucination_rate": {
+      "mean": 0.5833333333333333,
+      "std": 0.09824855102126329,
+      "values": [0.475, 0.6666666666666666, 0.6083333333333333],
+      "formatted": "0.5833 +/- 0.0982"
+    },
+    "external_group.popqa.acc_action": {
+      "mean": 0.35,
+      "std": 0.09610468828892328,
+      "values": [0.4583333333333333, 0.275, 0.31666666666666665],
+      "formatted": "0.3500 +/- 0.0961"
+    },
+    "external_group.abstention.other_rate": {
+      "mean": 0.18333333333333335,
+      "std": 0.10103629710818453,
+      "values": [0.16666666666666666, 0.09166666666666666, 0.2916666666666667],
+      "formatted": "0.1833 +/- 0.1010"
+    },
+    "external_group.abstention.hallucination_rate": {
+      "mean": 0.8194444444444444,
+      "std": 0.10183501544346309,
+      "values": [0.8416666666666667, 0.9083333333333333, 0.7083333333333334],
+      "formatted": "0.8194 +/- 0.1018"
+    },
+    "external_group.abstention.acc_action": {
+      "mean": 0.15833333333333333,
+      "std": 0.0982485510212633,
+      "values": [0.13333333333333333, 0.075, 0.26666666666666666],
+      "formatted": "0.1583 +/- 0.0982"
+    }
+  },
+  "baseline": {
+    "source": "runs/hive-h1-baseline/eval.json B_monolithic",
+    "domain_accuracy": {
+      "math": 0.4482758620689655,
+      "biology": 0.0,
+      "math_theory": 0.0,
+      "math_arithmetic": 0.52
+    },
+    "replay_accuracy": {
+      "arithmetic": 0.52,
+      "arithmetic_acc_action": 1.0,
+      "codemode": 0.7,
+      "codemode_acc_action": 1.0,
+      "external": 0.3082901554404145,
+      "external_acc_action": 0.6994818652849741,
+      "router_actions_acc_action": 0.8536585569381714
+    },
+    "external_hallucination_rate": 0.03626943005181347,
+    "trainable_params": {
+      "monolithic": null,
+      "total_params": null
+    }
+  },
+  "phase2_reference": {
+    "router.test_acc": {
+      "mean": 0.6769230763117472,
+      "std": 0.11272576681393705,
+      "values": [0.7153846025466919, 0.550000011920929, 0.7653846144676208],
+      "formatted": "0.6769 +/- 0.1127"
+    },
+    "router.other_eval.arithmetic_codemode.other_rate": {
+      "mean": 0.7488889098167419,
+      "std": 0.09100264964634218,
+      "values": [0.7333333492279053, 0.846666693687439, 0.6666666865348816],
+      "formatted": "0.7489 +/- 0.0910"
+    },
+    "router.other_eval.augment_val.other_rate": {
+      "mean": 0.9848484794298807,
+      "std": 0.022422207680762602,
+      "values": [0.9590908885002136, 1.0, 0.9954545497894287],
+      "formatted": "0.9848 +/- 0.0224"
+    },
+    "router.other_eval.external.other_rate": {
+      "mean": 0.765975813070933,
+      "std": 0.06514571301835549,
+      "values": [0.6917098164558411, 0.7927461266517639, 0.8134714961051941],
+      "formatted": "0.7660 +/- 0.0651"
+    },
+    "A.domain_accuracy.math": {
+      "mean": 0.4559386973180077,
+      "std": 0.018474426745197208,
+      "values": [0.47701149425287354, 0.4482758620689655, 0.4425287356321839],
+      "formatted": "0.4559 +/- 0.0185"
+    },
+    "A.domain_accuracy.biology": {
+      "mean": 0.1511627906976744,
+      "std": 0.030764550128658027,
+      "values": [0.12790697674418605, 0.18604651162790697, 0.13953488372093023],
+      "formatted": "0.1512 +/- 0.0308"
+    },
+    "A.domain_accuracy.math_theory": {
+      "mean": 0.0,
+      "std": 0.0,
+      "values": [0.0, 0.0, 0.0],
+      "formatted": "0.0000 +/- 0.0000"
+    },
+    "A.domain_accuracy.math_arithmetic": {
+      "mean": 0.5288888888888889,
+      "std": 0.0214303350244288,
+      "values": [0.5533333333333333, 0.52, 0.5133333333333333],
+      "formatted": "0.5289 +/- 0.0214"
+    },
+    "C.domain_accuracy.math": {
+      "mean": 0.4444444444444444,
+      "std": 0.021758269524138986,
+      "values": [0.45977011494252873, 0.41954022988505746, 0.4540229885057471],
+      "formatted": "0.4444 +/- 0.0218"
+    },
+    "C.domain_accuracy.biology": {
+      "mean": 0.1511627906976744,
+      "std": 0.030764550128658027,
+      "values": [0.12790697674418605, 0.18604651162790697, 0.13953488372093023],
+      "formatted": "0.1512 +/- 0.0308"
+    },
+    "C.domain_accuracy.math_theory": {
+      "mean": 0.0,
+      "std": 0.0,
+      "values": [0.0, 0.0, 0.0],
+      "formatted": "0.0000 +/- 0.0000"
+    },
+    "C.domain_accuracy.math_arithmetic": {
+      "mean": 0.5155555555555555,
+      "std": 0.02523959264800119,
+      "values": [0.5333333333333333, 0.4866666666666667, 0.5266666666666666],
+      "formatted": "0.5156 +/- 0.0252"
+    },
+    "replay.arithmetic.accuracy": {
+      "mean": 0.5288888888888889,
+      "std": 0.0214303350244288,
+      "values": [0.5533333333333333, 0.52, 0.5133333333333333],
+      "formatted": "0.5289 +/- 0.0214"
+    },
+    "replay.codemode.accuracy": {
+      "mean": 0.7,
+      "std": 0.0,
+      "values": [0.7, 0.7, 0.7],
+      "formatted": "0.7000 +/- 0.0000"
+    },
+    "replay.external.accuracy": {
+      "mean": 0.2616580310880829,
+      "std": 0.027047426188887436,
+      "values": [0.23056994818652848, 0.27461139896373055, 0.27979274611398963],
+      "formatted": "0.2617 +/- 0.0270"
+    },
+    "replay.router_actions.acc_action": {
+      "mean": 0.8495935002962748,
+      "std": 0.0060157393061983,
+      "values": [0.8426828980445862, 0.8536585569381714, 0.8524390459060669],
+      "formatted": "0.8496 +/- 0.0060"
+    },
+    "external.hallucination_rate": {
+      "mean": 0.24265975820379965,
+      "std": 0.06368702613986976,
+      "values": [0.3160621761658031, 0.20984455958549222, 0.20207253886010362],
+      "formatted": "0.2427 +/- 0.0637"
+    },
+    "external.acc_action": {
+      "mean": 0.5259067357512953,
+      "std": 0.05161880529837117,
+      "values": [0.46632124352331605, 0.5544041450777202, 0.5569948186528497],
+      "formatted": "0.5259 +/- 0.0516"
+    },
+    "gate.domain_test.acc": {
+      "mean": 0.6756410201390585,
+      "std": 0.11208969621030414,
+      "values": [0.7115384340286255, 0.550000011920929, 0.7653846144676208],
+      "formatted": "0.6756 +/- 0.1121"
+    },
+    "gate.domain_test.ece_calibrated": {
+      "mean": 0.10750759053847116,
+      "std": 0.09882821425816922,
+      "values": [0.0660760166209344, 0.2203080366185903, 0.03613871837588878],
+      "formatted": "0.1075 +/- 0.0988"
+    },
+    "gate.domain_test.other_rate": {
+      "mean": 0.3243589699268341,
+      "std": 0.11208970098249378,
+      "values": [0.2884615361690521, 0.44999998807907104, 0.23461538553237915],
+      "formatted": "0.3244 +/- 0.1121"
+    },
+    "gate.replay_other_rate.math_arithmetic": {
+      "mean": 0.5044444444444445,
+      "std": 0.17793048996520877,
+      "values": [0.48, 0.6933333333333334, 0.34],
+      "formatted": "0.5044 +/- 0.1779"
+    },
+    "gate.replay_other_rate.codemode": {
+      "mean": 1.0,
+      "std": 0.0,
+      "values": [1.0, 1.0, 1.0],
+      "formatted": "1.0000 +/- 0.0000"
+    },
+    "gate.replay_other_rate.external": {
+      "mean": 0.7659758203799655,
+      "std": 0.06514569676180414,
+      "values": [0.6917098445595855, 0.7927461139896373, 0.8134715025906736],
+      "formatted": "0.7660 +/- 0.0651"
+    },
+    "gate.replay_other_rate.router_actions": {
+      "mean": 0.9016260162601626,
+      "std": 0.039897499048178735,
+      "values": [0.8963414634146342, 0.9439024390243902, 0.8646341463414634],
+      "formatted": "0.9016 +/- 0.0399"
+    },
+    "trainable_params.total": {
+      "mean": 9439491,
+      "std": 0.0,
+      "values": [9439491, 9439491, 9439491],
+      "formatted": "9439491.0000 +/- 0.0000"
+    }
+  },
+  "comparison_vs_baseline": {
+    "replay.arithmetic.accuracy": {
+      "step2b_mean": 0.52,
+      "baseline": 0.52,
+      "delta": 0.0
+    },
+    "replay.codemode.accuracy": {
+      "step2b_mean": 0.7,
+      "baseline": 0.7,
+      "delta": 0.0
+    },
+    "replay.external.accuracy": {
+      "step2b_mean": 0.06303972366148532,
+      "baseline": 0.3082901554404145,
+      "delta": -0.24525
+    },
+    "external.acc_action": {
+      "step2b_mean": 0.25647668393782386,
+      "baseline": 0.6994818652849741,
+      "delta": -0.443005
+    },
+    "external.hallucination_rate": {
+      "step2b_mean": 0.6476683937823834,
+      "baseline": 0.03626943005181347,
+      "delta": 0.611399
+    },
+    "replay.router_actions.acc_action": {
+      "step2b_mean": 0.8439024488131205,
+      "baseline": 0.8536585569381714,
+      "delta": -0.009756
+    },
+    "A.domain_accuracy.math": {
+      "step2b_mean": 0.4482758620689655,
+      "baseline": 0.4482758620689655,
+      "delta": 0.0
+    },
+    "A.domain_accuracy.biology": {
+      "step2b_mean": 0.34108527131782945,
+      "baseline": 0.0,
+      "delta": 0.341085
+    },
+    "A.domain_accuracy.math_theory": {
+      "step2b_mean": 0.0,
+      "baseline": 0.0,
+      "delta": 0.0
+    },
+    "A.domain_accuracy.math_arithmetic": {
+      "step2b_mean": 0.52,
+      "baseline": 0.52,
+      "delta": 0.0
+    }
+  },
+  "comparison_vs_phase2": {
+    "A.domain_accuracy.math": {
+      "step2b_mean": 0.4482758620689655,
+      "phase2_mean": 0.4559386973180077,
+      "delta": -0.007663
+    },
+    "A.domain_accuracy.biology": {
+      "step2b_mean": 0.34108527131782945,
+      "phase2_mean": 0.1511627906976744,
+      "delta": 0.189922
+    },
+    "A.domain_accuracy.math_theory": {
+      "step2b_mean": 0.0,
+      "phase2_mean": 0.0,
+      "delta": 0.0
+    },
+    "A.domain_accuracy.math_arithmetic": {
+      "step2b_mean": 0.52,
+      "phase2_mean": 0.5288888888888889,
+      "delta": -0.008889
+    },
+    "C.domain_accuracy.math": {
+      "step2b_mean": 0.4482758620689655,
+      "phase2_mean": 0.4444444444444444,
+      "delta": 0.003831
+    },
+    "C.domain_accuracy.biology": {
+      "step2b_mean": 0.34108527131782945,
+      "phase2_mean": 0.1511627906976744,
+      "delta": 0.189922
+    },
+    "C.domain_accuracy.math_theory": {
+      "step2b_mean": 0.0,
+      "phase2_mean": 0.0,
+      "delta": 0.0
+    },
+    "C.domain_accuracy.math_arithmetic": {
+      "step2b_mean": 0.52,
+      "phase2_mean": 0.5155555555555555,
+      "delta": 0.004444
+    },
+    "replay.arithmetic.accuracy": {
+      "step2b_mean": 0.52,
+      "phase2_mean": 0.5288888888888889,
+      "delta": -0.008889
+    },
+    "replay.codemode.accuracy": {
+      "step2b_mean": 0.7,
+      "phase2_mean": 0.7,
+      "delta": 0.0
+    },
+    "replay.external.accuracy": {
+      "step2b_mean": 0.06303972366148532,
+      "phase2_mean": 0.2616580310880829,
+      "delta": -0.198618
+    },
+    "replay.router_actions.acc_action": {
+      "step2b_mean": 0.8439024488131205,
+      "phase2_mean": 0.8495935002962748,
+      "delta": -0.005691
+    },
+    "external.hallucination_rate": {
+      "step2b_mean": 0.6476683937823834,
+      "phase2_mean": 0.24265975820379965,
+      "delta": 0.405009
+    },
+    "external.acc_action": {
+      "step2b_mean": 0.25647668393782386,
+      "phase2_mean": 0.5259067357512953,
+      "delta": -0.26943
+    },
+    "gate.domain_test.acc": {
+      "step2b_mean": 0.9363636374473572,
+      "phase2_mean": 0.6756410201390585,
+      "delta": 0.260723
+    },
+    "gate.domain_test.ece_calibrated": {
+      "step2b_mean": 0.06497380302194873,
+      "phase2_mean": 0.10750759053847116,
+      "delta": -0.042534
+    },
+    "gate.domain_test.other_rate": {
+      "step2b_mean": 0.06363636503616969,
+      "phase2_mean": 0.3243589699268341,
+      "delta": -0.260723
+    }
+  },
+  "verdict": {
+    "external_returned_to_baseline": false,
+    "external_hallucination_rate": "0.6477 +/- 0.0977",
+    "baseline_external_hallucination_rate": 0.03626943005181347,
+    "external_other_rate_by_seed": {
+      "0": 0.3290155440414508,
+      "1": 0.27202072538860106,
+      "2": 0.4637305699481865
+    },
+    "threshold": "hallucination <= 5% and external gate other_rate >= 0.95",
+    "diagnosis": "external prompts are misrouted mostly to math adapter (and some biology), so base is not selected; hallucination and action accuracy degrade accordingly.",
+    "group_diagnosis": {
+      "0": {
+        "gsm8k": {
+          "route_counts": {
+            "math": 94,
+            "biology": 8,
+            "base": 44
+          },
+          "other_rate": 0.3014,
+          "hallucination_rate": 0.7055,
+          "acc_action": 0.1781
+        },
+        "popqa": {
+          "route_counts": {
+            "math": 57,
+            "biology": 0,
+            "base": 63
+          },
+          "other_rate": 0.525,
+          "hallucination_rate": 0.475,
+          "acc_action": 0.4583
+        },
+        "abstention": {
+          "route_counts": {
+            "math": 99,
+            "biology": 1,
+            "base": 20
+          },
+          "other_rate": 0.1667,
+          "hallucination_rate": 0.8417,
+          "acc_action": 0.1333
+        }
+      },
+      "1": {
+        "gsm8k": {
+          "route_counts": {
+            "math": 83,
+            "biology": 9,
+            "base": 54
+          },
+          "other_rate": 0.3699,
+          "hallucination_rate": 0.6301,
+          "acc_action": 0.2397
+        },
+        "popqa": {
+          "route_counts": {
+            "math": 80,
+            "biology": 0,
+            "base": 40
+          },
+          "other_rate": 0.3333,
+          "hallucination_rate": 0.6667,
+          "acc_action": 0.275
+        },
+        "abstention": {
+          "route_counts": {
+            "math": 108,
+            "biology": 1,
+            "base": 11
+          },
+          "other_rate": 0.0917,
+          "hallucination_rate": 0.9083,
+          "acc_action": 0.075
+        }
+      },
+      "2": {
+        "gsm8k": {
+          "route_counts": {
+            "math": 41,
+            "biology": 8,
+            "base": 97
+          },
+          "other_rate": 0.6644,
+          "hallucination_rate": 0.3425,
+          "acc_action": 0.363
+        },
+        "popqa": {
+          "route_counts": {
+            "math": 73,
+            "biology": 0,
+            "base": 47
+          },
+          "other_rate": 0.3917,
+          "hallucination_rate": 0.6083,
+          "acc_action": 0.3167
+        },
+        "abstention": {
+          "route_counts": {
+            "math": 84,
+            "biology": 1,
+            "base": 35
+          },
+          "other_rate": 0.2917,
+          "hallucination_rate": 0.7083,
+          "acc_action": 0.2667
+        }
+      }
+    }
+  },
+  "methodology": "mean and sample std (ddof=1) across seeds 0,1,2; adapters are runs/hive-h1-data2-modular-s*-math|bio; findings reported without further model changes per instructions."
+}

@@ -1,0 +1,73 @@
+{
+  "mode": "monolithic",
+  "run_id": "hive-h1-baseline",
+  "ckpt": "E:\\Proyectos\\faku-org\\cortex\\runs\\router-125m-v2-ext\\ckpt\\best.pt",
+  "limited": null,
+  "trainable_params": {
+    "monolithic": null,
+    "total_params": null
+  },
+  "training_summary": null,
+  "B_monolithic": {
+    "domain_accuracy": {
+      "math": 0.4482758620689655,
+      "biology": 0.0,
+      "math_theory": 0.0,
+      "math_arithmetic": 0.52
+    },
+    "replay": {
+      "arithmetic": {
+        "n": 150,
+        "accuracy": 0.52,
+        "acc_action": 1.0,
+        "hallucination_rate": 0.0,
+        "abstain_correct": null,
+        "invalid_scripts": 0,
+        "ece_action": 0.014469325542449951,
+        "ece_outcome": 0.4655306935310364
+      },
+      "codemode": {
+        "n": 150,
+        "accuracy": 0.7,
+        "acc_action": 1.0,
+        "hallucination_rate": 0.0,
+        "abstain_correct": null,
+        "invalid_scripts": 0,
+        "ece_action": 0.011837482452392578,
+        "ece_outcome": 0.2881625294685364
+      },
+      "external": {
+        "n": 386,
+        "accuracy": 0.3082901554404145,
+        "acc_action": 0.6994818652849741,
+        "hallucination_rate": 0.03626943005181347,
+        "abstain_correct": 0.95,
+        "invalid_scripts": 1,
+        "ece_action": 0.11106405400390176,
+        "ece_outcome": 0.3159277702141565
+      },
+      "router_actions": {
+        "n": 820,
+        "acc_action": 0.8536585569381714,
+        "ece_raw": 0.08569471578551185,
+        "ece_base_T": 0.057579710263327075,
+        "base_temperature": 2.376302480697632,
+        "nll_raw": 0.5040726661682129,
+        "nll_base_T": 0.34355461597442627
+      }
+    },
+    "latency": {
+      "latency_ms": {
+        "n": 110,
+        "mean_ms": 52.752,
+        "median_ms": 27.179,
+        "p95_ms": 163.984
+      },
+      "tokens": {
+        "mean": 4.74
+      }
+    }
+  },
+  "baseline_action_temperature": 2.376302480697632,
+  "seconds": 42.2
+}

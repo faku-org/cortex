@@ -1,0 +1,32 @@
+{
+  "run": "hive-h1-router3b-s1",
+  "init": "E:\\Proyectos\\faku-org\\cortex\\runs\\router-125m-v2-ext\\ckpt\\best.pt",
+  "seed": 1,
+  "fraction": 1.0,
+  "include_other": true,
+  "n_domains": 3,
+  "n_train": 3908,
+  "n_val": 977,
+  "n_test": 110,
+  "hidden_size": 768,
+  "best_step": 300,
+  "best_val_loss": 0.09172409772872925,
+  "best_val_acc": 0.9866939187049866,
+  "test_acc": 0.9090909361839294,
+  "elapsed_s": 6.85,
+  "n_trainable": 2307,
+  "other_eval": {
+    "arithmetic_codemode": {
+      "n": 300,
+      "other_rate": 1.0
+    },
+    "augment_val": {
+      "n": 220,
+      "other_rate": 0.949999988079071
+    },
+    "external": {
+      "n": 386,
+      "other_rate": 0.27202072739601135
+    }
+  }
+}

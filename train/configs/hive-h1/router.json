@@ -1,0 +1,15 @@
+{
+  "init": "runs/router-125m-v2-ext/ckpt/best.pt",
+  "data": {
+    "v2_dir": "data-gen/out-v2",
+    "bio_dir": "data-gen/out-bio",
+    "fraction": 1.0
+  },
+  "train": {
+    "max_steps": 300,
+    "batch_size": 64,
+    "lr": 1e-2,
+    "weight_decay": 0.01,
+    "seed": 0
+  }
+}

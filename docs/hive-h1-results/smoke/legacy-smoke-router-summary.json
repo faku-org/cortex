@@ -1,0 +1,16 @@
+{
+  "run": "smoke-router",
+  "init": "E:\\Proyectos\\faku-org\\cortex\\runs\\router-125m-v2-ext\\ckpt\\best.pt",
+  "seed": 0,
+  "fraction": 0.01,
+  "n_train": 36,
+  "n_val": 27,
+  "n_test": 27,
+  "hidden_size": 768,
+  "best_step": 1,
+  "best_val_loss": 0.45457974076271057,
+  "best_val_acc": 0.9629629850387573,
+  "test_acc": 0.9629629850387573,
+  "elapsed_s": 2.97,
+  "n_trainable": 1538
+}

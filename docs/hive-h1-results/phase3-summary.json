@@ -1,0 +1,825 @@
+{
+  "phase": 3,
+  "description": "error taxonomy, theory/biology train paraphrase expansion, retrain, domain eval",
+  "errors": [],
+  "error_taxonomy": {
+    "taxonomy_path": "runs/phase3-error-taxonomy.json",
+    "seed": 0,
+    "grammar": false,
+    "action_model": "adapter",
+    "action_temperature": 2.376302480697632,
+    "datasets": {
+      "theory": {
+        "n": 24,
+        "adapter": "runs/hive-h1-modular-s0-math/adapter.pt",
+        "counts": {
+          "correct": 0,
+          "wrong_action": 11,
+          "answer_wrong_text": 13,
+          "other": 0
+        },
+        "examples": {
+          "correct": [],
+          "wrong_action": [
+            {
+              "id": "math-theory-test-par",
+              "prompt": "Definí número par.",
+              "target": "answer",
+              "pred": "execute",
+              "pred_final": "execute",
+              "ok": false,
+              "reason": "acción execute, se esperaba answer",
+              "final": "",
+              "call_text": "let me see. i let me see. Maybe número. Maybe I can do it. I will try. I will try. I will try. I will try. I will try. I",
+              "conf": 0.7565552592277527
+            },
+            {
+              "id": "math-theory-test-numerador",
+              "prompt": "Definí numerador.",
+              "target": "answer",
+              "pred": "execute",
+              "pred_final": "execute",
+              "ok": false,
+              "reason": "acción execute, se esperaba answer",
+              "final": "",
+              "call_text": "return String(BigInt(\"62\") * BigInt(\"\"));",
+              "conf": 0.8299920558929443
+            },
+            {
+              "id": "math-theory-test-denominador",
+              "prompt": "Definí denominador.",
+              "target": "answer",
+              "pred": "execute",
+              "pred_final": "execute",
+              "ok": false,
+              "reason": "acción execute, se esperaba answer",
+              "final": "",
+              "call_text": "return String(BigInt(\"62\") * BigInt(\"\"));",
+              "conf": 0.8281283378601074
+            },
+            {
+              "id": "math-theory-test-porcentaje",
+              "prompt": "Definí porcentaje.",
+              "target": "answer",
+              "pred": "execute",
+              "pred_final": "execute",
+              "ok": false,
+              "reason": "acción execute, se esperaba answer",
+              "final": "",
+              "call_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+              "conf": 0.8521950244903564
+            },
+            {
+              "id": "math-theory-test-cuadrado",
+              "prompt": "Definí cuadrado.",
+              "target": "answer",
+              "pred": "execute",
+              "pred_final": "execute",
+              "ok": false,
+              "reason": "acción execute, se esperaba answer",
+              "final": "",
+              "call_text": "return String(BigInt(\"22\") * BigInt(\"100\"));",
+              "conf": 0.9429807662963867
+            },
+            {
+              "id": "math-theory-test-rectangulo",
+              "prompt": "Definí rectángulo.",
+              "target": "answer",
+              "pred": "execute",
+              "pred_final": "execute",
+              "ok": false,
+              "reason": "acción execute, se esperaba answer",
+              "final": "",
+              "call_text": "return String(BigInt(\"40\") * BigInt(\"\"));",
+              "conf": 0.9481936693191528
+            },
+            {
+              "id": "math-theory-test-angulo_recto",
+              "prompt": "Definí ángulo recto.",
+              "target": "answer",
+              "pred": "execute",
+              "pred_final": "execute",
+              "ok": false,
+              "reason": "acción execute, se esperaba answer",
+              "final": "",
+              "call_text": "return String(BigInt(\"22\") - BigInt(\"115\"));",
+              "conf": 0.8737419843673706
+            },
+            {
+              "id": "math-theory-test-angulo_llano",
+              "prompt": "Definí ángulo llano.",
+              "target": "answer",
+              "pred": "execute",
+              "pred_final": "execute",
+              "ok": false,
+              "reason": "acción execute, se esperaba answer",
+              "final": "",
+              "call_text": "return String(BigInt(\"22\") - BigInt(\"21\"));",
+              "conf": 0.8481025099754333
+            }
+          ],
+          "answer_wrong_text": [
+            {
+              "id": "math-theory-test-primo",
+              "prompt": "¿Cuándo decimos que un número es primo?",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"Un número esRyo es Selresaresaaliresa cifra es 0, i\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+              "final": "Un número esRyo es Selresaresaaliresa cifra es 0, i",
+              "call_text": "Un número esRyo es Selresaresaaliresa cifra es 0, i",
+              "conf": 0.9645630121231079
+            },
+            {
+              "id": "math-theory-test-compuesto",
+              "prompt": "¿Cuándo un número es compuesto?",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"Un número es Pumpuesto es Priapebron\"));\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+              "final": "Un número es Pumpuesto es Priapebron\"));",
+              "call_text": "Un número es Pumpuesto es Priapebron\"));",
+              "conf": 0.9773324728012085
+            },
+            {
+              "id": "math-theory-test-fraccion",
+              "prompt": "¿Cómo se representa una fracción?",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"Eligue sede codemode.\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+              "final": "Eligue sede codemode.",
+              "call_text": "Eligue sede codemode.",
+              "conf": 0.9749978184700012
+            },
+            {
+              "id": "math-theory-test-perimetro",
+              "prompt": "¿Cómo se calcula el perímetro de un polígono?",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"El perímetro es de un enteroresa enf deabromresa morebre\").\", se esperaba \"El perímetro es la suma de las longitudes de todos los lados de una figura.\"",
+              "final": "El perímetro es de un enteroresa enf deabromresa morebre\").",
+              "call_text": "El perímetro es de un enteroresa enf deabromresa morebre\").",
+              "conf": 0.9444733262062073
+            },
+            {
+              "id": "math-theory-test-area",
+              "prompt": "¿En qué unidades se expresa el área?",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"Un áng codemode.\", se esperaba \"El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas.\"",
+              "final": "Un áng codemode.",
+              "call_text": "Un áng codemode.",
+              "conf": 0.9656882882118225
+            },
+            {
+              "id": "math-theory-test-triangulo",
+              "prompt": "¿Cuántos lados y ángulos tiene un triángulo?",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"Un triángiod tiene 3 lados y 3 ángulos rectos de 90Hard.\", se esperaba \"Un triángulo tiene 3 lados y 3 ángulos interiores, que suman 180°.\"",
+              "final": "Un triángiod tiene 3 lados y 3 ángulos rectos de 90Hard.",
+              "call_text": "Un triángiod tiene 3 lados y 3 ángulos rectos de 90Hard.",
+              "conf": 0.9480795860290527
+            },
+            {
+              "id": "math-theory-test-potencia",
+              "prompt": "¿Una potencia es una multiplicación repetida?",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"Un ángario\", se esperaba \"Una potencia es una multiplicación repetida de una base por sí misma: el exponente indica cuántas veces.\"",
+              "final": "Un ángario",
+              "call_text": "Un ángario",
+              "conf": 0.9492784738540649
+            },
+            {
+              "id": "math-theory-test-raiz_cuadrada",
+              "prompt": "¿Qué valor representa la raíz cuadrada de un número?",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"El Pump número es el valor que, recticadoic\");\", se esperaba \"La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número.\"",
+              "final": "El Pump número es el valor que, recticadoic\");",
+              "call_text": "El Pump número es el valor que, recticadoic\");",
+              "conf": 0.976084291934967
+            }
+          ],
+          "other": []
+        }
+      },
+      "biology": {
+        "n": 86,
+        "adapter": "runs/hive-h1-modular-s0-bio/adapter.pt",
+        "counts": {
+          "correct": 11,
+          "wrong_action": 0,
+          "answer_wrong_text": 75,
+          "other": 0
+        },
+        "examples": {
+          "correct": [
+            {
+              "id": "biologia-test-camaras-corazon-0",
+              "prompt": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": true,
+              "reason": "respuesta exacta",
+              "final": "4",
+              "call_text": "4",
+              "conf": 0.9891120791435242
+            },
+            {
+              "id": "biologia-test-valvulas-corazon-0",
+              "prompt": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": true,
+              "reason": "respuesta exacta",
+              "final": "4",
+              "call_text": "4",
+              "conf": 0.9856869578361511
+            },
+            {
+              "id": "biologia-test-huesos-adulto-0",
+              "prompt": "¿Cuántos huesos tiene el cuerpo humano adulto? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": true,
+              "reason": "respuesta exacta",
+              "final": "206",
+              "call_text": "206",
+              "conf": 0.9861451387405396
+            },
+            {
+              "id": "biologia-test-dientes-leche-0",
+              "prompt": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": true,
+              "reason": "respuesta exacta",
+              "final": "20",
+              "call_text": "20",
+              "conf": 0.9898895621299744
+            },
+            {
+              "id": "biologia-test-pares-cromosomas-0",
+              "prompt": "¿Cuál es el número de pares cromosómicos de una persona? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": true,
+              "reason": "respuesta exacta",
+              "final": "23",
+              "call_text": "23",
+              "conf": 0.9839410185813904
+            },
+            {
+              "id": "biologia-test-rinones-0",
+              "prompt": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": true,
+              "reason": "respuesta exacta",
+              "final": "2",
+              "call_text": "2",
+              "conf": 0.9862749576568604
+            },
+            {
+              "id": "biologia-test-toracicas-0",
+              "prompt": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": true,
+              "reason": "respuesta exacta",
+              "final": "12",
+              "call_text": "12",
+              "conf": 0.9884738326072693
+            },
+            {
+              "id": "biologia-test-tentaculos-pulpo-0",
+              "prompt": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": true,
+              "reason": "respuesta exacta",
+              "final": "8",
+              "call_text": "8",
+              "conf": 0.9879383444786072
+            }
+          ],
+          "wrong_action": [],
+          "answer_wrong_text": [
+            {
+              "id": "biologia-test-ventriculos-corazon-0",
+              "prompt": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"4\", se esperaba \"2\"",
+              "final": "4",
+              "call_text": "4",
+              "conf": 0.9852705001831055
+            },
+            {
+              "id": "biologia-test-auriculas-corazon-0",
+              "prompt": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"4\", se esperaba \"2\"",
+              "final": "4",
+              "call_text": "4",
+              "conf": 0.9869638085365295
+            },
+            {
+              "id": "biologia-test-dientes-permanentes-0",
+              "prompt": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"206\", se esperaba \"32\"",
+              "final": "206",
+              "call_text": "206",
+              "conf": 0.9847332835197449
+            },
+            {
+              "id": "biologia-test-costillas-0",
+              "prompt": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"12\", se esperaba \"24\"",
+              "final": "12",
+              "call_text": "12",
+              "conf": 0.9858217835426331
+            },
+            {
+              "id": "biologia-test-huesos-mano-0",
+              "prompt": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"206\", se esperaba \"27\"",
+              "final": "206",
+              "call_text": "206",
+              "conf": 0.983797013759613
+            },
+            {
+              "id": "biologia-test-cromosomas-humanos-0",
+              "prompt": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"27\", se esperaba \"46\"",
+              "final": "27",
+              "call_text": "27",
+              "conf": 0.9733091592788696
+            },
+            {
+              "id": "biologia-test-pulmones-0",
+              "prompt": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"4\", se esperaba \"2\"",
+              "final": "4",
+              "call_text": "4",
+              "conf": 0.9891469478607178
+            },
+            {
+              "id": "biologia-test-cervicales-0",
+              "prompt": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+              "target": "answer",
+              "pred": "answer",
+              "pred_final": "answer",
+              "ok": false,
+              "reason": "respuesta \"4\", se esperaba \"7\"",
+              "final": "4",
+              "call_text": "4",
+              "conf": 0.9908825159072876
+            }
+          ],
+          "other": []
+        }
+      }
+    }
+  },
+  "data_counts": {
+    "before": {
+      "math_theory_train": 24,
+      "math_arithmetic_train": 1000,
+      "math_val": 24,
+      "math_test": 174,
+      "biology_train": 172,
+      "biology_val": 86,
+      "biology_test": 86
+    },
+    "after": {
+      "math_theory_train": 96,
+      "math_arithmetic_train": 1000,
+      "math_val": 24,
+      "math_test": 174,
+      "biology_train": 344,
+      "biology_val": 86,
+      "biology_test": 86
+    }
+  },
+  "runs": {
+    "hive-h1-data2-modular-s0-math": {
+      "best_val": 0.9762769161745468,
+      "best_step": 300,
+      "steps": 300,
+      "tokens_seen": 614400,
+      "elapsed_s": 50.08,
+      "peak_vram_gb": 1.999547392,
+      "final_train_loss": 0.7082575857639313,
+      "min_train_loss": 0.31607550382614136,
+      "best_val_from_metrics": 0.9762769161745468
+    },
+    "hive-h1-data2-modular-s0-bio": {
+      "best_val": 1.9472027453341225,
+      "best_step": 250,
+      "steps": 300,
+      "tokens_seen": 614400,
+      "elapsed_s": 42.36,
+      "peak_vram_gb": 1.999547392,
+      "final_train_loss": 0.8640289008617401,
+      "min_train_loss": 0.2099548322148621,
+      "best_val_from_metrics": 1.9472027453341225
+    },
+    "hive-h1-data2-monolithic-s0": {
+      "best_val": 0.6377260302201175,
+      "best_step": 600,
+      "steps": 600,
+      "tokens_seen": 1228800,
+      "elapsed_s": 65.93,
+      "peak_vram_gb": 3.402473472,
+      "final_train_loss": 0.1056370846927166,
+      "min_train_loss": 0.014882680377922952,
+      "best_val_from_metrics": 0.6377260302201175
+    },
+    "hive-h1-data2-modular-s1-math": {
+      "best_val": 1.0071742544655642,
+      "best_step": 300,
+      "steps": 300,
+      "tokens_seen": 614400,
+      "elapsed_s": 45.3,
+      "peak_vram_gb": 1.999547392,
+      "final_train_loss": 0.5084775239229202,
+      "min_train_loss": 0.2541782632470131,
+      "best_val_from_metrics": 1.0071742544655642
+    },
+    "hive-h1-data2-modular-s1-bio": {
+      "best_val": 1.8474640433486427,
+      "best_step": 300,
+      "steps": 300,
+      "tokens_seen": 614400,
+      "elapsed_s": 42.59,
+      "peak_vram_gb": 1.999547392,
+      "final_train_loss": 0.8895534873008728,
+      "min_train_loss": 0.3425358161330223,
+      "best_val_from_metrics": 1.8474640433486427
+    },
+    "hive-h1-data2-monolithic-s1": {
+      "best_val": 0.6251042493399488,
+      "best_step": 600,
+      "steps": 600,
+      "tokens_seen": 1228800,
+      "elapsed_s": 65.22,
+      "peak_vram_gb": 3.402473472,
+      "final_train_loss": 0.083360955119133,
+      "min_train_loss": 0.01386992447078228,
+      "best_val_from_metrics": 0.6251042493399488
+    },
+    "hive-h1-data2-modular-s2-math": {
+      "best_val": 0.9745123589528983,
+      "best_step": 300,
+      "steps": 300,
+      "tokens_seen": 614400,
+      "elapsed_s": 45.74,
+      "peak_vram_gb": 1.999547392,
+      "final_train_loss": 0.6513100266456604,
+      "min_train_loss": 0.22013919055461884,
+      "best_val_from_metrics": 0.9745123589528983
+    },
+    "hive-h1-data2-modular-s2-bio": {
+      "best_val": 1.9189597309713833,
+      "best_step": 300,
+      "steps": 300,
+      "tokens_seen": 614400,
+      "elapsed_s": 43.49,
+      "peak_vram_gb": 1.999547392,
+      "final_train_loss": 1.0934758186340332,
+      "min_train_loss": 0.3364972732961178,
+      "best_val_from_metrics": 1.9189597309713833
+    },
+    "hive-h1-data2-monolithic-s2": {
+      "best_val": 0.6097165935899687,
+      "best_step": 600,
+      "steps": 600,
+      "tokens_seen": 1228800,
+      "elapsed_s": 66.24,
+      "peak_vram_gb": 3.402473472,
+      "final_train_loss": 0.07441485114395618,
+      "min_train_loss": 0.015834993682801723,
+      "best_val_from_metrics": 0.6097165935899687
+    }
+  },
+  "A_modular_domain_accuracy": {
+    "per_seed": {
+      "0": {
+        "math": 0.45977011494252873,
+        "theory": 0.0,
+        "arithmetic": 0.5333333333333333,
+        "biology": 0.313953488372093,
+        "pct": {
+          "math": 45.98,
+          "theory": 0.0,
+          "arithmetic": 53.33,
+          "biology": 31.4
+        },
+        "seconds": 97.0
+      },
+      "1": {
+        "math": 0.4482758620689655,
+        "theory": 0.0,
+        "arithmetic": 0.52,
+        "biology": 0.37209302325581395,
+        "pct": {
+          "math": 44.83,
+          "theory": 0.0,
+          "arithmetic": 52.0,
+          "biology": 37.21
+        },
+        "seconds": 69.9
+      },
+      "2": {
+        "math": 0.4367816091954023,
+        "theory": 0.0,
+        "arithmetic": 0.5066666666666667,
+        "biology": 0.3372093023255814,
+        "pct": {
+          "math": 43.68,
+          "theory": 0.0,
+          "arithmetic": 50.67,
+          "biology": 33.72
+        },
+        "seconds": 65.1
+      }
+    },
+    "mean_std": {
+      "math": {
+        "mean": 0.4482758620689655,
+        "std": 0.011494252873563204,
+        "n": 3,
+        "pct": {
+          "mean": 44.83,
+          "std": 1.15,
+          "n": 3
+        }
+      },
+      "theory": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3,
+        "pct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3
+        }
+      },
+      "arithmetic": {
+        "mean": 0.52,
+        "std": 0.013333333333333308,
+        "n": 3,
+        "pct": {
+          "mean": 52.0,
+          "std": 1.33,
+          "n": 3
+        }
+      },
+      "biology": {
+        "mean": 0.34108527131782945,
+        "std": 0.02926292416771608,
+        "n": 3,
+        "pct": {
+          "mean": 34.11,
+          "std": 2.93,
+          "n": 3
+        }
+      }
+    },
+    "mean_std_pct": {
+      "math": {
+        "mean": 44.83,
+        "std": 1.15,
+        "n": 3
+      },
+      "theory": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "arithmetic": {
+        "mean": 52.0,
+        "std": 1.33,
+        "n": 3
+      },
+      "biology": {
+        "mean": 34.11,
+        "std": 2.93,
+        "n": 3
+      }
+    },
+    "deltas_vs_h1_pts": {
+      "math": {
+        "new_mean_pct": 44.83,
+        "baseline_pct": 44.44,
+        "delta_pts": 0.39
+      },
+      "theory": {
+        "new_mean_pct": 0.0,
+        "baseline_pct": 0.0,
+        "delta_pts": 0.0
+      },
+      "arithmetic": {
+        "new_mean_pct": 52.0,
+        "baseline_pct": 51.56,
+        "delta_pts": 0.44
+      },
+      "biology": {
+        "new_mean_pct": 34.11,
+        "baseline_pct": 15.12,
+        "delta_pts": 18.99
+      }
+    },
+    "baseline_h1_pct": {
+      "math": 44.44,
+      "theory": 0.0,
+      "arithmetic": 51.56,
+      "biology": 15.12
+    }
+  },
+  "B_monolithic_domain_accuracy": {
+    "per_seed": {
+      "0": {
+        "math": 0.47126436781609193,
+        "theory": 0.3333333333333333,
+        "arithmetic": 0.49333333333333335,
+        "biology": 0.4418604651162791,
+        "pct": {
+          "math": 47.13,
+          "theory": 33.33,
+          "arithmetic": 49.33,
+          "biology": 44.19
+        },
+        "seconds": 36.9
+      },
+      "1": {
+        "math": 0.4942528735632184,
+        "theory": 0.375,
+        "arithmetic": 0.5133333333333333,
+        "biology": 0.4418604651162791,
+        "pct": {
+          "math": 49.43,
+          "theory": 37.5,
+          "arithmetic": 51.33,
+          "biology": 44.19
+        },
+        "seconds": 33.8
+      },
+      "2": {
+        "math": 0.5057471264367817,
+        "theory": 0.375,
+        "arithmetic": 0.5266666666666666,
+        "biology": 0.45348837209302323,
+        "pct": {
+          "math": 50.57,
+          "theory": 37.5,
+          "arithmetic": 52.67,
+          "biology": 45.35
+        },
+        "seconds": 34.6
+      }
+    },
+    "mean_std": {
+      "math": {
+        "mean": 0.4904214559386973,
+        "std": 0.017557761283355743,
+        "n": 3,
+        "pct": {
+          "mean": 49.04,
+          "std": 1.76,
+          "n": 3
+        }
+      },
+      "theory": {
+        "mean": 0.3611111111111111,
+        "std": 0.024056261216234418,
+        "n": 3,
+        "pct": {
+          "mean": 36.11,
+          "std": 2.41,
+          "n": 3
+        }
+      },
+      "arithmetic": {
+        "mean": 0.5111111111111111,
+        "std": 0.01677740985615719,
+        "n": 3,
+        "pct": {
+          "mean": 51.11,
+          "std": 1.68,
+          "n": 3
+        }
+      },
+      "biology": {
+        "mean": 0.4457364341085271,
+        "std": 0.006713375223135163,
+        "n": 3,
+        "pct": {
+          "mean": 44.57,
+          "std": 0.67,
+          "n": 3
+        }
+      }
+    },
+    "mean_std_pct": {
+      "math": {
+        "mean": 49.04,
+        "std": 1.76,
+        "n": 3
+      },
+      "theory": {
+        "mean": 36.11,
+        "std": 2.41,
+        "n": 3
+      },
+      "arithmetic": {
+        "mean": 51.11,
+        "std": 1.68,
+        "n": 3
+      },
+      "biology": {
+        "mean": 44.57,
+        "std": 0.67,
+        "n": 3
+      }
+    },
+    "deltas_vs_h1_pts": {
+      "math": {
+        "new_mean_pct": 49.04,
+        "baseline_pct": 46.36,
+        "delta_pts": 2.68
+      },
+      "theory": {
+        "new_mean_pct": 36.11,
+        "baseline_pct": 13.89,
+        "delta_pts": 22.22
+      },
+      "arithmetic": {
+        "new_mean_pct": 51.11,
+        "baseline_pct": 51.56,
+        "delta_pts": -0.45
+      },
+      "biology": {
+        "new_mean_pct": 44.57,
+        "baseline_pct": 16.28,
+        "delta_pts": 28.29
+      }
+    },
+    "baseline_h1_pct": {
+      "math": 46.36,
+      "theory": 13.89,
+      "arithmetic": 51.56,
+      "biology": 16.28
+    }
+  }
+}

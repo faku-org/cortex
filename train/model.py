@@ -21,7 +21,7 @@ class Block(nn.Module):
         self.out = nn.Linear(4 * d, d, bias=False)
         self.drop = nn.Dropout(c.get("dropout", 0.0))
 
-    def forward(self, x, past=None, return_past=False):
+    def forward(self, x, past=None, return_past=False, attn_mask=None):
         B, T, D = x.shape
         q, k, v = self.qkv(self.ln1(x)).split(D, dim=2)
         q, k, v = (
@@ -32,7 +32,9 @@ class Block(nn.Module):
             pk, pv = past
             k = torch.cat([pk, k], dim=2)
             v = torch.cat([pv, v], dim=2)
-        if past is None or T == 1:
+        if attn_mask is not None:
+            y = F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
+        elif past is None or T == 1:
             # Sin cache: causal clasico. Con cache y un solo token nuevo: atiende todas las claves cacheadas.
             y = F.scaled_dot_product_attention(q, k, v, is_causal=past is None)
         else:
@@ -71,7 +73,8 @@ class GPT(nn.Module):
     def n_params(self):
         return sum(p.numel() for p in self.parameters())
 
-    def forward(self, idx, targets=None):
+    def forward_features(self, idx):
+        """Hidden states after the final layer norm (used by the domain router head)."""
         T = idx.size(1)
         x = self.wte(idx) + self.wpe(torch.arange(T, device=idx.device))
         for b in self.blocks:
@@ -80,7 +83,11 @@ class GPT(nn.Module):
                 if self.gc and self.training
                 else b(x)
             )
-        logits = self.head(self.ln_f(x))
+        return self.ln_f(x)
+
+    def forward(self, idx, targets=None):
+        x = self.forward_features(idx)
+        logits = self.head(x)
         loss = (
             None
             if targets is None
@@ -90,20 +97,31 @@ class GPT(nn.Module):
         )
         return logits, loss
 
-    def forward_cached(self, idx, past=None):
+    def forward_cached(self, idx, past=None, position_ids=None, attn_mask=None):
         """Inferencia con KV cache: `idx` son solo los tokens nuevos; `past` es [(k, v)] por capa.
-        Devuelve (logits de los tokens nuevos, cache nuevo). No usa loss ni checkpointing."""
+        Devuelve (logits de los tokens nuevos, cache nuevo). No usa loss ni checkpointing.
+        `position_ids` ([B, T]) y `attn_mask` permiten batches con padding derecho
+        (el pad se enmascara en los pasos de decodificacion)."""
         T = idx.size(1)
         start = 0 if past is None else past[0][0].size(2)
         if start + T > self.block_size:
             raise ValueError(
                 f"KV cache excede block_size ({start + T} > {self.block_size})"
             )
-        pos = torch.arange(start, start + T, device=idx.device)
+        pos = (
+            torch.arange(start, start + T, device=idx.device)
+            if position_ids is None
+            else position_ids
+        )
         x = self.wte(idx) + self.wpe(pos)
         presents = []
         for i, b in enumerate(self.blocks):
-            x, p = b(x, past=(past[i] if past is not None else None), return_past=True)
+            x, p = b(
+                x,
+                past=(past[i] if past is not None else None),
+                return_past=True,
+                attn_mask=attn_mask,
+            )
             presents.append(p)
         logits = self.head(self.ln_f(x))
         return logits, tuple(presents)
