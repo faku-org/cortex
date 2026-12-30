@@ -59,6 +59,8 @@ DEFAULTS = {
     "data": {
         "v2_dir": str(ROOT / "data-gen" / "out-v2"),
         "bio_dir": str(ROOT / "data-gen" / "out-bio"),
+        "theory_dir": None,
+        "train_phrasings": None,
         "fraction": 1.0,
         "theory_train_limit": None,
     },
@@ -137,6 +139,8 @@ def load_config(args) -> dict:
             for k, v in {
                 "v2_dir": args.v2_dir,
                 "bio_dir": args.bio_dir,
+                "theory_dir": args.theory_dir,
+                "train_phrasings": args.train_phrasings,
                 "fraction": args.fraction,
                 "theory_train_limit": args.theory_train_limit,
             }.items()
@@ -241,6 +245,8 @@ def main():
     ap.add_argument("--init")
     ap.add_argument("--v2-dir")
     ap.add_argument("--bio-dir")
+    ap.add_argument("--theory-dir")
+    ap.add_argument("--train-phrasings", type=int)
     ap.add_argument("--fraction", type=float)
     ap.add_argument("--theory-train-limit", type=int)
     ap.add_argument("--dataset-seed", type=int)
@@ -324,12 +330,16 @@ def main():
     fraction = float(cfg["data"].get("fraction", 1.0))
     data_seed = int(cfg["data"].get("dataset_seed", seed))
     theory_train_limit = cfg["data"].get("theory_train_limit")
+    theory_dir = cfg["data"].get("theory_dir")
+    train_phrasings = cfg["data"].get("train_phrasings")
     data = load_domain_data(
         resolve_path(cfg["data"]["v2_dir"]),
         resolve_path(cfg["data"]["bio_dir"]),
         fraction=fraction,
         seed=data_seed,
         theory_train_limit=theory_train_limit,
+        theory_dir=resolve_path(theory_dir) if theory_dir else None,
+        train_phrasings=train_phrasings,
     )
     draw = make_draw(cfg, data, rng)
 

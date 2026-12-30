@@ -68,14 +68,16 @@ export async function verify(
   switch (v.kind) {
     case 'abstain':
       return { ok: true, reason: 'abstención', action }
-    case 'answer_exact':
-      return norm(text) === norm(v.expected)
+    case 'answer_exact': {
+      const accepted = [v.expected, ...(v.aliases ?? [])]
+      return accepted.some((ans) => norm(text) === norm(ans))
         ? { ok: true, reason: 'respuesta exacta', action }
         : {
             ok: false,
             reason: `respuesta "${text}", se esperaba "${v.expected}"`,
             action,
           }
+    }
     case 'search_query':
       return text !== '' && norm(text).includes(norm(v.expected.entity))
         ? { ok: true, reason: 'la consulta nombra la entidad', action }
