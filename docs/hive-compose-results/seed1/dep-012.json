@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-012",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-cromosomas-humanos-0",
+      "arithmetic": "aritmetica-test-0104"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-012-p1",
+        "module": "biology",
+        "prompt": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "46"
+      },
+      {
+        "id": "dep-012-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} menos 52?",
+        "depends_on": ["dep-012-p1"],
+        "gold_answer": "-6"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.495268,
+        "first_released_s": 0.074118,
+        "first_correct_s": 0.074118,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-012-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>46",
+            "output_value": "46",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.074118,
+            "finish_s": 0.074118,
+            "release_s": 0.074118,
+            "tokens_generated": 1
+          },
+          "dep-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 46 menos 52?",
+            "dep_inputs": {
+              "dep-012-p1": "46"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"46\") - BigInt(\"52\"));",
+            "output_value": "-6",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.074188,
+            "gen_finish_s": 0.353627,
+            "finish_s": 0.495268,
+            "release_s": 0.495268,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

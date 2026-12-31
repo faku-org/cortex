@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-022",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-plaquetas-0",
+      "arithmetic": "aritmetica-test-0053"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-022-p1",
+        "module": "biology",
+        "prompt": "La coagulación depende de las... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "plaquetas"
+      },
+      {
+        "id": "ind-022-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 7^374 mod 68461.",
+        "depends_on": [],
+        "gold_answer": "30053"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 2.778296,
+        "first_released_s": 0.171698,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-022-p1": {
+            "module": "biology",
+            "prompt_used": "La coagulación depende de las... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>timeoxisoma",
+            "output_value": "timeoxisoma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"timeoxisoma\", se esperaba \"plaquetas\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.171698,
+            "finish_s": 0.171698,
+            "release_s": 0.171698,
+            "tokens_generated": 4
+          },
+          "ind-022-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 7^374 mod 68461.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 374; i++) r = (r * 7n) %68 +n) %68 +n) %68 +n) %68 +n) %68 +n) %68 +n) %68 +n)68 +n) %68 +n) %68 +n) %68 +n) %68 +n) %68 +n) %68 +n) %n) %68 +n) %68 +n) %n) %68 +n) %n) %68 +n) %n) %68 +n) %n) %n) %68 +n) %n) %n) %68 +n) %n) %n) %n) %n) %68 +n) %n) %n) %n) %n) %n) %n) %n) %68",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "no parsea: Unexpected token ')'",
+            "verified_ok": false,
+            "verified_reason": "el script falló: expecting ';'",
+            "start_s": 0.171739,
+            "gen_finish_s": 2.72132,
+            "finish_s": 2.778296,
+            "release_s": 2.778296,
+            "tokens_generated": 196
+          }
+        }
+      }
+    }
+  }
+}

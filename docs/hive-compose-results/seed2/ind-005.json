@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-005",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-peroxisoma-0",
+      "arithmetic": "aritmetica-test-0079"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-005-p1",
+        "module": "biology",
+        "prompt": "¿Qué orgánulo participa en la detoxificación de sustancias? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "peroxisoma"
+      },
+      {
+        "id": "ind-005-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá 20274509340351 y 287819436502710483.",
+        "depends_on": [],
+        "gold_answer": "287839711012050834"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.651648,
+        "first_released_s": 0.164417,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-005-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo participa en la detoxificación de sustancias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>clorop /o",
+            "output_value": "clorop /o",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"clorop /o\", se esperaba \"peroxisoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.164417,
+            "finish_s": 0.164417,
+            "release_s": 0.164417,
+            "tokens_generated": 5
+          },
+          "ind-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 20274509340351 y 287819436502710483.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20274509340351\") + BigInt(\"287819436502710\"));",
+            "output_value": "308093945843061",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"308093945843061\", se esperaba \"287839711012050834\"",
+            "start_s": 0.164475,
+            "gen_finish_s": 0.52916,
+            "finish_s": 0.651648,
+            "release_s": 0.651648,
+            "tokens_generated": 26
+          }
+        }
+      }
+    }
+  }
+}

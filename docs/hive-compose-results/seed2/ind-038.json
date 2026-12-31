@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-038",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-apoptosis-0",
+      "arithmetic": "aritmetica-test-0096"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-038-p1",
+        "module": "biology",
+        "prompt": "¿Qué mecanismo controlado provocar la autodestrucción de una célula? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "apoptosis"
+      },
+      {
+        "id": "ind-038-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá 337 y 820.",
+        "depends_on": [],
+        "gold_answer": "1157"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.574605,
+        "first_released_s": 0.141304,
+        "first_correct_s": 0.574605,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-038-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué mecanismo controlado provocar la autodestrucción de una célula? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>estoma",
+            "output_value": "estoma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"estoma\", se esperaba \"apoptosis\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.141304,
+            "finish_s": 0.141304,
+            "release_s": 0.141304,
+            "tokens_generated": 2
+          },
+          "ind-038-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 337 y 820.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"337\") + BigInt(\"820\"));",
+            "output_value": "1157",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.141447,
+            "gen_finish_s": 0.444753,
+            "finish_s": 0.574605,
+            "release_s": 0.574605,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

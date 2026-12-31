@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-041",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-estoma-0",
+      "arithmetic": "aritmetica-test-0011"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-041-p1",
+        "module": "biology",
+        "prompt": "¿Qué poro de la hoja permite el intercambio de gases? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "estoma"
+      },
+      {
+        "id": "ind-041-p2",
+        "module": "arithmetic",
+        "prompt": "Multiplicá 658396 por 107988.",
+        "depends_on": [],
+        "gold_answer": "71098867248"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.626848,
+        "first_released_s": 0.626848,
+        "first_correct_s": 0.626848,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué poro de la hoja permite el intercambio de gases? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>estoma",
+            "output_value": "estoma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.123422,
+            "finish_s": 0.123422,
+            "release_s": 0.626848,
+            "tokens_generated": 2
+          },
+          "ind-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 658396 por 107988.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"658396\") * BigInt(\"107988\"));",
+            "output_value": "71098867248",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.123491,
+            "gen_finish_s": 0.482481,
+            "finish_s": 0.62672,
+            "release_s": 0.626848,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.468572,
+        "first_released_s": 0.468572,
+        "first_correct_s": 0.468572,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué poro de la hoja permite el intercambio de gases? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>estoma",
+            "output_value": "estoma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.094514,
+            "finish_s": 0.094514,
+            "release_s": 0.468572,
+            "tokens_generated": 2
+          },
+          "ind-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 658396 por 107988.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"658396\") * BigInt(\"107988\"));",
+            "output_value": "71098867248",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.094573,
+            "gen_finish_s": 0.363084,
+            "finish_s": 0.468471,
+            "release_s": 0.468572,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.513321,
+        "first_released_s": 0.513321,
+        "first_correct_s": 0.513321,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué poro de la hoja permite el intercambio de gases? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>estoma",
+            "output_value": "estoma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.098991,
+            "finish_s": 0.098991,
+            "release_s": 0.513321,
+            "tokens_generated": 2
+          },
+          "ind-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 658396 por 107988.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"658396\") * BigInt(\"107988\"));",
+            "output_value": "71098867248",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.099062,
+            "gen_finish_s": 0.391794,
+            "finish_s": 0.513193,
+            "release_s": 0.513321,
+            "tokens_generated": 19
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.519232,
+        "first_released_s": 0.098801,
+        "first_correct_s": 0.098801,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué poro de la hoja permite el intercambio de gases? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>estoma",
+            "output_value": "estoma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.098801,
+            "finish_s": 0.098801,
+            "release_s": 0.098801,
+            "tokens_generated": 2
+          },
+          "ind-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 658396 por 107988.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"658396\") * BigInt(\"107988\"));",
+            "output_value": "71098867248",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.098845,
+            "gen_finish_s": 0.417424,
+            "finish_s": 0.519232,
+            "release_s": 0.519232,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.499573,
+        "first_released_s": 0.105088,
+        "first_correct_s": 0.105088,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué poro de la hoja permite el intercambio de gases? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>estoma",
+            "output_value": "estoma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.105088,
+            "finish_s": 0.105088,
+            "release_s": 0.105088,
+            "tokens_generated": 2
+          },
+          "ind-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 658396 por 107988.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"658396\") * BigInt(\"107988\"));",
+            "output_value": "71098867248",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.105163,
+            "gen_finish_s": 0.395085,
+            "finish_s": 0.499573,
+            "release_s": 0.499573,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.41314,
+        "first_released_s": 0.078918,
+        "first_correct_s": 0.078918,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué poro de la hoja permite el intercambio de gases? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>estoma",
+            "output_value": "estoma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.078918,
+            "finish_s": 0.078918,
+            "release_s": 0.078918,
+            "tokens_generated": 2
+          },
+          "ind-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 658396 por 107988.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"658396\") * BigInt(\"107988\"));",
+            "output_value": "71098867248",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.078959,
+            "gen_finish_s": 0.319587,
+            "finish_s": 0.41314,
+            "release_s": 0.41314,
+            "tokens_generated": 19
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.35905,
+        "first_released_s": 0.111875,
+        "first_correct_s": 0.111875,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué poro de la hoja permite el intercambio de gases? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>estoma",
+            "output_value": "estoma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.111875,
+            "finish_s": 0.111875,
+            "release_s": 0.111875,
+            "tokens_generated": 2
+          },
+          "ind-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 658396 por 107988.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"658396\") * BigInt(\"107988\"));",
+            "output_value": "71098867248",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.267532,
+            "finish_s": 0.35905,
+            "release_s": 0.35905,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.535569,
+        "first_released_s": 0.152165,
+        "first_correct_s": 0.152165,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué poro de la hoja permite el intercambio de gases? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>estoma",
+            "output_value": "estoma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.152165,
+            "finish_s": 0.152165,
+            "release_s": 0.152165,
+            "tokens_generated": 2
+          },
+          "ind-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 658396 por 107988.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"658396\") * BigInt(\"107988\"));",
+            "output_value": "71098867248",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.415795,
+            "finish_s": 0.535569,
+            "release_s": 0.535569,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.407224,
+        "first_released_s": 0.113581,
+        "first_correct_s": 0.113581,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué poro de la hoja permite el intercambio de gases? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>estoma",
+            "output_value": "estoma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.113581,
+            "finish_s": 0.113581,
+            "release_s": 0.113581,
+            "tokens_generated": 2
+          },
+          "ind-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 658396 por 107988.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"658396\") * BigInt(\"107988\"));",
+            "output_value": "71098867248",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.298791,
+            "finish_s": 0.407224,
+            "release_s": 0.407224,
+            "tokens_generated": 19
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-046",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-uracilo-0",
+      "arithmetic": "aritmetica-test-0037"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-046-p1",
+        "module": "biology",
+        "prompt": "¿Qué base propia del ARN se empareja con la adenina? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "uracilo"
+      },
+      {
+        "id": "ind-046-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 610424875153645 + 68903881209871898.",
+        "depends_on": [],
+        "gold_answer": "69514306085025543"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.820672,
+        "first_released_s": 0.820672,
+        "first_correct_s": 0.820672,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base propia del ARN se empareja con la adenina? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.159303,
+            "finish_s": 0.159303,
+            "release_s": 0.820672,
+            "tokens_generated": 3
+          },
+          "ind-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 610424875153645 + 68903881209871898.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"686224875153645\") + BigInt(\"689038812098718981898\"));",
+            "output_value": "689039498323594135543",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"689039498323594135543\", se esperaba \"69514306085025543\"",
+            "start_s": 0.159392,
+            "gen_finish_s": 0.689487,
+            "finish_s": 0.82054,
+            "release_s": 0.820672,
+            "tokens_generated": 30
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.569546,
+        "first_released_s": 0.569546,
+        "first_correct_s": 0.569546,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base propia del ARN se empareja con la adenina? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.107607,
+            "finish_s": 0.107607,
+            "release_s": 0.569546,
+            "tokens_generated": 3
+          },
+          "ind-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 610424875153645 + 68903881209871898.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"686224875153645\") + BigInt(\"689038812098718981898\"));",
+            "output_value": "689039498323594135543",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"689039498323594135543\", se esperaba \"69514306085025543\"",
+            "start_s": 0.107667,
+            "gen_finish_s": 0.46415,
+            "finish_s": 0.569442,
+            "release_s": 0.569546,
+            "tokens_generated": 30
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.6192,
+        "first_released_s": 0.6192,
+        "first_correct_s": 0.6192,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base propia del ARN se empareja con la adenina? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.109726,
+            "finish_s": 0.109726,
+            "release_s": 0.6192,
+            "tokens_generated": 3
+          },
+          "ind-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 610424875153645 + 68903881209871898.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"686224875153645\") + BigInt(\"689038812098718981898\"));",
+            "output_value": "689039498323594135543",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"689039498323594135543\", se esperaba \"69514306085025543\"",
+            "start_s": 0.109767,
+            "gen_finish_s": 0.507273,
+            "finish_s": 0.619064,
+            "release_s": 0.6192,
+            "tokens_generated": 30
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.734523,
+        "first_released_s": 0.14698,
+        "first_correct_s": 0.14698,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base propia del ARN se empareja con la adenina? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.14698,
+            "finish_s": 0.14698,
+            "release_s": 0.14698,
+            "tokens_generated": 3
+          },
+          "ind-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 610424875153645 + 68903881209871898.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"686224875153645\") + BigInt(\"689038812098718981898\"));",
+            "output_value": "689039498323594135543",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"689039498323594135543\", se esperaba \"69514306085025543\"",
+            "start_s": 0.147022,
+            "gen_finish_s": 0.630749,
+            "finish_s": 0.734523,
+            "release_s": 0.734523,
+            "tokens_generated": 30
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.671572,
+        "first_released_s": 0.149573,
+        "first_correct_s": 0.149573,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base propia del ARN se empareja con la adenina? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.149573,
+            "finish_s": 0.149573,
+            "release_s": 0.149573,
+            "tokens_generated": 3
+          },
+          "ind-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 610424875153645 + 68903881209871898.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"686224875153645\") + BigInt(\"689038812098718981898\"));",
+            "output_value": "689039498323594135543",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"689039498323594135543\", se esperaba \"69514306085025543\"",
+            "start_s": 0.149626,
+            "gen_finish_s": 0.5639,
+            "finish_s": 0.671572,
+            "release_s": 0.671572,
+            "tokens_generated": 30
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.604021,
+        "first_released_s": 0.105246,
+        "first_correct_s": 0.105246,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base propia del ARN se empareja con la adenina? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.105246,
+            "finish_s": 0.105246,
+            "release_s": 0.105246,
+            "tokens_generated": 3
+          },
+          "ind-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 610424875153645 + 68903881209871898.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"686224875153645\") + BigInt(\"689038812098718981898\"));",
+            "output_value": "689039498323594135543",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"689039498323594135543\", se esperaba \"69514306085025543\"",
+            "start_s": 0.105296,
+            "gen_finish_s": 0.490958,
+            "finish_s": 0.604021,
+            "release_s": 0.604021,
+            "tokens_generated": 30
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.461237,
+        "first_released_s": 0.117074,
+        "first_correct_s": 0.117074,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base propia del ARN se empareja con la adenina? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.117074,
+            "finish_s": 0.117074,
+            "release_s": 0.117074,
+            "tokens_generated": 3
+          },
+          "ind-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 610424875153645 + 68903881209871898.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"686224875153645\") + BigInt(\"689038812098718981898\"));",
+            "output_value": "689039498323594135543",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"689039498323594135543\", se esperaba \"69514306085025543\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.364255,
+            "finish_s": 0.461237,
+            "release_s": 0.461237,
+            "tokens_generated": 30
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.60067,
+        "first_released_s": 0.173355,
+        "first_correct_s": 0.173355,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base propia del ARN se empareja con la adenina? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.173355,
+            "finish_s": 0.173355,
+            "release_s": 0.173355,
+            "tokens_generated": 3
+          },
+          "ind-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 610424875153645 + 68903881209871898.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"686224875153645\") + BigInt(\"689038812098718981898\"));",
+            "output_value": "689039498323594135543",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"689039498323594135543\", se esperaba \"69514306085025543\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.505838,
+            "finish_s": 0.60067,
+            "release_s": 0.60067,
+            "tokens_generated": 30
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.581575,
+        "first_released_s": 0.158149,
+        "first_correct_s": 0.158149,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base propia del ARN se empareja con la adenina? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.158149,
+            "finish_s": 0.158149,
+            "release_s": 0.158149,
+            "tokens_generated": 3
+          },
+          "ind-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 610424875153645 + 68903881209871898.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"686224875153645\") + BigInt(\"689038812098718981898\"));",
+            "output_value": "689039498323594135543",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"689039498323594135543\", se esperaba \"69514306085025543\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.486912,
+            "finish_s": 0.581575,
+            "release_s": 0.581575,
+            "tokens_generated": 30
+          }
+        }
+      }
+    }
+  }
+}

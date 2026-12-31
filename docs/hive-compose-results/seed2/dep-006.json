@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-006",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-rinones-0",
+      "arithmetic": "aritmetica-test-0056"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-006-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "2"
+      },
+      {
+        "id": "dep-006-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} - 37?",
+        "depends_on": ["dep-006-p1"],
+        "gold_answer": "-35"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.473484,
+        "first_released_s": 0.079628,
+        "first_correct_s": 0.079628,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.079628,
+            "finish_s": 0.079628,
+            "release_s": 0.079628,
+            "tokens_generated": 1
+          },
+          "dep-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 37?",
+            "dep_inputs": {
+              "dep-006-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"37\"));",
+            "output_value": "-35",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.079672,
+            "gen_finish_s": 0.362842,
+            "finish_s": 0.473484,
+            "release_s": 0.473484,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

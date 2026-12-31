@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-024",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-ventriculos-corazon-0",
+      "arithmetic": "aritmetica-test-0146"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-024-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "2"
+      },
+      {
+        "id": "dep-024-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} - 242?",
+        "depends_on": ["dep-024-p1"],
+        "gold_answer": "-240"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.399595,
+        "first_released_s": 0.072172,
+        "first_correct_s": 0.072172,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-024-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.072172,
+            "finish_s": 0.072172,
+            "release_s": 0.072172,
+            "tokens_generated": 1
+          },
+          "dep-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 242?",
+            "dep_inputs": {
+              "dep-024-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"130\"));",
+            "output_value": "-128",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-128\", se esperaba \"-240\"",
+            "start_s": 0.07222,
+            "gen_finish_s": 0.298002,
+            "finish_s": 0.399595,
+            "release_s": 0.399595,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

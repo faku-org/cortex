@@ -1,0 +1,2413 @@
+{
+  "seed": "cortex-compose-v1",
+  "counts": {
+    "independent": 50,
+    "dependent": 50
+  },
+  "sources": {
+    "biology": "data-gen/out-bio/test.jsonl",
+    "arithmetic": "data-gen/out-v2/test.jsonl"
+  },
+  "questions": [
+    {
+      "id": "ind-001",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-codon-0",
+        "arithmetic": "aritmetica-test-0075"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-001-p1",
+          "module": "biology",
+          "prompt": "¿Qué conjunto de tres nucleótidos del ARNm especifica un aminoácido? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "codon"
+        },
+        {
+          "id": "ind-001-p2",
+          "module": "arithmetic",
+          "prompt": "Sumá 770734123697772 y 385777784827716991.",
+          "depends_on": [],
+          "gold_answer": "386548518951414763"
+        }
+      ]
+    },
+    {
+      "id": "ind-002",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-floema-0",
+        "arithmetic": "aritmetica-test-0005"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-002-p1",
+          "module": "biology",
+          "prompt": "¿Qué tejido vegetal está formado por tubos cribosos? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "floema"
+        },
+        {
+          "id": "ind-002-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuál es el resto de dividir 19^360 por 75713?",
+          "depends_on": [],
+          "gold_answer": "46828"
+        }
+      ]
+    },
+    {
+      "id": "ind-003",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-hemoglobina-0",
+        "arithmetic": "aritmetica-test-0083"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-003-p1",
+          "module": "biology",
+          "prompt": "El oxígeno viaja por la sangre unido a la... Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "hemoglobina"
+        },
+        {
+          "id": "ind-003-p2",
+          "module": "arithmetic",
+          "prompt": "Multiplicá 5736396 por 80237232.",
+          "depends_on": [],
+          "gold_answer": "460272536695872"
+        }
+      ]
+    },
+    {
+      "id": "ind-004",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-lisosoma-0",
+        "arithmetic": "aritmetica-test-0099"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-004-p1",
+          "module": "biology",
+          "prompt": "¿Qué estructura celular degrada materiales mediante enzimas hidrolíticas? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "lisosoma"
+        },
+        {
+          "id": "ind-004-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuál es el resto de dividir 87^359 por 18914?",
+          "depends_on": [],
+          "gold_answer": "18107"
+        }
+      ]
+    },
+    {
+      "id": "ind-005",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-peroxisoma-0",
+        "arithmetic": "aritmetica-test-0079"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-005-p1",
+          "module": "biology",
+          "prompt": "¿Qué orgánulo participa en la detoxificación de sustancias? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "peroxisoma"
+        },
+        {
+          "id": "ind-005-p2",
+          "module": "arithmetic",
+          "prompt": "Sumá 20274509340351 y 287819436502710483.",
+          "depends_on": [],
+          "gold_answer": "287839711012050834"
+        }
+      ]
+    },
+    {
+      "id": "ind-006",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-hoja-0",
+        "arithmetic": "aritmetica-test-0064"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-006-p1",
+          "module": "biology",
+          "prompt": "¿Qué órgano vegetal realiza la mayor parte de la fotosíntesis? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "hoja"
+        },
+        {
+          "id": "ind-006-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá 4 × 5.",
+          "depends_on": [],
+          "gold_answer": "20"
+        }
+      ]
+    },
+    {
+      "id": "ind-007",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-ovulo-0",
+        "arithmetic": "aritmetica-test-0048"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-007-p1",
+          "module": "biology",
+          "prompt": "¿Qué gameto femenino es grande e inmóvil? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "ovulo"
+        },
+        {
+          "id": "ind-007-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es 468 + 352?",
+          "depends_on": [],
+          "gold_answer": "820"
+        }
+      ]
+    },
+    {
+      "id": "ind-008",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-vacuola-0",
+        "arithmetic": "aritmetica-test-0066"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-008-p1",
+          "module": "biology",
+          "prompt": "¿Qué orgánulo ocupa gran parte de la célula vegetal madura? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "vacuola"
+        },
+        {
+          "id": "ind-008-p2",
+          "module": "arithmetic",
+          "prompt": "Restá 121 a 129.",
+          "depends_on": [],
+          "gold_answer": "8"
+        }
+      ]
+    },
+    {
+      "id": "ind-009",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-fecundacion-0",
+        "arithmetic": "aritmetica-test-0103"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-009-p1",
+          "module": "biology",
+          "prompt": "¿Cómo se llama la unión de un óvulo y un espermatozoide? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "fecundacion"
+        },
+        {
+          "id": "ind-009-p2",
+          "module": "arithmetic",
+          "prompt": "Sumá 171701676442194329 y 749119364311398733.",
+          "depends_on": [],
+          "gold_answer": "920821040753593062"
+        }
+      ]
+    },
+    {
+      "id": "ind-010",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-nucleo-0",
+        "arithmetic": "aritmetica-test-0049"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-010-p1",
+          "module": "biology",
+          "prompt": "¿Qué estructura celular alberga el material genético? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "nucleo"
+        },
+        {
+          "id": "ind-010-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá 47^361 mod 89475.",
+          "depends_on": [],
+          "gold_answer": "18647"
+        }
+      ]
+    },
+    {
+      "id": "ind-011",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-cerebelo-0",
+        "arithmetic": "aritmetica-test-0014"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-011-p1",
+          "module": "biology",
+          "prompt": "La coordinación motriz depende sobre todo del... Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "cerebelo"
+        },
+        {
+          "id": "ind-011-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da 279 menos 237?",
+          "depends_on": [],
+          "gold_answer": "42"
+        }
+      ]
+    },
+    {
+      "id": "ind-012",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-cloroplasto-0",
+        "arithmetic": "aritmetica-test-0007"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-012-p1",
+          "module": "biology",
+          "prompt": "¿Qué orgánulo capta la luz solar para producir glucosa? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "cloroplasto"
+        },
+        {
+          "id": "ind-012-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuál es el resto de dividir 8^283 por 64421?",
+          "depends_on": [],
+          "gold_answer": "11936"
+        }
+      ]
+    },
+    {
+      "id": "ind-013",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-higado-0",
+        "arithmetic": "aritmetica-test-0021"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-013-p1",
+          "module": "biology",
+          "prompt": "¿Qué glándula grande del abdomen metaboliza toxinas y nutrientes? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "higado"
+        },
+        {
+          "id": "ind-013-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es 30094391538084 más 8849983943740668?",
+          "depends_on": [],
+          "gold_answer": "8880078335278752"
+        }
+      ]
+    },
+    {
+      "id": "ind-014",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-meiosis-0",
+        "arithmetic": "aritmetica-test-0072"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-014-p1",
+          "module": "biology",
+          "prompt": "¿Qué división celular produce gametos? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "meiosis"
+        },
+        {
+          "id": "ind-014-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da 550 menos 529?",
+          "depends_on": [],
+          "gold_answer": "21"
+        }
+      ]
+    },
+    {
+      "id": "ind-015",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-desoxirribosa-0",
+        "arithmetic": "aritmetica-test-0006"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-015-p1",
+          "module": "biology",
+          "prompt": "¿Qué pentosa contiene los nucleótidos del ADN? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "desoxirribosa"
+        },
+        {
+          "id": "ind-015-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es 4 × 5?",
+          "depends_on": [],
+          "gold_answer": "20"
+        }
+      ]
+    },
+    {
+      "id": "ind-016",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-almidon-0",
+        "arithmetic": "aritmetica-test-0063"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-016-p1",
+          "module": "biology",
+          "prompt": "¿Qué carbohidrato de reserva se encuentra en las papas? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "almidon"
+        },
+        {
+          "id": "ind-016-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá 9531923704553138 + 926854388179288884.",
+          "depends_on": [],
+          "gold_answer": "936386311883842022"
+        }
+      ]
+    },
+    {
+      "id": "ind-017",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-corazon-organo-0",
+        "arithmetic": "aritmetica-test-0003"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-017-p1",
+          "module": "biology",
+          "prompt": "¿Qué órgano tiene cuatro cámaras en el ser humano? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "corazon"
+        },
+        {
+          "id": "ind-017-p2",
+          "module": "arithmetic",
+          "prompt": "Multiplicá 809735 por 190617411.",
+          "depends_on": [],
+          "gold_answer": "154349589296085"
+        }
+      ]
+    },
+    {
+      "id": "ind-018",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-timina-adenina-0",
+        "arithmetic": "aritmetica-test-0102"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-018-p1",
+          "module": "biology",
+          "prompt": "¿Cuál es la base complementaria de la timina en el ADN? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "adenina"
+        },
+        {
+          "id": "ind-018-p2",
+          "module": "arithmetic",
+          "prompt": "Multiplicá 22 por 8.",
+          "depends_on": [],
+          "gold_answer": "176"
+        }
+      ]
+    },
+    {
+      "id": "ind-019",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-aminoacido-0",
+        "arithmetic": "aritmetica-test-0017"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-019-p1",
+          "module": "biology",
+          "prompt": "¿Cómo se llama el monómero de una proteína? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "aminoacido"
+        },
+        {
+          "id": "ind-019-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá 13989012 × 154515984.",
+          "depends_on": [],
+          "gold_answer": "2161525954367808"
+        }
+      ]
+    },
+    {
+      "id": "ind-020",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-adenina-timina-0",
+        "arithmetic": "aritmetica-test-0129"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-020-p1",
+          "module": "biology",
+          "prompt": "En el ADN, la adenina se une con la... Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "timina"
+        },
+        {
+          "id": "ind-020-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es 736346839755157 más 62895940540028?",
+          "depends_on": [],
+          "gold_answer": "799242780295185"
+        }
+      ]
+    },
+    {
+      "id": "ind-021",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-aves-0",
+        "arithmetic": "aritmetica-test-0085"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-021-p1",
+          "module": "biology",
+          "prompt": "¿Qué grupo animal tiene el cuerpo cubierto de plumas y alas? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "aves"
+        },
+        {
+          "id": "ind-021-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuál es el resto de dividir 59^96 por 90657?",
+          "depends_on": [],
+          "gold_answer": "66970"
+        }
+      ]
+    },
+    {
+      "id": "ind-022",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-plaquetas-0",
+        "arithmetic": "aritmetica-test-0053"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-022-p1",
+          "module": "biology",
+          "prompt": "La coagulación depende de las... Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "plaquetas"
+        },
+        {
+          "id": "ind-022-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá 7^374 mod 68461.",
+          "depends_on": [],
+          "gold_answer": "30053"
+        }
+      ]
+    },
+    {
+      "id": "ind-023",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-pulmones-organo-0",
+        "arithmetic": "aritmetica-test-0069"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-023-p1",
+          "module": "biology",
+          "prompt": "¿Qué órganos realizan el intercambio de gases en el cuerpo humano? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "pulmones"
+        },
+        {
+          "id": "ind-023-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá 65615782703104 + 3103775762265758.",
+          "depends_on": [],
+          "gold_answer": "3169391544968862"
+        }
+      ]
+    },
+    {
+      "id": "ind-024",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-atp-0",
+        "arithmetic": "aritmetica-test-0015"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-024-p1",
+          "module": "biology",
+          "prompt": "La molécula que transfiere energía en la célula es el... Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "ATP"
+        },
+        {
+          "id": "ind-024-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es 308907254398790 más 2692561887125430?",
+          "depends_on": [],
+          "gold_answer": "3001469141524220"
+        }
+      ]
+    },
+    {
+      "id": "ind-025",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-estomago-0",
+        "arithmetic": "aritmetica-test-0145"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-025-p1",
+          "module": "biology",
+          "prompt": "La digestión ácida de los alimentos ocurre en el... Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "estomago"
+        },
+        {
+          "id": "ind-025-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuál es el resto de dividir 76^108 por 73661?",
+          "depends_on": [],
+          "gold_answer": "16710"
+        }
+      ]
+    },
+    {
+      "id": "ind-026",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-tendon-0",
+        "arithmetic": "aritmetica-test-0125"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-026-p1",
+          "module": "biology",
+          "prompt": "¿Qué tejido conecta un músculo con un hueso? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "tendon"
+        },
+        {
+          "id": "ind-026-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuál es el resto de dividir 98^347 por 56487?",
+          "depends_on": [],
+          "gold_answer": "31745"
+        }
+      ]
+    },
+    {
+      "id": "ind-027",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-espermatozoide-0",
+        "arithmetic": "aritmetica-test-0087"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-027-p1",
+          "module": "biology",
+          "prompt": "¿Qué célula masculina fecunda al óvulo? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "espermatozoide"
+        },
+        {
+          "id": "ind-027-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es 48996763789443 más 953628450163590?",
+          "depends_on": [],
+          "gold_answer": "1002625213953033"
+        }
+      ]
+    },
+    {
+      "id": "ind-028",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-ribosoma-0",
+        "arithmetic": "aritmetica-test-0138"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-028-p1",
+          "module": "biology",
+          "prompt": "¿Qué estructura celular ensambla los aminoácidos? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "ribosoma"
+        },
+        {
+          "id": "ind-028-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá 993 - 176.",
+          "depends_on": [],
+          "gold_answer": "817"
+        }
+      ]
+    },
+    {
+      "id": "ind-029",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-glucogeno-0",
+        "arithmetic": "aritmetica-test-0032"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-029-p1",
+          "module": "biology",
+          "prompt": "La reserva de glucosa de los animales es el... Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "glucogeno"
+        },
+        {
+          "id": "ind-029-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es 825 + 568?",
+          "depends_on": [],
+          "gold_answer": "1393"
+        }
+      ]
+    },
+    {
+      "id": "ind-030",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-guanina-citosina-0",
+        "arithmetic": "aritmetica-test-0081"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-030-p1",
+          "module": "biology",
+          "prompt": "¿Qué base complementa a la guanina en una molécula de ADN? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "citosina"
+        },
+        {
+          "id": "ind-030-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto da 28879465 por 898601?",
+          "depends_on": [],
+          "gold_answer": "25951116128465"
+        }
+      ]
+    },
+    {
+      "id": "ind-031",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-glucosa-0",
+        "arithmetic": "aritmetica-test-0091"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-031-p1",
+          "module": "biology",
+          "prompt": "La principal fuente de energía de las células es la... Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "glucosa"
+        },
+        {
+          "id": "ind-031-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá 95^117 mod 48480.",
+          "depends_on": [],
+          "gold_answer": "32255"
+        }
+      ]
+    },
+    {
+      "id": "ind-032",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-xilema-0",
+        "arithmetic": "aritmetica-test-0089"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-032-p1",
+          "module": "biology",
+          "prompt": "El transporte ascendente de agua en la planta ocurre por el... Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "xilema"
+        },
+        {
+          "id": "ind-032-p2",
+          "module": "arithmetic",
+          "prompt": "Multiplicá 949274521 por 9899821.",
+          "depends_on": [],
+          "gold_answer": "9397647837760741"
+        }
+      ]
+    },
+    {
+      "id": "ind-033",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-traduccion-0",
+        "arithmetic": "aritmetica-test-0071"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-033-p1",
+          "module": "biology",
+          "prompt": "¿Qué etapa ocurre en el ribosoma y produce proteínas? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "traduccion"
+        },
+        {
+          "id": "ind-033-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es 671329930638669 más 58998943390599?",
+          "depends_on": [],
+          "gold_answer": "730328874029268"
+        }
+      ]
+    },
+    {
+      "id": "ind-034",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-mitocondria-0",
+        "arithmetic": "aritmetica-test-0057"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-034-p1",
+          "module": "biology",
+          "prompt": "La energía celular en ATP se produce sobre todo en la... Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "mitocondria"
+        },
+        {
+          "id": "ind-034-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá 531513135 × 830306.",
+          "depends_on": [],
+          "gold_answer": "441318545069310"
+        }
+      ]
+    },
+    {
+      "id": "ind-035",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-peces-0",
+        "arithmetic": "aritmetica-test-0031"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-035-p1",
+          "module": "biology",
+          "prompt": "¿Qué grupo de vertebrados respira por branquias durante toda su vida? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "peces"
+        },
+        {
+          "id": "ind-035-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuál es el resto de dividir 85^389 por 62298?",
+          "depends_on": [],
+          "gold_answer": "60199"
+        }
+      ]
+    },
+    {
+      "id": "ind-036",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-gen-0",
+        "arithmetic": "aritmetica-test-0076"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-036-p1",
+          "module": "biology",
+          "prompt": "¿Qué fragmento del genoma se transcribe para dar un producto funcional? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "gen"
+        },
+        {
+          "id": "ind-036-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da 602 menos 19?",
+          "depends_on": [],
+          "gold_answer": "583"
+        }
+      ]
+    },
+    {
+      "id": "ind-037",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-citosina-guanina-0",
+        "arithmetic": "aritmetica-test-0019"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-037-p1",
+          "module": "biology",
+          "prompt": "En el ADN, la citosina se une con la... Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "guanina"
+        },
+        {
+          "id": "ind-037-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto da 225503391 por 399462?",
+          "depends_on": [],
+          "gold_answer": "90080035575642"
+        }
+      ]
+    },
+    {
+      "id": "ind-038",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-apoptosis-0",
+        "arithmetic": "aritmetica-test-0096"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-038-p1",
+          "module": "biology",
+          "prompt": "¿Qué mecanismo controlado provocar la autodestrucción de una célula? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "apoptosis"
+        },
+        {
+          "id": "ind-038-p2",
+          "module": "arithmetic",
+          "prompt": "Sumá 337 y 820.",
+          "depends_on": [],
+          "gold_answer": "1157"
+        }
+      ]
+    },
+    {
+      "id": "ind-039",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-leucocitos-0",
+        "arithmetic": "aritmetica-test-0059"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-039-p1",
+          "module": "biology",
+          "prompt": "Los glóbulos blancos también se denominan... Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "leucocitos"
+        },
+        {
+          "id": "ind-039-p2",
+          "module": "arithmetic",
+          "prompt": "Multiplicá 3171152 por 43847733.",
+          "depends_on": [],
+          "gold_answer": "139047826198416"
+        }
+      ]
+    },
+    {
+      "id": "ind-040",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-eritrocitos-0",
+        "arithmetic": "aritmetica-test-0117"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-040-p1",
+          "module": "biology",
+          "prompt": "¿Cómo se llaman los glóbulos rojos? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "eritrocitos"
+        },
+        {
+          "id": "ind-040-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá 887428840436296332 + 66022333849534.",
+          "depends_on": [],
+          "gold_answer": "887494862770145866"
+        }
+      ]
+    },
+    {
+      "id": "ind-041",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-estoma-0",
+        "arithmetic": "aritmetica-test-0011"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-041-p1",
+          "module": "biology",
+          "prompt": "¿Qué poro de la hoja permite el intercambio de gases? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "estoma"
+        },
+        {
+          "id": "ind-041-p2",
+          "module": "arithmetic",
+          "prompt": "Multiplicá 658396 por 107988.",
+          "depends_on": [],
+          "gold_answer": "71098867248"
+        }
+      ]
+    },
+    {
+      "id": "ind-042",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-transcripcion-0",
+        "arithmetic": "aritmetica-test-0093"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-042-p1",
+          "module": "biology",
+          "prompt": "¿Cómo se llama la síntesis de ARN a partir de ADN? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "transcripcion"
+        },
+        {
+          "id": "ind-042-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es 580717018070951 más 20927636927232414?",
+          "depends_on": [],
+          "gold_answer": "21508353945303365"
+        }
+      ]
+    },
+    {
+      "id": "ind-043",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-cigoto-0",
+        "arithmetic": "aritmetica-test-0041"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-043-p1",
+          "module": "biology",
+          "prompt": "¿Cómo se llama la primera célula diploide del embrión? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "cigoto"
+        },
+        {
+          "id": "ind-043-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto da 797347266 por 237850181?",
+          "depends_on": [],
+          "gold_answer": "189649191537955146"
+        }
+      ]
+    },
+    {
+      "id": "ind-044",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-procariota-0",
+        "arithmetic": "aritmetica-test-0067"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-044-p1",
+          "module": "biology",
+          "prompt": "¿Qué tipo de célula carece de núcleo definido? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "procariota"
+        },
+        {
+          "id": "ind-044-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es 43404702365817 más 80025790310817091?",
+          "depends_on": [],
+          "gold_answer": "80069195013182908"
+        }
+      ]
+    },
+    {
+      "id": "ind-045",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-pancreas-0",
+        "arithmetic": "aritmetica-test-0113"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-045-p1",
+          "module": "biology",
+          "prompt": "La insulina es producida por el... Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "pancreas"
+        },
+        {
+          "id": "ind-045-p2",
+          "module": "arithmetic",
+          "prompt": "Sumá 7343345486473294 y 48439099217651.",
+          "depends_on": [],
+          "gold_answer": "7391784585690945"
+        }
+      ]
+    },
+    {
+      "id": "ind-046",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-uracilo-0",
+        "arithmetic": "aritmetica-test-0037"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-046-p1",
+          "module": "biology",
+          "prompt": "¿Qué base propia del ARN se empareja con la adenina? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "uracilo"
+        },
+        {
+          "id": "ind-046-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá 610424875153645 + 68903881209871898.",
+          "depends_on": [],
+          "gold_answer": "69514306085025543"
+        }
+      ]
+    },
+    {
+      "id": "ind-047",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-raiz-0",
+        "arithmetic": "aritmetica-test-0055"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-047-p1",
+          "module": "biology",
+          "prompt": "¿Qué parte de la planta la fija al suelo y toma nutrientes? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "raiz"
+        },
+        {
+          "id": "ind-047-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá 136407332 × 270219910.",
+          "depends_on": [],
+          "gold_answer": "36859976976380120"
+        }
+      ]
+    },
+    {
+      "id": "ind-048",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-eucariota-0",
+        "arithmetic": "aritmetica-test-0029"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-048-p1",
+          "module": "biology",
+          "prompt": "Las células con núcleo verdadero son... Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "eucariota"
+        },
+        {
+          "id": "ind-048-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá 32^388 mod 93774.",
+          "depends_on": [],
+          "gold_answer": "42778"
+        }
+      ]
+    },
+    {
+      "id": "ind-049",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-osmosis-0",
+        "arithmetic": "aritmetica-test-0046"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-049-p1",
+          "module": "biology",
+          "prompt": "¿Cómo se llama la difusión del agua desde una zona hipotónica a una hipertónica? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "osmosis"
+        },
+        {
+          "id": "ind-049-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da 441 más 848?",
+          "depends_on": [],
+          "gold_answer": "1289"
+        }
+      ]
+    },
+    {
+      "id": "ind-050",
+      "kind": "independent",
+      "source_ids": {
+        "biology": "biologia-test-mamiferos-0",
+        "arithmetic": "aritmetica-test-0033"
+      },
+      "gold_plan": [
+        {
+          "id": "ind-050-p1",
+          "module": "biology",
+          "prompt": "¿Qué clase de vertebrados tiene glándulas mamarias? Respondé con una sola palabra.",
+          "depends_on": [],
+          "gold_answer": "mamiferos"
+        },
+        {
+          "id": "ind-050-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá 408851 × 5563780.",
+          "depends_on": [],
+          "gold_answer": "2274757016780"
+        }
+      ]
+    },
+    {
+      "id": "dep-001",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-cromosomas-humanos-0",
+        "arithmetic": "aritmetica-test-0020"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-001-p1",
+          "module": "biology",
+          "prompt": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "46"
+        },
+        {
+          "id": "dep-001-p2",
+          "module": "arithmetic",
+          "prompt": "Sumá {dep} y 299.",
+          "depends_on": ["dep-001-p1"],
+          "gold_answer": "345"
+        }
+      ]
+    },
+    {
+      "id": "dep-002",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-cervicales-0",
+        "arithmetic": "aritmetica-test-0040"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-002-p1",
+          "module": "biology",
+          "prompt": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "7"
+        },
+        {
+          "id": "dep-002-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da {dep} por 4?",
+          "depends_on": ["dep-002-p1"],
+          "gold_answer": "28"
+        }
+      ]
+    },
+    {
+      "id": "dep-003",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-cervicales-0",
+        "arithmetic": "aritmetica-test-0134"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-003-p1",
+          "module": "biology",
+          "prompt": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "7"
+        },
+        {
+          "id": "dep-003-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da {dep} menos 13?",
+          "depends_on": ["dep-003-p1"],
+          "gold_answer": "-6"
+        }
+      ]
+    },
+    {
+      "id": "dep-004",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-alas-mariposa-0",
+        "arithmetic": "aritmetica-test-0088"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-004-p1",
+          "module": "biology",
+          "prompt": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "4"
+        },
+        {
+          "id": "dep-004-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da {dep} más 124?",
+          "depends_on": ["dep-004-p1"],
+          "gold_answer": "128"
+        }
+      ]
+    },
+    {
+      "id": "dep-005",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-alas-mariposa-0",
+        "arithmetic": "aritmetica-test-0000"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-005-p1",
+          "module": "biology",
+          "prompt": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "4"
+        },
+        {
+          "id": "dep-005-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es {dep} + 647?",
+          "depends_on": ["dep-005-p1"],
+          "gold_answer": "651"
+        }
+      ]
+    },
+    {
+      "id": "dep-006",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-rinones-0",
+        "arithmetic": "aritmetica-test-0056"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-006-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "2"
+        },
+        {
+          "id": "dep-006-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es {dep} - 37?",
+          "depends_on": ["dep-006-p1"],
+          "gold_answer": "-35"
+        }
+      ]
+    },
+    {
+      "id": "dep-007",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-tentaculos-pulpo-0",
+        "arithmetic": "aritmetica-test-0108"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-007-p1",
+          "module": "biology",
+          "prompt": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "8"
+        },
+        {
+          "id": "dep-007-p2",
+          "module": "arithmetic",
+          "prompt": "Multiplicá {dep} por 3.",
+          "depends_on": ["dep-007-p1"],
+          "gold_answer": "24"
+        }
+      ]
+    },
+    {
+      "id": "dep-008",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-corazones-pulpo-0",
+        "arithmetic": "aritmetica-test-0050"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-008-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "3"
+        },
+        {
+          "id": "dep-008-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá {dep} - 351.",
+          "depends_on": ["dep-008-p1"],
+          "gold_answer": "-348"
+        }
+      ]
+    },
+    {
+      "id": "dep-009",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-cromosomas-mosca-0",
+        "arithmetic": "aritmetica-test-0098"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-009-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos cromosomas posee la mosca del vinagre? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "8"
+        },
+        {
+          "id": "dep-009-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es {dep} + 569?",
+          "depends_on": ["dep-009-p1"],
+          "gold_answer": "577"
+        }
+      ]
+    },
+    {
+      "id": "dep-010",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-pares-cromosomas-0",
+        "arithmetic": "aritmetica-test-0036"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-010-p1",
+          "module": "biology",
+          "prompt": "¿Cuál es el número de pares cromosómicos de una persona? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "23"
+        },
+        {
+          "id": "dep-010-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá {dep} × 8.",
+          "depends_on": ["dep-010-p1"],
+          "gold_answer": "184"
+        }
+      ]
+    },
+    {
+      "id": "dep-011",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-cromosomas-chimpance-0",
+        "arithmetic": "aritmetica-test-0094"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-011-p1",
+          "module": "biology",
+          "prompt": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "48"
+        },
+        {
+          "id": "dep-011-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es {dep} - 75?",
+          "depends_on": ["dep-011-p1"],
+          "gold_answer": "-27"
+        }
+      ]
+    },
+    {
+      "id": "dep-012",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-cromosomas-humanos-0",
+        "arithmetic": "aritmetica-test-0104"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-012-p1",
+          "module": "biology",
+          "prompt": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "46"
+        },
+        {
+          "id": "dep-012-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da {dep} menos 52?",
+          "depends_on": ["dep-012-p1"],
+          "gold_answer": "-6"
+        }
+      ]
+    },
+    {
+      "id": "dep-013",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-ventriculos-corazon-0",
+        "arithmetic": "aritmetica-test-0016"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-013-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "2"
+        },
+        {
+          "id": "dep-013-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá {dep} + 311.",
+          "depends_on": ["dep-013-p1"],
+          "gold_answer": "313"
+        }
+      ]
+    },
+    {
+      "id": "dep-014",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-patas-cangrejo-0",
+        "arithmetic": "aritmetica-test-0114"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-014-p1",
+          "module": "biology",
+          "prompt": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "10"
+        },
+        {
+          "id": "dep-014-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá {dep} - 113.",
+          "depends_on": ["dep-014-p1"],
+          "gold_answer": "-103"
+        }
+      ]
+    },
+    {
+      "id": "dep-015",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-pulmones-0",
+        "arithmetic": "aritmetica-test-0008"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-015-p1",
+          "module": "biology",
+          "prompt": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "2"
+        },
+        {
+          "id": "dep-015-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da {dep} menos 782?",
+          "depends_on": ["dep-015-p1"],
+          "gold_answer": "-780"
+        }
+      ]
+    },
+    {
+      "id": "dep-016",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-huesos-adulto-0",
+        "arithmetic": "aritmetica-test-0004"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-016-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos huesos tiene el cuerpo humano adulto? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "206"
+        },
+        {
+          "id": "dep-016-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es {dep} - 32?",
+          "depends_on": ["dep-016-p1"],
+          "gold_answer": "174"
+        }
+      ]
+    },
+    {
+      "id": "dep-017",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-camaras-corazon-0",
+        "arithmetic": "aritmetica-test-0068"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-017-p1",
+          "module": "biology",
+          "prompt": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "4"
+        },
+        {
+          "id": "dep-017-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es {dep} - 87?",
+          "depends_on": ["dep-017-p1"],
+          "gold_answer": "-83"
+        }
+      ]
+    },
+    {
+      "id": "dep-018",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-cromosomas-mosca-0",
+        "arithmetic": "aritmetica-test-0082"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-018-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos cromosomas posee la mosca del vinagre? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "8"
+        },
+        {
+          "id": "dep-018-p2",
+          "module": "arithmetic",
+          "prompt": "Sumá {dep} y 941.",
+          "depends_on": ["dep-018-p1"],
+          "gold_answer": "949"
+        }
+      ]
+    },
+    {
+      "id": "dep-019",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-auriculas-corazon-0",
+        "arithmetic": "aritmetica-test-0070"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-019-p1",
+          "module": "biology",
+          "prompt": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "2"
+        },
+        {
+          "id": "dep-019-p2",
+          "module": "arithmetic",
+          "prompt": "Sumá {dep} y 558.",
+          "depends_on": ["dep-019-p1"],
+          "gold_answer": "560"
+        }
+      ]
+    },
+    {
+      "id": "dep-020",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-toracicas-0",
+        "arithmetic": "aritmetica-test-0044"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-020-p1",
+          "module": "biology",
+          "prompt": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "12"
+        },
+        {
+          "id": "dep-020-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da {dep} más 263?",
+          "depends_on": ["dep-020-p1"],
+          "gold_answer": "275"
+        }
+      ]
+    },
+    {
+      "id": "dep-021",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-dientes-permanentes-0",
+        "arithmetic": "aritmetica-test-0106"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-021-p1",
+          "module": "biology",
+          "prompt": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "32"
+        },
+        {
+          "id": "dep-021-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá {dep} - 670.",
+          "depends_on": ["dep-021-p1"],
+          "gold_answer": "-638"
+        }
+      ]
+    },
+    {
+      "id": "dep-022",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-auriculas-corazon-0",
+        "arithmetic": "aritmetica-test-0100"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-022-p1",
+          "module": "biology",
+          "prompt": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "2"
+        },
+        {
+          "id": "dep-022-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es {dep} + 766?",
+          "depends_on": ["dep-022-p1"],
+          "gold_answer": "768"
+        }
+      ]
+    },
+    {
+      "id": "dep-023",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-huesos-mano-0",
+        "arithmetic": "aritmetica-test-0112"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-023-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "27"
+        },
+        {
+          "id": "dep-023-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá {dep} × 2.",
+          "depends_on": ["dep-023-p1"],
+          "gold_answer": "54"
+        }
+      ]
+    },
+    {
+      "id": "dep-024",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-ventriculos-corazon-0",
+        "arithmetic": "aritmetica-test-0146"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-024-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "2"
+        },
+        {
+          "id": "dep-024-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es {dep} - 242?",
+          "depends_on": ["dep-024-p1"],
+          "gold_answer": "-240"
+        }
+      ]
+    },
+    {
+      "id": "dep-025",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-dientes-leche-0",
+        "arithmetic": "aritmetica-test-0022"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-025-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "20"
+        },
+        {
+          "id": "dep-025-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da {dep} más 386?",
+          "depends_on": ["dep-025-p1"],
+          "gold_answer": "406"
+        }
+      ]
+    },
+    {
+      "id": "dep-026",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-pulmones-0",
+        "arithmetic": "aritmetica-test-0030"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-026-p1",
+          "module": "biology",
+          "prompt": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "2"
+        },
+        {
+          "id": "dep-026-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es {dep} - 202?",
+          "depends_on": ["dep-026-p1"],
+          "gold_answer": "-200"
+        }
+      ]
+    },
+    {
+      "id": "dep-027",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-valvulas-corazon-0",
+        "arithmetic": "aritmetica-test-0062"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-027-p1",
+          "module": "biology",
+          "prompt": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "4"
+        },
+        {
+          "id": "dep-027-p2",
+          "module": "arithmetic",
+          "prompt": "Multiplicá {dep} por 4.",
+          "depends_on": ["dep-027-p1"],
+          "gold_answer": "16"
+        }
+      ]
+    },
+    {
+      "id": "dep-028",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-pares-cromosomas-0",
+        "arithmetic": "aritmetica-test-0118"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-028-p1",
+          "module": "biology",
+          "prompt": "¿Cuál es el número de pares cromosómicos de una persona? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "23"
+        },
+        {
+          "id": "dep-028-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá {dep} × 6.",
+          "depends_on": ["dep-028-p1"],
+          "gold_answer": "138"
+        }
+      ]
+    },
+    {
+      "id": "dep-029",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-rinones-0",
+        "arithmetic": "aritmetica-test-0092"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-029-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "2"
+        },
+        {
+          "id": "dep-029-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es {dep} × 7?",
+          "depends_on": ["dep-029-p1"],
+          "gold_answer": "14"
+        }
+      ]
+    },
+    {
+      "id": "dep-030",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-patas-escorpion-0",
+        "arithmetic": "aritmetica-test-0010"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-030-p1",
+          "module": "biology",
+          "prompt": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "8"
+        },
+        {
+          "id": "dep-030-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá {dep} × 9.",
+          "depends_on": ["dep-030-p1"],
+          "gold_answer": "72"
+        }
+      ]
+    },
+    {
+      "id": "dep-031",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-corazones-pulpo-0",
+        "arithmetic": "aritmetica-test-0110"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-031-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "3"
+        },
+        {
+          "id": "dep-031-p2",
+          "module": "arithmetic",
+          "prompt": "Sumá {dep} y 421.",
+          "depends_on": ["dep-031-p1"],
+          "gold_answer": "424"
+        }
+      ]
+    },
+    {
+      "id": "dep-032",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-cromosomas-chimpance-0",
+        "arithmetic": "aritmetica-test-0038"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-032-p1",
+          "module": "biology",
+          "prompt": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "48"
+        },
+        {
+          "id": "dep-032-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da {dep} más 987?",
+          "depends_on": ["dep-032-p1"],
+          "gold_answer": "1035"
+        }
+      ]
+    },
+    {
+      "id": "dep-033",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-huesos-adulto-0",
+        "arithmetic": "aritmetica-test-0090"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-033-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos huesos tiene el cuerpo humano adulto? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "206"
+        },
+        {
+          "id": "dep-033-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da {dep} menos 65?",
+          "depends_on": ["dep-033-p1"],
+          "gold_answer": "141"
+        }
+      ]
+    },
+    {
+      "id": "dep-034",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-tentaculos-pulpo-0",
+        "arithmetic": "aritmetica-test-0026"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-034-p1",
+          "module": "biology",
+          "prompt": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "8"
+        },
+        {
+          "id": "dep-034-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá {dep} - 317.",
+          "depends_on": ["dep-034-p1"],
+          "gold_answer": "-309"
+        }
+      ]
+    },
+    {
+      "id": "dep-035",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-valvulas-corazon-0",
+        "arithmetic": "aritmetica-test-0084"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-035-p1",
+          "module": "biology",
+          "prompt": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "4"
+        },
+        {
+          "id": "dep-035-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da {dep} más 417?",
+          "depends_on": ["dep-035-p1"],
+          "gold_answer": "421"
+        }
+      ]
+    },
+    {
+      "id": "dep-036",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-cromosomas-perro-0",
+        "arithmetic": "aritmetica-test-0024"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-036-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos cromosomas tiene el perro doméstico? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "78"
+        },
+        {
+          "id": "dep-036-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es {dep} × 5?",
+          "depends_on": ["dep-036-p1"],
+          "gold_answer": "390"
+        }
+      ]
+    },
+    {
+      "id": "dep-037",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-dientes-leche-0",
+        "arithmetic": "aritmetica-test-0124"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-037-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "20"
+        },
+        {
+          "id": "dep-037-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es {dep} × 5?",
+          "depends_on": ["dep-037-p1"],
+          "gold_answer": "100"
+        }
+      ]
+    },
+    {
+      "id": "dep-038",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-patas-insecto-0",
+        "arithmetic": "aritmetica-test-0130"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-038-p1",
+          "module": "biology",
+          "prompt": "¿Cuántas patas poseen los insectos? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "6"
+        },
+        {
+          "id": "dep-038-p2",
+          "module": "arithmetic",
+          "prompt": "¿Cuánto es {dep} + 653?",
+          "depends_on": ["dep-038-p1"],
+          "gold_answer": "659"
+        }
+      ]
+    },
+    {
+      "id": "dep-039",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-dientes-permanentes-0",
+        "arithmetic": "aritmetica-test-0148"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-039-p1",
+          "module": "biology",
+          "prompt": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "32"
+        },
+        {
+          "id": "dep-039-p2",
+          "module": "arithmetic",
+          "prompt": "Sumá {dep} y 799.",
+          "depends_on": ["dep-039-p1"],
+          "gold_answer": "831"
+        }
+      ]
+    },
+    {
+      "id": "dep-040",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-patas-insecto-0",
+        "arithmetic": "aritmetica-test-0144"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-040-p1",
+          "module": "biology",
+          "prompt": "¿Cuántas patas poseen los insectos? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "6"
+        },
+        {
+          "id": "dep-040-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá {dep} + 344.",
+          "depends_on": ["dep-040-p1"],
+          "gold_answer": "350"
+        }
+      ]
+    },
+    {
+      "id": "dep-041",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-camaras-corazon-0",
+        "arithmetic": "aritmetica-test-0122"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-041-p1",
+          "module": "biology",
+          "prompt": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "4"
+        },
+        {
+          "id": "dep-041-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da {dep} menos 93?",
+          "depends_on": ["dep-041-p1"],
+          "gold_answer": "-89"
+        }
+      ]
+    },
+    {
+      "id": "dep-042",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-patas-arana-0",
+        "arithmetic": "aritmetica-test-0034"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-042-p1",
+          "module": "biology",
+          "prompt": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "8"
+        },
+        {
+          "id": "dep-042-p2",
+          "module": "arithmetic",
+          "prompt": "Sumá {dep} y 506.",
+          "depends_on": ["dep-042-p1"],
+          "gold_answer": "514"
+        }
+      ]
+    },
+    {
+      "id": "dep-043",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-costillas-0",
+        "arithmetic": "aritmetica-test-0054"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-043-p1",
+          "module": "biology",
+          "prompt": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "24"
+        },
+        {
+          "id": "dep-043-p2",
+          "module": "arithmetic",
+          "prompt": "Multiplicá {dep} por 3.",
+          "depends_on": ["dep-043-p1"],
+          "gold_answer": "72"
+        }
+      ]
+    },
+    {
+      "id": "dep-044",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-patas-cangrejo-0",
+        "arithmetic": "aritmetica-test-0120"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-044-p1",
+          "module": "biology",
+          "prompt": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "10"
+        },
+        {
+          "id": "dep-044-p2",
+          "module": "arithmetic",
+          "prompt": "Restá 394 a {dep}.",
+          "depends_on": ["dep-044-p1"],
+          "gold_answer": "-384"
+        }
+      ]
+    },
+    {
+      "id": "dep-045",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-toracicas-0",
+        "arithmetic": "aritmetica-test-0002"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-045-p1",
+          "module": "biology",
+          "prompt": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "12"
+        },
+        {
+          "id": "dep-045-p2",
+          "module": "arithmetic",
+          "prompt": "Restá 14 a {dep}.",
+          "depends_on": ["dep-045-p1"],
+          "gold_answer": "-2"
+        }
+      ]
+    },
+    {
+      "id": "dep-046",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-costillas-0",
+        "arithmetic": "aritmetica-test-0018"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-046-p1",
+          "module": "biology",
+          "prompt": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "24"
+        },
+        {
+          "id": "dep-046-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da {dep} menos 166?",
+          "depends_on": ["dep-046-p1"],
+          "gold_answer": "-142"
+        }
+      ]
+    },
+    {
+      "id": "dep-047",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-huesos-mano-0",
+        "arithmetic": "aritmetica-test-0126"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-047-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "27"
+        },
+        {
+          "id": "dep-047-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da {dep} más 927?",
+          "depends_on": ["dep-047-p1"],
+          "gold_answer": "954"
+        }
+      ]
+    },
+    {
+      "id": "dep-048",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-patas-escorpion-0",
+        "arithmetic": "aritmetica-test-0142"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-048-p1",
+          "module": "biology",
+          "prompt": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "8"
+        },
+        {
+          "id": "dep-048-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da {dep} menos 505?",
+          "depends_on": ["dep-048-p1"],
+          "gold_answer": "-497"
+        }
+      ]
+    },
+    {
+      "id": "dep-049",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-cromosomas-perro-0",
+        "arithmetic": "aritmetica-test-0028"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-049-p1",
+          "module": "biology",
+          "prompt": "¿Cuántos cromosomas tiene el perro doméstico? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "78"
+        },
+        {
+          "id": "dep-049-p2",
+          "module": "arithmetic",
+          "prompt": "Calculá {dep} × 7.",
+          "depends_on": ["dep-049-p1"],
+          "gold_answer": "546"
+        }
+      ]
+    },
+    {
+      "id": "dep-050",
+      "kind": "dependent",
+      "source_ids": {
+        "biology": "biologia-test-patas-arana-0",
+        "arithmetic": "aritmetica-test-0042"
+      },
+      "gold_plan": [
+        {
+          "id": "dep-050-p1",
+          "module": "biology",
+          "prompt": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+          "depends_on": [],
+          "gold_answer": "8"
+        },
+        {
+          "id": "dep-050-p2",
+          "module": "arithmetic",
+          "prompt": "¿Qué da {dep} por 2?",
+          "depends_on": ["dep-050-p1"],
+          "gold_answer": "16"
+        }
+      ]
+    }
+  ]
+}

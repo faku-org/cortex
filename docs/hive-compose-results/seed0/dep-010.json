@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-010",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-pares-cromosomas-0",
+      "arithmetic": "aritmetica-test-0036"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-010-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de pares cromosómicos de una persona? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "23"
+      },
+      {
+        "id": "dep-010-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} × 8.",
+        "depends_on": ["dep-010-p1"],
+        "gold_answer": "184"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.34456,
+        "first_released_s": 0.34456,
+        "first_correct_s": 0.34456,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pares cromosómicos de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>23",
+            "output_value": "23",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.048228,
+            "finish_s": 0.048228,
+            "release_s": 0.34456,
+            "tokens_generated": 1
+          },
+          "dep-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 23 × 8.",
+            "dep_inputs": {
+              "dep-010-p1": "23"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"23\") * BigInt(\"8\"));",
+            "output_value": "184",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.048275,
+            "gen_finish_s": 0.242393,
+            "finish_s": 0.344428,
+            "release_s": 0.34456,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.378629,
+        "first_released_s": 0.378629,
+        "first_correct_s": 0.378629,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pares cromosómicos de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>23",
+            "output_value": "23",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.072169,
+            "finish_s": 0.072169,
+            "release_s": 0.378629,
+            "tokens_generated": 1
+          },
+          "dep-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 23 × 8.",
+            "dep_inputs": {
+              "dep-010-p1": "23"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"23\") * BigInt(\"8\"));",
+            "output_value": "184",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.072232,
+            "gen_finish_s": 0.275229,
+            "finish_s": 0.378499,
+            "release_s": 0.378629,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.349355,
+        "first_released_s": 0.349355,
+        "first_correct_s": 0.349355,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pares cromosómicos de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>23",
+            "output_value": "23",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.051949,
+            "finish_s": 0.051949,
+            "release_s": 0.349355,
+            "tokens_generated": 1
+          },
+          "dep-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 23 × 8.",
+            "dep_inputs": {
+              "dep-010-p1": "23"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"23\") * BigInt(\"8\"));",
+            "output_value": "184",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.051984,
+            "gen_finish_s": 0.24867,
+            "finish_s": 0.349235,
+            "release_s": 0.349355,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.542975,
+        "first_released_s": 0.077579,
+        "first_correct_s": 0.077579,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pares cromosómicos de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>23",
+            "output_value": "23",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.077579,
+            "finish_s": 0.077579,
+            "release_s": 0.077579,
+            "tokens_generated": 1
+          },
+          "dep-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 23 × 8.",
+            "dep_inputs": {
+              "dep-010-p1": "23"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"23\") * BigInt(\"8\"));",
+            "output_value": "184",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.077651,
+            "gen_finish_s": 0.364183,
+            "finish_s": 0.542975,
+            "release_s": 0.542975,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.45545,
+        "first_released_s": 0.072204,
+        "first_correct_s": 0.072204,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pares cromosómicos de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>23",
+            "output_value": "23",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.072204,
+            "finish_s": 0.072204,
+            "release_s": 0.072204,
+            "tokens_generated": 1
+          },
+          "dep-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 23 × 8.",
+            "dep_inputs": {
+              "dep-010-p1": "23"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"23\") * BigInt(\"8\"));",
+            "output_value": "184",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.07225,
+            "gen_finish_s": 0.336193,
+            "finish_s": 0.45545,
+            "release_s": 0.45545,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.439219,
+        "first_released_s": 0.063339,
+        "first_correct_s": 0.063339,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pares cromosómicos de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>23",
+            "output_value": "23",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.063339,
+            "finish_s": 0.063339,
+            "release_s": 0.063339,
+            "tokens_generated": 1
+          },
+          "dep-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 23 × 8.",
+            "dep_inputs": {
+              "dep-010-p1": "23"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"23\") * BigInt(\"8\"));",
+            "output_value": "184",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.063384,
+            "gen_finish_s": 0.32237,
+            "finish_s": 0.439219,
+            "release_s": 0.439219,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.280382,
+        "first_released_s": 0.041019,
+        "first_correct_s": 0.041019,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pares cromosómicos de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>23",
+            "output_value": "23",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.041019,
+            "finish_s": 0.041019,
+            "release_s": 0.041019,
+            "tokens_generated": 1
+          },
+          "dep-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 23 × 8.",
+            "dep_inputs": {
+              "dep-010-p1": "23"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"23\") * BigInt(\"8\"));",
+            "output_value": "184",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.041059,
+            "gen_finish_s": 0.186956,
+            "finish_s": 0.280382,
+            "release_s": 0.280382,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.411821,
+        "first_released_s": 0.07385,
+        "first_correct_s": 0.07385,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pares cromosómicos de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>23",
+            "output_value": "23",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 6e-6,
+            "gen_finish_s": 0.07385,
+            "finish_s": 0.07385,
+            "release_s": 0.07385,
+            "tokens_generated": 1
+          },
+          "dep-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 23 × 8.",
+            "dep_inputs": {
+              "dep-010-p1": "23"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"23\") * BigInt(\"8\"));",
+            "output_value": "184",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.073893,
+            "gen_finish_s": 0.317408,
+            "finish_s": 0.411821,
+            "release_s": 0.411821,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.405987,
+        "first_released_s": 0.069772,
+        "first_correct_s": 0.069772,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pares cromosómicos de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>23",
+            "output_value": "23",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.069772,
+            "finish_s": 0.069772,
+            "release_s": 0.069772,
+            "tokens_generated": 1
+          },
+          "dep-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 23 × 8.",
+            "dep_inputs": {
+              "dep-010-p1": "23"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"23\") * BigInt(\"8\"));",
+            "output_value": "184",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.069818,
+            "gen_finish_s": 0.310414,
+            "finish_s": 0.405987,
+            "release_s": 0.405987,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

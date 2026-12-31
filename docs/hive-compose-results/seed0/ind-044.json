@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-044",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-procariota-0",
+      "arithmetic": "aritmetica-test-0067"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-044-p1",
+        "module": "biology",
+        "prompt": "¿Qué tipo de célula carece de núcleo definido? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "procariota"
+      },
+      {
+        "id": "ind-044-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 43404702365817 más 80025790310817091?",
+        "depends_on": [],
+        "gold_answer": "80069195013182908"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.947573,
+        "first_released_s": 0.947573,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tipo de célula carece de núcleo definido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"procariota\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.184511,
+            "finish_s": 0.184511,
+            "release_s": 0.947573,
+            "tokens_generated": 4
+          },
+          "ind-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 43404702365817 más 80025790310817091?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"43404702365817091\") + BigInt(\"7725790310817091\"));",
+            "output_value": "51130492676634182",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"51130492676634182\", se esperaba \"80069195013182908\"",
+            "start_s": 0.184564,
+            "gen_finish_s": 0.74906,
+            "finish_s": 0.947124,
+            "release_s": 0.947573,
+            "tokens_generated": 29
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.592203,
+        "first_released_s": 0.592203,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tipo de célula carece de núcleo definido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"procariota\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.12675,
+            "finish_s": 0.12675,
+            "release_s": 0.592203,
+            "tokens_generated": 4
+          },
+          "ind-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 43404702365817 más 80025790310817091?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"43404702365817091\") + BigInt(\"7725790310817091\"));",
+            "output_value": "51130492676634182",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"51130492676634182\", se esperaba \"80069195013182908\"",
+            "start_s": 0.126798,
+            "gen_finish_s": 0.488903,
+            "finish_s": 0.592107,
+            "release_s": 0.592203,
+            "tokens_generated": 29
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.583448,
+        "first_released_s": 0.583448,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tipo de célula carece de núcleo definido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"procariota\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.12676,
+            "finish_s": 0.12676,
+            "release_s": 0.583448,
+            "tokens_generated": 4
+          },
+          "ind-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 43404702365817 más 80025790310817091?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"43404702365817091\") + BigInt(\"7725790310817091\"));",
+            "output_value": "51130492676634182",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"51130492676634182\", se esperaba \"80069195013182908\"",
+            "start_s": 0.126814,
+            "gen_finish_s": 0.48037,
+            "finish_s": 0.583297,
+            "release_s": 0.583448,
+            "tokens_generated": 29
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.714772,
+        "first_released_s": 0.166183,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tipo de célula carece de núcleo definido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"procariota\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.166183,
+            "finish_s": 0.166183,
+            "release_s": 0.166183,
+            "tokens_generated": 4
+          },
+          "ind-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 43404702365817 más 80025790310817091?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"43404702365817091\") + BigInt(\"7725790310817091\"));",
+            "output_value": "51130492676634182",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"51130492676634182\", se esperaba \"80069195013182908\"",
+            "start_s": 0.166231,
+            "gen_finish_s": 0.601467,
+            "finish_s": 0.714772,
+            "release_s": 0.714772,
+            "tokens_generated": 29
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.7154,
+        "first_released_s": 0.170788,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tipo de célula carece de núcleo definido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"procariota\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.170788,
+            "finish_s": 0.170788,
+            "release_s": 0.170788,
+            "tokens_generated": 4
+          },
+          "ind-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 43404702365817 más 80025790310817091?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"43404702365817091\") + BigInt(\"7725790310817091\"));",
+            "output_value": "51130492676634182",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"51130492676634182\", se esperaba \"80069195013182908\"",
+            "start_s": 0.170832,
+            "gen_finish_s": 0.609969,
+            "finish_s": 0.7154,
+            "release_s": 0.7154,
+            "tokens_generated": 29
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.581627,
+        "first_released_s": 0.136489,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tipo de célula carece de núcleo definido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"procariota\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.136489,
+            "finish_s": 0.136489,
+            "release_s": 0.136489,
+            "tokens_generated": 4
+          },
+          "ind-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 43404702365817 más 80025790310817091?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"43404702365817091\") + BigInt(\"7725790310817091\"));",
+            "output_value": "51130492676634182",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"51130492676634182\", se esperaba \"80069195013182908\"",
+            "start_s": 0.136528,
+            "gen_finish_s": 0.493008,
+            "finish_s": 0.581627,
+            "release_s": 0.581627,
+            "tokens_generated": 29
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.466192,
+        "first_released_s": 0.145206,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tipo de célula carece de núcleo definido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"procariota\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.145206,
+            "finish_s": 0.145206,
+            "release_s": 0.145206,
+            "tokens_generated": 4
+          },
+          "ind-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 43404702365817 más 80025790310817091?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"43404702365817091\") + BigInt(\"7725790310817091\"));",
+            "output_value": "51130492676634182",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"51130492676634182\", se esperaba \"80069195013182908\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.370879,
+            "finish_s": 0.466192,
+            "release_s": 0.466192,
+            "tokens_generated": 29
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.668035,
+        "first_released_s": 0.255518,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tipo de célula carece de núcleo definido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"procariota\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.255518,
+            "finish_s": 0.255518,
+            "release_s": 0.255518,
+            "tokens_generated": 4
+          },
+          "ind-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 43404702365817 más 80025790310817091?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"43404702365817091\") + BigInt(\"7725790310817091\"));",
+            "output_value": "51130492676634182",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"51130492676634182\", se esperaba \"80069195013182908\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.564853,
+            "finish_s": 0.668035,
+            "release_s": 0.668035,
+            "tokens_generated": 29
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.607889,
+        "first_released_s": 0.201252,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tipo de célula carece de núcleo definido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"procariota\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.201252,
+            "finish_s": 0.201252,
+            "release_s": 0.201252,
+            "tokens_generated": 4
+          },
+          "ind-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 43404702365817 más 80025790310817091?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"43404702365817091\") + BigInt(\"7725790310817091\"));",
+            "output_value": "51130492676634182",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"51130492676634182\", se esperaba \"80069195013182908\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.503882,
+            "finish_s": 0.607889,
+            "release_s": 0.607889,
+            "tokens_generated": 29
+          }
+        }
+      }
+    }
+  }
+}

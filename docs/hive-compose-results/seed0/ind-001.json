@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-001",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-codon-0",
+      "arithmetic": "aritmetica-test-0075"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-001-p1",
+        "module": "biology",
+        "prompt": "¿Qué conjunto de tres nucleótidos del ARNm especifica un aminoácido? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "codon"
+      },
+      {
+        "id": "ind-001-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá 770734123697772 y 385777784827716991.",
+        "depends_on": [],
+        "gold_answer": "386548518951414763"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.457382,
+        "first_released_s": 0.457382,
+        "first_correct_s": 0.457382,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-001-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué conjunto de tres nucleótidos del ARNm especifica un aminoácido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>trad Cynthiaion",
+            "output_value": "trad Cynthiaion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"trad Cynthiaion\", se esperaba \"codon\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.111172,
+            "finish_s": 0.111172,
+            "release_s": 0.457382,
+            "tokens_generated": 4
+          },
+          "ind-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 770734123697772 y 385777784827716991.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"770734123697772\") + BigInt(\"385777784827716991\"));",
+            "output_value": "386548518951414763",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.111217,
+            "gen_finish_s": 0.365601,
+            "finish_s": 0.457281,
+            "release_s": 0.457382,
+            "tokens_generated": 28
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.701246,
+        "first_released_s": 0.701246,
+        "first_correct_s": 0.701246,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-001-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué conjunto de tres nucleótidos del ARNm especifica un aminoácido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>trad Cynthiaion",
+            "output_value": "trad Cynthiaion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"trad Cynthiaion\", se esperaba \"codon\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.183472,
+            "finish_s": 0.183472,
+            "release_s": 0.701246,
+            "tokens_generated": 4
+          },
+          "ind-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 770734123697772 y 385777784827716991.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"770734123697772\") + BigInt(\"385777784827716991\"));",
+            "output_value": "386548518951414763",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.183519,
+            "gen_finish_s": 0.603574,
+            "finish_s": 0.7011,
+            "release_s": 0.701246,
+            "tokens_generated": 28
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.746894,
+        "first_released_s": 0.746894,
+        "first_correct_s": 0.746894,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-001-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué conjunto de tres nucleótidos del ARNm especifica un aminoácido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>trad Cynthiaion",
+            "output_value": "trad Cynthiaion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"trad Cynthiaion\", se esperaba \"codon\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.175918,
+            "finish_s": 0.175918,
+            "release_s": 0.746894,
+            "tokens_generated": 4
+          },
+          "ind-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 770734123697772 y 385777784827716991.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"770734123697772\") + BigInt(\"385777784827716991\"));",
+            "output_value": "386548518951414763",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.175979,
+            "gen_finish_s": 0.637958,
+            "finish_s": 0.746785,
+            "release_s": 0.746894,
+            "tokens_generated": 28
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.605133,
+        "first_released_s": 0.144932,
+        "first_correct_s": 0.605133,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-001-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué conjunto de tres nucleótidos del ARNm especifica un aminoácido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>trad Cynthiaion",
+            "output_value": "trad Cynthiaion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"trad Cynthiaion\", se esperaba \"codon\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.144932,
+            "finish_s": 0.144932,
+            "release_s": 0.144932,
+            "tokens_generated": 4
+          },
+          "ind-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 770734123697772 y 385777784827716991.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"770734123697772\") + BigInt(\"385777784827716991\"));",
+            "output_value": "386548518951414763",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.144992,
+            "gen_finish_s": 0.501838,
+            "finish_s": 0.605133,
+            "release_s": 0.605133,
+            "tokens_generated": 28
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.468285,
+        "first_released_s": 0.103826,
+        "first_correct_s": 0.468285,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-001-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué conjunto de tres nucleótidos del ARNm especifica un aminoácido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>trad Cynthiaion",
+            "output_value": "trad Cynthiaion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"trad Cynthiaion\", se esperaba \"codon\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.103826,
+            "finish_s": 0.103826,
+            "release_s": 0.103826,
+            "tokens_generated": 4
+          },
+          "ind-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 770734123697772 y 385777784827716991.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"770734123697772\") + BigInt(\"385777784827716991\"));",
+            "output_value": "386548518951414763",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.103864,
+            "gen_finish_s": 0.370147,
+            "finish_s": 0.468285,
+            "release_s": 0.468285,
+            "tokens_generated": 28
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.729531,
+        "first_released_s": 0.171339,
+        "first_correct_s": 0.729531,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-001-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué conjunto de tres nucleótidos del ARNm especifica un aminoácido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>trad Cynthiaion",
+            "output_value": "trad Cynthiaion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"trad Cynthiaion\", se esperaba \"codon\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.171339,
+            "finish_s": 0.171339,
+            "release_s": 0.171339,
+            "tokens_generated": 4
+          },
+          "ind-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 770734123697772 y 385777784827716991.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"770734123697772\") + BigInt(\"385777784827716991\"));",
+            "output_value": "386548518951414763",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.171392,
+            "gen_finish_s": 0.623008,
+            "finish_s": 0.729531,
+            "release_s": 0.729531,
+            "tokens_generated": 28
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.441031,
+        "first_released_s": 0.138212,
+        "first_correct_s": 0.441031,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-001-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué conjunto de tres nucleótidos del ARNm especifica un aminoácido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>trad Cynthiaion",
+            "output_value": "trad Cynthiaion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"trad Cynthiaion\", se esperaba \"codon\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.138212,
+            "finish_s": 0.138212,
+            "release_s": 0.138212,
+            "tokens_generated": 4
+          },
+          "ind-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 770734123697772 y 385777784827716991.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"770734123697772\") + BigInt(\"385777784827716991\"));",
+            "output_value": "386548518951414763",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.349052,
+            "finish_s": 0.441031,
+            "release_s": 0.441031,
+            "tokens_generated": 28
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.736906,
+        "first_released_s": 0.256618,
+        "first_correct_s": 0.736906,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-001-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué conjunto de tres nucleótidos del ARNm especifica un aminoácido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>trad Cynthiaion",
+            "output_value": "trad Cynthiaion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"trad Cynthiaion\", se esperaba \"codon\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.256618,
+            "finish_s": 0.256618,
+            "release_s": 0.256618,
+            "tokens_generated": 4
+          },
+          "ind-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 770734123697772 y 385777784827716991.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"770734123697772\") + BigInt(\"385777784827716991\"));",
+            "output_value": "386548518951414763",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.64291,
+            "finish_s": 0.736906,
+            "release_s": 0.736906,
+            "tokens_generated": 28
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.676763,
+        "first_released_s": 0.231237,
+        "first_correct_s": 0.676763,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-001-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué conjunto de tres nucleótidos del ARNm especifica un aminoácido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>trad Cynthiaion",
+            "output_value": "trad Cynthiaion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"trad Cynthiaion\", se esperaba \"codon\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.231237,
+            "finish_s": 0.231237,
+            "release_s": 0.231237,
+            "tokens_generated": 4
+          },
+          "ind-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 770734123697772 y 385777784827716991.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"770734123697772\") + BigInt(\"385777784827716991\"));",
+            "output_value": "386548518951414763",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.571767,
+            "finish_s": 0.676763,
+            "release_s": 0.676763,
+            "tokens_generated": 28
+          }
+        }
+      }
+    }
+  }
+}

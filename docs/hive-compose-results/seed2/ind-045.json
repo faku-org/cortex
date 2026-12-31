@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-045",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-pancreas-0",
+      "arithmetic": "aritmetica-test-0113"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-045-p1",
+        "module": "biology",
+        "prompt": "La insulina es producida por el... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "pancreas"
+      },
+      {
+        "id": "ind-045-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá 7343345486473294 y 48439099217651.",
+        "depends_on": [],
+        "gold_answer": "7391784585690945"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.768143,
+        "first_released_s": 0.106683,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-045-p1": {
+            "module": "biology",
+            "prompt_used": "La insulina es producida por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>ap burg",
+            "output_value": "ap burg",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"ap burg\", se esperaba \"pancreas\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.106683,
+            "finish_s": 0.106683,
+            "release_s": 0.106683,
+            "tokens_generated": 2
+          },
+          "ind-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 7343345486473294 y 48439099217651.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"73433454864294\") + BigInt(\"48439099217651\"));",
+            "output_value": "121872554081945",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"121872554081945\", se esperaba \"7391784585690945\"",
+            "start_s": 0.106771,
+            "gen_finish_s": 0.611944,
+            "finish_s": 0.768143,
+            "release_s": 0.768143,
+            "tokens_generated": 26
+          }
+        }
+      }
+    }
+  }
+}

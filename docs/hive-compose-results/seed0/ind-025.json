@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-025",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-estomago-0",
+      "arithmetic": "aritmetica-test-0145"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-025-p1",
+        "module": "biology",
+        "prompt": "La digestión ácida de los alimentos ocurre en el... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "estomago"
+      },
+      {
+        "id": "ind-025-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuál es el resto de dividir 76^108 por 73661?",
+        "depends_on": [],
+        "gold_answer": "16710"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 1.255594,
+        "first_released_s": 1.255594,
+        "first_correct_s": 1.255594,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-025-p1": {
+            "module": "biology",
+            "prompt_used": "La digestión ácida de los alimentos ocurre en el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fosfolipidos",
+            "output_value": "fosfolipidos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fosfolipidos\", se esperaba \"estomago\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.291449,
+            "finish_s": 0.291449,
+            "release_s": 1.255594,
+            "tokens_generated": 6
+          },
+          "ind-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 76^108 por 73661?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 108; i++) r = (r *76n) % 73661n;\nreturn String(r);",
+            "output_value": "16710",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.29153,
+            "gen_finish_s": 1.07085,
+            "finish_s": 1.255432,
+            "release_s": 1.255594,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.919474,
+        "first_released_s": 0.919474,
+        "first_correct_s": 0.919474,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-025-p1": {
+            "module": "biology",
+            "prompt_used": "La digestión ácida de los alimentos ocurre en el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fosfolipidos",
+            "output_value": "fosfolipidos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fosfolipidos\", se esperaba \"estomago\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.235099,
+            "finish_s": 0.235099,
+            "release_s": 0.919474,
+            "tokens_generated": 6
+          },
+          "ind-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 76^108 por 73661?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 108; i++) r = (r *76n) % 73661n;\nreturn String(r);",
+            "output_value": "16710",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.23516,
+            "gen_finish_s": 0.820086,
+            "finish_s": 0.919333,
+            "release_s": 0.919474,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.808873,
+        "first_released_s": 0.808873,
+        "first_correct_s": 0.808873,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-025-p1": {
+            "module": "biology",
+            "prompt_used": "La digestión ácida de los alimentos ocurre en el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fosfolipidos",
+            "output_value": "fosfolipidos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fosfolipidos\", se esperaba \"estomago\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.195769,
+            "finish_s": 0.195769,
+            "release_s": 0.808873,
+            "tokens_generated": 6
+          },
+          "ind-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 76^108 por 73661?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 108; i++) r = (r *76n) % 73661n;\nreturn String(r);",
+            "output_value": "16710",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.195811,
+            "gen_finish_s": 0.715423,
+            "finish_s": 0.808772,
+            "release_s": 0.808873,
+            "tokens_generated": 40
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.975366,
+        "first_released_s": 0.25186,
+        "first_correct_s": 0.975366,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-025-p1": {
+            "module": "biology",
+            "prompt_used": "La digestión ácida de los alimentos ocurre en el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fosfolipidos",
+            "output_value": "fosfolipidos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fosfolipidos\", se esperaba \"estomago\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.25186,
+            "finish_s": 0.25186,
+            "release_s": 0.25186,
+            "tokens_generated": 6
+          },
+          "ind-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 76^108 por 73661?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 108; i++) r = (r *76n) % 73661n;\nreturn String(r);",
+            "output_value": "16710",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.25193,
+            "gen_finish_s": 0.867275,
+            "finish_s": 0.975366,
+            "release_s": 0.975366,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.765647,
+        "first_released_s": 0.177992,
+        "first_correct_s": 0.765647,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-025-p1": {
+            "module": "biology",
+            "prompt_used": "La digestión ácida de los alimentos ocurre en el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fosfolipidos",
+            "output_value": "fosfolipidos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fosfolipidos\", se esperaba \"estomago\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.177992,
+            "finish_s": 0.177992,
+            "release_s": 0.177992,
+            "tokens_generated": 6
+          },
+          "ind-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 76^108 por 73661?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 108; i++) r = (r *76n) % 73661n;\nreturn String(r);",
+            "output_value": "16710",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.17806,
+            "gen_finish_s": 0.667393,
+            "finish_s": 0.765647,
+            "release_s": 0.765647,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.779718,
+        "first_released_s": 0.187074,
+        "first_correct_s": 0.779718,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-025-p1": {
+            "module": "biology",
+            "prompt_used": "La digestión ácida de los alimentos ocurre en el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fosfolipidos",
+            "output_value": "fosfolipidos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fosfolipidos\", se esperaba \"estomago\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.187074,
+            "finish_s": 0.187074,
+            "release_s": 0.187074,
+            "tokens_generated": 6
+          },
+          "ind-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 76^108 por 73661?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 108; i++) r = (r *76n) % 73661n;\nreturn String(r);",
+            "output_value": "16710",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.187127,
+            "gen_finish_s": 0.677823,
+            "finish_s": 0.779718,
+            "release_s": 0.779718,
+            "tokens_generated": 40
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.741884,
+        "first_released_s": 0.225661,
+        "first_correct_s": 0.741884,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-025-p1": {
+            "module": "biology",
+            "prompt_used": "La digestión ácida de los alimentos ocurre en el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fosfolipidos",
+            "output_value": "fosfolipidos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fosfolipidos\", se esperaba \"estomago\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.225661,
+            "finish_s": 0.225661,
+            "release_s": 0.225661,
+            "tokens_generated": 6
+          },
+          "ind-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 76^108 por 73661?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 108; i++) r = (r *76n) % 73661n;\nreturn String(r);",
+            "output_value": "16710",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.612962,
+            "finish_s": 0.741884,
+            "release_s": 0.741884,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.862103,
+        "first_released_s": 0.282877,
+        "first_correct_s": 0.862103,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-025-p1": {
+            "module": "biology",
+            "prompt_used": "La digestión ácida de los alimentos ocurre en el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fosfolipidos",
+            "output_value": "fosfolipidos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fosfolipidos\", se esperaba \"estomago\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.282877,
+            "finish_s": 0.282877,
+            "release_s": 0.282877,
+            "tokens_generated": 6
+          },
+          "ind-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 76^108 por 73661?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 108; i++) r = (r *76n) % 73661n;\nreturn String(r);",
+            "output_value": "16710",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.758062,
+            "finish_s": 0.862103,
+            "release_s": 0.862103,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.719828,
+        "first_released_s": 0.268187,
+        "first_correct_s": 0.719828,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-025-p1": {
+            "module": "biology",
+            "prompt_used": "La digestión ácida de los alimentos ocurre en el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fosfolipidos",
+            "output_value": "fosfolipidos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fosfolipidos\", se esperaba \"estomago\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.268187,
+            "finish_s": 0.268187,
+            "release_s": 0.268187,
+            "tokens_generated": 6
+          },
+          "ind-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 76^108 por 73661?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 108; i++) r = (r *76n) % 73661n;\nreturn String(r);",
+            "output_value": "16710",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.627371,
+            "finish_s": 0.719828,
+            "release_s": 0.719828,
+            "tokens_generated": 40
+          }
+        }
+      }
+    }
+  }
+}

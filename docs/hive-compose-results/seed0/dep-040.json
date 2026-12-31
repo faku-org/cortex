@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-040",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-patas-insecto-0",
+      "arithmetic": "aritmetica-test-0144"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-040-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas patas poseen los insectos? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "6"
+      },
+      {
+        "id": "dep-040-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} + 344.",
+        "depends_on": ["dep-040-p1"],
+        "gold_answer": "350"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.341776,
+        "first_released_s": 0.341776,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas patas poseen los insectos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"6\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.056312,
+            "finish_s": 0.056312,
+            "release_s": 0.341776,
+            "tokens_generated": 1
+          },
+          "dep-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 + 344.",
+            "dep_inputs": {
+              "dep-040-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 344\"));",
+            "output_value": "352",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"352\", se esperaba \"350\"",
+            "start_s": 0.056348,
+            "gen_finish_s": 0.248521,
+            "finish_s": 0.341634,
+            "release_s": 0.341776,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.408543,
+        "first_released_s": 0.408543,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas patas poseen los insectos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"6\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.06543,
+            "finish_s": 0.06543,
+            "release_s": 0.408543,
+            "tokens_generated": 1
+          },
+          "dep-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 + 344.",
+            "dep_inputs": {
+              "dep-040-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 344\"));",
+            "output_value": "352",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"352\", se esperaba \"350\"",
+            "start_s": 0.065489,
+            "gen_finish_s": 0.312356,
+            "finish_s": 0.40845,
+            "release_s": 0.408543,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.484991,
+        "first_released_s": 0.484991,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas patas poseen los insectos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"6\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.080487,
+            "finish_s": 0.080487,
+            "release_s": 0.484991,
+            "tokens_generated": 1
+          },
+          "dep-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 + 344.",
+            "dep_inputs": {
+              "dep-040-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 344\"));",
+            "output_value": "352",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"352\", se esperaba \"350\"",
+            "start_s": 0.08053,
+            "gen_finish_s": 0.347701,
+            "finish_s": 0.484844,
+            "release_s": 0.484991,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.262338,
+        "first_released_s": 0.037754,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas patas poseen los insectos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"6\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.037754,
+            "finish_s": 0.037754,
+            "release_s": 0.037754,
+            "tokens_generated": 1
+          },
+          "dep-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 + 344.",
+            "dep_inputs": {
+              "dep-040-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 344\"));",
+            "output_value": "352",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"352\", se esperaba \"350\"",
+            "start_s": 0.037789,
+            "gen_finish_s": 0.170466,
+            "finish_s": 0.262338,
+            "release_s": 0.262338,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.334719,
+        "first_released_s": 0.052639,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas patas poseen los insectos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"6\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.052639,
+            "finish_s": 0.052639,
+            "release_s": 0.052639,
+            "tokens_generated": 1
+          },
+          "dep-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 + 344.",
+            "dep_inputs": {
+              "dep-040-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 344\"));",
+            "output_value": "352",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"352\", se esperaba \"350\"",
+            "start_s": 0.052676,
+            "gen_finish_s": 0.242652,
+            "finish_s": 0.334719,
+            "release_s": 0.334719,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.391031,
+        "first_released_s": 0.052267,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas patas poseen los insectos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"6\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.052267,
+            "finish_s": 0.052267,
+            "release_s": 0.052267,
+            "tokens_generated": 1
+          },
+          "dep-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 + 344.",
+            "dep_inputs": {
+              "dep-040-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 344\"));",
+            "output_value": "352",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"352\", se esperaba \"350\"",
+            "start_s": 0.052314,
+            "gen_finish_s": 0.269166,
+            "finish_s": 0.391031,
+            "release_s": 0.391031,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.298626,
+        "first_released_s": 0.05075,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas patas poseen los insectos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"6\"",
+            "start_s": 1e-5,
+            "gen_finish_s": 0.05075,
+            "finish_s": 0.05075,
+            "release_s": 0.05075,
+            "tokens_generated": 1
+          },
+          "dep-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 + 344.",
+            "dep_inputs": {
+              "dep-040-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 344\"));",
+            "output_value": "352",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"352\", se esperaba \"350\"",
+            "start_s": 0.050792,
+            "gen_finish_s": 0.202355,
+            "finish_s": 0.298626,
+            "release_s": 0.298626,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.335156,
+        "first_released_s": 0.052461,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas patas poseen los insectos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"6\"",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.052461,
+            "finish_s": 0.052461,
+            "release_s": 0.052461,
+            "tokens_generated": 1
+          },
+          "dep-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 + 344.",
+            "dep_inputs": {
+              "dep-040-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 344\"));",
+            "output_value": "352",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"352\", se esperaba \"350\"",
+            "start_s": 0.052496,
+            "gen_finish_s": 0.243557,
+            "finish_s": 0.335156,
+            "release_s": 0.335156,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.356867,
+        "first_released_s": 0.057062,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas patas poseen los insectos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"6\"",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.057062,
+            "finish_s": 0.057062,
+            "release_s": 0.057062,
+            "tokens_generated": 1
+          },
+          "dep-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 + 344.",
+            "dep_inputs": {
+              "dep-040-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 344\"));",
+            "output_value": "352",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"352\", se esperaba \"350\"",
+            "start_s": 0.057117,
+            "gen_finish_s": 0.257715,
+            "finish_s": 0.356867,
+            "release_s": 0.356867,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

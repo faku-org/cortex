@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-027",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-espermatozoide-0",
+      "arithmetic": "aritmetica-test-0087"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-027-p1",
+        "module": "biology",
+        "prompt": "¿Qué célula masculina fecunda al óvulo? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "espermatozoide"
+      },
+      {
+        "id": "ind-027-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 48996763789443 más 953628450163590?",
+        "depends_on": [],
+        "gold_answer": "1002625213953033"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.845003,
+        "first_released_s": 0.240319,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-027-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué célula masculina fecunda al óvulo? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>esquadatozoide",
+            "output_value": "esquadatozoide",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"esquadatozoide\", se esperaba \"espermatozoide\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.240319,
+            "finish_s": 0.240319,
+            "release_s": 0.240319,
+            "tokens_generated": 5
+          },
+          "ind-027-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 48996763789443 más 953628450163590?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4899583789443\") + BigInt(\"953628450163590\"));",
+            "output_value": "958528033953033",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"958528033953033\", se esperaba \"1002625213953033\"",
+            "start_s": 0.240366,
+            "gen_finish_s": 0.703484,
+            "finish_s": 0.845003,
+            "release_s": 0.845003,
+            "tokens_generated": 26
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-046",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-costillas-0",
+      "arithmetic": "aritmetica-test-0018"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-046-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "24"
+      },
+      {
+        "id": "dep-046-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} menos 166?",
+        "depends_on": ["dep-046-p1"],
+        "gold_answer": "-142"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.342204,
+        "first_released_s": 0.342204,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.053544,
+            "finish_s": 0.053544,
+            "release_s": 0.342204,
+            "tokens_generated": 1
+          },
+          "dep-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 166?",
+            "dep_inputs": {
+              "dep-046-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\" 166\"));",
+            "output_value": "-158",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-158\", se esperaba \"-142\"",
+            "start_s": 0.05358,
+            "gen_finish_s": 0.246414,
+            "finish_s": 0.342078,
+            "release_s": 0.342204,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.373308,
+        "first_released_s": 0.373308,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.060076,
+            "finish_s": 0.060076,
+            "release_s": 0.373308,
+            "tokens_generated": 1
+          },
+          "dep-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 166?",
+            "dep_inputs": {
+              "dep-046-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\" 166\"));",
+            "output_value": "-158",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-158\", se esperaba \"-142\"",
+            "start_s": 0.060135,
+            "gen_finish_s": 0.253511,
+            "finish_s": 0.37319,
+            "release_s": 0.373308,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.479408,
+        "first_released_s": 0.479408,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.08512,
+            "finish_s": 0.08512,
+            "release_s": 0.479408,
+            "tokens_generated": 1
+          },
+          "dep-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 166?",
+            "dep_inputs": {
+              "dep-046-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\" 166\"));",
+            "output_value": "-158",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-158\", se esperaba \"-142\"",
+            "start_s": 0.085176,
+            "gen_finish_s": 0.365668,
+            "finish_s": 0.479256,
+            "release_s": 0.479408,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.282533,
+        "first_released_s": 0.038209,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.038209,
+            "finish_s": 0.038209,
+            "release_s": 0.038209,
+            "tokens_generated": 1
+          },
+          "dep-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 166?",
+            "dep_inputs": {
+              "dep-046-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\" 166\"));",
+            "output_value": "-158",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-158\", se esperaba \"-142\"",
+            "start_s": 0.038244,
+            "gen_finish_s": 0.177077,
+            "finish_s": 0.282533,
+            "release_s": 0.282533,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.428116,
+        "first_released_s": 0.072024,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.072024,
+            "finish_s": 0.072024,
+            "release_s": 0.072024,
+            "tokens_generated": 1
+          },
+          "dep-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 166?",
+            "dep_inputs": {
+              "dep-046-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\" 166\"));",
+            "output_value": "-158",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-158\", se esperaba \"-142\"",
+            "start_s": 0.072069,
+            "gen_finish_s": 0.326011,
+            "finish_s": 0.428116,
+            "release_s": 0.428116,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.391832,
+        "first_released_s": 0.069628,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.069628,
+            "finish_s": 0.069628,
+            "release_s": 0.069628,
+            "tokens_generated": 1
+          },
+          "dep-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 166?",
+            "dep_inputs": {
+              "dep-046-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\" 166\"));",
+            "output_value": "-158",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-158\", se esperaba \"-142\"",
+            "start_s": 0.069676,
+            "gen_finish_s": 0.277489,
+            "finish_s": 0.391832,
+            "release_s": 0.391832,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.295114,
+        "first_released_s": 0.043446,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.043446,
+            "finish_s": 0.043446,
+            "release_s": 0.043446,
+            "tokens_generated": 1
+          },
+          "dep-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 166?",
+            "dep_inputs": {
+              "dep-046-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\" 166\"));",
+            "output_value": "-158",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-158\", se esperaba \"-142\"",
+            "start_s": 0.043485,
+            "gen_finish_s": 0.201155,
+            "finish_s": 0.295114,
+            "release_s": 0.295114,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.334972,
+        "first_released_s": 0.056596,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.056596,
+            "finish_s": 0.056596,
+            "release_s": 0.056596,
+            "tokens_generated": 1
+          },
+          "dep-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 166?",
+            "dep_inputs": {
+              "dep-046-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\" 166\"));",
+            "output_value": "-158",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-158\", se esperaba \"-142\"",
+            "start_s": 0.05665,
+            "gen_finish_s": 0.230385,
+            "finish_s": 0.334972,
+            "release_s": 0.334972,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.429843,
+        "first_released_s": 0.075067,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 1e-5,
+            "gen_finish_s": 0.075067,
+            "finish_s": 0.075067,
+            "release_s": 0.075067,
+            "tokens_generated": 1
+          },
+          "dep-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 166?",
+            "dep_inputs": {
+              "dep-046-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\" 166\"));",
+            "output_value": "-158",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-158\", se esperaba \"-142\"",
+            "start_s": 0.075111,
+            "gen_finish_s": 0.330065,
+            "finish_s": 0.429843,
+            "release_s": 0.429843,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

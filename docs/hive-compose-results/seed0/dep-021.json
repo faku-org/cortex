@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-021",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-dientes-permanentes-0",
+      "arithmetic": "aritmetica-test-0106"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-021-p1",
+        "module": "biology",
+        "prompt": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "32"
+      },
+      {
+        "id": "dep-021-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} - 670.",
+        "depends_on": ["dep-021-p1"],
+        "gold_answer": "-638"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.418468,
+        "first_released_s": 0.418468,
+        "first_correct_s": 0.418468,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-021-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.081664,
+            "finish_s": 0.081664,
+            "release_s": 0.418468,
+            "tokens_generated": 1
+          },
+          "dep-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32 - 670.",
+            "dep_inputs": {
+              "dep-021-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") - BigInt(\"191\"));",
+            "output_value": "-159",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-159\", se esperaba \"-638\"",
+            "start_s": 0.081707,
+            "gen_finish_s": 0.326888,
+            "finish_s": 0.418342,
+            "release_s": 0.418468,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.382423,
+        "first_released_s": 0.382423,
+        "first_correct_s": 0.382423,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-021-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.059509,
+            "finish_s": 0.059509,
+            "release_s": 0.382423,
+            "tokens_generated": 1
+          },
+          "dep-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32 - 670.",
+            "dep_inputs": {
+              "dep-021-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") - BigInt(\"191\"));",
+            "output_value": "-159",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-159\", se esperaba \"-638\"",
+            "start_s": 0.059571,
+            "gen_finish_s": 0.272712,
+            "finish_s": 0.38229,
+            "release_s": 0.382423,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.333815,
+        "first_released_s": 0.333815,
+        "first_correct_s": 0.333815,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-021-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.070027,
+            "finish_s": 0.070027,
+            "release_s": 0.333815,
+            "tokens_generated": 1
+          },
+          "dep-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32 - 670.",
+            "dep_inputs": {
+              "dep-021-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") - BigInt(\"191\"));",
+            "output_value": "-159",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-159\", se esperaba \"-638\"",
+            "start_s": 0.070083,
+            "gen_finish_s": 0.236404,
+            "finish_s": 0.333666,
+            "release_s": 0.333815,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.287454,
+        "first_released_s": 0.043772,
+        "first_correct_s": 0.043772,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-021-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.043772,
+            "finish_s": 0.043772,
+            "release_s": 0.043772,
+            "tokens_generated": 1
+          },
+          "dep-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32 - 670.",
+            "dep_inputs": {
+              "dep-021-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") - BigInt(\"191\"));",
+            "output_value": "-159",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-159\", se esperaba \"-638\"",
+            "start_s": 0.043817,
+            "gen_finish_s": 0.18771,
+            "finish_s": 0.287454,
+            "release_s": 0.287454,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.39149,
+        "first_released_s": 0.061616,
+        "first_correct_s": 0.061616,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-021-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.061616,
+            "finish_s": 0.061616,
+            "release_s": 0.061616,
+            "tokens_generated": 1
+          },
+          "dep-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32 - 670.",
+            "dep_inputs": {
+              "dep-021-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") - BigInt(\"191\"));",
+            "output_value": "-159",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-159\", se esperaba \"-638\"",
+            "start_s": 0.061658,
+            "gen_finish_s": 0.296657,
+            "finish_s": 0.39149,
+            "release_s": 0.39149,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.431237,
+        "first_released_s": 0.056171,
+        "first_correct_s": 0.056171,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-021-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.056171,
+            "finish_s": 0.056171,
+            "release_s": 0.056171,
+            "tokens_generated": 1
+          },
+          "dep-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32 - 670.",
+            "dep_inputs": {
+              "dep-021-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") - BigInt(\"191\"));",
+            "output_value": "-159",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-159\", se esperaba \"-638\"",
+            "start_s": 0.056231,
+            "gen_finish_s": 0.298094,
+            "finish_s": 0.431237,
+            "release_s": 0.431237,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.280837,
+        "first_released_s": 0.039671,
+        "first_correct_s": 0.039671,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-021-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 6e-6,
+            "gen_finish_s": 0.039671,
+            "finish_s": 0.039671,
+            "release_s": 0.039671,
+            "tokens_generated": 1
+          },
+          "dep-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32 - 670.",
+            "dep_inputs": {
+              "dep-021-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") - BigInt(\"191\"));",
+            "output_value": "-159",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-159\", se esperaba \"-638\"",
+            "start_s": 0.039706,
+            "gen_finish_s": 0.188326,
+            "finish_s": 0.280837,
+            "release_s": 0.280837,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.412494,
+        "first_released_s": 0.076847,
+        "first_correct_s": 0.076847,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-021-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.076847,
+            "finish_s": 0.076847,
+            "release_s": 0.076847,
+            "tokens_generated": 1
+          },
+          "dep-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32 - 670.",
+            "dep_inputs": {
+              "dep-021-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") - BigInt(\"191\"));",
+            "output_value": "-159",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-159\", se esperaba \"-638\"",
+            "start_s": 0.076886,
+            "gen_finish_s": 0.311002,
+            "finish_s": 0.412494,
+            "release_s": 0.412494,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.430952,
+        "first_released_s": 0.070076,
+        "first_correct_s": 0.070076,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-021-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.070076,
+            "finish_s": 0.070076,
+            "release_s": 0.070076,
+            "tokens_generated": 1
+          },
+          "dep-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32 - 670.",
+            "dep_inputs": {
+              "dep-021-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") - BigInt(\"191\"));",
+            "output_value": "-159",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-159\", se esperaba \"-638\"",
+            "start_s": 0.070147,
+            "gen_finish_s": 0.329928,
+            "finish_s": 0.430952,
+            "release_s": 0.430952,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

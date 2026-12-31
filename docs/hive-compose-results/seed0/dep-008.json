@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-008",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-corazones-pulpo-0",
+      "arithmetic": "aritmetica-test-0050"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-008-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "3"
+      },
+      {
+        "id": "dep-008-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} - 351.",
+        "depends_on": ["dep-008-p1"],
+        "gold_answer": "-348"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.398116,
+        "first_released_s": 0.398116,
+        "first_correct_s": 0.398116,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.060741,
+            "finish_s": 0.060741,
+            "release_s": 0.398116,
+            "tokens_generated": 1
+          },
+          "dep-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 3 - 351.",
+            "dep_inputs": {
+              "dep-008-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") - BigInt(\"65\"));",
+            "output_value": "-62",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-62\", se esperaba \"-348\"",
+            "start_s": 0.060795,
+            "gen_finish_s": 0.28644,
+            "finish_s": 0.397969,
+            "release_s": 0.398116,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.3743,
+        "first_released_s": 0.3743,
+        "first_correct_s": 0.3743,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.058669,
+            "finish_s": 0.058669,
+            "release_s": 0.3743,
+            "tokens_generated": 1
+          },
+          "dep-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 3 - 351.",
+            "dep_inputs": {
+              "dep-008-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") - BigInt(\"65\"));",
+            "output_value": "-62",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-62\", se esperaba \"-348\"",
+            "start_s": 0.05872,
+            "gen_finish_s": 0.268926,
+            "finish_s": 0.374157,
+            "release_s": 0.3743,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.359539,
+        "first_released_s": 0.359539,
+        "first_correct_s": 0.359539,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.053465,
+            "finish_s": 0.053465,
+            "release_s": 0.359539,
+            "tokens_generated": 1
+          },
+          "dep-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 3 - 351.",
+            "dep_inputs": {
+              "dep-008-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") - BigInt(\"65\"));",
+            "output_value": "-62",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-62\", se esperaba \"-348\"",
+            "start_s": 0.053519,
+            "gen_finish_s": 0.250308,
+            "finish_s": 0.359412,
+            "release_s": 0.359539,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.477112,
+        "first_released_s": 0.07045,
+        "first_correct_s": 0.07045,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.07045,
+            "finish_s": 0.07045,
+            "release_s": 0.07045,
+            "tokens_generated": 1
+          },
+          "dep-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 3 - 351.",
+            "dep_inputs": {
+              "dep-008-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") - BigInt(\"65\"));",
+            "output_value": "-62",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-62\", se esperaba \"-348\"",
+            "start_s": 0.070522,
+            "gen_finish_s": 0.33271,
+            "finish_s": 0.477112,
+            "release_s": 0.477112,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.409111,
+        "first_released_s": 0.059915,
+        "first_correct_s": 0.059915,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.059915,
+            "finish_s": 0.059915,
+            "release_s": 0.059915,
+            "tokens_generated": 1
+          },
+          "dep-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 3 - 351.",
+            "dep_inputs": {
+              "dep-008-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") - BigInt(\"65\"));",
+            "output_value": "-62",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-62\", se esperaba \"-348\"",
+            "start_s": 0.059957,
+            "gen_finish_s": 0.302403,
+            "finish_s": 0.409111,
+            "release_s": 0.409111,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.424851,
+        "first_released_s": 0.069336,
+        "first_correct_s": 0.069336,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.069336,
+            "finish_s": 0.069336,
+            "release_s": 0.069336,
+            "tokens_generated": 1
+          },
+          "dep-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 3 - 351.",
+            "dep_inputs": {
+              "dep-008-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") - BigInt(\"65\"));",
+            "output_value": "-62",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-62\", se esperaba \"-348\"",
+            "start_s": 0.069403,
+            "gen_finish_s": 0.324583,
+            "finish_s": 0.424851,
+            "release_s": 0.424851,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.299964,
+        "first_released_s": 0.043831,
+        "first_correct_s": 0.043831,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.043831,
+            "finish_s": 0.043831,
+            "release_s": 0.043831,
+            "tokens_generated": 1
+          },
+          "dep-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 3 - 351.",
+            "dep_inputs": {
+              "dep-008-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") - BigInt(\"65\"));",
+            "output_value": "-62",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-62\", se esperaba \"-348\"",
+            "start_s": 0.043867,
+            "gen_finish_s": 0.201897,
+            "finish_s": 0.299964,
+            "release_s": 0.299964,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.403493,
+        "first_released_s": 0.05393,
+        "first_correct_s": 0.05393,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.05393,
+            "finish_s": 0.05393,
+            "release_s": 0.05393,
+            "tokens_generated": 1
+          },
+          "dep-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 3 - 351.",
+            "dep_inputs": {
+              "dep-008-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") - BigInt(\"65\"));",
+            "output_value": "-62",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-62\", se esperaba \"-348\"",
+            "start_s": 0.053964,
+            "gen_finish_s": 0.308241,
+            "finish_s": 0.403493,
+            "release_s": 0.403493,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.435944,
+        "first_released_s": 0.082973,
+        "first_correct_s": 0.082973,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.082973,
+            "finish_s": 0.082973,
+            "release_s": 0.082973,
+            "tokens_generated": 1
+          },
+          "dep-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 3 - 351.",
+            "dep_inputs": {
+              "dep-008-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") - BigInt(\"65\"));",
+            "output_value": "-62",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-62\", se esperaba \"-348\"",
+            "start_s": 0.083023,
+            "gen_finish_s": 0.337075,
+            "finish_s": 0.435944,
+            "release_s": 0.435944,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

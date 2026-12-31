@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-005",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-peroxisoma-0",
+      "arithmetic": "aritmetica-test-0079"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-005-p1",
+        "module": "biology",
+        "prompt": "¿Qué orgánulo participa en la detoxificación de sustancias? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "peroxisoma"
+      },
+      {
+        "id": "ind-005-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá 20274509340351 y 287819436502710483.",
+        "depends_on": [],
+        "gold_answer": "287839711012050834"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.419093,
+        "first_released_s": 0.419093,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-005-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo participa en la detoxificación de sustancias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"peroxisoma\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.100115,
+            "finish_s": 0.100115,
+            "release_s": 0.419093,
+            "tokens_generated": 4
+          },
+          "ind-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 20274509340351 y 287819436502710483.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20274509340351\") + BigInt(\"287819436502710\"));",
+            "output_value": "308093945843061",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"308093945843061\", se esperaba \"287839711012050834\"",
+            "start_s": 0.100152,
+            "gen_finish_s": 0.329506,
+            "finish_s": 0.419001,
+            "release_s": 0.419093,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.699015,
+        "first_released_s": 0.699015,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-005-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo participa en la detoxificación de sustancias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"peroxisoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.190473,
+            "finish_s": 0.190473,
+            "release_s": 0.699015,
+            "tokens_generated": 4
+          },
+          "ind-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 20274509340351 y 287819436502710483.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20274509340351\") + BigInt(\"287819436502710\"));",
+            "output_value": "308093945843061",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"308093945843061\", se esperaba \"287839711012050834\"",
+            "start_s": 0.190514,
+            "gen_finish_s": 0.602123,
+            "finish_s": 0.69888,
+            "release_s": 0.699015,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.721042,
+        "first_released_s": 0.721042,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-005-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo participa en la detoxificación de sustancias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"peroxisoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.194259,
+            "finish_s": 0.194259,
+            "release_s": 0.721042,
+            "tokens_generated": 4
+          },
+          "ind-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 20274509340351 y 287819436502710483.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20274509340351\") + BigInt(\"287819436502710\"));",
+            "output_value": "308093945843061",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"308093945843061\", se esperaba \"287839711012050834\"",
+            "start_s": 0.194331,
+            "gen_finish_s": 0.625998,
+            "finish_s": 0.720887,
+            "release_s": 0.721042,
+            "tokens_generated": 26
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.650294,
+        "first_released_s": 0.156953,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-005-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo participa en la detoxificación de sustancias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"peroxisoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.156953,
+            "finish_s": 0.156953,
+            "release_s": 0.156953,
+            "tokens_generated": 4
+          },
+          "ind-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 20274509340351 y 287819436502710483.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20274509340351\") + BigInt(\"287819436502710\"));",
+            "output_value": "308093945843061",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"308093945843061\", se esperaba \"287839711012050834\"",
+            "start_s": 0.156992,
+            "gen_finish_s": 0.559243,
+            "finish_s": 0.650294,
+            "release_s": 0.650294,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.446939,
+        "first_released_s": 0.10571,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-005-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo participa en la detoxificación de sustancias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"peroxisoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.10571,
+            "finish_s": 0.10571,
+            "release_s": 0.10571,
+            "tokens_generated": 4
+          },
+          "ind-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 20274509340351 y 287819436502710483.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20274509340351\") + BigInt(\"287819436502710\"));",
+            "output_value": "308093945843061",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"308093945843061\", se esperaba \"287839711012050834\"",
+            "start_s": 0.105753,
+            "gen_finish_s": 0.352969,
+            "finish_s": 0.446939,
+            "release_s": 0.446939,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.601972,
+        "first_released_s": 0.139816,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-005-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo participa en la detoxificación de sustancias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"peroxisoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.139816,
+            "finish_s": 0.139816,
+            "release_s": 0.139816,
+            "tokens_generated": 4
+          },
+          "ind-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 20274509340351 y 287819436502710483.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20274509340351\") + BigInt(\"287819436502710\"));",
+            "output_value": "308093945843061",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"308093945843061\", se esperaba \"287839711012050834\"",
+            "start_s": 0.139864,
+            "gen_finish_s": 0.49877,
+            "finish_s": 0.601972,
+            "release_s": 0.601972,
+            "tokens_generated": 26
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.408931,
+        "first_released_s": 0.135423,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-005-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo participa en la detoxificación de sustancias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"peroxisoma\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.135423,
+            "finish_s": 0.135423,
+            "release_s": 0.135423,
+            "tokens_generated": 4
+          },
+          "ind-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 20274509340351 y 287819436502710483.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20274509340351\") + BigInt(\"287819436502710\"));",
+            "output_value": "308093945843061",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"308093945843061\", se esperaba \"287839711012050834\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.320059,
+            "finish_s": 0.408931,
+            "release_s": 0.408931,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.771136,
+        "first_released_s": 0.270765,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-005-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo participa en la detoxificación de sustancias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"peroxisoma\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.270765,
+            "finish_s": 0.270765,
+            "release_s": 0.270765,
+            "tokens_generated": 4
+          },
+          "ind-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 20274509340351 y 287819436502710483.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20274509340351\") + BigInt(\"287819436502710\"));",
+            "output_value": "308093945843061",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"308093945843061\", se esperaba \"287839711012050834\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.654393,
+            "finish_s": 0.771136,
+            "release_s": 0.771136,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.765847,
+        "first_released_s": 0.256883,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-005-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo participa en la detoxificación de sustancias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"peroxisoma\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.256883,
+            "finish_s": 0.256883,
+            "release_s": 0.256883,
+            "tokens_generated": 4
+          },
+          "ind-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 20274509340351 y 287819436502710483.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20274509340351\") + BigInt(\"287819436502710\"));",
+            "output_value": "308093945843061",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"308093945843061\", se esperaba \"287839711012050834\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.626179,
+            "finish_s": 0.765847,
+            "release_s": 0.765847,
+            "tokens_generated": 26
+          }
+        }
+      }
+    }
+  }
+}

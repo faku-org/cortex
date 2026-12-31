@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-025",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-dientes-leche-0",
+      "arithmetic": "aritmetica-test-0022"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-025-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "20"
+      },
+      {
+        "id": "dep-025-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} más 386?",
+        "depends_on": ["dep-025-p1"],
+        "gold_answer": "406"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.418881,
+        "first_released_s": 0.418881,
+        "first_correct_s": 0.418881,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-025-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.074416,
+            "finish_s": 0.074416,
+            "release_s": 0.418881,
+            "tokens_generated": 1
+          },
+          "dep-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 20 más 386?",
+            "dep_inputs": {
+              "dep-025-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") + BigInt(\"89\"));",
+            "output_value": "109",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"109\", se esperaba \"406\"",
+            "start_s": 0.074464,
+            "gen_finish_s": 0.322132,
+            "finish_s": 0.418781,
+            "release_s": 0.418881,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.348551,
+        "first_released_s": 0.348551,
+        "first_correct_s": 0.348551,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-025-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.054073,
+            "finish_s": 0.054073,
+            "release_s": 0.348551,
+            "tokens_generated": 1
+          },
+          "dep-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 20 más 386?",
+            "dep_inputs": {
+              "dep-025-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") + BigInt(\"89\"));",
+            "output_value": "109",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"109\", se esperaba \"406\"",
+            "start_s": 0.054129,
+            "gen_finish_s": 0.247148,
+            "finish_s": 0.348454,
+            "release_s": 0.348551,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.47225,
+        "first_released_s": 0.47225,
+        "first_correct_s": 0.47225,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-025-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.072905,
+            "finish_s": 0.072905,
+            "release_s": 0.47225,
+            "tokens_generated": 1
+          },
+          "dep-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 20 más 386?",
+            "dep_inputs": {
+              "dep-025-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") + BigInt(\"89\"));",
+            "output_value": "109",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"109\", se esperaba \"406\"",
+            "start_s": 0.072962,
+            "gen_finish_s": 0.347858,
+            "finish_s": 0.472104,
+            "release_s": 0.47225,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.297522,
+        "first_released_s": 0.045578,
+        "first_correct_s": 0.045578,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-025-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.045578,
+            "finish_s": 0.045578,
+            "release_s": 0.045578,
+            "tokens_generated": 1
+          },
+          "dep-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 20 más 386?",
+            "dep_inputs": {
+              "dep-025-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") + BigInt(\"89\"));",
+            "output_value": "109",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"109\", se esperaba \"406\"",
+            "start_s": 0.045626,
+            "gen_finish_s": 0.191653,
+            "finish_s": 0.297522,
+            "release_s": 0.297522,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.429872,
+        "first_released_s": 0.069845,
+        "first_correct_s": 0.069845,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-025-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.069845,
+            "finish_s": 0.069845,
+            "release_s": 0.069845,
+            "tokens_generated": 1
+          },
+          "dep-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 20 más 386?",
+            "dep_inputs": {
+              "dep-025-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") + BigInt(\"89\"));",
+            "output_value": "109",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"109\", se esperaba \"406\"",
+            "start_s": 0.069885,
+            "gen_finish_s": 0.331808,
+            "finish_s": 0.429872,
+            "release_s": 0.429872,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.348045,
+        "first_released_s": 0.058715,
+        "first_correct_s": 0.058715,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-025-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.058715,
+            "finish_s": 0.058715,
+            "release_s": 0.058715,
+            "tokens_generated": 1
+          },
+          "dep-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 20 más 386?",
+            "dep_inputs": {
+              "dep-025-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") + BigInt(\"89\"));",
+            "output_value": "109",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"109\", se esperaba \"406\"",
+            "start_s": 0.058773,
+            "gen_finish_s": 0.251404,
+            "finish_s": 0.348045,
+            "release_s": 0.348045,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.294759,
+        "first_released_s": 0.041145,
+        "first_correct_s": 0.041145,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-025-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.041145,
+            "finish_s": 0.041145,
+            "release_s": 0.041145,
+            "tokens_generated": 1
+          },
+          "dep-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 20 más 386?",
+            "dep_inputs": {
+              "dep-025-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") + BigInt(\"89\"));",
+            "output_value": "109",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"109\", se esperaba \"406\"",
+            "start_s": 0.041184,
+            "gen_finish_s": 0.194332,
+            "finish_s": 0.294759,
+            "release_s": 0.294759,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.430505,
+        "first_released_s": 0.078533,
+        "first_correct_s": 0.078533,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-025-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.078533,
+            "finish_s": 0.078533,
+            "release_s": 0.078533,
+            "tokens_generated": 1
+          },
+          "dep-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 20 más 386?",
+            "dep_inputs": {
+              "dep-025-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") + BigInt(\"89\"));",
+            "output_value": "109",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"109\", se esperaba \"406\"",
+            "start_s": 0.078573,
+            "gen_finish_s": 0.324746,
+            "finish_s": 0.430505,
+            "release_s": 0.430505,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.436414,
+        "first_released_s": 0.072202,
+        "first_correct_s": 0.072202,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-025-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.072202,
+            "finish_s": 0.072202,
+            "release_s": 0.072202,
+            "tokens_generated": 1
+          },
+          "dep-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 20 más 386?",
+            "dep_inputs": {
+              "dep-025-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") + BigInt(\"89\"));",
+            "output_value": "109",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"109\", se esperaba \"406\"",
+            "start_s": 0.072247,
+            "gen_finish_s": 0.342128,
+            "finish_s": 0.436414,
+            "release_s": 0.436414,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

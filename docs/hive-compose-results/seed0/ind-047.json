@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-047",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-raiz-0",
+      "arithmetic": "aritmetica-test-0055"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-047-p1",
+        "module": "biology",
+        "prompt": "¿Qué parte de la planta la fija al suelo y toma nutrientes? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "raiz"
+      },
+      {
+        "id": "ind-047-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 136407332 × 270219910.",
+        "depends_on": [],
+        "gold_answer": "36859976976380120"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.597076,
+        "first_released_s": 0.597076,
+        "first_correct_s": 0.597076,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué parte de la planta la fija al suelo y toma nutrientes? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>al codon",
+            "output_value": "al codon",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"al codon\", se esperaba \"raiz\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.145545,
+            "finish_s": 0.145545,
+            "release_s": 0.597076,
+            "tokens_generated": 3
+          },
+          "ind-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 136407332 × 270219910.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"136407332\") * BigInt(\"270219910\"));",
+            "output_value": "36859976976380120",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.145618,
+            "gen_finish_s": 0.491172,
+            "finish_s": 0.596925,
+            "release_s": 0.597076,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.456979,
+        "first_released_s": 0.456979,
+        "first_correct_s": 0.456979,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué parte de la planta la fija al suelo y toma nutrientes? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>al codon",
+            "output_value": "al codon",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"al codon\", se esperaba \"raiz\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.095603,
+            "finish_s": 0.095603,
+            "release_s": 0.456979,
+            "tokens_generated": 3
+          },
+          "ind-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 136407332 × 270219910.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"136407332\") * BigInt(\"270219910\"));",
+            "output_value": "36859976976380120",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.095653,
+            "gen_finish_s": 0.3402,
+            "finish_s": 0.456842,
+            "release_s": 0.456979,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.489482,
+        "first_released_s": 0.489482,
+        "first_correct_s": 0.489482,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué parte de la planta la fija al suelo y toma nutrientes? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>al codon",
+            "output_value": "al codon",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"al codon\", se esperaba \"raiz\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.116972,
+            "finish_s": 0.116972,
+            "release_s": 0.489482,
+            "tokens_generated": 3
+          },
+          "ind-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 136407332 × 270219910.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"136407332\") * BigInt(\"270219910\"));",
+            "output_value": "36859976976380120",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.11701,
+            "gen_finish_s": 0.382324,
+            "finish_s": 0.489387,
+            "release_s": 0.489482,
+            "tokens_generated": 20
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.53609,
+        "first_released_s": 0.128072,
+        "first_correct_s": 0.53609,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué parte de la planta la fija al suelo y toma nutrientes? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>al codon",
+            "output_value": "al codon",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"al codon\", se esperaba \"raiz\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.128072,
+            "finish_s": 0.128072,
+            "release_s": 0.128072,
+            "tokens_generated": 3
+          },
+          "ind-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 136407332 × 270219910.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"136407332\") * BigInt(\"270219910\"));",
+            "output_value": "36859976976380120",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.128114,
+            "gen_finish_s": 0.425682,
+            "finish_s": 0.53609,
+            "release_s": 0.53609,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.496783,
+        "first_released_s": 0.116456,
+        "first_correct_s": 0.496783,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué parte de la planta la fija al suelo y toma nutrientes? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>al codon",
+            "output_value": "al codon",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"al codon\", se esperaba \"raiz\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.116456,
+            "finish_s": 0.116456,
+            "release_s": 0.116456,
+            "tokens_generated": 3
+          },
+          "ind-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 136407332 × 270219910.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"136407332\") * BigInt(\"270219910\"));",
+            "output_value": "36859976976380120",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.1165,
+            "gen_finish_s": 0.39499,
+            "finish_s": 0.496783,
+            "release_s": 0.496783,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.444229,
+        "first_released_s": 0.104621,
+        "first_correct_s": 0.444229,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué parte de la planta la fija al suelo y toma nutrientes? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>al codon",
+            "output_value": "al codon",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"al codon\", se esperaba \"raiz\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.104621,
+            "finish_s": 0.104621,
+            "release_s": 0.104621,
+            "tokens_generated": 3
+          },
+          "ind-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 136407332 × 270219910.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"136407332\") * BigInt(\"270219910\"));",
+            "output_value": "36859976976380120",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.10466,
+            "gen_finish_s": 0.352126,
+            "finish_s": 0.444229,
+            "release_s": 0.444229,
+            "tokens_generated": 20
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.386257,
+        "first_released_s": 0.13218,
+        "first_correct_s": 0.386257,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué parte de la planta la fija al suelo y toma nutrientes? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>al codon",
+            "output_value": "al codon",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"al codon\", se esperaba \"raiz\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.13218,
+            "finish_s": 0.13218,
+            "release_s": 0.13218,
+            "tokens_generated": 3
+          },
+          "ind-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 136407332 × 270219910.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"136407332\") * BigInt(\"270219910\"));",
+            "output_value": "36859976976380120",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.288903,
+            "finish_s": 0.386257,
+            "release_s": 0.386257,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.472333,
+        "first_released_s": 0.157607,
+        "first_correct_s": 0.472333,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué parte de la planta la fija al suelo y toma nutrientes? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>al codon",
+            "output_value": "al codon",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"al codon\", se esperaba \"raiz\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.157607,
+            "finish_s": 0.157607,
+            "release_s": 0.157607,
+            "tokens_generated": 3
+          },
+          "ind-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 136407332 × 270219910.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"136407332\") * BigInt(\"270219910\"));",
+            "output_value": "36859976976380120",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.37223,
+            "finish_s": 0.472333,
+            "release_s": 0.472333,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.450517,
+        "first_released_s": 0.155914,
+        "first_correct_s": 0.450517,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué parte de la planta la fija al suelo y toma nutrientes? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>al codon",
+            "output_value": "al codon",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"al codon\", se esperaba \"raiz\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.155914,
+            "finish_s": 0.155914,
+            "release_s": 0.155914,
+            "tokens_generated": 3
+          },
+          "ind-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 136407332 × 270219910.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"136407332\") * BigInt(\"270219910\"));",
+            "output_value": "36859976976380120",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.359524,
+            "finish_s": 0.450517,
+            "release_s": 0.450517,
+            "tokens_generated": 20
+          }
+        }
+      }
+    }
+  }
+}

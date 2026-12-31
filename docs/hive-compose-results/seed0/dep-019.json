@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-019",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-auriculas-corazon-0",
+      "arithmetic": "aritmetica-test-0070"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-019-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "2"
+      },
+      {
+        "id": "dep-019-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá {dep} y 558.",
+        "depends_on": ["dep-019-p1"],
+        "gold_answer": "560"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.442191,
+        "first_released_s": 0.442191,
+        "first_correct_s": 0.442191,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.075583,
+            "finish_s": 0.075583,
+            "release_s": 0.442191,
+            "tokens_generated": 1
+          },
+          "dep-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 2 y 558.",
+            "dep_inputs": {
+              "dep-019-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") + BigInt(\"558\"));",
+            "output_value": "560",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.075676,
+            "gen_finish_s": 0.348951,
+            "finish_s": 0.442105,
+            "release_s": 0.442191,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.384623,
+        "first_released_s": 0.384623,
+        "first_correct_s": 0.384623,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.06617,
+            "finish_s": 0.06617,
+            "release_s": 0.384623,
+            "tokens_generated": 1
+          },
+          "dep-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 2 y 558.",
+            "dep_inputs": {
+              "dep-019-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") + BigInt(\"558\"));",
+            "output_value": "560",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.066232,
+            "gen_finish_s": 0.275897,
+            "finish_s": 0.384502,
+            "release_s": 0.384623,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.323528,
+        "first_released_s": 0.323528,
+        "first_correct_s": 0.323528,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.04669,
+            "finish_s": 0.04669,
+            "release_s": 0.323528,
+            "tokens_generated": 1
+          },
+          "dep-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 2 y 558.",
+            "dep_inputs": {
+              "dep-019-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") + BigInt(\"558\"));",
+            "output_value": "560",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.04674,
+            "gen_finish_s": 0.226625,
+            "finish_s": 0.323382,
+            "release_s": 0.323528,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.290682,
+        "first_released_s": 0.041434,
+        "first_correct_s": 0.041434,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.041434,
+            "finish_s": 0.041434,
+            "release_s": 0.041434,
+            "tokens_generated": 1
+          },
+          "dep-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 2 y 558.",
+            "dep_inputs": {
+              "dep-019-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") + BigInt(\"558\"));",
+            "output_value": "560",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.041474,
+            "gen_finish_s": 0.196225,
+            "finish_s": 0.290682,
+            "release_s": 0.290682,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.43833,
+        "first_released_s": 0.077419,
+        "first_correct_s": 0.077419,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.077419,
+            "finish_s": 0.077419,
+            "release_s": 0.077419,
+            "tokens_generated": 1
+          },
+          "dep-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 2 y 558.",
+            "dep_inputs": {
+              "dep-019-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") + BigInt(\"558\"));",
+            "output_value": "560",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.07747,
+            "gen_finish_s": 0.342687,
+            "finish_s": 0.43833,
+            "release_s": 0.43833,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.353923,
+        "first_released_s": 0.051117,
+        "first_correct_s": 0.051117,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.051117,
+            "finish_s": 0.051117,
+            "release_s": 0.051117,
+            "tokens_generated": 1
+          },
+          "dep-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 2 y 558.",
+            "dep_inputs": {
+              "dep-019-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") + BigInt(\"558\"));",
+            "output_value": "560",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.051172,
+            "gen_finish_s": 0.247285,
+            "finish_s": 0.353923,
+            "release_s": 0.353923,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.28444,
+        "first_released_s": 0.040345,
+        "first_correct_s": 0.040345,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.040345,
+            "finish_s": 0.040345,
+            "release_s": 0.040345,
+            "tokens_generated": 1
+          },
+          "dep-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 2 y 558.",
+            "dep_inputs": {
+              "dep-019-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") + BigInt(\"558\"));",
+            "output_value": "560",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.040384,
+            "gen_finish_s": 0.191436,
+            "finish_s": 0.28444,
+            "release_s": 0.28444,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.424419,
+        "first_released_s": 0.067632,
+        "first_correct_s": 0.067632,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.067632,
+            "finish_s": 0.067632,
+            "release_s": 0.067632,
+            "tokens_generated": 1
+          },
+          "dep-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 2 y 558.",
+            "dep_inputs": {
+              "dep-019-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") + BigInt(\"558\"));",
+            "output_value": "560",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.067685,
+            "gen_finish_s": 0.319984,
+            "finish_s": 0.424419,
+            "release_s": 0.424419,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.429632,
+        "first_released_s": 0.062511,
+        "first_correct_s": 0.062511,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.062511,
+            "finish_s": 0.062511,
+            "release_s": 0.062511,
+            "tokens_generated": 1
+          },
+          "dep-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 2 y 558.",
+            "dep_inputs": {
+              "dep-019-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") + BigInt(\"558\"));",
+            "output_value": "560",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.062555,
+            "gen_finish_s": 0.320116,
+            "finish_s": 0.429632,
+            "release_s": 0.429632,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

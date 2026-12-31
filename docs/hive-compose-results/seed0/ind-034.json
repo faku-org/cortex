@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-034",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-mitocondria-0",
+      "arithmetic": "aritmetica-test-0057"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-034-p1",
+        "module": "biology",
+        "prompt": "La energía celular en ATP se produce sobre todo en la... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "mitocondria"
+      },
+      {
+        "id": "ind-034-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 531513135 × 830306.",
+        "depends_on": [],
+        "gold_answer": "441318545069310"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.636128,
+        "first_released_s": 0.636128,
+        "first_correct_s": 0.636128,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-034-p1": {
+            "module": "biology",
+            "prompt_used": "La energía celular en ATP se produce sobre todo en la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>hoec",
+            "output_value": "hoec",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"hoec\", se esperaba \"mitocondria\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.127286,
+            "finish_s": 0.127286,
+            "release_s": 0.636128,
+            "tokens_generated": 2
+          },
+          "ind-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 531513135 × 830306.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"531513135\") * BigInt(\"830306\"));",
+            "output_value": "441318545069310",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.127338,
+            "gen_finish_s": 0.503892,
+            "finish_s": 0.635986,
+            "release_s": 0.636128,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.540429,
+        "first_released_s": 0.540429,
+        "first_correct_s": 0.540429,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-034-p1": {
+            "module": "biology",
+            "prompt_used": "La energía celular en ATP se produce sobre todo en la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>hoec",
+            "output_value": "hoec",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"hoec\", se esperaba \"mitocondria\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.113358,
+            "finish_s": 0.113358,
+            "release_s": 0.540429,
+            "tokens_generated": 2
+          },
+          "ind-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 531513135 × 830306.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"531513135\") * BigInt(\"830306\"));",
+            "output_value": "441318545069310",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.113404,
+            "gen_finish_s": 0.444828,
+            "finish_s": 0.540308,
+            "release_s": 0.540429,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.696789,
+        "first_released_s": 0.696789,
+        "first_correct_s": 0.696789,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-034-p1": {
+            "module": "biology",
+            "prompt_used": "La energía celular en ATP se produce sobre todo en la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>hoec",
+            "output_value": "hoec",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"hoec\", se esperaba \"mitocondria\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.115091,
+            "finish_s": 0.115091,
+            "release_s": 0.696789,
+            "tokens_generated": 2
+          },
+          "ind-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 531513135 × 830306.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"531513135\") * BigInt(\"830306\"));",
+            "output_value": "441318545069310",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.115154,
+            "gen_finish_s": 0.511339,
+            "finish_s": 0.696622,
+            "release_s": 0.696789,
+            "tokens_generated": 20
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.503362,
+        "first_released_s": 0.098371,
+        "first_correct_s": 0.503362,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-034-p1": {
+            "module": "biology",
+            "prompt_used": "La energía celular en ATP se produce sobre todo en la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>hoec",
+            "output_value": "hoec",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"hoec\", se esperaba \"mitocondria\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.098371,
+            "finish_s": 0.098371,
+            "release_s": 0.098371,
+            "tokens_generated": 2
+          },
+          "ind-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 531513135 × 830306.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"531513135\") * BigInt(\"830306\"));",
+            "output_value": "441318545069310",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.098424,
+            "gen_finish_s": 0.387407,
+            "finish_s": 0.503362,
+            "release_s": 0.503362,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.435518,
+        "first_released_s": 0.072537,
+        "first_correct_s": 0.435518,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-034-p1": {
+            "module": "biology",
+            "prompt_used": "La energía celular en ATP se produce sobre todo en la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>hoec",
+            "output_value": "hoec",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"hoec\", se esperaba \"mitocondria\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.072537,
+            "finish_s": 0.072537,
+            "release_s": 0.072537,
+            "tokens_generated": 2
+          },
+          "ind-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 531513135 × 830306.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"531513135\") * BigInt(\"830306\"));",
+            "output_value": "441318545069310",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.072581,
+            "gen_finish_s": 0.308306,
+            "finish_s": 0.435518,
+            "release_s": 0.435518,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.4945,
+        "first_released_s": 0.095007,
+        "first_correct_s": 0.4945,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-034-p1": {
+            "module": "biology",
+            "prompt_used": "La energía celular en ATP se produce sobre todo en la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>hoec",
+            "output_value": "hoec",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"hoec\", se esperaba \"mitocondria\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.095007,
+            "finish_s": 0.095007,
+            "release_s": 0.095007,
+            "tokens_generated": 2
+          },
+          "ind-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 531513135 × 830306.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"531513135\") * BigInt(\"830306\"));",
+            "output_value": "441318545069310",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.09504,
+            "gen_finish_s": 0.398689,
+            "finish_s": 0.4945,
+            "release_s": 0.4945,
+            "tokens_generated": 20
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.380981,
+        "first_released_s": 0.086654,
+        "first_correct_s": 0.380981,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-034-p1": {
+            "module": "biology",
+            "prompt_used": "La energía celular en ATP se produce sobre todo en la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>hoec",
+            "output_value": "hoec",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"hoec\", se esperaba \"mitocondria\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.086654,
+            "finish_s": 0.086654,
+            "release_s": 0.086654,
+            "tokens_generated": 2
+          },
+          "ind-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 531513135 × 830306.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"531513135\") * BigInt(\"830306\"));",
+            "output_value": "441318545069310",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.274058,
+            "finish_s": 0.380981,
+            "release_s": 0.380981,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.514509,
+        "first_released_s": 0.148746,
+        "first_correct_s": 0.514509,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-034-p1": {
+            "module": "biology",
+            "prompt_used": "La energía celular en ATP se produce sobre todo en la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>hoec",
+            "output_value": "hoec",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"hoec\", se esperaba \"mitocondria\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.148746,
+            "finish_s": 0.148746,
+            "release_s": 0.148746,
+            "tokens_generated": 2
+          },
+          "ind-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 531513135 × 830306.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"531513135\") * BigInt(\"830306\"));",
+            "output_value": "441318545069310",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.4141,
+            "finish_s": 0.514509,
+            "release_s": 0.514509,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.430076,
+        "first_released_s": 0.11903,
+        "first_correct_s": 0.430076,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-034-p1": {
+            "module": "biology",
+            "prompt_used": "La energía celular en ATP se produce sobre todo en la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>hoec",
+            "output_value": "hoec",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"hoec\", se esperaba \"mitocondria\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.11903,
+            "finish_s": 0.11903,
+            "release_s": 0.11903,
+            "tokens_generated": 2
+          },
+          "ind-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 531513135 × 830306.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"531513135\") * BigInt(\"830306\"));",
+            "output_value": "441318545069310",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.327847,
+            "finish_s": 0.430076,
+            "release_s": 0.430076,
+            "tokens_generated": 20
+          }
+        }
+      }
+    }
+  }
+}

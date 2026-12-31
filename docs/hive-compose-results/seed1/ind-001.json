@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-001",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-codon-0",
+      "arithmetic": "aritmetica-test-0075"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-001-p1",
+        "module": "biology",
+        "prompt": "¿Qué conjunto de tres nucleótidos del ARNm especifica un aminoácido? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "codon"
+      },
+      {
+        "id": "ind-001-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá 770734123697772 y 385777784827716991.",
+        "depends_on": [],
+        "gold_answer": "386548518951414763"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 4.596849,
+        "first_released_s": 4.051081,
+        "first_correct_s": 4.596849,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-001-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué conjunto de tres nucleótidos del ARNm especifica un aminoácido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> even though they had to go to the hospital, they all had to say goodbye to the hospital.\n\nThe little girl and her mommy had a big surprise for the little girl. They had bought her a toy, a little teddy bear, and even a little toy car. But the little girl was still sad.\n\nThe mommy and the little girl hugged each other and the little girl felt a little better. The mommy and the little girl were happy",
+            "output_value": " even though they had to go to the hospital, they all had to say goodbye to the hospital.\n\nThe little girl and her mommy had a big surprise for the little girl. They had bought her a toy, a little teddy bear, and even a little toy car. But the little girl was still sad.\n\nThe mommy and the little girl hugged each other and the little girl felt a little better. The mommy and the little girl were happy",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"even though they had to go to the hospital, they all had to say goodbye to the hospital.\n\nThe little girl and her mommy had a big surprise for the little girl. They had bought her a toy, a little teddy bear, and even a little toy car. But the little girl was still sad.\n\nThe mommy and the little girl hugged each other and the little girl felt a little better. The mommy and the little girl were happy\", se esperaba \"codon\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 4.051081,
+            "finish_s": 4.051081,
+            "release_s": 4.051081,
+            "tokens_generated": 96
+          },
+          "ind-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 770734123697772 y 385777784827716991.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"770734123697772\") + BigInt(\"385777784827716991\"));",
+            "output_value": "386548518951414763",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 4.051191,
+            "gen_finish_s": 4.464648,
+            "finish_s": 4.596849,
+            "release_s": 4.596849,
+            "tokens_generated": 28
+          }
+        }
+      }
+    }
+  }
+}

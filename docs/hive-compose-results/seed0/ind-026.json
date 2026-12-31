@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-026",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-tendon-0",
+      "arithmetic": "aritmetica-test-0125"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-026-p1",
+        "module": "biology",
+        "prompt": "¿Qué tejido conecta un músculo con un hueso? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "tendon"
+      },
+      {
+        "id": "ind-026-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuál es el resto de dividir 98^347 por 56487?",
+        "depends_on": [],
+        "gold_answer": "31745"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.932145,
+        "first_released_s": 0.932145,
+        "first_correct_s": 0.932145,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-026-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido conecta un músculo con un hueso? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>t prov",
+            "output_value": "t prov",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"t prov\", se esperaba \"tendon\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.157771,
+            "finish_s": 0.157771,
+            "release_s": 0.932145,
+            "tokens_generated": 2
+          },
+          "ind-026-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 98^347 por 56487?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <347; i++) r = (r * 98n) % 56487n;\nreturn String(r);",
+            "output_value": "31745",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.15783,
+            "gen_finish_s": 0.808006,
+            "finish_s": 0.93198,
+            "release_s": 0.932145,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.756795,
+        "first_released_s": 0.756795,
+        "first_correct_s": 0.756795,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-026-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido conecta un músculo con un hueso? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>t prov",
+            "output_value": "t prov",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"t prov\", se esperaba \"tendon\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.0825,
+            "finish_s": 0.0825,
+            "release_s": 0.756795,
+            "tokens_generated": 2
+          },
+          "ind-026-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 98^347 por 56487?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <347; i++) r = (r * 98n) % 56487n;\nreturn String(r);",
+            "output_value": "31745",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.082548,
+            "gen_finish_s": 0.63185,
+            "finish_s": 0.756583,
+            "release_s": 0.756795,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.712961,
+        "first_released_s": 0.712961,
+        "first_correct_s": 0.712961,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-026-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido conecta un músculo con un hueso? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>t prov",
+            "output_value": "t prov",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"t prov\", se esperaba \"tendon\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.086466,
+            "finish_s": 0.086466,
+            "release_s": 0.712961,
+            "tokens_generated": 2
+          },
+          "ind-026-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 98^347 por 56487?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <347; i++) r = (r * 98n) % 56487n;\nreturn String(r);",
+            "output_value": "31745",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.086522,
+            "gen_finish_s": 0.614542,
+            "finish_s": 0.712838,
+            "release_s": 0.712961,
+            "tokens_generated": 40
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.770526,
+        "first_released_s": 0.098416,
+        "first_correct_s": 0.770526,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-026-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido conecta un músculo con un hueso? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>t prov",
+            "output_value": "t prov",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"t prov\", se esperaba \"tendon\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.098416,
+            "finish_s": 0.098416,
+            "release_s": 0.098416,
+            "tokens_generated": 2
+          },
+          "ind-026-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 98^347 por 56487?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <347; i++) r = (r * 98n) % 56487n;\nreturn String(r);",
+            "output_value": "31745",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.098462,
+            "gen_finish_s": 0.661591,
+            "finish_s": 0.770526,
+            "release_s": 0.770526,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.655851,
+        "first_released_s": 0.062565,
+        "first_correct_s": 0.655851,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-026-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido conecta un músculo con un hueso? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>t prov",
+            "output_value": "t prov",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"t prov\", se esperaba \"tendon\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.062565,
+            "finish_s": 0.062565,
+            "release_s": 0.062565,
+            "tokens_generated": 2
+          },
+          "ind-026-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 98^347 por 56487?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <347; i++) r = (r * 98n) % 56487n;\nreturn String(r);",
+            "output_value": "31745",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.062607,
+            "gen_finish_s": 0.551424,
+            "finish_s": 0.655851,
+            "release_s": 0.655851,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.806713,
+        "first_released_s": 0.081582,
+        "first_correct_s": 0.806713,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-026-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido conecta un músculo con un hueso? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>t prov",
+            "output_value": "t prov",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"t prov\", se esperaba \"tendon\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.081582,
+            "finish_s": 0.081582,
+            "release_s": 0.081582,
+            "tokens_generated": 2
+          },
+          "ind-026-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 98^347 por 56487?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <347; i++) r = (r * 98n) % 56487n;\nreturn String(r);",
+            "output_value": "31745",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.081625,
+            "gen_finish_s": 0.713973,
+            "finish_s": 0.806713,
+            "release_s": 0.806713,
+            "tokens_generated": 40
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.677906,
+        "first_released_s": 0.136004,
+        "first_correct_s": 0.677906,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-026-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido conecta un músculo con un hueso? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>t prov",
+            "output_value": "t prov",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"t prov\", se esperaba \"tendon\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.136004,
+            "finish_s": 0.136004,
+            "release_s": 0.136004,
+            "tokens_generated": 2
+          },
+          "ind-026-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 98^347 por 56487?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <347; i++) r = (r * 98n) % 56487n;\nreturn String(r);",
+            "output_value": "31745",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.572255,
+            "finish_s": 0.677906,
+            "release_s": 0.677906,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.714177,
+        "first_released_s": 0.124397,
+        "first_correct_s": 0.714177,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-026-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido conecta un músculo con un hueso? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>t prov",
+            "output_value": "t prov",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"t prov\", se esperaba \"tendon\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.124397,
+            "finish_s": 0.124397,
+            "release_s": 0.124397,
+            "tokens_generated": 2
+          },
+          "ind-026-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 98^347 por 56487?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <347; i++) r = (r * 98n) % 56487n;\nreturn String(r);",
+            "output_value": "31745",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.603358,
+            "finish_s": 0.714177,
+            "release_s": 0.714177,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.6146,
+        "first_released_s": 0.103848,
+        "first_correct_s": 0.6146,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-026-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido conecta un músculo con un hueso? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>t prov",
+            "output_value": "t prov",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"t prov\", se esperaba \"tendon\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.103848,
+            "finish_s": 0.103848,
+            "release_s": 0.103848,
+            "tokens_generated": 2
+          },
+          "ind-026-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 98^347 por 56487?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <347; i++) r = (r * 98n) % 56487n;\nreturn String(r);",
+            "output_value": "31745",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.517547,
+            "finish_s": 0.6146,
+            "release_s": 0.6146,
+            "tokens_generated": 40
+          }
+        }
+      }
+    }
+  }
+}

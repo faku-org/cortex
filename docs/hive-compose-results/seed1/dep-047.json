@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-047",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-huesos-mano-0",
+      "arithmetic": "aritmetica-test-0126"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-047-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "27"
+      },
+      {
+        "id": "dep-047-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} más 927?",
+        "depends_on": ["dep-047-p1"],
+        "gold_answer": "954"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.485758,
+        "first_released_s": 0.073451,
+        "first_correct_s": 0.073451,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.073451,
+            "finish_s": 0.073451,
+            "release_s": 0.073451,
+            "tokens_generated": 1
+          },
+          "dep-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 27 más 927?",
+            "dep_inputs": {
+              "dep-047-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") + BigInt(\"927\"));",
+            "output_value": "954",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.073516,
+            "gen_finish_s": 0.360313,
+            "finish_s": 0.485758,
+            "release_s": 0.485758,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

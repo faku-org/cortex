@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-021",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-aves-0",
+      "arithmetic": "aritmetica-test-0085"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-021-p1",
+        "module": "biology",
+        "prompt": "¿Qué grupo animal tiene el cuerpo cubierto de plumas y alas? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "aves"
+      },
+      {
+        "id": "ind-021-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuál es el resto de dividir 59^96 por 90657?",
+        "depends_on": [],
+        "gold_answer": "66970"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.814964,
+        "first_released_s": 0.184553,
+        "first_correct_s": 0.814964,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-021-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo animal tiene el cuerpo cubierto de plumas y alas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"aves\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.184553,
+            "finish_s": 0.184553,
+            "release_s": 0.184553,
+            "tokens_generated": 4
+          },
+          "ind-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 59^96 por 90657?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <96; i++) r = (r * 59n) % 90657n;\nreturn String(r);",
+            "output_value": "66970",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.184592,
+            "gen_finish_s": 0.707945,
+            "finish_s": 0.814964,
+            "release_s": 0.814964,
+            "tokens_generated": 39
+          }
+        }
+      }
+    }
+  }
+}

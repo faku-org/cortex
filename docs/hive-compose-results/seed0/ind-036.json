@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-036",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-gen-0",
+      "arithmetic": "aritmetica-test-0076"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-036-p1",
+        "module": "biology",
+        "prompt": "¿Qué fragmento del genoma se transcribe para dar un producto funcional? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "gen"
+      },
+      {
+        "id": "ind-036-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da 602 menos 19?",
+        "depends_on": [],
+        "gold_answer": "583"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.591293,
+        "first_released_s": 0.591293,
+        "first_correct_s": 0.591293,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-036-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué fragmento del genoma se transcribe para dar un producto funcional? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> callamifer",
+            "output_value": " callamifer",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"callamifer\", se esperaba \"gen\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.153836,
+            "finish_s": 0.153836,
+            "release_s": 0.591293,
+            "tokens_generated": 3
+          },
+          "ind-036-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 602 menos 19?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"602\") - BigInt(\"19\"));",
+            "output_value": "583",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.153885,
+            "gen_finish_s": 0.455236,
+            "finish_s": 0.591134,
+            "release_s": 0.591293,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.515005,
+        "first_released_s": 0.515005,
+        "first_correct_s": 0.515005,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-036-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué fragmento del genoma se transcribe para dar un producto funcional? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> callamifer",
+            "output_value": " callamifer",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"callamifer\", se esperaba \"gen\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.146282,
+            "finish_s": 0.146282,
+            "release_s": 0.515005,
+            "tokens_generated": 3
+          },
+          "ind-036-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 602 menos 19?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"602\") - BigInt(\"19\"));",
+            "output_value": "583",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.146322,
+            "gen_finish_s": 0.415685,
+            "finish_s": 0.514869,
+            "release_s": 0.515005,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.581787,
+        "first_released_s": 0.581787,
+        "first_correct_s": 0.581787,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-036-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué fragmento del genoma se transcribe para dar un producto funcional? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> callamifer",
+            "output_value": " callamifer",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"callamifer\", se esperaba \"gen\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.160234,
+            "finish_s": 0.160234,
+            "release_s": 0.581787,
+            "tokens_generated": 3
+          },
+          "ind-036-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 602 menos 19?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"602\") - BigInt(\"19\"));",
+            "output_value": "583",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.160333,
+            "gen_finish_s": 0.447896,
+            "finish_s": 0.581642,
+            "release_s": 0.581787,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.54231,
+        "first_released_s": 0.140662,
+        "first_correct_s": 0.54231,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-036-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué fragmento del genoma se transcribe para dar un producto funcional? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> callamifer",
+            "output_value": " callamifer",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"callamifer\", se esperaba \"gen\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.140662,
+            "finish_s": 0.140662,
+            "release_s": 0.140662,
+            "tokens_generated": 3
+          },
+          "ind-036-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 602 menos 19?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"602\") - BigInt(\"19\"));",
+            "output_value": "583",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.140704,
+            "gen_finish_s": 0.420433,
+            "finish_s": 0.54231,
+            "release_s": 0.54231,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.447473,
+        "first_released_s": 0.104489,
+        "first_correct_s": 0.447473,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-036-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué fragmento del genoma se transcribe para dar un producto funcional? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> callamifer",
+            "output_value": " callamifer",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"callamifer\", se esperaba \"gen\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.104489,
+            "finish_s": 0.104489,
+            "release_s": 0.104489,
+            "tokens_generated": 3
+          },
+          "ind-036-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 602 menos 19?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"602\") - BigInt(\"19\"));",
+            "output_value": "583",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.104536,
+            "gen_finish_s": 0.335529,
+            "finish_s": 0.447473,
+            "release_s": 0.447473,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.495567,
+        "first_released_s": 0.135757,
+        "first_correct_s": 0.495567,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-036-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué fragmento del genoma se transcribe para dar un producto funcional? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> callamifer",
+            "output_value": " callamifer",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"callamifer\", se esperaba \"gen\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.135757,
+            "finish_s": 0.135757,
+            "release_s": 0.135757,
+            "tokens_generated": 3
+          },
+          "ind-036-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 602 menos 19?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"602\") - BigInt(\"19\"));",
+            "output_value": "583",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.135797,
+            "gen_finish_s": 0.404049,
+            "finish_s": 0.495567,
+            "release_s": 0.495567,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.335583,
+        "first_released_s": 0.130588,
+        "first_correct_s": 0.335583,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-036-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué fragmento del genoma se transcribe para dar un producto funcional? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> callamifer",
+            "output_value": " callamifer",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"callamifer\", se esperaba \"gen\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.130588,
+            "finish_s": 0.130588,
+            "release_s": 0.130588,
+            "tokens_generated": 3
+          },
+          "ind-036-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 602 menos 19?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"602\") - BigInt(\"19\"));",
+            "output_value": "583",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.246193,
+            "finish_s": 0.335583,
+            "release_s": 0.335583,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.50914,
+        "first_released_s": 0.193694,
+        "first_correct_s": 0.50914,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-036-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué fragmento del genoma se transcribe para dar un producto funcional? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> callamifer",
+            "output_value": " callamifer",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"callamifer\", se esperaba \"gen\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.193694,
+            "finish_s": 0.193694,
+            "release_s": 0.193694,
+            "tokens_generated": 3
+          },
+          "ind-036-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 602 menos 19?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"602\") - BigInt(\"19\"));",
+            "output_value": "583",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.39223,
+            "finish_s": 0.50914,
+            "release_s": 0.50914,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.472206,
+        "first_released_s": 0.176181,
+        "first_correct_s": 0.472206,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-036-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué fragmento del genoma se transcribe para dar un producto funcional? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> callamifer",
+            "output_value": " callamifer",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"callamifer\", se esperaba \"gen\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.176181,
+            "finish_s": 0.176181,
+            "release_s": 0.176181,
+            "tokens_generated": 3
+          },
+          "ind-036-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 602 menos 19?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"602\") - BigInt(\"19\"));",
+            "output_value": "583",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.367351,
+            "finish_s": 0.472206,
+            "release_s": 0.472206,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

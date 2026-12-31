@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-022",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-auriculas-corazon-0",
+      "arithmetic": "aritmetica-test-0100"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-022-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "2"
+      },
+      {
+        "id": "dep-022-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} + 766?",
+        "depends_on": ["dep-022-p1"],
+        "gold_answer": "768"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.420711,
+        "first_released_s": 0.420711,
+        "first_correct_s": 0.420711,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-022-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.073769,
+            "finish_s": 0.073769,
+            "release_s": 0.420711,
+            "tokens_generated": 1
+          },
+          "dep-022-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 + 766?",
+            "dep_inputs": {
+              "dep-022-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"766\"));",
+            "output_value": "788",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"788\", se esperaba \"768\"",
+            "start_s": 0.073808,
+            "gen_finish_s": 0.324607,
+            "finish_s": 0.420569,
+            "release_s": 0.420711,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.409606,
+        "first_released_s": 0.409606,
+        "first_correct_s": 0.409606,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-022-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.056496,
+            "finish_s": 0.056496,
+            "release_s": 0.409606,
+            "tokens_generated": 1
+          },
+          "dep-022-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 + 766?",
+            "dep_inputs": {
+              "dep-022-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"766\"));",
+            "output_value": "788",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"788\", se esperaba \"768\"",
+            "start_s": 0.05656,
+            "gen_finish_s": 0.301911,
+            "finish_s": 0.409486,
+            "release_s": 0.409606,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.387609,
+        "first_released_s": 0.387609,
+        "first_correct_s": 0.387609,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-022-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.051961,
+            "finish_s": 0.051961,
+            "release_s": 0.387609,
+            "tokens_generated": 1
+          },
+          "dep-022-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 + 766?",
+            "dep_inputs": {
+              "dep-022-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"766\"));",
+            "output_value": "788",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"788\", se esperaba \"768\"",
+            "start_s": 0.052018,
+            "gen_finish_s": 0.261416,
+            "finish_s": 0.387471,
+            "release_s": 0.387609,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.314407,
+        "first_released_s": 0.044123,
+        "first_correct_s": 0.044123,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-022-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.044123,
+            "finish_s": 0.044123,
+            "release_s": 0.044123,
+            "tokens_generated": 1
+          },
+          "dep-022-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 + 766?",
+            "dep_inputs": {
+              "dep-022-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"766\"));",
+            "output_value": "788",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"788\", se esperaba \"768\"",
+            "start_s": 0.04419,
+            "gen_finish_s": 0.215927,
+            "finish_s": 0.314407,
+            "release_s": 0.314407,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.419409,
+        "first_released_s": 0.073284,
+        "first_correct_s": 0.073284,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-022-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.073284,
+            "finish_s": 0.073284,
+            "release_s": 0.073284,
+            "tokens_generated": 1
+          },
+          "dep-022-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 + 766?",
+            "dep_inputs": {
+              "dep-022-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"766\"));",
+            "output_value": "788",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"788\", se esperaba \"768\"",
+            "start_s": 0.073328,
+            "gen_finish_s": 0.325784,
+            "finish_s": 0.419409,
+            "release_s": 0.419409,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.414356,
+        "first_released_s": 0.063592,
+        "first_correct_s": 0.063592,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-022-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.063592,
+            "finish_s": 0.063592,
+            "release_s": 0.063592,
+            "tokens_generated": 1
+          },
+          "dep-022-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 + 766?",
+            "dep_inputs": {
+              "dep-022-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"766\"));",
+            "output_value": "788",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"788\", se esperaba \"768\"",
+            "start_s": 0.063635,
+            "gen_finish_s": 0.308062,
+            "finish_s": 0.414356,
+            "release_s": 0.414356,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.299201,
+        "first_released_s": 0.042284,
+        "first_correct_s": 0.042284,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-022-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.042284,
+            "finish_s": 0.042284,
+            "release_s": 0.042284,
+            "tokens_generated": 1
+          },
+          "dep-022-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 + 766?",
+            "dep_inputs": {
+              "dep-022-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"766\"));",
+            "output_value": "788",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"788\", se esperaba \"768\"",
+            "start_s": 0.042321,
+            "gen_finish_s": 0.197226,
+            "finish_s": 0.299201,
+            "release_s": 0.299201,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.414666,
+        "first_released_s": 0.064732,
+        "first_correct_s": 0.064732,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-022-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.064732,
+            "finish_s": 0.064732,
+            "release_s": 0.064732,
+            "tokens_generated": 1
+          },
+          "dep-022-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 + 766?",
+            "dep_inputs": {
+              "dep-022-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"766\"));",
+            "output_value": "788",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"788\", se esperaba \"768\"",
+            "start_s": 0.064776,
+            "gen_finish_s": 0.314915,
+            "finish_s": 0.414666,
+            "release_s": 0.414666,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.473293,
+        "first_released_s": 0.072752,
+        "first_correct_s": 0.072752,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-022-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 6e-6,
+            "gen_finish_s": 0.072752,
+            "finish_s": 0.072752,
+            "release_s": 0.072752,
+            "tokens_generated": 1
+          },
+          "dep-022-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 + 766?",
+            "dep_inputs": {
+              "dep-022-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"766\"));",
+            "output_value": "788",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"788\", se esperaba \"768\"",
+            "start_s": 0.072816,
+            "gen_finish_s": 0.37094,
+            "finish_s": 0.473293,
+            "release_s": 0.473293,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

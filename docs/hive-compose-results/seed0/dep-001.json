@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-001",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-cromosomas-humanos-0",
+      "arithmetic": "aritmetica-test-0020"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-001-p1",
+        "module": "biology",
+        "prompt": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "46"
+      },
+      {
+        "id": "dep-001-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá {dep} y 299.",
+        "depends_on": ["dep-001-p1"],
+        "gold_answer": "345"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.353746,
+        "first_released_s": 0.353746,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-001-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.053085,
+            "finish_s": 0.053085,
+            "release_s": 0.353746,
+            "tokens_generated": 1
+          },
+          "dep-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 48 y 299.",
+            "dep_inputs": {
+              "dep-001-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"299\"));",
+            "output_value": "347",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"347\", se esperaba \"345\"",
+            "start_s": 0.053144,
+            "gen_finish_s": 0.252261,
+            "finish_s": 0.353399,
+            "release_s": 0.353746,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.335864,
+        "first_released_s": 0.335864,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-001-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.048055,
+            "finish_s": 0.048055,
+            "release_s": 0.335864,
+            "tokens_generated": 1
+          },
+          "dep-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 48 y 299.",
+            "dep_inputs": {
+              "dep-001-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"299\"));",
+            "output_value": "347",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"347\", se esperaba \"345\"",
+            "start_s": 0.048106,
+            "gen_finish_s": 0.235775,
+            "finish_s": 0.335711,
+            "release_s": 0.335864,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.315947,
+        "first_released_s": 0.315947,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-001-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.045751,
+            "finish_s": 0.045751,
+            "release_s": 0.315947,
+            "tokens_generated": 1
+          },
+          "dep-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 48 y 299.",
+            "dep_inputs": {
+              "dep-001-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"299\"));",
+            "output_value": "347",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"347\", se esperaba \"345\"",
+            "start_s": 0.0458,
+            "gen_finish_s": 0.217607,
+            "finish_s": 0.315809,
+            "release_s": 0.315947,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.351425,
+        "first_released_s": 0.05787,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-001-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.05787,
+            "finish_s": 0.05787,
+            "release_s": 0.05787,
+            "tokens_generated": 1
+          },
+          "dep-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 48 y 299.",
+            "dep_inputs": {
+              "dep-001-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"299\"));",
+            "output_value": "347",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"347\", se esperaba \"345\"",
+            "start_s": 0.057936,
+            "gen_finish_s": 0.250785,
+            "finish_s": 0.351425,
+            "release_s": 0.351425,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.545013,
+        "first_released_s": 0.075268,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-001-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.075268,
+            "finish_s": 0.075268,
+            "release_s": 0.075268,
+            "tokens_generated": 1
+          },
+          "dep-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 48 y 299.",
+            "dep_inputs": {
+              "dep-001-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"299\"));",
+            "output_value": "347",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"347\", se esperaba \"345\"",
+            "start_s": 0.075326,
+            "gen_finish_s": 0.381938,
+            "finish_s": 0.545013,
+            "release_s": 0.545013,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.428518,
+        "first_released_s": 0.073192,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-001-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.073192,
+            "finish_s": 0.073192,
+            "release_s": 0.073192,
+            "tokens_generated": 1
+          },
+          "dep-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 48 y 299.",
+            "dep_inputs": {
+              "dep-001-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"299\"));",
+            "output_value": "347",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"347\", se esperaba \"345\"",
+            "start_s": 0.073239,
+            "gen_finish_s": 0.315982,
+            "finish_s": 0.428518,
+            "release_s": 0.428518,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.283503,
+        "first_released_s": 0.041187,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-001-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.041187,
+            "finish_s": 0.041187,
+            "release_s": 0.041187,
+            "tokens_generated": 1
+          },
+          "dep-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 48 y 299.",
+            "dep_inputs": {
+              "dep-001-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"299\"));",
+            "output_value": "347",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"347\", se esperaba \"345\"",
+            "start_s": 0.041226,
+            "gen_finish_s": 0.188104,
+            "finish_s": 0.283503,
+            "release_s": 0.283503,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.344609,
+        "first_released_s": 0.056693,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-001-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.056693,
+            "finish_s": 0.056693,
+            "release_s": 0.056693,
+            "tokens_generated": 1
+          },
+          "dep-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 48 y 299.",
+            "dep_inputs": {
+              "dep-001-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"299\"));",
+            "output_value": "347",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"347\", se esperaba \"345\"",
+            "start_s": 0.056763,
+            "gen_finish_s": 0.25476,
+            "finish_s": 0.344609,
+            "release_s": 0.344609,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.355656,
+        "first_released_s": 0.054763,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-001-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 6e-6,
+            "gen_finish_s": 0.054763,
+            "finish_s": 0.054763,
+            "release_s": 0.054763,
+            "tokens_generated": 1
+          },
+          "dep-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 48 y 299.",
+            "dep_inputs": {
+              "dep-001-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"299\"));",
+            "output_value": "347",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"347\", se esperaba \"345\"",
+            "start_s": 0.054808,
+            "gen_finish_s": 0.258675,
+            "finish_s": 0.355656,
+            "release_s": 0.355656,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

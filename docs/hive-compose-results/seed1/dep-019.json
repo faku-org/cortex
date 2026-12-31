@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-019",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-auriculas-corazon-0",
+      "arithmetic": "aritmetica-test-0070"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-019-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "2"
+      },
+      {
+        "id": "dep-019-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá {dep} y 558.",
+        "depends_on": ["dep-019-p1"],
+        "gold_answer": "560"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.459211,
+        "first_released_s": 0.059677,
+        "first_correct_s": 0.059677,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.059677,
+            "finish_s": 0.059677,
+            "release_s": 0.059677,
+            "tokens_generated": 1
+          },
+          "dep-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 2 y 558.",
+            "dep_inputs": {
+              "dep-019-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") + BigInt(\"558\"));",
+            "output_value": "560",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.059724,
+            "gen_finish_s": 0.337047,
+            "finish_s": 0.459211,
+            "release_s": 0.459211,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

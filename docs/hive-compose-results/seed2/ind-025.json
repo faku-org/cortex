@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-025",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-estomago-0",
+      "arithmetic": "aritmetica-test-0145"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-025-p1",
+        "module": "biology",
+        "prompt": "La digestión ácida de los alimentos ocurre en el... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "estomago"
+      },
+      {
+        "id": "ind-025-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuál es el resto de dividir 76^108 por 73661?",
+        "depends_on": [],
+        "gold_answer": "16710"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.992972,
+        "first_released_s": 0.107642,
+        "first_correct_s": 0.992972,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-025-p1": {
+            "module": "biology",
+            "prompt_used": "La digestión ácida de los alimentos ocurre en el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>raiz",
+            "output_value": "raiz",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"raiz\", se esperaba \"estomago\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.107642,
+            "finish_s": 0.107642,
+            "release_s": 0.107642,
+            "tokens_generated": 2
+          },
+          "ind-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 76^108 por 73661?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 108; i++) r = (r *76n) % 73661n;\nreturn String(r);",
+            "output_value": "16710",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.107706,
+            "gen_finish_s": 0.857157,
+            "finish_s": 0.992972,
+            "release_s": 0.992972,
+            "tokens_generated": 40
+          }
+        }
+      }
+    }
+  }
+}

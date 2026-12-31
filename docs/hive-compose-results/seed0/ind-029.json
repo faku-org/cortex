@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-029",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-glucogeno-0",
+      "arithmetic": "aritmetica-test-0032"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-029-p1",
+        "module": "biology",
+        "prompt": "La reserva de glucosa de los animales es el... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "glucogeno"
+      },
+      {
+        "id": "ind-029-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 825 + 568?",
+        "depends_on": [],
+        "gold_answer": "1393"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.557352,
+        "first_released_s": 0.557352,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-029-p1": {
+            "module": "biology",
+            "prompt_used": "La reserva de glucosa de los animales es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"glucogeno\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.152193,
+            "finish_s": 0.152193,
+            "release_s": 0.557352,
+            "tokens_generated": 3
+          },
+          "ind-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 825 + 568?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"825\") + BigInt(\"556\"));",
+            "output_value": "1381",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"1381\", se esperaba \"1393\"",
+            "start_s": 0.152245,
+            "gen_finish_s": 0.416053,
+            "finish_s": 0.557168,
+            "release_s": 0.557352,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.58409,
+        "first_released_s": 0.58409,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-029-p1": {
+            "module": "biology",
+            "prompt_used": "La reserva de glucosa de los animales es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"glucogeno\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.124855,
+            "finish_s": 0.124855,
+            "release_s": 0.58409,
+            "tokens_generated": 3
+          },
+          "ind-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 825 + 568?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"825\") + BigInt(\"556\"));",
+            "output_value": "1381",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"1381\", se esperaba \"1393\"",
+            "start_s": 0.124922,
+            "gen_finish_s": 0.411626,
+            "finish_s": 0.583959,
+            "release_s": 0.58409,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.451085,
+        "first_released_s": 0.451085,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-029-p1": {
+            "module": "biology",
+            "prompt_used": "La reserva de glucosa de los animales es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"glucogeno\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.122004,
+            "finish_s": 0.122004,
+            "release_s": 0.451085,
+            "tokens_generated": 3
+          },
+          "ind-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 825 + 568?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"825\") + BigInt(\"556\"));",
+            "output_value": "1381",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"1381\", se esperaba \"1393\"",
+            "start_s": 0.122064,
+            "gen_finish_s": 0.354142,
+            "finish_s": 0.450999,
+            "release_s": 0.451085,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.448241,
+        "first_released_s": 0.116962,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-029-p1": {
+            "module": "biology",
+            "prompt_used": "La reserva de glucosa de los animales es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"glucogeno\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.116962,
+            "finish_s": 0.116962,
+            "release_s": 0.116962,
+            "tokens_generated": 3
+          },
+          "ind-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 825 + 568?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"825\") + BigInt(\"556\"));",
+            "output_value": "1381",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"1381\", se esperaba \"1393\"",
+            "start_s": 0.117024,
+            "gen_finish_s": 0.336319,
+            "finish_s": 0.448241,
+            "release_s": 0.448241,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.450674,
+        "first_released_s": 0.118655,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-029-p1": {
+            "module": "biology",
+            "prompt_used": "La reserva de glucosa de los animales es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"glucogeno\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.118655,
+            "finish_s": 0.118655,
+            "release_s": 0.118655,
+            "tokens_generated": 3
+          },
+          "ind-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 825 + 568?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"825\") + BigInt(\"556\"));",
+            "output_value": "1381",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"1381\", se esperaba \"1393\"",
+            "start_s": 0.118729,
+            "gen_finish_s": 0.333717,
+            "finish_s": 0.450674,
+            "release_s": 0.450674,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.476228,
+        "first_released_s": 0.11796,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-029-p1": {
+            "module": "biology",
+            "prompt_used": "La reserva de glucosa de los animales es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"glucogeno\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.11796,
+            "finish_s": 0.11796,
+            "release_s": 0.11796,
+            "tokens_generated": 3
+          },
+          "ind-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 825 + 568?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"825\") + BigInt(\"556\"));",
+            "output_value": "1381",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"1381\", se esperaba \"1393\"",
+            "start_s": 0.118015,
+            "gen_finish_s": 0.385198,
+            "finish_s": 0.476228,
+            "release_s": 0.476228,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.498453,
+        "first_released_s": 0.199994,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-029-p1": {
+            "module": "biology",
+            "prompt_used": "La reserva de glucosa de los animales es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"glucogeno\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.199994,
+            "finish_s": 0.199994,
+            "release_s": 0.199994,
+            "tokens_generated": 3
+          },
+          "ind-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 825 + 568?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"825\") + BigInt(\"556\"));",
+            "output_value": "1381",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"1381\", se esperaba \"1393\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.371351,
+            "finish_s": 0.498453,
+            "release_s": 0.498453,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.424595,
+        "first_released_s": 0.169969,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-029-p1": {
+            "module": "biology",
+            "prompt_used": "La reserva de glucosa de los animales es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"glucogeno\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.169969,
+            "finish_s": 0.169969,
+            "release_s": 0.169969,
+            "tokens_generated": 3
+          },
+          "ind-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 825 + 568?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"825\") + BigInt(\"556\"));",
+            "output_value": "1381",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"1381\", se esperaba \"1393\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.326861,
+            "finish_s": 0.424595,
+            "release_s": 0.424595,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.423759,
+        "first_released_s": 0.152632,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-029-p1": {
+            "module": "biology",
+            "prompt_used": "La reserva de glucosa de los animales es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"glucogeno\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.152632,
+            "finish_s": 0.152632,
+            "release_s": 0.152632,
+            "tokens_generated": 3
+          },
+          "ind-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 825 + 568?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"825\") + BigInt(\"556\"));",
+            "output_value": "1381",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"1381\", se esperaba \"1393\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.328037,
+            "finish_s": 0.423759,
+            "release_s": 0.423759,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

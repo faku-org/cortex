@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-043",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-costillas-0",
+      "arithmetic": "aritmetica-test-0054"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-043-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "24"
+      },
+      {
+        "id": "dep-043-p2",
+        "module": "arithmetic",
+        "prompt": "Multiplicá {dep} por 3.",
+        "depends_on": ["dep-043-p1"],
+        "gold_answer": "72"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.417168,
+        "first_released_s": 0.058829,
+        "first_correct_s": 0.058829,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-043-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>24",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.058829,
+            "finish_s": 0.058829,
+            "release_s": 0.058829,
+            "tokens_generated": 1
+          },
+          "dep-043-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 24 por 3.",
+            "dep_inputs": {
+              "dep-043-p1": "24"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"24\") * BigInt(\"3\"));",
+            "output_value": "72",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.058884,
+            "gen_finish_s": 0.31606,
+            "finish_s": 0.417168,
+            "release_s": 0.417168,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

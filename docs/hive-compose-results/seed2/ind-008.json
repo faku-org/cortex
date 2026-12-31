@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-008",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-vacuola-0",
+      "arithmetic": "aritmetica-test-0066"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-008-p1",
+        "module": "biology",
+        "prompt": "¿Qué orgánulo ocupa gran parte de la célula vegetal madura? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "vacuola"
+      },
+      {
+        "id": "ind-008-p2",
+        "module": "arithmetic",
+        "prompt": "Restá 121 a 129.",
+        "depends_on": [],
+        "gold_answer": "8"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.479762,
+        "first_released_s": 0.157369,
+        "first_correct_s": 0.157369,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo ocupa gran parte de la célula vegetal madura? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>vacuola",
+            "output_value": "vacuola",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.157369,
+            "finish_s": 0.157369,
+            "release_s": 0.157369,
+            "tokens_generated": 4
+          },
+          "ind-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 121 a 129.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"129\") - BigInt(\"77\"));",
+            "output_value": "52",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"52\", se esperaba \"8\"",
+            "start_s": 0.157432,
+            "gen_finish_s": 0.36235,
+            "finish_s": 0.479762,
+            "release_s": 0.479762,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

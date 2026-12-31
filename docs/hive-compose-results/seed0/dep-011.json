@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-011",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-cromosomas-chimpance-0",
+      "arithmetic": "aritmetica-test-0094"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-011-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "48"
+      },
+      {
+        "id": "dep-011-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} - 75?",
+        "depends_on": ["dep-011-p1"],
+        "gold_answer": "-27"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.379335,
+        "first_released_s": 0.379335,
+        "first_correct_s": 0.379335,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-011-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.072423,
+            "finish_s": 0.072423,
+            "release_s": 0.379335,
+            "tokens_generated": 1
+          },
+          "dep-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 48 - 75?",
+            "dep_inputs": {
+              "dep-011-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"75\"));",
+            "output_value": "-27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.072487,
+            "gen_finish_s": 0.277439,
+            "finish_s": 0.379237,
+            "release_s": 0.379335,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.412543,
+        "first_released_s": 0.412543,
+        "first_correct_s": 0.412543,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-011-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.054655,
+            "finish_s": 0.054655,
+            "release_s": 0.412543,
+            "tokens_generated": 1
+          },
+          "dep-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 48 - 75?",
+            "dep_inputs": {
+              "dep-011-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"75\"));",
+            "output_value": "-27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.054694,
+            "gen_finish_s": 0.30819,
+            "finish_s": 0.412433,
+            "release_s": 0.412543,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.340194,
+        "first_released_s": 0.340194,
+        "first_correct_s": 0.340194,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-011-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.049453,
+            "finish_s": 0.049453,
+            "release_s": 0.340194,
+            "tokens_generated": 1
+          },
+          "dep-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 48 - 75?",
+            "dep_inputs": {
+              "dep-011-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"75\"));",
+            "output_value": "-27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.049507,
+            "gen_finish_s": 0.240238,
+            "finish_s": 0.3401,
+            "release_s": 0.340194,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.51469,
+        "first_released_s": 0.077954,
+        "first_correct_s": 0.077954,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-011-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.077954,
+            "finish_s": 0.077954,
+            "release_s": 0.077954,
+            "tokens_generated": 1
+          },
+          "dep-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 48 - 75?",
+            "dep_inputs": {
+              "dep-011-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"75\"));",
+            "output_value": "-27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.078057,
+            "gen_finish_s": 0.340724,
+            "finish_s": 0.51469,
+            "release_s": 0.51469,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.421707,
+        "first_released_s": 0.071143,
+        "first_correct_s": 0.071143,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-011-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.071143,
+            "finish_s": 0.071143,
+            "release_s": 0.071143,
+            "tokens_generated": 1
+          },
+          "dep-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 48 - 75?",
+            "dep_inputs": {
+              "dep-011-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"75\"));",
+            "output_value": "-27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.071186,
+            "gen_finish_s": 0.307382,
+            "finish_s": 0.421707,
+            "release_s": 0.421707,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.387852,
+        "first_released_s": 0.070219,
+        "first_correct_s": 0.070219,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-011-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.070219,
+            "finish_s": 0.070219,
+            "release_s": 0.070219,
+            "tokens_generated": 1
+          },
+          "dep-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 48 - 75?",
+            "dep_inputs": {
+              "dep-011-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"75\"));",
+            "output_value": "-27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.070273,
+            "gen_finish_s": 0.283581,
+            "finish_s": 0.387852,
+            "release_s": 0.387852,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.289164,
+        "first_released_s": 0.042946,
+        "first_correct_s": 0.042946,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-011-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.042946,
+            "finish_s": 0.042946,
+            "release_s": 0.042946,
+            "tokens_generated": 1
+          },
+          "dep-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 48 - 75?",
+            "dep_inputs": {
+              "dep-011-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"75\"));",
+            "output_value": "-27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.04299,
+            "gen_finish_s": 0.194614,
+            "finish_s": 0.289164,
+            "release_s": 0.289164,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.378779,
+        "first_released_s": 0.068352,
+        "first_correct_s": 0.068352,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-011-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 6e-6,
+            "gen_finish_s": 0.068352,
+            "finish_s": 0.068352,
+            "release_s": 0.068352,
+            "tokens_generated": 1
+          },
+          "dep-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 48 - 75?",
+            "dep_inputs": {
+              "dep-011-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"75\"));",
+            "output_value": "-27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.068399,
+            "gen_finish_s": 0.284109,
+            "finish_s": 0.378779,
+            "release_s": 0.378779,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.407965,
+        "first_released_s": 0.076747,
+        "first_correct_s": 0.076747,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-011-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.076747,
+            "finish_s": 0.076747,
+            "release_s": 0.076747,
+            "tokens_generated": 1
+          },
+          "dep-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 48 - 75?",
+            "dep_inputs": {
+              "dep-011-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"75\"));",
+            "output_value": "-27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.076791,
+            "gen_finish_s": 0.299286,
+            "finish_s": 0.407965,
+            "release_s": 0.407965,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

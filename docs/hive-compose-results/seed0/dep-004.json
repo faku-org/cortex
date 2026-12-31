@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-004",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-alas-mariposa-0",
+      "arithmetic": "aritmetica-test-0088"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-004-p1",
+        "module": "biology",
+        "prompt": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "4"
+      },
+      {
+        "id": "dep-004-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} más 124?",
+        "depends_on": ["dep-004-p1"],
+        "gold_answer": "128"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.349932,
+        "first_released_s": 0.349932,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-004-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.052395,
+            "finish_s": 0.052395,
+            "release_s": 0.349932,
+            "tokens_generated": 1
+          },
+          "dep-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 más 124?",
+            "dep_inputs": {
+              "dep-004-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 124\"));",
+            "output_value": "132",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"132\", se esperaba \"128\"",
+            "start_s": 0.052459,
+            "gen_finish_s": 0.241224,
+            "finish_s": 0.349802,
+            "release_s": 0.349932,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.355894,
+        "first_released_s": 0.355894,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-004-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.050317,
+            "finish_s": 0.050317,
+            "release_s": 0.355894,
+            "tokens_generated": 1
+          },
+          "dep-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 más 124?",
+            "dep_inputs": {
+              "dep-004-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 124\"));",
+            "output_value": "132",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"132\", se esperaba \"128\"",
+            "start_s": 0.050357,
+            "gen_finish_s": 0.254665,
+            "finish_s": 0.355733,
+            "release_s": 0.355894,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.357696,
+        "first_released_s": 0.357696,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-004-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.0613,
+            "finish_s": 0.0613,
+            "release_s": 0.357696,
+            "tokens_generated": 1
+          },
+          "dep-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 más 124?",
+            "dep_inputs": {
+              "dep-004-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 124\"));",
+            "output_value": "132",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"132\", se esperaba \"128\"",
+            "start_s": 0.061371,
+            "gen_finish_s": 0.255911,
+            "finish_s": 0.357565,
+            "release_s": 0.357696,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.356903,
+        "first_released_s": 0.055769,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-004-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.055769,
+            "finish_s": 0.055769,
+            "release_s": 0.055769,
+            "tokens_generated": 1
+          },
+          "dep-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 más 124?",
+            "dep_inputs": {
+              "dep-004-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 124\"));",
+            "output_value": "132",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"132\", se esperaba \"128\"",
+            "start_s": 0.055819,
+            "gen_finish_s": 0.259243,
+            "finish_s": 0.356903,
+            "release_s": 0.356903,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.533112,
+        "first_released_s": 0.079384,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-004-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.079384,
+            "finish_s": 0.079384,
+            "release_s": 0.079384,
+            "tokens_generated": 1
+          },
+          "dep-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 más 124?",
+            "dep_inputs": {
+              "dep-004-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 124\"));",
+            "output_value": "132",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"132\", se esperaba \"128\"",
+            "start_s": 0.079461,
+            "gen_finish_s": 0.407663,
+            "finish_s": 0.533112,
+            "release_s": 0.533112,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.442419,
+        "first_released_s": 0.06609,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-004-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.06609,
+            "finish_s": 0.06609,
+            "release_s": 0.06609,
+            "tokens_generated": 1
+          },
+          "dep-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 más 124?",
+            "dep_inputs": {
+              "dep-004-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 124\"));",
+            "output_value": "132",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"132\", se esperaba \"128\"",
+            "start_s": 0.066137,
+            "gen_finish_s": 0.325196,
+            "finish_s": 0.442419,
+            "release_s": 0.442419,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.276966,
+        "first_released_s": 0.04169,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-004-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.04169,
+            "finish_s": 0.04169,
+            "release_s": 0.04169,
+            "tokens_generated": 1
+          },
+          "dep-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 más 124?",
+            "dep_inputs": {
+              "dep-004-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 124\"));",
+            "output_value": "132",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"132\", se esperaba \"128\"",
+            "start_s": 0.04173,
+            "gen_finish_s": 0.185568,
+            "finish_s": 0.276966,
+            "release_s": 0.276966,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.346472,
+        "first_released_s": 0.053744,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-004-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.053744,
+            "finish_s": 0.053744,
+            "release_s": 0.053744,
+            "tokens_generated": 1
+          },
+          "dep-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 más 124?",
+            "dep_inputs": {
+              "dep-004-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 124\"));",
+            "output_value": "132",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"132\", se esperaba \"128\"",
+            "start_s": 0.053787,
+            "gen_finish_s": 0.252421,
+            "finish_s": 0.346472,
+            "release_s": 0.346472,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.346849,
+        "first_released_s": 0.055609,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-004-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 6e-6,
+            "gen_finish_s": 0.055609,
+            "finish_s": 0.055609,
+            "release_s": 0.055609,
+            "tokens_generated": 1
+          },
+          "dep-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 más 124?",
+            "dep_inputs": {
+              "dep-004-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 124\"));",
+            "output_value": "132",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"132\", se esperaba \"128\"",
+            "start_s": 0.055648,
+            "gen_finish_s": 0.250159,
+            "finish_s": 0.346849,
+            "release_s": 0.346849,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

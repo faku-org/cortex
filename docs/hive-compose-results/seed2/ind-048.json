@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-048",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-eucariota-0",
+      "arithmetic": "aritmetica-test-0029"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-048-p1",
+        "module": "biology",
+        "prompt": "Las células con núcleo verdadero son... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "eucariota"
+      },
+      {
+        "id": "ind-048-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 32^388 mod 93774.",
+        "depends_on": [],
+        "gold_answer": "42778"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.957912,
+        "first_released_s": 0.082364,
+        "first_correct_s": 0.957912,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-048-p1": {
+            "module": "biology",
+            "prompt_used": "Las células con núcleo verdadero son... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>o",
+            "output_value": "o",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"o\", se esperaba \"eucariota\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.082364,
+            "finish_s": 0.082364,
+            "release_s": 0.082364,
+            "tokens_generated": 1
+          },
+          "ind-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32^388 mod 93774.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <388; i++) r = (r *32n) % 93774n;\nreturn String(r);",
+            "output_value": "42778",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.082444,
+            "gen_finish_s": 0.808105,
+            "finish_s": 0.957912,
+            "release_s": 0.957912,
+            "tokens_generated": 40
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-029",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-rinones-0",
+      "arithmetic": "aritmetica-test-0092"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-029-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "2"
+      },
+      {
+        "id": "dep-029-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} × 7?",
+        "depends_on": ["dep-029-p1"],
+        "gold_answer": "14"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.41523,
+        "first_released_s": 0.41523,
+        "first_correct_s": 0.41523,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-029-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.075024,
+            "finish_s": 0.075024,
+            "release_s": 0.41523,
+            "tokens_generated": 1
+          },
+          "dep-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 × 7?",
+            "dep_inputs": {
+              "dep-029-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") * BigInt(\"7\"));",
+            "output_value": "14",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.075061,
+            "gen_finish_s": 0.310643,
+            "finish_s": 0.415109,
+            "release_s": 0.41523,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.356777,
+        "first_released_s": 0.356777,
+        "first_correct_s": 0.356777,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-029-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.050974,
+            "finish_s": 0.050974,
+            "release_s": 0.356777,
+            "tokens_generated": 1
+          },
+          "dep-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 × 7?",
+            "dep_inputs": {
+              "dep-029-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") * BigInt(\"7\"));",
+            "output_value": "14",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.051015,
+            "gen_finish_s": 0.256069,
+            "finish_s": 0.356658,
+            "release_s": 0.356777,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.392958,
+        "first_released_s": 0.392958,
+        "first_correct_s": 0.392958,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-029-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.06545,
+            "finish_s": 0.06545,
+            "release_s": 0.392958,
+            "tokens_generated": 1
+          },
+          "dep-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 × 7?",
+            "dep_inputs": {
+              "dep-029-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") * BigInt(\"7\"));",
+            "output_value": "14",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0655,
+            "gen_finish_s": 0.284998,
+            "finish_s": 0.392832,
+            "release_s": 0.392958,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.264352,
+        "first_released_s": 0.038745,
+        "first_correct_s": 0.038745,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-029-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.038745,
+            "finish_s": 0.038745,
+            "release_s": 0.038745,
+            "tokens_generated": 1
+          },
+          "dep-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 × 7?",
+            "dep_inputs": {
+              "dep-029-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") * BigInt(\"7\"));",
+            "output_value": "14",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.038782,
+            "gen_finish_s": 0.174511,
+            "finish_s": 0.264352,
+            "release_s": 0.264352,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.343252,
+        "first_released_s": 0.053207,
+        "first_correct_s": 0.053207,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-029-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.053207,
+            "finish_s": 0.053207,
+            "release_s": 0.053207,
+            "tokens_generated": 1
+          },
+          "dep-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 × 7?",
+            "dep_inputs": {
+              "dep-029-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") * BigInt(\"7\"));",
+            "output_value": "14",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.053243,
+            "gen_finish_s": 0.240859,
+            "finish_s": 0.343252,
+            "release_s": 0.343252,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.408214,
+        "first_released_s": 0.062744,
+        "first_correct_s": 0.062744,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-029-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.062744,
+            "finish_s": 0.062744,
+            "release_s": 0.062744,
+            "tokens_generated": 1
+          },
+          "dep-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 × 7?",
+            "dep_inputs": {
+              "dep-029-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") * BigInt(\"7\"));",
+            "output_value": "14",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.062805,
+            "gen_finish_s": 0.285608,
+            "finish_s": 0.408214,
+            "release_s": 0.408214,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.316637,
+        "first_released_s": 0.0423,
+        "first_correct_s": 0.0423,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-029-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.0423,
+            "finish_s": 0.0423,
+            "release_s": 0.0423,
+            "tokens_generated": 1
+          },
+          "dep-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 × 7?",
+            "dep_inputs": {
+              "dep-029-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") * BigInt(\"7\"));",
+            "output_value": "14",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.042344,
+            "gen_finish_s": 0.216381,
+            "finish_s": 0.316637,
+            "release_s": 0.316637,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.34812,
+        "first_released_s": 0.053924,
+        "first_correct_s": 0.053924,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-029-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.053924,
+            "finish_s": 0.053924,
+            "release_s": 0.053924,
+            "tokens_generated": 1
+          },
+          "dep-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 × 7?",
+            "dep_inputs": {
+              "dep-029-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") * BigInt(\"7\"));",
+            "output_value": "14",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.053962,
+            "gen_finish_s": 0.253922,
+            "finish_s": 0.34812,
+            "release_s": 0.34812,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.350922,
+        "first_released_s": 0.055492,
+        "first_correct_s": 0.055492,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-029-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.055492,
+            "finish_s": 0.055492,
+            "release_s": 0.055492,
+            "tokens_generated": 1
+          },
+          "dep-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 × 7?",
+            "dep_inputs": {
+              "dep-029-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") * BigInt(\"7\"));",
+            "output_value": "14",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.055537,
+            "gen_finish_s": 0.258746,
+            "finish_s": 0.350922,
+            "release_s": 0.350922,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

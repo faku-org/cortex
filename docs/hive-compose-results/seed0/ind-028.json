@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-028",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-ribosoma-0",
+      "arithmetic": "aritmetica-test-0138"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-028-p1",
+        "module": "biology",
+        "prompt": "¿Qué estructura celular ensambla los aminoácidos? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "ribosoma"
+      },
+      {
+        "id": "ind-028-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 993 - 176.",
+        "depends_on": [],
+        "gold_answer": "817"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.557426,
+        "first_released_s": 0.557426,
+        "first_correct_s": 0.557426,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-028-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular ensambla los aminoácidos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>Golgi",
+            "output_value": "Golgi",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Golgi\", se esperaba \"ribosoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.165327,
+            "finish_s": 0.165327,
+            "release_s": 0.557426,
+            "tokens_generated": 3
+          },
+          "ind-028-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 993 - 176.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"993\") - BigInt(\"176\"));",
+            "output_value": "817",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.1654,
+            "gen_finish_s": 0.424316,
+            "finish_s": 0.557304,
+            "release_s": 0.557426,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.439892,
+        "first_released_s": 0.439892,
+        "first_correct_s": 0.439892,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-028-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular ensambla los aminoácidos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>Golgi",
+            "output_value": "Golgi",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Golgi\", se esperaba \"ribosoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.115714,
+            "finish_s": 0.115714,
+            "release_s": 0.439892,
+            "tokens_generated": 3
+          },
+          "ind-028-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 993 - 176.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"993\") - BigInt(\"176\"));",
+            "output_value": "817",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.115765,
+            "gen_finish_s": 0.326736,
+            "finish_s": 0.439745,
+            "release_s": 0.439892,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.496692,
+        "first_released_s": 0.496692,
+        "first_correct_s": 0.496692,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-028-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular ensambla los aminoácidos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>Golgi",
+            "output_value": "Golgi",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Golgi\", se esperaba \"ribosoma\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.114837,
+            "finish_s": 0.114837,
+            "release_s": 0.496692,
+            "tokens_generated": 3
+          },
+          "ind-028-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 993 - 176.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"993\") - BigInt(\"176\"));",
+            "output_value": "817",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.11489,
+            "gen_finish_s": 0.362497,
+            "finish_s": 0.496565,
+            "release_s": 0.496692,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.478324,
+        "first_released_s": 0.122869,
+        "first_correct_s": 0.478324,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-028-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular ensambla los aminoácidos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>Golgi",
+            "output_value": "Golgi",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Golgi\", se esperaba \"ribosoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.122869,
+            "finish_s": 0.122869,
+            "release_s": 0.122869,
+            "tokens_generated": 3
+          },
+          "ind-028-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 993 - 176.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"993\") - BigInt(\"176\"));",
+            "output_value": "817",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.122923,
+            "gen_finish_s": 0.352744,
+            "finish_s": 0.478324,
+            "release_s": 0.478324,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.481049,
+        "first_released_s": 0.102286,
+        "first_correct_s": 0.481049,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-028-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular ensambla los aminoácidos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>Golgi",
+            "output_value": "Golgi",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Golgi\", se esperaba \"ribosoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.102286,
+            "finish_s": 0.102286,
+            "release_s": 0.102286,
+            "tokens_generated": 3
+          },
+          "ind-028-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 993 - 176.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"993\") - BigInt(\"176\"));",
+            "output_value": "817",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.102342,
+            "gen_finish_s": 0.35681,
+            "finish_s": 0.481049,
+            "release_s": 0.481049,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.475923,
+        "first_released_s": 0.110944,
+        "first_correct_s": 0.475923,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-028-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular ensambla los aminoácidos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>Golgi",
+            "output_value": "Golgi",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Golgi\", se esperaba \"ribosoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.110944,
+            "finish_s": 0.110944,
+            "release_s": 0.110944,
+            "tokens_generated": 3
+          },
+          "ind-028-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 993 - 176.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"993\") - BigInt(\"176\"));",
+            "output_value": "817",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.111001,
+            "gen_finish_s": 0.380126,
+            "finish_s": 0.475923,
+            "release_s": 0.475923,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.390661,
+        "first_released_s": 0.157645,
+        "first_correct_s": 0.390661,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-028-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular ensambla los aminoácidos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>Golgi",
+            "output_value": "Golgi",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Golgi\", se esperaba \"ribosoma\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.157645,
+            "finish_s": 0.157645,
+            "release_s": 0.157645,
+            "tokens_generated": 3
+          },
+          "ind-028-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 993 - 176.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"993\") - BigInt(\"176\"));",
+            "output_value": "817",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.280353,
+            "finish_s": 0.390661,
+            "release_s": 0.390661,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.447411,
+        "first_released_s": 0.158615,
+        "first_correct_s": 0.447411,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-028-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular ensambla los aminoácidos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>Golgi",
+            "output_value": "Golgi",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Golgi\", se esperaba \"ribosoma\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.158615,
+            "finish_s": 0.158615,
+            "release_s": 0.158615,
+            "tokens_generated": 3
+          },
+          "ind-028-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 993 - 176.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"993\") - BigInt(\"176\"));",
+            "output_value": "817",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.344896,
+            "finish_s": 0.447411,
+            "release_s": 0.447411,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.386352,
+        "first_released_s": 0.140117,
+        "first_correct_s": 0.386352,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-028-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular ensambla los aminoácidos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>Golgi",
+            "output_value": "Golgi",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Golgi\", se esperaba \"ribosoma\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.140117,
+            "finish_s": 0.140117,
+            "release_s": 0.140117,
+            "tokens_generated": 3
+          },
+          "ind-028-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 993 - 176.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"993\") - BigInt(\"176\"));",
+            "output_value": "817",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.278008,
+            "finish_s": 0.386352,
+            "release_s": 0.386352,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

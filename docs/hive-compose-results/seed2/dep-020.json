@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-020",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-toracicas-0",
+      "arithmetic": "aritmetica-test-0044"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-020-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "12"
+      },
+      {
+        "id": "dep-020-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} más 263?",
+        "depends_on": ["dep-020-p1"],
+        "gold_answer": "275"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.371549,
+        "first_released_s": 0.066934,
+        "first_correct_s": 0.066934,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-020-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.066934,
+            "finish_s": 0.066934,
+            "release_s": 0.066934,
+            "tokens_generated": 1
+          },
+          "dep-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 12 más 263?",
+            "dep_inputs": {
+              "dep-020-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"12\") + BigInt(\"24\"));",
+            "output_value": "36",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"36\", se esperaba \"275\"",
+            "start_s": 0.066978,
+            "gen_finish_s": 0.273107,
+            "finish_s": 0.371549,
+            "release_s": 0.371549,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

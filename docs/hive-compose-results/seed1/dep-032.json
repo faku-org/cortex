@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-032",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-cromosomas-chimpance-0",
+      "arithmetic": "aritmetica-test-0038"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-032-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "48"
+      },
+      {
+        "id": "dep-032-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} más 987?",
+        "depends_on": ["dep-032-p1"],
+        "gold_answer": "1035"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.469868,
+        "first_released_s": 0.07119,
+        "first_correct_s": 0.07119,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-032-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.07119,
+            "finish_s": 0.07119,
+            "release_s": 0.07119,
+            "tokens_generated": 1
+          },
+          "dep-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 más 987?",
+            "dep_inputs": {
+              "dep-032-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"987\"));",
+            "output_value": "1035",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.071259,
+            "gen_finish_s": 0.367622,
+            "finish_s": 0.469868,
+            "release_s": 0.469868,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

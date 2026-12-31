@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-030",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-guanina-citosina-0",
+      "arithmetic": "aritmetica-test-0081"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-030-p1",
+        "module": "biology",
+        "prompt": "¿Qué base complementa a la guanina en una molécula de ADN? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "citosina"
+      },
+      {
+        "id": "ind-030-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto da 28879465 por 898601?",
+        "depends_on": [],
+        "gold_answer": "25951116128465"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.611602,
+        "first_released_s": 0.611602,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base complementa a la guanina en una molécula de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"citosina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.187579,
+            "finish_s": 0.187579,
+            "release_s": 0.611602,
+            "tokens_generated": 5
+          },
+          "ind-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 28879465 por 898601?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"28879 Lum\") * BigInt(\"898601\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.187637,
+            "gen_finish_s": 0.48336,
+            "finish_s": 0.611448,
+            "release_s": 0.611602,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.631329,
+        "first_released_s": 0.631329,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base complementa a la guanina en una molécula de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"citosina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.21404,
+            "finish_s": 0.21404,
+            "release_s": 0.631329,
+            "tokens_generated": 5
+          },
+          "ind-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 28879465 por 898601?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"28879 Lum\") * BigInt(\"898601\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.214114,
+            "gen_finish_s": 0.501427,
+            "finish_s": 0.631182,
+            "release_s": 0.631329,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.568592,
+        "first_released_s": 0.568592,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base complementa a la guanina en una molécula de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"citosina\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.168857,
+            "finish_s": 0.168857,
+            "release_s": 0.568592,
+            "tokens_generated": 5
+          },
+          "ind-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 28879465 por 898601?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"28879 Lum\") * BigInt(\"898601\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.168897,
+            "gen_finish_s": 0.469822,
+            "finish_s": 0.568475,
+            "release_s": 0.568592,
+            "tokens_generated": 19
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.54644,
+        "first_released_s": 0.168024,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base complementa a la guanina en una molécula de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"citosina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.168024,
+            "finish_s": 0.168024,
+            "release_s": 0.168024,
+            "tokens_generated": 5
+          },
+          "ind-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 28879465 por 898601?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"28879 Lum\") * BigInt(\"898601\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.168071,
+            "gen_finish_s": 0.439014,
+            "finish_s": 0.54644,
+            "release_s": 0.54644,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.566105,
+        "first_released_s": 0.176995,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base complementa a la guanina en una molécula de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"citosina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.176995,
+            "finish_s": 0.176995,
+            "release_s": 0.176995,
+            "tokens_generated": 5
+          },
+          "ind-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 28879465 por 898601?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"28879 Lum\") * BigInt(\"898601\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.177075,
+            "gen_finish_s": 0.439563,
+            "finish_s": 0.566105,
+            "release_s": 0.566105,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.612717,
+        "first_released_s": 0.213203,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base complementa a la guanina en una molécula de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"citosina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.213203,
+            "finish_s": 0.213203,
+            "release_s": 0.213203,
+            "tokens_generated": 5
+          },
+          "ind-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 28879465 por 898601?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"28879 Lum\") * BigInt(\"898601\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.213243,
+            "gen_finish_s": 0.520054,
+            "finish_s": 0.612717,
+            "release_s": 0.612717,
+            "tokens_generated": 19
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.434158,
+        "first_released_s": 0.216476,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base complementa a la guanina en una molécula de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"citosina\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.216476,
+            "finish_s": 0.216476,
+            "release_s": 0.216476,
+            "tokens_generated": 5
+          },
+          "ind-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 28879465 por 898601?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"28879 Lum\") * BigInt(\"898601\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.0,
+            "gen_finish_s": 0.338023,
+            "finish_s": 0.434158,
+            "release_s": 0.434158,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.52993,
+        "first_released_s": 0.243684,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base complementa a la guanina en una molécula de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"citosina\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.243684,
+            "finish_s": 0.243684,
+            "release_s": 0.243684,
+            "tokens_generated": 5
+          },
+          "ind-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 28879465 por 898601?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"28879 Lum\") * BigInt(\"898601\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.0,
+            "gen_finish_s": 0.424014,
+            "finish_s": 0.52993,
+            "release_s": 0.52993,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.552412,
+        "first_released_s": 0.239549,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base complementa a la guanina en una molécula de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"citosina\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.239549,
+            "finish_s": 0.239549,
+            "release_s": 0.239549,
+            "tokens_generated": 5
+          },
+          "ind-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 28879465 por 898601?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"28879 Lum\") * BigInt(\"898601\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.0,
+            "gen_finish_s": 0.434045,
+            "finish_s": 0.552412,
+            "release_s": 0.552412,
+            "tokens_generated": 19
+          }
+        }
+      }
+    }
+  }
+}

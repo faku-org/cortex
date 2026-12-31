@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-032",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-xilema-0",
+      "arithmetic": "aritmetica-test-0089"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-032-p1",
+        "module": "biology",
+        "prompt": "El transporte ascendente de agua en la planta ocurre por el... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "xilema"
+      },
+      {
+        "id": "ind-032-p2",
+        "module": "arithmetic",
+        "prompt": "Multiplicá 949274521 por 9899821.",
+        "depends_on": [],
+        "gold_answer": "9397647837760741"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.678838,
+        "first_released_s": 0.678838,
+        "first_correct_s": 0.678838,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-032-p1": {
+            "module": "biology",
+            "prompt_used": "El transporte ascendente de agua en la planta ocurre por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"xilema\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.17177,
+            "finish_s": 0.17177,
+            "release_s": 0.678838,
+            "tokens_generated": 3
+          },
+          "ind-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 949274521 por 9899821.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"949274521\") * BigInt(\"9899821\"));",
+            "output_value": "9397647837760741",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.171852,
+            "gen_finish_s": 0.555658,
+            "finish_s": 0.678663,
+            "release_s": 0.678838,
+            "tokens_generated": 21
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.70444,
+        "first_released_s": 0.70444,
+        "first_correct_s": 0.70444,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-032-p1": {
+            "module": "biology",
+            "prompt_used": "El transporte ascendente de agua en la planta ocurre por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"xilema\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.131843,
+            "finish_s": 0.131843,
+            "release_s": 0.70444,
+            "tokens_generated": 3
+          },
+          "ind-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 949274521 por 9899821.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"949274521\") * BigInt(\"9899821\"));",
+            "output_value": "9397647837760741",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.13192,
+            "gen_finish_s": 0.546151,
+            "finish_s": 0.704282,
+            "release_s": 0.70444,
+            "tokens_generated": 21
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.489126,
+        "first_released_s": 0.489126,
+        "first_correct_s": 0.489126,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-032-p1": {
+            "module": "biology",
+            "prompt_used": "El transporte ascendente de agua en la planta ocurre por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"xilema\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.102717,
+            "finish_s": 0.102717,
+            "release_s": 0.489126,
+            "tokens_generated": 3
+          },
+          "ind-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 949274521 por 9899821.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"949274521\") * BigInt(\"9899821\"));",
+            "output_value": "9397647837760741",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.102769,
+            "gen_finish_s": 0.382041,
+            "finish_s": 0.488975,
+            "release_s": 0.489126,
+            "tokens_generated": 21
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.583384,
+        "first_released_s": 0.154213,
+        "first_correct_s": 0.583384,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-032-p1": {
+            "module": "biology",
+            "prompt_used": "El transporte ascendente de agua en la planta ocurre por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"xilema\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.154213,
+            "finish_s": 0.154213,
+            "release_s": 0.154213,
+            "tokens_generated": 3
+          },
+          "ind-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 949274521 por 9899821.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"949274521\") * BigInt(\"9899821\"));",
+            "output_value": "9397647837760741",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.154288,
+            "gen_finish_s": 0.462788,
+            "finish_s": 0.583384,
+            "release_s": 0.583384,
+            "tokens_generated": 21
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.531815,
+        "first_released_s": 0.116237,
+        "first_correct_s": 0.531815,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-032-p1": {
+            "module": "biology",
+            "prompt_used": "El transporte ascendente de agua en la planta ocurre por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"xilema\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.116237,
+            "finish_s": 0.116237,
+            "release_s": 0.116237,
+            "tokens_generated": 3
+          },
+          "ind-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 949274521 por 9899821.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"949274521\") * BigInt(\"9899821\"));",
+            "output_value": "9397647837760741",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.116299,
+            "gen_finish_s": 0.414623,
+            "finish_s": 0.531815,
+            "release_s": 0.531815,
+            "tokens_generated": 21
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.576489,
+        "first_released_s": 0.151268,
+        "first_correct_s": 0.576489,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-032-p1": {
+            "module": "biology",
+            "prompt_used": "El transporte ascendente de agua en la planta ocurre por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"xilema\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.151268,
+            "finish_s": 0.151268,
+            "release_s": 0.151268,
+            "tokens_generated": 3
+          },
+          "ind-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 949274521 por 9899821.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"949274521\") * BigInt(\"9899821\"));",
+            "output_value": "9397647837760741",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.151314,
+            "gen_finish_s": 0.48244,
+            "finish_s": 0.576489,
+            "release_s": 0.576489,
+            "tokens_generated": 21
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.493015,
+        "first_released_s": 0.154707,
+        "first_correct_s": 0.493015,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-032-p1": {
+            "module": "biology",
+            "prompt_used": "El transporte ascendente de agua en la planta ocurre por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"xilema\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.154707,
+            "finish_s": 0.154707,
+            "release_s": 0.154707,
+            "tokens_generated": 3
+          },
+          "ind-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 949274521 por 9899821.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"949274521\") * BigInt(\"9899821\"));",
+            "output_value": "9397647837760741",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.379768,
+            "finish_s": 0.493015,
+            "release_s": 0.493015,
+            "tokens_generated": 21
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.612177,
+        "first_released_s": 0.205338,
+        "first_correct_s": 0.612177,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-032-p1": {
+            "module": "biology",
+            "prompt_used": "El transporte ascendente de agua en la planta ocurre por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"xilema\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.205338,
+            "finish_s": 0.205338,
+            "release_s": 0.205338,
+            "tokens_generated": 3
+          },
+          "ind-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 949274521 por 9899821.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"949274521\") * BigInt(\"9899821\"));",
+            "output_value": "9397647837760741",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.491105,
+            "finish_s": 0.612177,
+            "release_s": 0.612177,
+            "tokens_generated": 21
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.468682,
+        "first_released_s": 0.1386,
+        "first_correct_s": 0.468682,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-032-p1": {
+            "module": "biology",
+            "prompt_used": "El transporte ascendente de agua en la planta ocurre por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>osm Kirst",
+            "output_value": "osm Kirst",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"osm Kirst\", se esperaba \"xilema\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.1386,
+            "finish_s": 0.1386,
+            "release_s": 0.1386,
+            "tokens_generated": 3
+          },
+          "ind-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 949274521 por 9899821.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"949274521\") * BigInt(\"9899821\"));",
+            "output_value": "9397647837760741",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.352904,
+            "finish_s": 0.468682,
+            "release_s": 0.468682,
+            "tokens_generated": 21
+          }
+        }
+      }
+    }
+  }
+}

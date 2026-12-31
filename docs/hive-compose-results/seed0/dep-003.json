@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-003",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-cervicales-0",
+      "arithmetic": "aritmetica-test-0134"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-003-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "7"
+      },
+      {
+        "id": "dep-003-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} menos 13?",
+        "depends_on": ["dep-003-p1"],
+        "gold_answer": "-6"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.350031,
+        "first_released_s": 0.350031,
+        "first_correct_s": 0.350031,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-003-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.046213,
+            "finish_s": 0.046213,
+            "release_s": 0.350031,
+            "tokens_generated": 1
+          },
+          "dep-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 menos 13?",
+            "dep_inputs": {
+              "dep-003-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"13\") - BigInt(\"13\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-6\"",
+            "start_s": 0.046264,
+            "gen_finish_s": 0.244138,
+            "finish_s": 0.349933,
+            "release_s": 0.350031,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.335485,
+        "first_released_s": 0.335485,
+        "first_correct_s": 0.335485,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-003-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.058964,
+            "finish_s": 0.058964,
+            "release_s": 0.335485,
+            "tokens_generated": 1
+          },
+          "dep-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 menos 13?",
+            "dep_inputs": {
+              "dep-003-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"13\") - BigInt(\"13\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-6\"",
+            "start_s": 0.059021,
+            "gen_finish_s": 0.238056,
+            "finish_s": 0.335355,
+            "release_s": 0.335485,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.339217,
+        "first_released_s": 0.339217,
+        "first_correct_s": 0.339217,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-003-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.046232,
+            "finish_s": 0.046232,
+            "release_s": 0.339217,
+            "tokens_generated": 1
+          },
+          "dep-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 menos 13?",
+            "dep_inputs": {
+              "dep-003-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"13\") - BigInt(\"13\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-6\"",
+            "start_s": 0.04628,
+            "gen_finish_s": 0.225713,
+            "finish_s": 0.33909,
+            "release_s": 0.339217,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.381422,
+        "first_released_s": 0.063509,
+        "first_correct_s": 0.063509,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-003-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.063509,
+            "finish_s": 0.063509,
+            "release_s": 0.063509,
+            "tokens_generated": 1
+          },
+          "dep-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 menos 13?",
+            "dep_inputs": {
+              "dep-003-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"13\") - BigInt(\"13\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-6\"",
+            "start_s": 0.063574,
+            "gen_finish_s": 0.281808,
+            "finish_s": 0.381422,
+            "release_s": 0.381422,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.603477,
+        "first_released_s": 0.086196,
+        "first_correct_s": 0.086196,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-003-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.086196,
+            "finish_s": 0.086196,
+            "release_s": 0.086196,
+            "tokens_generated": 1
+          },
+          "dep-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 menos 13?",
+            "dep_inputs": {
+              "dep-003-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"13\") - BigInt(\"13\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-6\"",
+            "start_s": 0.08627,
+            "gen_finish_s": 0.399483,
+            "finish_s": 0.603477,
+            "release_s": 0.603477,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.402088,
+        "first_released_s": 0.067859,
+        "first_correct_s": 0.067859,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-003-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.067859,
+            "finish_s": 0.067859,
+            "release_s": 0.067859,
+            "tokens_generated": 1
+          },
+          "dep-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 menos 13?",
+            "dep_inputs": {
+              "dep-003-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"13\") - BigInt(\"13\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-6\"",
+            "start_s": 0.067923,
+            "gen_finish_s": 0.308529,
+            "finish_s": 0.402088,
+            "release_s": 0.402088,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.279202,
+        "first_released_s": 0.042688,
+        "first_correct_s": 0.042688,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-003-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.042688,
+            "finish_s": 0.042688,
+            "release_s": 0.042688,
+            "tokens_generated": 1
+          },
+          "dep-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 menos 13?",
+            "dep_inputs": {
+              "dep-003-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"13\") - BigInt(\"13\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-6\"",
+            "start_s": 0.042728,
+            "gen_finish_s": 0.185466,
+            "finish_s": 0.279202,
+            "release_s": 0.279202,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.399203,
+        "first_released_s": 0.06704,
+        "first_correct_s": 0.06704,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-003-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.06704,
+            "finish_s": 0.06704,
+            "release_s": 0.06704,
+            "tokens_generated": 1
+          },
+          "dep-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 menos 13?",
+            "dep_inputs": {
+              "dep-003-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"13\") - BigInt(\"13\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-6\"",
+            "start_s": 0.067114,
+            "gen_finish_s": 0.298174,
+            "finish_s": 0.399203,
+            "release_s": 0.399203,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.349092,
+        "first_released_s": 0.055784,
+        "first_correct_s": 0.055784,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-003-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.055784,
+            "finish_s": 0.055784,
+            "release_s": 0.055784,
+            "tokens_generated": 1
+          },
+          "dep-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 menos 13?",
+            "dep_inputs": {
+              "dep-003-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"13\") - BigInt(\"13\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-6\"",
+            "start_s": 0.055839,
+            "gen_finish_s": 0.255048,
+            "finish_s": 0.349092,
+            "release_s": 0.349092,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}
