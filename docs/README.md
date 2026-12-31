@@ -87,6 +87,7 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 - [hive-3.1-research-plan.md](hive-3.1-research-plan.md): Hive 3.1 research plan, hypotheses, and phases P0-P7.
 - [hive-audit-trace.md](hive-audit-trace.md): per-query JSONL audit traces and optional logit-lens dumps.
 - [results-2026-12-31-hive-audit-trace.md](results-2026-12-31-hive-audit-trace.md): P1 identity, overhead, and example-trace readings.
+- [results-2026-12-31-hive-hybrid-router.md](results-2026-12-31-hive-hybrid-router.md): P2 hybrid router, fresh routing set, calibration, and end-to-end numbers.
 - [applications/README.md](applications/README.md): borradores para pedir cómputo (TRC, Nebius, CloudRift, Anthropic). No enviados.
 
 - [experiments/referencias.md](experiments/referencias.md): aprender mediante referencias (reglas inventadas, pesos vs grafo).
