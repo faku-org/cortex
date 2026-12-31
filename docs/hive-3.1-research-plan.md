@@ -44,25 +44,25 @@ The merged docs on `dev` were re-read after `git fetch origin` and `git merge --
 
 ### 3.1 Merged pull requests
 
-| PR | What landed | Status |
-| --- | --- | --- |
-| [#52](https://github.com/faku-org/cortex/pull/52) | H1 modular adapters vs monolithic fine-tune, expanded follow-up | Done (measured; later superseded, see 3.1.1) |
-| [#53](https://github.com/faku-org/cortex/pull/53) | Guard reporting split from the learned gate; theory diagnosis D1-D4 | Done |
-| [#54](https://github.com/faku-org/cortex/pull/54) | Selective tied embedding rows for math and biology | Done |
-| [#62](https://github.com/faku-org/cortex/pull/62) | 105 math + 253 biology concepts, frozen paraphrase test | Done |
-| [#63](https://github.com/faku-org/cortex/pull/63) | Faster Hive trainer, same loss | Done |
-| [#64](https://github.com/faku-org/cortex/pull/64) | Apache-2.0 coverage for the published weights | Done |
+| PR                                                | What landed                                                         | Status                                       |
+| ------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------- |
+| [#52](https://github.com/faku-org/cortex/pull/52) | H1 modular adapters vs monolithic fine-tune, expanded follow-up     | Done (measured; later superseded, see 3.1.1) |
+| [#53](https://github.com/faku-org/cortex/pull/53) | Guard reporting split from the learned gate; theory diagnosis D1-D4 | Done                                         |
+| [#54](https://github.com/faku-org/cortex/pull/54) | Selective tied embedding rows for math and biology                  | Done                                         |
+| [#62](https://github.com/faku-org/cortex/pull/62) | 105 math + 253 biology concepts, frozen paraphrase test             | Done                                         |
+| [#63](https://github.com/faku-org/cortex/pull/63) | Faster Hive trainer, same loss                                      | Done                                         |
+| [#64](https://github.com/faku-org/cortex/pull/64) | Apache-2.0 coverage for the published weights                       | Done                                         |
 
 ### 3.1.1 PR #52 numbers that are superseded
 
 These H1 figures were measured and remain in [`docs/results-2026-12-30-hive-h1.md`](results-2026-12-30-hive-h1.md). They are not the Hive 3.1 baseline.
 
-| PR #52 figure | Value | Kind |
-| --- | --- | --- |
-| Expanded guarded modular vs monolithic, math | 44.83% vs 49.04% | measured, later superseded |
-| Expanded guarded modular vs monolithic, biology | 34.11% vs 44.57% | measured, later superseded |
-| Original 2-class domain router accuracy | 99.87% | measured, later superseded as a routing claim |
-| Zero forgetting on the guarded modular arm | replay deltas 0.00 pt | measured, later superseded |
+| PR #52 figure                                   | Value                 | Kind                                          |
+| ----------------------------------------------- | --------------------- | --------------------------------------------- |
+| Expanded guarded modular vs monolithic, math    | 44.83% vs 49.04%      | measured, later superseded                    |
+| Expanded guarded modular vs monolithic, biology | 34.11% vs 44.57%      | measured, later superseded                    |
+| Original 2-class domain router accuracy         | 99.87%                | measured, later superseded as a routing claim |
+| Zero forgetting on the guarded modular arm      | replay deltas 0.00 pt | measured, later superseded                    |
 
 Why they are superseded:
 
@@ -76,26 +76,26 @@ The 99.87% router number was in-domain 2-class accuracy on math vs biology. It i
 
 Sources: [`docs/results-2026-12-30-hive-h1.md`](results-2026-12-30-hive-h1.md), [`docs/results-2026-12-30-hive-rows.md`](results-2026-12-30-hive-rows.md), [`docs/results-2026-12-30-hive-bio-rows.md`](results-2026-12-30-hive-bio-rows.md), [`docs/results-2026-12-30-hive-v3-expand.md`](results-2026-12-30-hive-v3-expand.md), [`docs/results-2026-12-30-hive-trainer-speed.md`](results-2026-12-30-hive-trainer-speed.md), [`docs/results-2026-12-27.md`](results-2026-12-27.md).
 
-| Finding | Value | Source | Kind |
-| --- | --- | --- | --- |
-| LoRA-only math theory after H1 expansion | 0/96 train exact, all 3 seeds | H1 results | measured |
-| Selective math rows | 211 rows, 3.936% of 124M trainable | rows results | measured |
-| Selective math theory test | mean 48.61% (11/24, 11/24, 13/24) | rows results | measured |
-| Monolithic math theory test on the same 24-item set | mean 36.11% (8/24, 9/24, 9/24) | rows results | measured |
-| Selective biology test, adapter forced | mean 48.45% vs monolithic 44.57% | bio-rows results | measured |
-| Combined selective adapters, H1 expanded set | 9,719,808 params, 7.839% of 123,999,744 | bio-rows results | measured |
-| Expanded frozen set | 105 math concepts, 253 biology facts | v3-expand | measured |
-| Expanded math test, adapter forced | selective 15.40% vs monolithic 11.75% | v3-expand | measured |
-| Expanded biology test, adapter forced | selective 13.57% vs monolithic 5.86% | v3-expand | measured |
-| Combined selective params on expanded set | 9,826,560, 7.925% of 123,999,744 | v3-expand | measured |
-| Train exact on expanded set | math selective 720/735, 674/735, 714/735; biology 1753/1771, 1695/1771, 1744/1771 | v3-expand | measured |
-| Word-answer test exact, seed 0 | math selective 4/124; biology selective 33/420 | v3-expand | measured |
-| Math action errors on expanded selective test | 2, 1, 1 of 210 | v3-expand | measured |
-| Learned 3-class gate, external misroute | 64.5% of external prompts sent to a domain adapter | H1 results | measured |
-| Arithmetic family, router v2 | 50.7% base decode to 84.0% with copy-constraint | results 2026-12-27 | measured |
-| Trainer speed, real tokens/s | math 1.66x, biology 1.94x, monolithic 1.53x | trainer-speed | measured |
-| Peak VRAM, fast vs legacy bench | math 2.16 to 1.77 GB (18.1% less); biology 2.17 to 1.63 GB (24.9% less); monolithic 3.56 to 2.60 GB (27.0% less) | trainer-speed | measured |
-| Full biology selective seed 0 wall time | 130.4 s to 51.5 s, same low val range | trainer-speed | measured |
+| Finding                                             | Value                                                                                                            | Source             | Kind     |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------ | -------- |
+| LoRA-only math theory after H1 expansion            | 0/96 train exact, all 3 seeds                                                                                    | H1 results         | measured |
+| Selective math rows                                 | 211 rows, 3.936% of 124M trainable                                                                               | rows results       | measured |
+| Selective math theory test                          | mean 48.61% (11/24, 11/24, 13/24)                                                                                | rows results       | measured |
+| Monolithic math theory test on the same 24-item set | mean 36.11% (8/24, 9/24, 9/24)                                                                                   | rows results       | measured |
+| Selective biology test, adapter forced              | mean 48.45% vs monolithic 44.57%                                                                                 | bio-rows results   | measured |
+| Combined selective adapters, H1 expanded set        | 9,719,808 params, 7.839% of 123,999,744                                                                          | bio-rows results   | measured |
+| Expanded frozen set                                 | 105 math concepts, 253 biology facts                                                                             | v3-expand          | measured |
+| Expanded math test, adapter forced                  | selective 15.40% vs monolithic 11.75%                                                                            | v3-expand          | measured |
+| Expanded biology test, adapter forced               | selective 13.57% vs monolithic 5.86%                                                                             | v3-expand          | measured |
+| Combined selective params on expanded set           | 9,826,560, 7.925% of 123,999,744                                                                                 | v3-expand          | measured |
+| Train exact on expanded set                         | math selective 720/735, 674/735, 714/735; biology 1753/1771, 1695/1771, 1744/1771                                | v3-expand          | measured |
+| Word-answer test exact, seed 0                      | math selective 4/124; biology selective 33/420                                                                   | v3-expand          | measured |
+| Math action errors on expanded selective test       | 2, 1, 1 of 210                                                                                                   | v3-expand          | measured |
+| Learned 3-class gate, external misroute             | 64.5% of external prompts sent to a domain adapter                                                               | H1 results         | measured |
+| Arithmetic family, router v2                        | 50.7% base decode to 84.0% with copy-constraint                                                                  | results 2026-12-27 | measured |
+| Trainer speed, real tokens/s                        | math 1.66x, biology 1.94x, monolithic 1.53x                                                                      | trainer-speed      | measured |
+| Peak VRAM, fast vs legacy bench                     | math 2.16 to 1.77 GB (18.1% less); biology 2.17 to 1.63 GB (24.9% less); monolithic 3.56 to 2.60 GB (27.0% less) | trainer-speed      | measured |
+| Full biology selective seed 0 wall time             | 130.4 s to 51.5 s, same low val range                                                                            | trainer-speed      | measured |
 
 The 92-99% train exact range on the expanded set is memorization: held-out wording stays low for every arm.
 
@@ -103,11 +103,11 @@ The 92-99% train exact range on the expanded set is memorization: held-out wordi
 
 Issue [#59](https://github.com/faku-org/cortex/issues/59) records a local, uncommitted probe:
 
-| Finding | Value | Kind |
-| --- | --- | --- |
-| Two-part questions | 100 items (50 independent, 50 dependent), gold plan given | measured, issue #59 |
-| Median time to first answer | 438 ms to 82 ms when each part is emitted as soon as it is ready | measured, issue #59; GPU had other load |
-| Dependent part after a wrong first number | 0/26 correct; the model never abstained | measured, issue #59 |
+| Finding                                   | Value                                                            | Kind                                    |
+| ----------------------------------------- | ---------------------------------------------------------------- | --------------------------------------- |
+| Two-part questions                        | 100 items (50 independent, 50 dependent), gold plan given        | measured, issue #59                     |
+| Median time to first answer               | 438 ms to 82 ms when each part is emitted as soon as it is ready | measured, issue #59; GPU had other load |
+| Dependent part after a wrong first number | 0/26 correct; the model never abstained                          | measured, issue #59                     |
 
 These numbers must be remeasured on a free GPU with selective adapters before they are treated as Hive 3.1 baselines.
 
@@ -127,14 +127,14 @@ P0 finishes those 19 evals, writes `docs/results-*.md`, and opens a draft PR. Th
 
 ## 4. Diagnosed failure modes
 
-| Mode | Evidence | Kind |
-| --- | --- | --- |
-| Answer-type confusion | Math word questions answered with a frequent training number such as `100` or `2` | measured, v3-expand |
-| Another memorized concept's answer | Biology misses such as `timina` to `uracilo`, `lisosoma` to `membrana` | measured, bio-rows |
-| Wrong action routing | Theory prompts sent to `execute`: 11/24 test on H1 expanded adapters; expanded v3 math action errors 2, 1, 1 | measured |
-| Arithmetic copy errors | Router v2 arithmetic 50.7% without copy-constraint; Hive math execute still near 50% on the H1 replay set | measured |
-| Error cascades | Dependent composition: 0/26 after a wrong first number | measured, issue #59 |
-| Small-model overconfidence | Outcome ECE 0.475 on router v1; Hive theory diagnosis showed high confidence on wrong or garbled answers | measured |
+| Mode                               | Evidence                                                                                                     | Kind                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------- |
+| Answer-type confusion              | Math word questions answered with a frequent training number such as `100` or `2`                            | measured, v3-expand |
+| Another memorized concept's answer | Biology misses such as `timina` to `uracilo`, `lisosoma` to `membrana`                                       | measured, bio-rows  |
+| Wrong action routing               | Theory prompts sent to `execute`: 11/24 test on H1 expanded adapters; expanded v3 math action errors 2, 1, 1 | measured            |
+| Arithmetic copy errors             | Router v2 arithmetic 50.7% without copy-constraint; Hive math execute still near 50% on the H1 replay set    | measured            |
+| Error cascades                     | Dependent composition: 0/26 after a wrong first number                                                       | measured, issue #59 |
+| Small-model overconfidence         | Outcome ECE 0.475 on router v1; Hive theory diagnosis showed high confidence on wrong or garbled answers     | measured            |
 
 ## 5. Hypotheses attributed to Faku
 
@@ -207,18 +207,18 @@ Hive 3.1 keeps every V3.1 item already defined in [`docs/hive-v3.md`](hive-v3.md
 
 ### 6.0 Spec items by source
 
-| Item | Source |
-| --- | --- |
-| Own base, LoRA adapters, typed module contracts, policy gateway router, deny with structured reason | `docs/hive-v3.md` |
-| Hybrid multi-tenant memory: BM25 plus dense, per-tenant collections, `propose_update` / `confirm_update`, verifiable delete | `docs/hive-v3.md` V3.1 |
-| Personality: style layer from user memory preferences; not a source of truth | `docs/hive-v3.md` V3.1 |
-| Nodes: typed contract, blackboard, token/time/round budget, elevated permissions logged, modules may read each other only inside the node | `docs/hive-v3.md` V3.1 |
-| External modules with signed manifests: adapter format, domain, data license/provenance, capabilities, evals, hash; sandbox acceptance before enable | `docs/hive-v3.md` V3.1 |
-| Node memory writes: node only proposes; Memory confirms | `docs/hive-v3.md` open decision, proposed |
-| Guardrails: deterministic allow/deny with auditable code and reason | `docs/hive-v3.md` |
-| Selective embedding rows | measured Hive work after H1, kept in 3.1 |
-| Hybrid router with confidence and no-adapter option | 2026-12-30/31 brief, extends #58 |
-| Interpretation step, typed tag IR trace, content contracts, `consult`, JSONL audit, logit lens / J-lens | 2026-12-30/31 brief |
+| Item                                                                                                                                                 | Source                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Own base, LoRA adapters, typed module contracts, policy gateway router, deny with structured reason                                                  | `docs/hive-v3.md`                         |
+| Hybrid multi-tenant memory: BM25 plus dense, per-tenant collections, `propose_update` / `confirm_update`, verifiable delete                          | `docs/hive-v3.md` V3.1                    |
+| Personality: style layer from user memory preferences; not a source of truth                                                                         | `docs/hive-v3.md` V3.1                    |
+| Nodes: typed contract, blackboard, token/time/round budget, elevated permissions logged, modules may read each other only inside the node            | `docs/hive-v3.md` V3.1                    |
+| External modules with signed manifests: adapter format, domain, data license/provenance, capabilities, evals, hash; sandbox acceptance before enable | `docs/hive-v3.md` V3.1                    |
+| Node memory writes: node only proposes; Memory confirms                                                                                              | `docs/hive-v3.md` open decision, proposed |
+| Guardrails: deterministic allow/deny with auditable code and reason                                                                                  | `docs/hive-v3.md`                         |
+| Selective embedding rows                                                                                                                             | measured Hive work after H1, kept in 3.1  |
+| Hybrid router with confidence and no-adapter option                                                                                                  | 2026-12-30/31 brief, extends #58          |
+| Interpretation step, typed tag IR trace, content contracts, `consult`, JSONL audit, logit lens / J-lens                                              | 2026-12-30/31 brief                       |
 
 V3.0 in `docs/hive-v3.md` allowed at most one router pass plus one module, with no nodes and no dense memory. Hive 3.1 keeps that hop budget for the first served path. V3.1 items stay in the spec and in later phases. Dense retrieval is added only if it improves measured recall, as `docs/hive-v3.md` already requires.
 
@@ -242,22 +242,22 @@ V3.0 in `docs/hive-v3.md` allowed at most one router pass plus one module, with 
 
 One JSON object per query, one object per line:
 
-| Field | Content |
-| --- | --- |
-| `query_id` | Stable id |
-| `prompt` | Raw user text |
-| `interpretation` | Canonical question, senses, ambiguity flags |
-| `concepts` | Concept bottleneck list |
-| `router` | Action, module or none, probabilities, reason, syntax vs learned disagreement |
-| `modules_called` | Ordered list, including `consult` hops and node id if a node was opened |
-| `trace` | Typed tag IR |
-| `contracts` | Each check and pass/fail |
-| `memory` | Tenant, collections read, cards, propose/confirm ids |
-| `personality` | Style layer applied; must not change facts |
-| `manifest` | External module hash if a signed plugin ran |
-| `confidence` | Calibrated scores |
-| `answer` | Final mixed answer or abstention |
-| `lens` | Optional logit-lens / J-lens top tokens per layer |
+| Field            | Content                                                                       |
+| ---------------- | ----------------------------------------------------------------------------- |
+| `query_id`       | Stable id                                                                     |
+| `prompt`         | Raw user text                                                                 |
+| `interpretation` | Canonical question, senses, ambiguity flags                                   |
+| `concepts`       | Concept bottleneck list                                                       |
+| `router`         | Action, module or none, probabilities, reason, syntax vs learned disagreement |
+| `modules_called` | Ordered list, including `consult` hops and node id if a node was opened       |
+| `trace`          | Typed tag IR                                                                  |
+| `contracts`      | Each check and pass/fail                                                      |
+| `memory`         | Tenant, collections read, cards, propose/confirm ids                          |
+| `personality`    | Style layer applied; must not change facts                                    |
+| `manifest`       | External module hash if a signed plugin ran                                   |
+| `confidence`     | Calibrated scores                                                             |
+| `answer`         | Final mixed answer or abstention                                              |
+| `lens`           | Optional logit-lens / J-lens top tokens per layer                             |
 
 ### 6.2 Compact typed tag IR (draft)
 
@@ -431,12 +431,12 @@ Retained V3.1 items from `docs/hive-v3.md` (not new inventions of this brief). E
 
 ## 8. Expected scaling (judgment, not measured)
 
-| Own base | Judgment |
-| --- | --- |
+| Own base     | Judgment                                                                                                 |
+| ------------ | -------------------------------------------------------------------------------------------------------- |
 | 124M (today) | Hive PoC. Adapters can beat monolithic on narrow frozen tests. Held-out wording and routing remain weak. |
-| 350M | Router, classifier, and tool use in narrow domains become usable. |
-| 1B | Useful Spanish assistant for narrow tool tasks where modularity pays. |
-| 4B | Acceptable general assistant. |
+| 350M         | Router, classifier, and tool use in narrow domains become usable.                                        |
+| 1B           | Useful Spanish assistant for narrow tool tasks where modularity pays.                                    |
+| 4B           | Acceptable general assistant.                                                                            |
 
 The biggest lever is pretraining tokens of our own base. Hive modules do not replace that lever.
 
@@ -451,13 +451,13 @@ The biggest lever is pretraining tokens of our own base. Hive modules do not rep
 
 ## 10. Issue map
 
-| Phase | Issues |
-| --- | --- |
-| P0 | #67 close-out still In Progress; #56 closed and Done; PRs #53 #54 #62 #63 #64 Done |
-| P1 | #66 audit traces |
-| P2 | #58 hybrid router |
-| P3 | #57, #59, #65 content contracts and consult |
-| P4 | #68 typed tag IR |
-| P5 | #37 tokenizer audit, #69 teacher distillation |
-| P6 | #38 end-to-end eval |
-| P7 | #39, #40, #41, #60, #61, #70 RSI loop, #71 diffusion track; V3.1 memory, personality, nodes, signed manifests from `docs/hive-v3.md` stay in P7 until separately issued |
+| Phase | Issues                                                                                                                                                                  |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P0    | #67 close-out still In Progress; #56 closed and Done; PRs #53 #54 #62 #63 #64 Done                                                                                      |
+| P1    | #66 audit traces                                                                                                                                                        |
+| P2    | #58 hybrid router                                                                                                                                                       |
+| P3    | #57, #59, #65 content contracts and consult                                                                                                                             |
+| P4    | #68 typed tag IR                                                                                                                                                        |
+| P5    | #37 tokenizer audit, #69 teacher distillation                                                                                                                           |
+| P6    | #38 end-to-end eval                                                                                                                                                     |
+| P7    | #39, #40, #41, #60, #61, #70 RSI loop, #71 diffusion track; V3.1 memory, personality, nodes, signed manifests from `docs/hive-v3.md` stay in P7 until separately issued |
