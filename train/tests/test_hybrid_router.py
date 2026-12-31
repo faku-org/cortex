@@ -2,6 +2,8 @@
 
 from common import check
 
+from hive_hybrid_analyze import classify_failure
+from hive_hybrid_eval import gold_lens_layer
 from hybrid_router import (
     auroc,
     combine_confidence,
@@ -57,5 +59,33 @@ check(abs(conf_h["score"] - 0.1) < 1e-9, "high first-token entropy lowers combin
 check(auroc([0.9, 0.8, 0.1, 0.2], [1, 1, 0, 0]) == 1.0, "perfect AUROC")
 sel = selective_accuracy([0.9, 0.2, 0.8, 0.1], [1, 0, 1, 0], 0.5)
 check(sel["accuracy"] == 1.0, "selective accuracy keeps the high-confidence half")
+
+check(
+    classify_failure(
+        {
+            "e2e_ok": False,
+            "gold_route": "math",
+            "family": "math",
+            "router": {"reason": {"module_route": "abstain"}},
+            "module": {"name": "abstain"},
+        }
+    )
+    == "in_domain_abstain",
+    "taxonomy labels in-domain abstain",
+)
+lens = {
+    "positions": [
+        {
+            "name": "answer_0",
+            "layers": [
+                {"layer": 0, "top": [{"id": 1}]},
+                {"layer": 7, "top": [{"id": 99}]},
+            ],
+        }
+    ]
+}
+# encode("primo") first id is used only as a smoke that the helper returns a dict
+info = gold_lens_layer(lens, "primo")
+check("never" in info and "first_layer" in info, "gold lens helper returns layer info")
 
 print("hybrid router tests ok")

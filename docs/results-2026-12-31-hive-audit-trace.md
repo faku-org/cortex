@@ -5,7 +5,7 @@ Hardware: local NVIDIA RTX 5070. Inference only. No training. No paid compute.
 Schema: `hive.audit.trace` version 1. Spec: [`docs/hive-audit-trace.md`](hive-audit-trace.md).
 Issue: [#66](https://github.com/faku-org/cortex/issues/66).
 
-Faku's requirement for this phase: auditability is critical, and the model must always show its reasoning. Tracing stays off unless a flag is passed.
+Faku's requirement for this phase: auditability is critical, and the model must always show its reasoning. Tracing stays off unless a flag is passed. The traces are a developer analysis tool. They exist so we can inspect what the model did and improve it. They are not mainly a user-facing feature, so latency overhead is secondary.
 
 ## Question
 
@@ -42,7 +42,7 @@ All numbers in this section are **measured** on the RTX 5070 unless marked other
 | Trace on           |   122.367 |         +17.51% |
 | Trace + logit lens |   190.691 |         +83.12% |
 
-The P1 plan estimated trace overhead under 20%. Trace-only stays under that estimate. The optional lens dump does not: +83.12% on this 12-item set. Lens remains off unless `--audit-lens` is passed.
+The P1 plan estimated trace overhead under 20%. Trace-only stays under that estimate. The optional lens dump does not: +83.12% on this 12-item set. That overhead is acceptable for developer analysis runs. Serving can still leave tracing off unless a dump is requested. Lens remains off unless `--audit-lens` is passed.
 
 Mean times on the same 12 items were higher than the medians (trace mean 238.284 ms, trace+lens mean 372.699 ms) because a few queries paid a colder path. The reported overhead uses medians.
 
