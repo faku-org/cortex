@@ -124,6 +124,15 @@ def load_adapter_state(model: nn.Module, state: dict[str, torch.Tensor]) -> None
     extra = sorted(set(state) - set(own))
     if missing or extra:
         raise KeyError(f"adapter no coincide: faltan={missing[:3]} sobran={extra[:3]}")
+    bad_shapes = [
+        f"{k}: adapter {tuple(v.shape)} != model {tuple(own[k].shape)}"
+        for k, v in state.items()
+        if tuple(v.shape) != tuple(own[k].shape)
+    ]
+    if bad_shapes:
+        shown = "; ".join(bad_shapes[:3])
+        more = f" (+{len(bad_shapes) - 3} more)" if len(bad_shapes) > 3 else ""
+        raise ValueError(f"adapter shape mismatch: {shown}{more}")
     with torch.no_grad():
         for k, v in state.items():
             own[k].copy_(v.to(own[k].device, own[k].dtype))

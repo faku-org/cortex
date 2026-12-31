@@ -404,7 +404,12 @@ loudly and early: a missing-rank config silently falling back to rank 8
 (all 96 shapes mismatch; today this surfaces only as a cryptic copy
 error), any config-vs-tensor rank mismatch, and degenerate broadcastable
 shape mismatches that today pass silently. Implementation remains
-deferred to a separate commit, as approved. No behavior was changed.
+deferred to a separate commit, as approved. No behavior was changed in
+that report-only pass. Implemented after Phase 2 in the separate
+strict-shape commit on this branch: `load_adapter_state` now raises
+`ValueError` naming the mismatched keys and shapes before copying, with
+unit tests in `train/tests/test_adapter.py` covering a broadcastable
+shape and a wrong-rank shape. Valid adapters load exactly as before.
 
 ### Phase 1 amendments: selective-rows rerun and CPU counts (pre-registered)
 
