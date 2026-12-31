@@ -106,8 +106,36 @@ def _wilson(n_ok, n, z=1.96):
     return {"low": max(0.0, center - half), "high": min(1.0, center + half)}
 
 
-def _eval_split(model, examples, samples, graph_path, temperature, device, selected, theory):
-    raw = _eval_rows(model, examples, graph_path, temperature, device, grammar=False)
+def _eval_split(
+    model,
+    examples,
+    samples,
+    graph_path,
+    temperature,
+    device,
+    selected,
+    theory,
+    audit_out=None,
+    audit_lens=False,
+    audit_seed=None,
+    audit_module=None,
+    audit_base_ckpt=None,
+    audit_adapter_ckpt=None,
+):
+    raw = _eval_rows(
+        model,
+        examples,
+        graph_path,
+        temperature,
+        device,
+        grammar=False,
+        audit_out=audit_out,
+        audit_lens=audit_lens,
+        audit_seed=audit_seed,
+        audit_module=audit_module,
+        audit_base_ckpt=audit_base_ckpt,
+        audit_adapter_ckpt=audit_adapter_ckpt,
+    )
     rows = []
     for ex, r in zip(examples, raw):
         rows.append(
@@ -232,9 +260,16 @@ def main():
         "--action-temperature",
         default=str(MAIN / "runs" / "router-125m-v2-ext" / "calibration.json"),
     )
+    ap.add_argument(
+        "--audit-trace",
+        help="write per-query JSONL audit traces (off by default)",
+    )
+    ap.add_argument("--audit-lens", action="store_true")
     args = ap.parse_args()
     if not args.adapter and not args.monolithic_ckpt:
         raise SystemExit("need --adapter or --monolithic-ckpt")
+    if args.audit_trace:
+        Path(args.audit_trace).unlink(missing_ok=True)
 
     data = load_domain_data(
         Path(args.v2_dir),
@@ -322,6 +357,12 @@ def main():
             args.device,
             selected_for_oov,
             theory,
+            audit_out=args.audit_trace,
+            audit_lens=args.audit_lens,
+            audit_seed=args.seed,
+            audit_module=args.domain if args.adapter else "monolithic",
+            audit_base_ckpt=args.monolithic_ckpt or args.base,
+            audit_adapter_ckpt=args.adapter,
         )
 
     out = Path(args.out)

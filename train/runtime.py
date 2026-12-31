@@ -31,6 +31,7 @@ import os
 import re
 import shutil
 import subprocess
+import time
 import unicodedata
 from pathlib import Path
 
@@ -46,6 +47,18 @@ from actions import (
     MIN_VOCAB,
     RESULT_ID,
     SPECIAL_IDS,
+)
+from audit_trace import (
+    SCHEMA_NAME,
+    SCHEMA_VERSION,
+    build_lens_positions,
+    checkpoint_record,
+    confidence_summary,
+    empty_record,
+    interpretation_placeholder,
+    logit_lens_dump,
+    tok_text,
+    token_stats,
 )
 from copyconstraint import QueryCopy, ScriptCopy, relation_words
 from grammar import Grammar, combine
@@ -184,6 +197,14 @@ class Router:
         kv_cache=True,
         grammar=True,
         action_model=None,
+        audit_trace=False,
+        audit_lens=False,
+        audit_lens_k=5,
+        audit_seed=None,
+        audit_module=None,
+        audit_base_ckpt=None,
+        audit_adapter_ckpt=None,
+        audit_query_id=None,
     ):
         self.model, self.T, self.device, self.autocast, self.k = (
             model,
@@ -218,6 +239,23 @@ class Router:
         )
         self.bm25 = self.retriever  # alias historico
         self.model.eval()
+        # Audit traces are off by default and must not change greedy tokens.
+        self.audit_trace = bool(audit_trace)
+        self.audit_lens = bool(audit_lens)
+        self.audit_lens_k = int(audit_lens_k)
+        self.audit_seed = audit_seed
+        self.audit_module = audit_module
+        self.audit_base_ckpt = audit_base_ckpt
+        self.audit_adapter_ckpt = audit_adapter_ckpt
+        self.audit_query_id = audit_query_id
+        self.last_trace = None
+        self._audit_tokens = []
+        self._audit_stage = "call"
+        self._audit_latency = {}
+        self._audit_ckpt_cache = None
+        self._audit_prompt_ids = []
+        self._audit_action_id = None
+        self._audit_generated = []
         self.banned = torch.zeros(model.wte.weight.size(0), dtype=torch.bool)
         self.banned[EOT] = True  # <|endoftext|> no es parte del formato
         for i in SPECIAL_IDS.values():
@@ -249,7 +287,7 @@ class Router:
             lg, new_past = mdl.forward_cached(x, past)
         return lg[0, -1].float().cpu(), new_past
 
-    def _pick(self, lg, proc, out):
+    def _masked(self, lg, proc, out):
         lg = lg.clone()
         lg[self.banned] = -float("inf")
         if proc is not None:
@@ -262,7 +300,25 @@ class Router:
                     (keep & ~self.banned).any()
                 ):  # si la mascara no deja nada, se cae a la v1
                     lg[~keep] = -float("inf")
-        return int(lg.argmax())
+        return lg
+
+    def _pick(self, lg, proc, out):
+        return int(self._masked(lg, proc, out).argmax())
+
+    def _audit_record_token(self, lg, proc, out, token_id, stage):
+        if not self.audit_trace:
+            return
+        stats = token_stats(self._masked(lg, proc, out), token_id)
+        self._audit_tokens.append(
+            {
+                "id": int(token_id),
+                "text": tok_text(int(token_id)),
+                "p": stats["p"],
+                "entropy": stats["entropy"],
+                "stage": stage,
+            }
+        )
+        self._audit_generated.append(int(token_id))
 
     def _decode(self, ids, max_new, proc=None, stream=False, model=None):
         """Greedy hasta `<|end|>`; devuelve los ids generados (sin el end). `proc.allowed(out)` -> mascara bool o None.
@@ -281,6 +337,7 @@ class Router:
                 t = self._pick(lg, proc, out)
                 if t == END_ID:
                     break
+                self._audit_record_token(lg, proc, out, t, self._audit_stage)
                 out.append(t)
                 if stream:
                     self._emit("token", text=decode(out))
@@ -294,9 +351,11 @@ class Router:
                     clen += 1
             return out
         for _ in range(max_new):
-            t = self._pick(self._logits(ids + out, model=mdl), proc, out)
+            lg = self._logits(ids + out, model=mdl)
+            t = self._pick(lg, proc, out)
             if t == END_ID:
                 break
+            self._audit_record_token(lg, proc, out, t, self._audit_stage)
             out.append(t)
             if stream:
                 self._emit("token", text=decode(out))
@@ -309,6 +368,10 @@ class Router:
         if self.no_search:  # ablacion router sin grafo: search fuera del ruteo
             lg[ACTIONS.index("search")] = -float("inf")
         p = F.softmax(lg / self.T, -1)
+        if self.audit_trace:
+            self._audit_raw_action_logits = {
+                a: round(float(lg[i]), 6) for i, a in enumerate(ACTIONS)
+            }
         return (
             ACTIONS[int(p.argmax())],
             {a: float(p[i]) for i, a in enumerate(ACTIONS)},
@@ -317,9 +380,15 @@ class Router:
 
     def run_direct(self, prompt: str, max_new=96) -> dict:
         """Linea base answer_only: genera la respuesta directo (P \\n T <|end|>), sin acciones ni herramientas."""
+        if self.audit_trace:
+            self._audit_begin(prompt)
+            self._audit_t_gen = time.perf_counter()
+            self._audit_stage = "answer"
+            self._audit_prompt_ids = encode(prompt)[-(self.model.block_size - 1) :]
+            self._audit_action_id = ANSWER_ID
         ids = encode(prompt + ANSWER_SEP)[-(self.model.block_size - max_new - 1) :]
         text = decode(self._decode(ids, max_new))
-        return {
+        res = {
             "prompt": prompt,
             "action": "answer",
             "probs": None,
@@ -336,9 +405,146 @@ class Router:
             "error": None,
             "raw": ACTION_TOKENS["answer"] + text,
         }
+        return self._audit_return(prompt, res)
+
+    def _audit_begin(self, prompt: str):
+        self.last_trace = None
+        self._audit_tokens = []
+        self._audit_stage = "call"
+        self._audit_latency = {}
+        self._audit_prompt_ids = []
+        self._audit_action_id = None
+        self._audit_generated = []
+        if self.audit_seed is not None:
+            torch.manual_seed(int(self.audit_seed))
+        self._audit_t0 = time.perf_counter()
+
+    def _audit_checkpoints(self):
+        if self._audit_ckpt_cache is not None:
+            return self._audit_ckpt_cache
+        self._audit_ckpt_cache = {
+            "base": checkpoint_record(self.audit_base_ckpt),
+            "adapter": checkpoint_record(self.audit_adapter_ckpt),
+        }
+        return self._audit_ckpt_cache
+
+    def _audit_finish(self, prompt: str, res: dict):
+        t_lens0 = time.perf_counter()
+        query_id = self.audit_query_id or prompt
+        rec = empty_record(query_id, prompt, self.audit_seed)
+        rec["interpretation"] = interpretation_placeholder()
+        reason_kind = "rule" if self.no_search else "learned_score"
+        reason_detail = (
+            "search banned by no_search rule; remaining actions use learned scores"
+            if self.no_search
+            else "argmax of calibrated action-token softmax"
+        )
+        rec["router"] = {
+            "action_probs": res.get("probs"),
+            "chosen_action": res.get("action"),
+            "reason": {"kind": reason_kind, "detail": reason_detail},
+            "temperature": self.T,
+            "raw_logits": getattr(self, "_audit_raw_action_logits", None),
+        }
+        rec["module"] = {
+            "name": self.audit_module
+            or ("adapter" if self.audit_adapter_ckpt else "base"),
+            "adapter": self.audit_adapter_ckpt,
+        }
+        rec["generation"] = {
+            "tokens": list(self._audit_tokens),
+            "text": res.get("final") if res.get("final") is not None else res.get("call_text"),
+            "stages": sorted({t.get("stage") for t in self._audit_tokens}),
+        }
+        calls = res.get("calls") or []
+        search_calls = [c for c in calls if c.get("action") == "search"]
+        exec_calls = [c for c in calls if c.get("action") == "execute"]
+        if res.get("action") == "search" or search_calls:
+            rec["search"] = {
+                "query": (search_calls[0]["text"] if search_calls else res.get("call_text")),
+                "hits": res.get("retrieved_hits")
+                or [
+                    {"id": i} if not isinstance(i, dict) else i
+                    for i in (res.get("retrieved") or [])
+                ],
+                "not_found": bool(res.get("not_found")),
+            }
+        if res.get("action") == "execute" or exec_calls:
+            first_exec = exec_calls[0] if exec_calls else None
+            rec["execute"] = {
+                "script": first_exec["text"] if first_exec else res.get("call_text"),
+                "n_calls": len(exec_calls),
+                "valid": False
+                if res.get("invalid_script")
+                else (first_exec.get("valid") if first_exec else None),
+                "sandbox_ok": (not res.get("exec_error"))
+                if first_exec and first_exec.get("result") is not None
+                else None,
+                "result": first_exec.get("result") if first_exec else res.get("tool_result"),
+                "error": res.get("error"),
+                "calls": exec_calls,
+            }
+        rec["answer"] = res.get("final")
+        rec["outcome"] = res.get("outcome")
+        rec["confidence"] = confidence_summary(
+            self._audit_tokens, res.get("confidence")
+        )
+        rec["checkpoints"] = self._audit_checkpoints()
+        rec["schema"] = SCHEMA_NAME
+        rec["schema_version"] = SCHEMA_VERSION
+        lens_ms = 0.0
+        if self.audit_lens and hasattr(self.model, "blocks"):
+            prompt_ids = list(self._audit_prompt_ids)
+            generated = list(self._audit_generated)
+            full_ids = prompt_ids + (
+                [self._audit_action_id] if self._audit_action_id is not None else []
+            ) + generated
+            positions = build_lens_positions(
+                full_ids, len(prompt_ids), generated, max_answer=16
+            )
+            lens_model = (
+                self.model
+                if res.get("action") == "answer"
+                else self.action_model
+            )
+            rec["lens"] = logit_lens_dump(
+                lens_model, full_ids, positions, top_k=self.audit_lens_k
+            )
+            lens_ms = rec["lens"].get("ms") or 0.0
+        else:
+            rec["lens"] = None
+        total_ms = (time.perf_counter() - self._audit_t0) * 1000
+        rec["latency_ms"] = {
+            **self._audit_latency,
+            "lens": round(lens_ms, 3),
+            "total": round(total_ms, 3),
+        }
+        self.last_trace = rec
+        return rec
+
+    def _audit_return(self, prompt: str, res: dict) -> dict:
+        if self.audit_trace:
+            if "generate" not in self._audit_latency:
+                t_gen = getattr(self, "_audit_t_gen", None)
+                self._audit_latency["generate"] = (
+                    round((time.perf_counter() - t_gen) * 1000, 3) if t_gen else 0.0
+                )
+            self._audit_finish(prompt, res)
+        return res
 
     def run(self, prompt: str, world=None, max_new=None) -> dict:
+        if self.audit_trace:
+            self._audit_begin(prompt)
+            t_route = time.perf_counter()
         act, probs, ids = self.route(prompt)
+        if self.audit_trace:
+            self._audit_latency["route"] = round(
+                (time.perf_counter() - t_route) * 1000, 3
+            )
+            self._audit_prompt_ids = list(ids)
+            self._audit_action_id = SPECIAL_IDS[ACTION_TOKENS[act]]
+            self._audit_t_gen = time.perf_counter()
+            self._audit_stage = "answer" if act == "answer" else "call"
         self._emit("route", probs=probs, action=act, temperature=self.T)
         res = {
             "prompt": prompt,
@@ -360,7 +566,7 @@ class Router:
         if act == "abstain":
             res["raw"] = res["raw_final"] = ACTION_TOKENS[act]
             self._emit_final(res)
-            return res
+            return self._audit_return(prompt, res)
         budget = max_new or {"answer": 96, "search": 48, "execute": 320}[act]
         self._emit(
             "call", n=1, action=act, copy=self.copy_constraint and act != "answer"
@@ -372,7 +578,7 @@ class Router:
         if act == "answer":
             res["final"] = text
             self._emit_final(res)
-            return res
+            return self._audit_return(prompt, res)
         results: list[
             str
         ] = []  # resultados de herramientas ya inyectados (fuente de la copia en los execute siguientes)
@@ -385,6 +591,16 @@ class Router:
                 scored = self.retriever.search_scored(text, self.k)
                 cards = [n for n, _ in scored]
                 res["retrieved"] = [n["id"] for n in cards]
+                if self.audit_trace:
+                    res["retrieved_hits"] = [
+                        {
+                            "id": n["id"],
+                            "label": n.get("label"),
+                            "content": n.get("content"),
+                            "score": round(sc, 3),
+                        }
+                        for n, sc in scored
+                    ]
                 nf = n_call == 1 and (
                     not cards
                     or scored[0][1] < self.search_min_score
@@ -419,7 +635,7 @@ class Router:
                     )
                     call["result"] = "not_found"
                     self._emit_final(res)
-                    return res
+                    return self._audit_return(prompt, res)
                 nf_inject = nf and not self.search_check
                 r = (
                     "not_found"
@@ -433,7 +649,7 @@ class Router:
                     res.update(invalid_script=True, error=v["error"], outcome="abstain")
                     call["valid"] = False
                     self._emit_final(res)
-                    return res
+                    return self._audit_return(prompt, res)
                 run = exec_script(text, world, "run", self.memory)
                 if self.memory is not None and isinstance(run.get("wegraph"), dict):
                     self.memory.clear()
@@ -466,7 +682,7 @@ class Router:
                         raw_call=ACTION_TOKENS["search"] + text,
                     )
                     self._emit_final(res)
-                    return res
+                    return self._audit_return(prompt, res)
                 if nxt == "execute" and n_call < self.max_calls:
                     act = "execute"
                     ids = ids + [SPECIAL_IDS[ACTION_TOKENS[act]]]
@@ -489,9 +705,11 @@ class Router:
                 continue
             break
         self._emit("answering")
+        if self.audit_trace:
+            self._audit_stage = "answer"
         res["final"] = decode(self._decode(ids + [ANSWER_ID], 96, stream=True))
         self._emit_final(res)
-        return res
+        return self._audit_return(prompt, res)
 
     def _emit_final(self, res: dict):
         self._emit(
@@ -517,6 +735,8 @@ class Router:
             procs.append(QueryCopy(prompt))
         proc = combine(*procs) if procs else None
         gen_model = self.model if act == "answer" else self.action_model
+        if self.audit_trace:
+            self._audit_stage = "answer" if act == "answer" else act
         return decode(self._decode(ids, budget, proc, stream=True, model=gen_model))
 
     def _next_action(self, ids) -> str:
@@ -601,6 +821,17 @@ if __name__ == "__main__":
         action="store_true",
         help="desactiva la gramatica de execute (validar despues de generar, v1)",
     )
+    ap.add_argument(
+        "--audit-trace",
+        action="store_true",
+        help="emit a per-query audit trace (off by default)",
+    )
+    ap.add_argument(
+        "--audit-lens",
+        action="store_true",
+        help="include optional logit-lens dump (requires --audit-trace)",
+    )
+    ap.add_argument("--audit-seed", type=int, default=None)
     ap.add_argument("prompt")
     a = ap.parse_args()
     from wegraph import make_retriever
@@ -618,5 +849,12 @@ if __name__ == "__main__":
         retriever=retriever,
         kv_cache=not a.no_kv_cache,
         grammar=not a.no_grammar,
+        audit_trace=a.audit_trace or a.audit_lens,
+        audit_lens=a.audit_lens,
+        audit_seed=a.audit_seed,
+        audit_base_ckpt=a.ckpt,
     )
-    print(json.dumps(r.run(a.prompt), indent=2, ensure_ascii=False))
+    out = r.run(a.prompt)
+    print(json.dumps(out, indent=2, ensure_ascii=False))
+    if r.last_trace is not None:
+        print(json.dumps(r.last_trace, indent=2, ensure_ascii=False))

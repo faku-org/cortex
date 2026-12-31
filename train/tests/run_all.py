@@ -23,6 +23,7 @@ for t in [
     "test_kv_cache.py",
     "test_grammar.py",
     "test_serve_openai.py",
+    "test_audit_trace.py",
 ]:
     print(f"=== {t}", flush=True)
     r = subprocess.run([sys.executable, t], cwd=here)

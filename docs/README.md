@@ -84,6 +84,8 @@ RTX 5070 (12 GB), Ryzen 7 5700X, 32 GB RAM. Desde cero con bf16 y AdamW, el tech
 - [hive-v3-plan.md](hive-v3-plan.md): plan de ejecución de Hive v3 y decisiones propuestas (#37–#41).
 - [results-2026-11-17.md](results-2026-11-17.md): primera comparación router vs línea base, lectura y próximos pasos.
 - [hive-v3.md](hive-v3.md): diseño de Hive v3 (router central, módulos de dominio, contratos, nodos, tokenizer y looped transformers).
+- [hive-audit-trace.md](hive-audit-trace.md): per-query JSONL audit traces and optional logit-lens dumps.
+- [results-2026-12-31-hive-audit-trace.md](results-2026-12-31-hive-audit-trace.md): P1 identity, overhead, and example-trace readings.
 - [applications/README.md](applications/README.md): borradores para pedir cómputo (TRC, Nebius, CloudRift, Anthropic). No enviados.
 
 - [experiments/referencias.md](experiments/referencias.md): aprender mediante referencias (reglas inventadas, pesos vs grafo).
