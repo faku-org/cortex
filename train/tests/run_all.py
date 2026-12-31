@@ -25,6 +25,7 @@ for t in [
     "test_grammar.py",
     "test_serve_openai.py",
     "test_audit_trace.py",
+    "test_hybrid_router.py",
 ]:
     print(f"=== {t}", flush=True)
     r = subprocess.run([sys.executable, t], cwd=here)

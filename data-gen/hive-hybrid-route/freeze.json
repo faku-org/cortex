@@ -1,0 +1,15 @@
+{
+  "n": 200,
+  "families": {
+    "math": 34,
+    "arithmetic": 34,
+    "biology": 34,
+    "ood": 34,
+    "ambiguous": 32,
+    "multitopic": 32
+  },
+  "sha256": {
+    "test.jsonl": "8342a3ccf13f0d791ca6a8cdd9fccbd09358efe3095f6b5bbd25644bb4da4d2b"
+  },
+  "note": "Frozen before P2 training and evaluation. Not used for selection."
+}
