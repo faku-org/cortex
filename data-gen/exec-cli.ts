@@ -30,8 +30,14 @@ type Req =
 const AsyncFunction = Object.getPrototypeOf(async function () {})
   .constructor as new (code: string) => unknown
 
+const EMPTY_NUMERIC =
+  /\b(BigInt|Number|parseInt|parseFloat)\s*\(\s*(?:""|'')\s*\)/
+const EMPTY_NUMERIC_TPL = /\b(BigInt|Number|parseInt|parseFloat)\s*\(\s*``\s*\)/
+
 export function validateScript(code: string): string | null {
   if (code.trim() === '') return 'script vacío'
+  const emptyNum = code.match(EMPTY_NUMERIC) ?? code.match(EMPTY_NUMERIC_TPL)
+  if (emptyNum) return `literal numérico vacío en ${emptyNum[1]}`
   const denied = DENY.exec(code)
   if (denied) return `token prohibido: ${denied[0]}`
   const bad = checkOps(code)
