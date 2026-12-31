@@ -227,6 +227,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--arm", required=True)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--splits", default="train,val,test")
     ap.add_argument(
         "--action-temperature",
         default=str(MAIN / "runs" / "router-125m-v2-ext" / "calibration.json"),
@@ -308,7 +309,10 @@ def main():
         report["trainable_share_of_base"] = 1.0
 
     selected_for_oov = None if selected is None else selected
-    for split in ("train", "val", "test"):
+    requested = [s.strip() for s in args.splits.split(",") if s.strip()]
+    for split in requested:
+        if split not in splits:
+            raise SystemExit(f"unknown split: {split}")
         report["splits"][split] = _eval_split(
             model,
             splits[split],
@@ -330,7 +334,7 @@ def main():
         "n_selected_rows": report["n_selected_rows"],
         "n_trainable": report["n_trainable"],
     }
-    for split in ("train", "val", "test"):
+    for split in requested:
         d = report["splits"][split]
         summary[split] = {
             "exact": d["exact"],

@@ -33,8 +33,8 @@ from adapter import (
     load_adapter_state,
     lora_state_dict,
     save_adapter,
-    trainable_params,
 )
+from hive_fast import merged_microbatch_loss, pack_sample, static_pad_len
 from hive_h1_data import load_domain_data
 from selective_wte import (
     BASE_PARAM_COUNT,
@@ -45,7 +45,7 @@ from selective_wte import (
     unfreeze_full_wte,
     wte_payload,
 )
-from sft import collate, weighted_loss
+from sft import weighted_loss
 from sft_format import to_xy
 from train import atomic_save, lr_at, truncate_metrics
 
@@ -94,6 +94,10 @@ DEFAULTS = {
         "select": "theory-targets",
         "lr": 5e-5,
         "min_lr": 5e-6,
+    },
+    "trainer": {
+        "path": "fast",
+        "compile": True,
     },
 }
 
@@ -193,6 +197,8 @@ def load_config(args) -> dict:
         k: v for k, v in cli.items() if v is not None and (not isinstance(v, dict) or v)
     }
     cfg = deep_update(cfg, cli)
+    if args.legacy_trainer:
+        cfg["trainer"] = {"path": "legacy", "compile": False}
     if args.device:
         cfg["device"] = args.device
     if args.dataset_seed is not None:
@@ -276,6 +282,7 @@ def main():
     ap.add_argument("--compile", dest="compile_override", action="store_true")
     ap.add_argument("--no-compile", dest="compile_override", action="store_false")
     ap.set_defaults(compile_override=None)
+    ap.add_argument("--legacy-trainer", action="store_true")
     ap.add_argument("--device", default=None)
     a = ap.parse_args()
 
@@ -299,8 +306,12 @@ def main():
             cfg["train"]["max_steps"] = a.max_steps
         if a.compile_override is False:
             cfg["train"]["compile"] = False
+            cfg.setdefault("trainer", {})["compile"] = False
         if a.compile_override is True:
             cfg["train"]["compile"] = True
+            cfg.setdefault("trainer", {})["compile"] = True
+        if a.legacy_trainer:
+            cfg["trainer"] = {"path": "legacy", "compile": False}
         if a.device:
             cfg["device"] = a.device
     else:
@@ -309,6 +320,10 @@ def main():
     device = cfg.get("device") or ("cuda" if torch.cuda.is_available() else "cpu")
     use_cuda = device.startswith("cuda")
     tr = cfg["train"]
+    trainer_cfg = cfg.get("trainer") or {"path": "fast", "compile": True}
+    trainer_path = trainer_cfg.get("path", "fast")
+    if trainer_path not in ("fast", "legacy"):
+        raise SystemExit(f"unknown trainer path: {trainer_path}")
     arm = cfg["arm"]
     domain = cfg["domain"]
     if arm == "modular" and domain not in ("math", "biology"):
@@ -361,7 +376,7 @@ def main():
         )
         if embed_mode == "selective":
             row_ids = select_row_ids(data, embed_cfg.get("select", "theory-targets"))
-            attach_selective_rows(model, row_ids)
+            attach_selective_rows(model, row_ids, efficient=(trainer_path == "fast"))
         elif embed_mode == "full":
             unfreeze_full_wte(model)
         elif embed_mode != "none":
@@ -482,6 +497,10 @@ def main():
         "embed": embed_cfg if arm == "modular" else None,
         "n_selected_rows": 0 if row_ids is None else len(row_ids),
         "train": tr,
+        "trainer": {
+            "path": trainer_path,
+            "compile": bool(trainer_cfg.get("compile", trainer_path == "fast")),
+        },
         "tokens_per_step": tokens_per_step,
         "n_trainable": n_trainable,
         "n_row_params": n_row_params,
@@ -498,8 +517,46 @@ def main():
     )
 
     raw_model = model
-    if tr.get("compile"):
+    use_compile = bool(tr.get("compile"))
+    if trainer_path == "fast" and use_cuda and trainer_cfg.get("compile", True):
+        use_compile = True
+    if a.compile_override is False:
+        use_compile = False
+    if a.compile_override is True:
+        use_compile = True
+    if use_compile:
         model = torch.compile(model)
+    cfg_out["trainer"]["compile"] = bool(use_compile)
+
+    packed_rows = {}
+    pad_to = T
+    if trainer_path == "fast":
+        packed_lists = []
+        for dom in data.values():
+            for _, samples in dom["train_pools"]:
+                for sample in samples:
+                    row = pack_sample(
+                        sample,
+                        T,
+                        float(tr["action_weight"]),
+                        float(tr["copy_weight"]),
+                    )
+                    packed_rows[id(sample)] = row
+                    packed_lists.append(row)
+        for dom in data.values():
+            for samples in dom["val_parts"].values():
+                for sample in samples:
+                    packed_lists.append(
+                        pack_sample(
+                            sample,
+                            T,
+                            float(tr["action_weight"]),
+                            float(tr["copy_weight"]),
+                        )
+                    )
+        pad_to = static_pad_len(packed_lists, T)
+        cfg_out["pad_to"] = pad_to
+    (out / "config.json").write_text(json.dumps(cfg_out, indent=2), encoding="utf-8")
 
     f = open(out / "metrics.jsonl", "a", buffering=1)
 
@@ -509,14 +566,18 @@ def main():
     def domain_val_loss(dom_name, batch_size):
         dom = data[dom_name]
         parts = {}
+        eval_model = raw_model
+        eval_len = pad_to if trainer_path == "fast" else T
         for name, samples in dom["val_parts"].items():
-            model.eval()
+            eval_model.eval()
             tot, wsum = 0.0, 0.0
             with torch.no_grad():
                 for i in range(0, len(samples), batch_size):
-                    x, y, w = collate_fixed(samples[i : i + batch_size], T, 1.0, device)
+                    x, y, w = collate_fixed(
+                        samples[i : i + batch_size], eval_len, 1.0, device
+                    )
                     with torch.autocast("cuda", dtype=dtype, enabled=use_cuda):
-                        logits, _ = model(x)
+                        logits, _ = eval_model(x)
                     ce = F.cross_entropy(
                         logits.float().view(-1, logits.size(-1)),
                         y.view(-1),
@@ -614,26 +675,45 @@ def main():
             )
         model.train()
         t0 = time.perf_counter()
-        tot, ntok = 0.0, 0
-        for _ in range(int(tr["grad_accum"])):
-            samples = [draw() for _ in range(int(tr["batch_size"]))]
-            x, y, w = collate_fixed(
-                samples, T, float(tr["action_weight"]), device, float(tr["copy_weight"])
-            )
+        tot, ntok, nreal = 0.0, 0, 0
+        if trainer_path == "legacy":
+            for _ in range(int(tr["grad_accum"])):
+                samples = [draw() for _ in range(int(tr["batch_size"]))]
+                x, y, w = collate_fixed(
+                    samples, T, float(tr["action_weight"]), device, float(tr["copy_weight"])
+                )
+                with torch.autocast("cuda", dtype=dtype, enabled=use_cuda):
+                    logits, _ = model(x)
+                loss = weighted_loss(logits, y, w) / int(tr["grad_accum"])
+                loss.backward()
+                tot += loss.item()
+                ntok += x.numel()
+                nreal += sum(len(to_xy(s, T, float(tr["action_weight"]), float(tr["copy_weight"]))[0]) for s in samples)
+        else:
+            micro_rows = []
+            for _ in range(int(tr["grad_accum"])):
+                samples = [draw() for _ in range(int(tr["batch_size"]))]
+                micro_rows.append([packed_rows[id(s)] for s in samples])
             with torch.autocast("cuda", dtype=dtype, enabled=use_cuda):
-                logits, _ = model(x)
-            loss = weighted_loss(logits, y, w) / int(tr["grad_accum"])
+                loss, nreal, ntok = merged_microbatch_loss(model, micro_rows, pad_to, device)
             loss.backward()
-            tot += loss.item()
-            ntok += x.numel()
+            tot = float(loss.detach())
         torch.nn.utils.clip_grad_norm_(params, float(tr["grad_clip"]))
         opt.step()
         opt.zero_grad(set_to_none=True)
-        if embed_mode == "selective":
+        check_rows = embed_mode == "selective" and (
+            trainer_path == "legacy"
+            or step == 1
+            or step % int(tr["ckpt_interval"]) == 0
+            or step == int(tr["max_steps"])
+        )
+        if check_rows:
             assert_unselected_unchanged(raw_model.wte.weight.data, frozen_wte, row_ids)
-        if use_cuda:
+        if use_cuda and (step % 10 == 0 or step == 1):
             torch.cuda.synchronize()
-        tps = ntok / max(time.perf_counter() - t0, 1e-6)
+        dt = max(time.perf_counter() - t0, 1e-6)
+        tps = ntok / dt
+        real_tps = nreal / dt
         vram = torch.cuda.max_memory_allocated() / 1e9 if use_cuda else 0.0
         log(
             step=step,
@@ -642,6 +722,8 @@ def main():
             ppl=math.exp(min(tot, 20)),
             lr=lr,
             tokens_per_s=tps,
+            real_tokens_per_s=real_tps,
+            pad_to=pad_to if trainer_path == "fast" else T,
             vram_gb=vram,
             elapsed_s=round(time.time() - t_start, 2),
         )
@@ -705,6 +787,9 @@ def main():
         "best_val": best_val,
         "elapsed_s": round(elapsed, 2),
         "peak_vram_gb": torch.cuda.max_memory_allocated() / 1e9 if use_cuda else 0.0,
+        "trainer_path": trainer_path,
+        "pad_to": pad_to if trainer_path == "fast" else T,
+        "compile": bool(use_compile),
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     f.close()
