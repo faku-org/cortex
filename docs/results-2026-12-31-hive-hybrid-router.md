@@ -32,23 +32,23 @@ Example traces: [`docs/hive-hybrid-examples/`](hive-hybrid-examples/).
 
 All pass/fail numbers are hybrid arm (c) on the fresh set, mean of 3 seeds.
 
-| Criterion | Target | Result | Verdict |
-| --- | --- | --- | --- |
-| Adapter false-activation on gold `base` or `abstain` | <= 10% | 2.27% (3/132) | PASS |
-| In-domain routing accuracy on math + arithmetic + biology | >= 90% | 53.59% | FAIL |
-| ECE after val calibration | <= 0.10 | 0.301 | FAIL |
-| Rule/score disagreement AUROC for misroutes | >= 0.70 | 0.658 | FAIL |
-| No handwritten dataset-template guard | required | not used | PASS |
+| Criterion                                                 | Target   | Result        | Verdict |
+| --------------------------------------------------------- | -------- | ------------- | ------- |
+| Adapter false-activation on gold `base` or `abstain`      | <= 10%   | 2.27% (3/132) | PASS    |
+| In-domain routing accuracy on math + arithmetic + biology | >= 90%   | 53.59%        | FAIL    |
+| ECE after val calibration                                 | <= 0.10  | 0.301         | FAIL    |
+| Rule/score disagreement AUROC for misroutes               | >= 0.70  | 0.658         | FAIL    |
+| No handwritten dataset-template guard                     | required | not used      | PASS    |
 
 The hybrid router meets the serving constraint on adapter leakage. It misses in-domain routing, calibration, and the disagreement AUROC gate. Overall verdict: **FAIL**.
 
 ## Routing on the fresh set
 
-| Arm | Overall acc | In-domain acc | Adapter false rate | ECE | Disagree AUROC |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Rules | 78.50% | 70.59% | 6.06% | 0.215 | 0.500 |
-| Learned | 39.17% | 42.16% | 67.93% | 0.298 | 0.865 |
-| Hybrid | 71.83% | 53.59% | 2.27% | 0.301 | 0.658 |
+| Arm     | Overall acc | In-domain acc | Adapter false rate |   ECE | Disagree AUROC |
+| ------- | ----------: | ------------: | -----------------: | ----: | -------------: |
+| Rules   |      78.50% |        70.59% |              6.06% | 0.215 |          0.500 |
+| Learned |      39.17% |        42.16% |             67.93% | 0.298 |          0.865 |
+| Hybrid  |      71.83% |        53.59% |              2.27% | 0.301 |          0.658 |
 
 Hybrid family accuracy, mean of 3 seeds: arithmetic 100%, OOD 100%, ambiguous 93.75%, multi-topic 78.13%, math 32.35%, biology 28.43%.
 
@@ -62,41 +62,41 @@ Hybrid routing confidence is poorly calibrated. Low-confidence bins often contai
 
 Combined end-to-end confidence on the fresh hybrid path, mean of 3 seeds:
 
-| Metric | Value |
-| --- | ---: |
-| AUROC of low confidence vs verifier failure | 0.607 |
-| Selective accuracy at coverage 0.80 | 45.21% |
-| Selective accuracy at coverage 0.50 | 49.67% |
-| Fresh hybrid exact match at full coverage | 45.67% |
-| ECE of combined confidence vs verifier success | 0.214 |
+| Metric                                         |  Value |
+| ---------------------------------------------- | -----: |
+| AUROC of low confidence vs verifier failure    |  0.607 |
+| Selective accuracy at coverage 0.80            | 45.21% |
+| Selective accuracy at coverage 0.50            | 49.67% |
+| Fresh hybrid exact match at full coverage      | 45.67% |
+| ECE of combined confidence vs verifier success |  0.214 |
 
 Low confidence is a weak predictor of verifier failure. Dropping to 50% coverage raises exact match by only a few points. The first-token and operand signals from P1 remain useful local diagnostics. They do not rescue routing calibration here.
 
 Seed 0 hybrid routing reliability bins:
 
-| Bin | n | Accuracy | Mean confidence |
-| --- | ---: | ---: | ---: |
-| 0.0-0.1 | 22 | 0.636 | 0.051 |
-| 0.1-0.2 | 17 | 0.765 | 0.148 |
-| 0.2-0.3 | 18 | 0.500 | 0.252 |
-| 0.3-0.4 | 20 | 0.600 | 0.353 |
-| 0.4-0.5 | 23 | 0.870 | 0.463 |
-| 0.5-0.6 | 11 | 0.727 | 0.555 |
-| 0.6-0.7 | 23 | 0.478 | 0.656 |
-| 0.7-0.8 | 23 | 0.870 | 0.744 |
-| 0.8-0.9 | 16 | 0.688 | 0.840 |
-| 0.9-1.0 | 27 | 0.889 | 0.984 |
+| Bin     |   n | Accuracy | Mean confidence |
+| ------- | --: | -------: | --------------: |
+| 0.0-0.1 |  22 |    0.636 |           0.051 |
+| 0.1-0.2 |  17 |    0.765 |           0.148 |
+| 0.2-0.3 |  18 |    0.500 |           0.252 |
+| 0.3-0.4 |  20 |    0.600 |           0.353 |
+| 0.4-0.5 |  23 |    0.870 |           0.463 |
+| 0.5-0.6 |  11 |    0.727 |           0.555 |
+| 0.6-0.7 |  23 |    0.478 |           0.656 |
+| 0.7-0.8 |  23 |    0.870 |           0.744 |
+| 0.8-0.9 |  16 |    0.688 |           0.840 |
+| 0.9-1.0 |  27 |    0.889 |           0.984 |
 
 ## End-to-end
 
 Mean of 3 seeds. Fresh exact match includes OOD routing credit for hybrid and oracle. Monolithic has no abstain route, so ambiguous and multi-topic items score 0.
 
-| Set | Hybrid | Oracle module | Monolithic |
-| --- | ---: | ---: | ---: |
-| Fresh exact, all 200 | 45.67% | 54.83% | 4.50% |
+| Set                       |                          Hybrid |       Oracle module |       Monolithic |
+| ------------------------- | ------------------------------: | ------------------: | ---------------: |
+| Fresh exact, all 200      |                          45.67% |              54.83% |            4.50% |
 | Fresh exact, scorable 166 | seed 0/1/2: 33.7 / 34.9 / 34.9% | 45.8 / 44.6 / 46.4% | 4.8 / 5.4 / 6.0% |
-| v3 math test | 1.27% | 15.24% | 11.90% |
-| v3 biology test | 0.99% | 13.57% | 5.80% |
+| v3 math test              |                           1.27% |              15.24% |           11.90% |
+| v3 biology test           |                           0.99% |              13.57% |            5.80% |
 
 Paired 95% bootstrap CIs, hybrid minus oracle, fresh all-200: seed 0 -10.0 pt [-14.5, -6.0], seed 1 -8.0 pt [-11.5, -4.5], seed 2 -9.5 pt [-13.5, -5.5].
 
