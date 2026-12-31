@@ -19,7 +19,7 @@ Goal: a useful small LLM whose routing and self-testing reduce hallucination.
 
 **Non-negotiable.** The base and the architecture stay our own. An external pretrained base is never adopted to save compute. External models may act only as teachers for distilled data, or as eval judges.
 
-Hive 3.1 extends the v3 design in [`docs/hive-v3.md`](hive-v3.md) and the execution plan in [`docs/hive-v3-plan.md`](hive-v3-plan.md). Current router actions in code (`train/actions.py`, `train/sft_format.py`) are `answer`, `search`, `execute` (JavaScript in a sandbox), `abstain`, plus `search` then `execute` chains.
+Hive 3.1 extends the v3 design in [`docs/hive-v3.md`](hive-v3.md) and the execution plan in [`docs/hive-v3-plan.md`](hive-v3-plan.md). It keeps the V3.1 roadmap already written there: hybrid multi-tenant memory, personality, nodes with blackboard and budget, and external modules with signed manifests. Those items are not dropped. Current router actions in code (`train/actions.py`, `train/sft_format.py`) are `answer`, `search`, `execute` (JavaScript in a sandbox), `abstain`, plus `search` then `execute` chains.
 
 ## 2. Method
 
@@ -38,17 +38,39 @@ A phase that misses its criterion is a result, not a reason to move the goalpost
 
 ## 3. Progress so far
 
-PRs #53, #54, #62 and #63 are already merged into `dev` (verified 2026-12-31). The remaining close-out work is the paused generalization experiment.
+Faku merged PRs #53, #54, #62, #63 and #64 into `dev`. Dev head is `0de9a6b` (`Merge pull request #64`). Those five PRs are Done. The remaining P0 close-out work is the paused generalization experiment. Issue #56 is closed.
+
+The merged docs on `dev` were re-read after `git fetch origin` and `git merge --no-ff origin/dev` (already up to date at `0de9a6b`): [`docs/results-2026-12-30-hive-h1.md`](results-2026-12-30-hive-h1.md), [`docs/results-2026-12-30-hive-rows.md`](results-2026-12-30-hive-rows.md), [`docs/results-2026-12-30-hive-bio-rows.md`](results-2026-12-30-hive-bio-rows.md), [`docs/results-2026-12-30-hive-v3-expand.md`](results-2026-12-30-hive-v3-expand.md), [`docs/results-2026-12-30-hive-trainer-speed.md`](results-2026-12-30-hive-trainer-speed.md), [`docs/hive-v3.md`](hive-v3.md). Baseline numbers in section 3.2 match those files.
 
 ### 3.1 Merged pull requests
 
 | PR | What landed | Status |
 | --- | --- | --- |
-| [#52](https://github.com/faku-org/cortex/pull/52) | H1 modular adapters vs monolithic fine-tune, expanded follow-up | merged (measured) |
-| [#53](https://github.com/faku-org/cortex/pull/53) | Guard reporting split from the learned gate; theory diagnosis D1-D4 | merged |
-| [#54](https://github.com/faku-org/cortex/pull/54) | Selective tied embedding rows for math and biology | merged |
-| [#62](https://github.com/faku-org/cortex/pull/62) | 105 math + 253 biology concepts, frozen paraphrase test | merged |
-| [#63](https://github.com/faku-org/cortex/pull/63) | Faster Hive trainer, same loss | merged |
+| [#52](https://github.com/faku-org/cortex/pull/52) | H1 modular adapters vs monolithic fine-tune, expanded follow-up | Done (measured; later superseded, see 3.1.1) |
+| [#53](https://github.com/faku-org/cortex/pull/53) | Guard reporting split from the learned gate; theory diagnosis D1-D4 | Done |
+| [#54](https://github.com/faku-org/cortex/pull/54) | Selective tied embedding rows for math and biology | Done |
+| [#62](https://github.com/faku-org/cortex/pull/62) | 105 math + 253 biology concepts, frozen paraphrase test | Done |
+| [#63](https://github.com/faku-org/cortex/pull/63) | Faster Hive trainer, same loss | Done |
+| [#64](https://github.com/faku-org/cortex/pull/64) | Apache-2.0 coverage for the published weights | Done |
+
+### 3.1.1 PR #52 numbers that are superseded
+
+These H1 figures were measured and remain in [`docs/results-2026-12-30-hive-h1.md`](results-2026-12-30-hive-h1.md). They are not the Hive 3.1 baseline.
+
+| PR #52 figure | Value | Kind |
+| --- | --- | --- |
+| Expanded guarded modular vs monolithic, math | 44.83% vs 49.04% | measured, later superseded |
+| Expanded guarded modular vs monolithic, biology | 34.11% vs 44.57% | measured, later superseded |
+| Original 2-class domain router accuracy | 99.87% | measured, later superseded as a routing claim |
+| Zero forgetting on the guarded modular arm | replay deltas 0.00 pt | measured, later superseded |
+
+Why they are superseded:
+
+- PR #53 showed that zero forgetting was by construction. The contract guard matched only two biology suffixes, `Respondé solo con el número.` and `Respondé con una sola palabra.`, and forced the frozen base on every other prompt, including math. Guarded math 44.83% was base-model behavior. The learned gate alone still misrouted 64.5% of external prompts.
+- PR #54 replaced the LoRA-only adapter results with selective embedding rows.
+- PR #62 replaced the old H1 tests with the frozen 105 math / 253 biology paraphrase tests.
+
+The 99.87% router number was in-domain 2-class accuracy on math vs biology. It is not evidence of OOD routing.
 
 ### 3.2 Measured results used as the Hive 3.1 baseline
 
@@ -181,7 +203,26 @@ DiffusionGemma is open, Apache 2.0, 26B MoE with 3.8B active parameters, generat
 
 ## 6. Hive 3.1 specification
 
-Hive 3.1 is:
+Hive 3.1 keeps every V3.1 item already defined in [`docs/hive-v3.md`](hive-v3.md) and adds the items from the 2026-12-30/31 brief. Nothing in the V3.1 list is dropped.
+
+### 6.0 Spec items by source
+
+| Item | Source |
+| --- | --- |
+| Own base, LoRA adapters, typed module contracts, policy gateway router, deny with structured reason | `docs/hive-v3.md` |
+| Hybrid multi-tenant memory: BM25 plus dense, per-tenant collections, `propose_update` / `confirm_update`, verifiable delete | `docs/hive-v3.md` V3.1 |
+| Personality: style layer from user memory preferences; not a source of truth | `docs/hive-v3.md` V3.1 |
+| Nodes: typed contract, blackboard, token/time/round budget, elevated permissions logged, modules may read each other only inside the node | `docs/hive-v3.md` V3.1 |
+| External modules with signed manifests: adapter format, domain, data license/provenance, capabilities, evals, hash; sandbox acceptance before enable | `docs/hive-v3.md` V3.1 |
+| Node memory writes: node only proposes; Memory confirms | `docs/hive-v3.md` open decision, proposed |
+| Guardrails: deterministic allow/deny with auditable code and reason | `docs/hive-v3.md` |
+| Selective embedding rows | measured Hive work after H1, kept in 3.1 |
+| Hybrid router with confidence and no-adapter option | 2026-12-30/31 brief, extends #58 |
+| Interpretation step, typed tag IR trace, content contracts, `consult`, JSONL audit, logit lens / J-lens | 2026-12-30/31 brief |
+
+V3.0 in `docs/hive-v3.md` allowed at most one router pass plus one module, with no nodes and no dense memory. Hive 3.1 keeps that hop budget for the first served path. V3.1 items stay in the spec and in later phases. Dense retrieval is added only if it improves measured recall, as `docs/hive-v3.md` already requires.
+
+### 6.0.1 Combined Hive 3.1 list
 
 - own base
 - adapters: LoRA + selective embedding rows
@@ -189,9 +230,13 @@ Hive 3.1 is:
 - interpretation step
 - typed reasoning trace (concept bottleneck in tag IR), always visible
 - content contracts
-- `consult` action
+- `consult` action (router-mediated; same isolation rule as `request(module, args, reason, budget)` in `docs/hive-v3.md`)
 - per-query JSONL audit trace
 - logit lens / J-lens-style passive audit
+- hybrid multi-tenant memory (`docs/hive-v3.md` V3.1)
+- personality (`docs/hive-v3.md` V3.1)
+- nodes with blackboard and budget (`docs/hive-v3.md` V3.1)
+- external modules with signed manifests (`docs/hive-v3.md` V3.1)
 
 ### 6.1 Per-query JSONL audit schema
 
@@ -204,9 +249,12 @@ One JSON object per query, one object per line:
 | `interpretation` | Canonical question, senses, ambiguity flags |
 | `concepts` | Concept bottleneck list |
 | `router` | Action, module or none, probabilities, reason, syntax vs learned disagreement |
-| `modules_called` | Ordered list, including `consult` hops |
+| `modules_called` | Ordered list, including `consult` hops and node id if a node was opened |
 | `trace` | Typed tag IR |
 | `contracts` | Each check and pass/fail |
+| `memory` | Tenant, collections read, cards, propose/confirm ids |
+| `personality` | Style layer applied; must not change facts |
+| `manifest` | External module hash if a signed plugin ran |
 | `confidence` | Calibrated scores |
 | `answer` | Final mixed answer or abstention |
 | `lens` | Optional logit-lens / J-lens top tokens per layer |
@@ -232,20 +280,24 @@ flowchart TD
   I --> R[Hybrid router with confidence]
   R -->|no adapter| B[Frozen own base]
   R -->|domain| A[LoRA plus selective rows]
-  R -->|search| S[Knowledge cards]
+  R -->|search| S[Hybrid multi-tenant memory]
   R -->|execute| E[JS sandbox]
   R -->|consult| C[Router-mediated module help]
-  R -->|abstain| X[Abstain]
+  R -->|open node| N[Node blackboard and budget]
+  R -->|deny or abstain| X[Deny or abstain]
   B --> T[Typed tag IR trace]
   A --> T
   S --> T
   E --> T
   C --> T
-  T --> K[Content contracts]
-  K --> G{Confidence gate}
+  N --> T
+  T --> K[Content contracts and guardrails]
+  K --> P[Personality style layer]
+  P --> G{Confidence gate}
   G -->|pass| O[Answer plus JSONL audit]
   G -->|fail| I
   L[Logit lens or J-lens passive audit] -.-> T
+  M[Signed external module manifest] -.-> A
 ```
 
 ## 7. Phases
@@ -254,15 +306,17 @@ Expected improvements below are **expected**, not measured. GPU budgets are **es
 
 ### P0. Close current work
 
+**Done.** PRs #53, #54, #62, #63 and #64 are merged into `dev` at `0de9a6b`. Issue #56 (dataset expansion) is closed. Project status for those items is Done.
+
 **Hypothesis.** The paused paraphrase-augmentation run can be finished and reported without changing the frozen #62 test, and the remaining evals will confirm or falsify the partial math gain.
 
 **Success criterion.** 19 remaining evals complete; results doc with 3-seed numbers where available; draft PR from `exp/hive-v3-generalize`; frozen test hashes unchanged.
 
 **Expected improvement.** None claimed until the evals finish.
 
-**Depends on.** Local checkpoints on the paused branch. PRs #53 #54 #62 #63 are already merged.
+**Depends on.** Local checkpoints on the paused branch. The merge close-out of #53 #54 #62 #63 #64 is Done.
 
-**GPU budget.** Eval only, estimated 2-6 h.
+**GPU budget.** Eval only, estimated 2-6 h. Issue [#67](https://github.com/faku-org/cortex/issues/67) stays In Progress until those evals finish.
 
 ### P1. Audit trace and logit lens
 
@@ -344,7 +398,9 @@ Reuses [#38](https://github.com/faku-org/cortex/issues/38).
 
 **GPU budget.** Eval-heavy, estimated 4-8 h. Monolithic replay control retrain estimated 1-2 h.
 
-### P7. Scale, RSI loop, diffusion track, third domain, planner
+P6 is the V3.0-style two-module eval from `docs/hive-v3.md`: shared base, adapters, contracts, latency budget. Nodes and dense hybrid memory stay out of the P6 hop budget.
+
+### P7. Scale, RSI loop, diffusion track, third domain, planner, and retained V3.1 items
 
 Reuses [#40](https://github.com/faku-org/cortex/issues/40), [#41](https://github.com/faku-org/cortex/issues/41), [#39](https://github.com/faku-org/cortex/issues/39), [#61](https://github.com/faku-org/cortex/issues/61), [#60](https://github.com/faku-org/cortex/issues/60).
 
@@ -360,11 +416,18 @@ Reuses [#40](https://github.com/faku-org/cortex/issues/40), [#41](https://github
 - Planner (#60): beat a no-plan baseline on split and dependency F1; compare with the gold plan from #59.
 - Diffusion track: design note only in this phase unless a later plan authorizes a small own-base diffusion head.
 
-**Expected improvement.** See section 8. Judgment, not measured.
+Retained V3.1 items from `docs/hive-v3.md` (not new inventions of this brief). Each extra hop must pay measured p50/p95 latency, RAM, and VRAM, as that doc already requires.
 
-**Depends on.** P5 tokenizer decision, P6 124M end-to-end baseline.
+- Hybrid multi-tenant memory: keep BM25/graph first; add dense retrieval only if recall rises on a frozen set. Tenant collections, read/write permissions, `propose_update` / `confirm_update`, verifiable delete. Success: dense recall beats BM25 by a pre-registered margin, or dense stays off. Cross-tenant read rate = 0.
+- Personality: style adapter or composed policy from user preferences. Success: style metrics change; fact exact match and deny behavior do not change by more than 1 pt.
+- Nodes with blackboard and budget: router opens a node only for multi-module tasks. Node may propose memory writes; Memory confirms. Success: two-module node tasks beat isolated single-module answers on a frozen set; budget overruns deny with a structured reason; every elevated permission is in the JSONL trace.
+- External modules with signed manifests: plugin fields from `docs/hive-v3.md` (adapter format, domain, license/provenance, capabilities, evals, hash). Success: unsigned or hash-mismatched plugins never enable; accepted plugins pass a frozen sandbox eval; no access to another tenant's weights or memory.
 
-**GPU budget.** 124M Hive repeats estimated 1-2 days. 350M local pretrain estimated 3-14 days as above. No paid compute in this documentation task.
+**Expected improvement.** See section 8. Judgment, not measured. V3.1 hops are expected to add latency; that cost is measured, not assumed away.
+
+**Depends on.** P5 tokenizer decision, P6 124M end-to-end baseline. V3.1 memory, personality, nodes, and signed manifests depend on P6 and on the router deny path.
+
+**GPU budget.** 124M Hive repeats estimated 1-2 days. 350M local pretrain estimated 3-14 days as above. V3.1 memory and node evals estimated 4-8 h after P6. No paid compute in this documentation task.
 
 ## 8. Expected scaling (judgment, not measured)
 
@@ -383,17 +446,18 @@ The biggest lever is pretraining tokens of our own base. Hive modules do not rep
 - Merging PRs
 - Paid APIs or MI300X jobs
 - Adopting an external pretrained base
+- Dropping V3.1 items already defined in `docs/hive-v3.md`
 - The abandoned branch `docs/hive-3.1-research-plan`
 
 ## 10. Issue map
 
 | Phase | Issues |
 | --- | --- |
-| P0 | #67 close-out; #56 marked Done on the roadmap after #62 |
+| P0 | #67 close-out still In Progress; #56 closed and Done; PRs #53 #54 #62 #63 #64 Done |
 | P1 | #66 audit traces |
 | P2 | #58 hybrid router |
 | P3 | #57, #59, #65 content contracts and consult |
 | P4 | #68 typed tag IR |
 | P5 | #37 tokenizer audit, #69 teacher distillation |
 | P6 | #38 end-to-end eval |
-| P7 | #39, #40, #41, #60, #61, #70 RSI loop, #71 diffusion track |
+| P7 | #39, #40, #41, #60, #61, #70 RSI loop, #71 diffusion track; V3.1 memory, personality, nodes, signed manifests from `docs/hive-v3.md` stay in P7 until separately issued |
