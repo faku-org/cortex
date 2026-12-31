@@ -41,6 +41,14 @@ check(
     and len(full["biology"]["train_pools"][0][1]) == 344,
     "biology train pool: 344 exact answer examples",
 )
+limited = load_domain_data(fraction=1.0, theory_train_limit=24)
+check(
+    len(limited["math"]["train_pools"][0][1]) == 24
+    and len(limited["math"]["train_theory_examples"]) == 24
+    and len(limited["math"]["val_parts"]["theory"]) == 24
+    and len(limited["math"]["test_parts"]["theory"]) == 24,
+    "theory_train_limit 24 slices only train theory",
+)
 frac = load_domain_data(fraction=0.01, seed=0)
 check(
     len(frac["math"]["train_pools"][0][1]) == 1

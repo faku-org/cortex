@@ -77,11 +77,14 @@ def load_domain_data(
     bio_dir: Path = BIO_DIR,
     fraction: float = 1.0,
     seed: int = 0,
+    theory_train_limit: int | None = None,
 ) -> dict:
     """Return per-domain pools of Samples, val samples and verifier examples.
 
     fraction < 1 keeps a deterministic 1% style smoke subset (at least one item
     per pool) without changing the official splits used by full runs.
+    theory_train_limit slices only the math theory train pool (used for the
+    theory-only diagnostics); val and test stay unchanged.
     """
     v2_dir, bio_dir = Path(v2_dir), Path(bio_dir)
     if not (v2_dir / "train.jsonl").exists():
@@ -100,6 +103,10 @@ def load_domain_data(
         return [rows[i] for i in idx]
 
     theory = _math_theory_split()
+    if theory_train_limit is not None:
+        if theory_train_limit < 1:
+            raise ValueError("theory_train_limit must be >= 1")
+        theory["train"] = theory["train"][: int(theory_train_limit)]
     ar = _arithmetic_rows(v2_dir)
     for split in ("train", "val", "test"):
         ar[split] = take(ar[split])
@@ -152,6 +159,7 @@ def load_domain_data(
         "val_theory_prompts": [r["prompt"] for r in math_theory_examples["val"]],
         "test_theory_prompts": [r["prompt"] for r in math_theory_examples["test"]],
         "val_examples": math_theory_examples["val"] + ar["val"],
+        "train_theory_examples": math_theory_examples["train"],
         "test_arithmetic": ar["test"],
     }
     biology = {

@@ -51,6 +51,7 @@ DEFAULTS = {
         "v2_dir": str(ROOT / "data-gen" / "out-v2"),
         "bio_dir": str(ROOT / "data-gen" / "out-bio"),
         "fraction": 1.0,
+        "theory_train_limit": None,
     },
     "lora": {
         "rank": 8,
@@ -122,6 +123,7 @@ def load_config(args) -> dict:
                 "v2_dir": args.v2_dir,
                 "bio_dir": args.bio_dir,
                 "fraction": args.fraction,
+                "theory_train_limit": args.theory_train_limit,
             }.items()
             if v is not None
         },
@@ -215,6 +217,7 @@ def main():
     ap.add_argument("--v2-dir")
     ap.add_argument("--bio-dir")
     ap.add_argument("--fraction", type=float)
+    ap.add_argument("--theory-train-limit", type=int)
     ap.add_argument("--dataset-seed", type=int)
     ap.add_argument("--seed", type=int)
     ap.add_argument("--max-steps", type=int)
@@ -291,11 +294,13 @@ def main():
 
     fraction = float(cfg["data"].get("fraction", 1.0))
     data_seed = int(cfg["data"].get("dataset_seed", seed))
+    theory_train_limit = cfg["data"].get("theory_train_limit")
     data = load_domain_data(
         resolve_path(cfg["data"]["v2_dir"]),
         resolve_path(cfg["data"]["bio_dir"]),
         fraction=fraction,
         seed=data_seed,
+        theory_train_limit=theory_train_limit,
     )
     draw = make_draw(cfg, data, rng)
 
@@ -354,6 +359,7 @@ def main():
             **cfg["data"],
             "fraction": fraction,
             "dataset_seed": data_seed,
+            "theory_train_limit": theory_train_limit,
         },
         "lora": cfg["lora"] if arm == "modular" else None,
         "train": tr,

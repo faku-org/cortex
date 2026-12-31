@@ -1,0 +1,998 @@
+{
+  "adapter": "runs\\hive-h1-d4-theory24-s0\\adapter.pt",
+  "theory_train_limit": 24,
+  "max_len": 128,
+  "metrics": {
+    "train": {
+      "n": 24,
+      "exact": 0.0,
+      "action_counts": {
+        "answer": 24
+      },
+      "loss": 1.4805362629440595,
+      "per_example": [
+        {
+          "id": "math-theory-train-primo",
+          "split": "train",
+          "prompt": "¿Qué es un número primo?",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número compo es un entpat mayor que 1 que solo es gatherings div por 1 y por sí mismo.",
+          "call_text": "Un número compo es un entpat mayor que 1 que solo es gatherings div por 1 y por sí mismo.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número compo es un entpat mayor que 1 que solo es gatherings div por 1 y por sí mismo.\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+          "confidence": 0.9585644006729126,
+          "probs": {
+            "answer": 0.9585644006729126,
+            "search": 0.028248876333236694,
+            "execute": 0.0038272631354629993,
+            "abstain": 0.009359543211758137
+          }
+        },
+        {
+          "id": "math-theory-train-primo-extra-1",
+          "split": "train",
+          "prompt": "¿Me explicás qué es un número primo?",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número compo es un entpat mayor que 1 que solo es gatherings� por 1 y por sí mismo.",
+          "call_text": "Un número compo es un entpat mayor que 1 que solo es gatherings� por 1 y por sí mismo.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número compo es un entpat mayor que 1 que solo es gatherings� por 1 y por sí mismo.\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+          "confidence": 0.9689937829971313,
+          "probs": {
+            "answer": 0.9689937829971313,
+            "search": 0.0219520665705204,
+            "execute": 0.0026771477423608303,
+            "abstain": 0.006376996636390686
+          }
+        },
+        {
+          "id": "math-theory-train-primo-extra-2",
+          "split": "train",
+          "prompt": "¿Qué requisitos tiene que cumplir un número para ser primo?",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número compo es un entero mayor que 1 que solo es gatherings Kem por 1 y por sí mismo.",
+          "call_text": "Un número compo es un entero mayor que 1 que solo es gatherings Kem por 1 y por sí mismo.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número compo es un entero mayor que 1 que solo es gatherings Kem por 1 y por sí mismo.\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+          "confidence": 0.9564483761787415,
+          "probs": {
+            "answer": 0.9564483761787415,
+            "search": 0.029708895832300186,
+            "execute": 0.002316863276064396,
+            "abstain": 0.011525911279022694
+          }
+        },
+        {
+          "id": "math-theory-train-primo-extra-3",
+          "split": "train",
+          "prompt": "Si un número solo se divide por 1 y por sí mismo, ¿qué tipo de número es?",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número Pumpo es un entpat mayor que 1 que solo es gatheringsession por 1 y por sí mismo.",
+          "call_text": "Un número Pumpo es un entpat mayor que 1 que solo es gatheringsession por 1 y por sí mismo.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número Pumpo es un entpat mayor que 1 que solo es gatheringsession por 1 y por sí mismo.\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+          "confidence": 0.9734164476394653,
+          "probs": {
+            "answer": 0.9734164476394653,
+            "search": 0.016512222588062286,
+            "execute": 0.003319178707897663,
+            "abstain": 0.006752104498445988
+          }
+        },
+        {
+          "id": "math-theory-train-compuesto",
+          "split": "train",
+          "prompt": "¿Qué es un número compuesto?",
+          "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entpat es par victim es gatherings� por 2.",
+          "call_text": "Un número entpat es par victim es gatherings� por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entpat es par victim es gatherings� por 2.\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+          "confidence": 0.9642443060874939,
+          "probs": {
+            "answer": 0.9642443060874939,
+            "search": 0.023024318739771843,
+            "execute": 0.0028079135809093714,
+            "abstain": 0.009923514910042286
+          }
+        },
+        {
+          "id": "math-theory-train-compuesto-extra-1",
+          "split": "train",
+          "prompt": "¿Me explicás qué es un número compuesto?",
+          "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entpat es par victim es gatherings Mem por 2.",
+          "call_text": "Un número entpat es par victim es gatherings Mem por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entpat es par victim es gatherings Mem por 2.\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+          "confidence": 0.9642848372459412,
+          "probs": {
+            "answer": 0.9642848372459412,
+            "search": 0.024268902838230133,
+            "execute": 0.0022752108052372932,
+            "abstain": 0.009170988574624062
+          }
+        },
+        {
+          "id": "math-theory-train-compuesto-extra-2",
+          "split": "train",
+          "prompt": "¿Qué caracteriza a un número compuesto?",
+          "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entpatuesto es un entpat mayor que 1 que tiene más de Sel gatheringsisores.",
+          "call_text": "Un número entpatuesto es un entpat mayor que 1 que tiene más de Sel gatheringsisores.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entpatuesto es un entpat mayor que 1 que tiene más de Sel gatheringsisores.\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+          "confidence": 0.9586957693099976,
+          "probs": {
+            "answer": 0.9586957693099976,
+            "search": 0.026804985478520393,
+            "execute": 0.0023223061580210924,
+            "abstain": 0.01217697560787201
+          }
+        },
+        {
+          "id": "math-theory-train-compuesto-extra-3",
+          "split": "train",
+          "prompt": "¿Qué condición tiene que cumplir un entero para ser compuesto?",
+          "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número ent asteroids es parerouesto es un entero mayor que 1 que tiene más de Selomeverisores.",
+          "call_text": "Un número ent asteroids es parerouesto es un entero mayor que 1 que tiene más de Selomeverisores.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número ent asteroids es parerouesto es un entero mayor que 1 que tiene más de Selomeverisores.\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+          "confidence": 0.9316759705543518,
+          "probs": {
+            "answer": 0.9316759705543518,
+            "search": 0.04408089816570282,
+            "execute": 0.0025740456767380238,
+            "abstain": 0.02166914939880371
+          }
+        },
+        {
+          "id": "math-theory-train-par",
+          "split": "train",
+          "prompt": "¿Qué caracteriza a un número par?",
+          "gold_answer": "Un número entero es par si es divisible por 2.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entpat es par victim es gatheringskt por 2.",
+          "call_text": "Un número entpat es par victim es gatheringskt por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entpat es par victim es gatheringskt por 2.\", se esperaba \"Un número entero es par si es divisible por 2.\"",
+          "confidence": 0.9497959017753601,
+          "probs": {
+            "answer": 0.9497959017753601,
+            "search": 0.0345454104244709,
+            "execute": 0.004212959669530392,
+            "abstain": 0.01144573837518692
+          }
+        },
+        {
+          "id": "math-theory-train-par-extra-1",
+          "split": "train",
+          "prompt": "¿Qué es un número par?",
+          "gold_answer": "Un número entero es par si es divisible por 2.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entpat es par victim es gatherings crystall por 2.",
+          "call_text": "Un número entpat es par victim es gatherings crystall por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entpat es par victim es gatherings crystall por 2.\", se esperaba \"Un número entero es par si es divisible por 2.\"",
+          "confidence": 0.9455774426460266,
+          "probs": {
+            "answer": 0.9455774426460266,
+            "search": 0.03624953329563141,
+            "execute": 0.0051764813251793385,
+            "abstain": 0.012996414676308632
+          }
+        },
+        {
+          "id": "math-theory-train-par-extra-2",
+          "split": "train",
+          "prompt": "¿Qué tienen en común todos los números pares?",
+          "gold_answer": "Un número entero es par si es divisible por 2.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entpat es par victim es par victim es gatheringsgal por 2.",
+          "call_text": "Un número entpat es par victim es par victim es gatheringsgal por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entpat es par victim es par victim es gatheringsgal por 2.\", se esperaba \"Un número entero es par si es divisible por 2.\"",
+          "confidence": 0.9584736227989197,
+          "probs": {
+            "answer": 0.9584736227989197,
+            "search": 0.02824619971215725,
+            "execute": 0.0023217678535729647,
+            "abstain": 0.010958436876535416
+          }
+        },
+        {
+          "id": "math-theory-train-par-extra-3",
+          "split": "train",
+          "prompt": "¿Cómo se identifica un número par?",
+          "gold_answer": "Un número entero es par si es divisible por 2.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entpat es par victim es par victim es gatherings Olymp por 2.",
+          "call_text": "Un número entpat es par victim es par victim es gatherings Olymp por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entpat es par victim es par victim es gatherings Olymp por 2.\", se esperaba \"Un número entero es par si es divisible por 2.\"",
+          "confidence": 0.9429753422737122,
+          "probs": {
+            "answer": 0.9429753422737122,
+            "search": 0.03810224309563637,
+            "execute": 0.0048977043479681015,
+            "abstain": 0.014024721458554268
+          }
+        },
+        {
+          "id": "math-theory-train-fraccion",
+          "split": "train",
+          "prompt": "¿Qué es una fracción?",
+          "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una fr excludingón easa una oBrita oBrita oBrita oBritathaántas partes iguales de un entpat y se escribe comoRyador sobre concedador.",
+          "call_text": "Una fr excludingón easa una oBrita oBrita oBrita oBritathaántas partes iguales de un entpat y se escribe comoRyador sobre concedador.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una fr excludingón easa una oBrita oBrita oBrita oBritathaántas partes iguales de un entpat y se escribe comoRyador sobre concedador.\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+          "confidence": 0.9721870422363281,
+          "probs": {
+            "answer": 0.9721870422363281,
+            "search": 0.01784530095756054,
+            "execute": 0.005049426574259996,
+            "abstain": 0.004918351303786039
+          }
+        },
+        {
+          "id": "math-theory-train-fraccion-extra-1",
+          "split": "train",
+          "prompt": "¿Me explicás qué es una fracción?",
+          "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una fr discreetón easa una oBritias partes iguales de un entpat y se escribe comoRyador sobre / a big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big",
+          "call_text": "Una fr discreetón easa una oBritias partes iguales de un entpat y se escribe comoRyador sobre / a big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una fr discreetón easa una oBritias partes iguales de un entpat y se escribe comoRyador sobre / a big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big, big\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+          "confidence": 0.9714846611022949,
+          "probs": {
+            "answer": 0.9714846611022949,
+            "search": 0.02033867873251438,
+            "execute": 0.004088348243385553,
+            "abstain": 0.004088348243385553
+          }
+        },
+        {
+          "id": "math-theory-train-fraccion-extra-2",
+          "split": "train",
+          "prompt": "¿Qué representa una fracción dentro de un entero?",
+          "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una fr excludingón bright redBa un ent asteroids mayor que 1 que solo es gatheringsgal por 1 y por sí mismo.",
+          "call_text": "Una fr excludingón bright redBa un ent asteroids mayor que 1 que solo es gatheringsgal por 1 y por sí mismo.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una fr excludingón bright redBa un ent asteroids mayor que 1 que solo es gatheringsgal por 1 y por sí mismo.\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+          "confidence": 0.9604228734970093,
+          "probs": {
+            "answer": 0.9604228734970093,
+            "search": 0.024171706289052963,
+            "execute": 0.005257751327008009,
+            "abstain": 0.010147604160010815
+          }
+        },
+        {
+          "id": "math-theory-train-fraccion-extra-3",
+          "split": "train",
+          "prompt": "¿Qué partes tiene una fracción y cómo se escribe?",
+          "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una fr phaseón easa una oBritada.",
+          "call_text": "Una fr phaseón easa una oBritada.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una fr phaseón easa una oBritada.\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+          "confidence": 0.9754084348678589,
+          "probs": {
+            "answer": 0.9754084348678589,
+            "search": 0.01790444925427437,
+            "execute": 0.002126842737197876,
+            "abstain": 0.004560253582894802
+          }
+        },
+        {
+          "id": "math-theory-train-numerador",
+          "split": "train",
+          "prompt": "¿Qué indica el numerador de una fracción?",
+          "gold_answer": "El numerador indica cuántas partes iguales se toman del entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "El discreetadorreensa cuántas partes iguales se toman del entpat.",
+          "call_text": "El discreetadorreensa cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"El discreetadorreensa cuántas partes iguales se toman del entpat.\", se esperaba \"El numerador indica cuántas partes iguales se toman del entero.\"",
+          "confidence": 0.9743396043777466,
+          "probs": {
+            "answer": 0.9743396043777466,
+            "search": 0.018850795924663544,
+            "execute": 0.0024876787792891264,
+            "abstain": 0.004321828484535217
+          }
+        },
+        {
+          "id": "math-theory-train-numerador-extra-1",
+          "split": "train",
+          "prompt": "¿Qué información nos da el numerador?",
+          "gold_answer": "El numerador indica cuántas partes iguales se toman del entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "El�ador /a cuántas partes iguales se toman del entpat.",
+          "call_text": "El�ador /a cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"El�ador /a cuántas partes iguales se toman del entpat.\", se esperaba \"El numerador indica cuántas partes iguales se toman del entero.\"",
+          "confidence": 0.9660486578941345,
+          "probs": {
+            "answer": 0.9660486578941345,
+            "search": 0.025626465678215027,
+            "execute": 0.0035644962918013334,
+            "abstain": 0.0047604297287762165
+          }
+        },
+        {
+          "id": "math-theory-train-numerador-extra-2",
+          "split": "train",
+          "prompt": "¿Para qué sirve el numerador en una fracción?",
+          "gold_answer": "El numerador indica cuántas partes iguales se toman del entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "El overladorPLEa cuántas partes iguales se toman del entpat.",
+          "call_text": "El overladorPLEa cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"El overladorPLEa cuántas partes iguales se toman del entpat.\", se esperaba \"El numerador indica cuántas partes iguales se toman del entero.\"",
+          "confidence": 0.9739133715629578,
+          "probs": {
+            "answer": 0.9739133715629578,
+            "search": 0.018842549994587898,
+            "execute": 0.002690741093829274,
+            "abstain": 0.004553261678665876
+          }
+        },
+        {
+          "id": "math-theory-train-numerador-extra-3",
+          "split": "train",
+          "prompt": "Si tengo una fracción, ¿qué cuenta el numerador?",
+          "gold_answer": "El numerador indica cuántas partes iguales se toman del entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "El numerador representationa cuántas partes iguales se toman del entero.",
+          "call_text": "El numerador representationa cuántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"El numerador representationa cuántas partes iguales se toman del entero.\", se esperaba \"El numerador indica cuántas partes iguales se toman del entero.\"",
+          "confidence": 0.9472286701202393,
+          "probs": {
+            "answer": 0.9472286701202393,
+            "search": 0.040341343730688095,
+            "execute": 0.003882794175297022,
+            "abstain": 0.008547134697437286
+          }
+        },
+        {
+          "id": "math-theory-train-denominador",
+          "split": "train",
+          "prompt": "¿Qué indica el denominador de una fracción?",
+          "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Eliberador Abua cuántas partes iguales se toman del entpat.",
+          "call_text": "Eliberador Abua cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Eliberador Abua cuántas partes iguales se toman del entpat.\", se esperaba \"El denominador indica en cuántas partes iguales se divide el entero.\"",
+          "confidence": 0.9754543304443359,
+          "probs": {
+            "answer": 0.9754543304443359,
+            "search": 0.017905281856656075,
+            "execute": 0.0024258745834231377,
+            "abstain": 0.004214456770569086
+          }
+        },
+        {
+          "id": "math-theory-train-denominador-extra-1",
+          "split": "train",
+          "prompt": "¿Qué información nos da el denominador?",
+          "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "El�adoribera cuántas partes iguales se toman del entpat.",
+          "call_text": "El�adoribera cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"El�adoribera cuántas partes iguales se toman del entpat.\", se esperaba \"El denominador indica en cuántas partes iguales se divide el entero.\"",
+          "confidence": 0.9652669429779053,
+          "probs": {
+            "answer": 0.9652669429779053,
+            "search": 0.02628812938928604,
+            "execute": 0.003561613615602255,
+            "abstain": 0.004883342422544956
+          }
+        },
+        {
+          "id": "math-theory-train-denominador-extra-2",
+          "split": "train",
+          "prompt": "¿Para qué sirve el denominador en una fracción?",
+          "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "El discreetador Olympa cuántas partes iguales se toman del entpat.",
+          "call_text": "El discreetador Olympa cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"El discreetador Olympa cuántas partes iguales se toman del entpat.\", se esperaba \"El denominador indica en cuántas partes iguales se divide el entero.\"",
+          "confidence": 0.9750381112098694,
+          "probs": {
+            "answer": 0.9750381112098694,
+            "search": 0.01789764314889908,
+            "execute": 0.0026239200960844755,
+            "abstain": 0.004440187476575375
+          }
+        },
+        {
+          "id": "math-theory-train-denominador-extra-3",
+          "split": "train",
+          "prompt": "Si tengo una fracción, ¿qué cuenta el denominador?",
+          "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Elarationador�a cuántas partes iguales se toman del entpat.",
+          "call_text": "Elarationador�a cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Elarationador�a cuántas partes iguales se toman del entpat.\", se esperaba \"El denominador indica en cuántas partes iguales se divide el entero.\"",
+          "confidence": 0.9517601132392883,
+          "probs": {
+            "answer": 0.9517601132392883,
+            "search": 0.03648655116558075,
+            "execute": 0.003605366451665759,
+            "abstain": 0.008147945627570152
+          }
+        }
+      ]
+    },
+    "val": {
+      "n": 24,
+      "exact": 0.0,
+      "action_counts": {
+        "answer": 23,
+        "execute": 1
+      },
+      "loss": 7.696983603544013,
+      "per_example": [
+        {
+          "id": "math-theory-val-primo",
+          "split": "val",
+          "prompt": "Definí número primo.",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entpat es par victim es parero es gatherings� por 2.",
+          "call_text": "Un número entpat es par victim es parero es gatherings� por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entpat es par victim es parero es gatherings� por 2.\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+          "confidence": 0.5823253393173218,
+          "probs": {
+            "answer": 0.5823253393173218,
+            "search": 0.21434301137924194,
+            "execute": 0.120174840092659,
+            "abstain": 0.08315682411193848
+          }
+        },
+        {
+          "id": "math-theory-val-compuesto",
+          "split": "val",
+          "prompt": "Definí número compuesto.",
+          "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entpat es par victim es gatherings Olymp por 2.",
+          "call_text": "Un número entpat es par victim es gatherings Olymp por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entpat es par victim es gatherings Olymp por 2.\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+          "confidence": 0.5175197720527649,
+          "probs": {
+            "answer": 0.5175197720527649,
+            "search": 0.23509900271892548,
+            "execute": 0.13181200623512268,
+            "abstain": 0.11556923389434814
+          }
+        },
+        {
+          "id": "math-theory-val-par",
+          "split": "val",
+          "prompt": "¿Cuándo un número es par?",
+          "gold_answer": "Un número entero es par si es divisible por 2.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entpat es par victim es gatherings� por 2.",
+          "call_text": "Un número entpat es par victim es gatherings� por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entpat es par victim es gatherings� por 2.\", se esperaba \"Un número entero es par si es divisible por 2.\"",
+          "confidence": 0.9400423765182495,
+          "probs": {
+            "answer": 0.9400423765182495,
+            "search": 0.04003528878092766,
+            "execute": 0.005568685010075569,
+            "abstain": 0.014353700913488865
+          }
+        },
+        {
+          "id": "math-theory-val-fraccion",
+          "split": "val",
+          "prompt": "Definí fracción.",
+          "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "El número entpat es par victim es par victim es gatherings Kem por 2.",
+          "call_text": "El número entpat es par victim es par victim es gatherings Kem por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"El número entpat es par victim es par victim es gatherings Kem por 2.\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+          "confidence": 0.6651141047477722,
+          "probs": {
+            "answer": 0.6651141047477722,
+            "search": 0.117221899330616,
+            "execute": 0.18819773197174072,
+            "abstain": 0.0294662918895483
+          }
+        },
+        {
+          "id": "math-theory-val-numerador",
+          "split": "val",
+          "prompt": "¿Qué representa el numerador?",
+          "gold_answer": "El numerador indica cuántas partes iguales se toman del entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Eliberador�a cuántas partes iguales se toman del entpat.",
+          "call_text": "Eliberador�a cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Eliberador�a cuántas partes iguales se toman del entpat.\", se esperaba \"El numerador indica cuántas partes iguales se toman del entero.\"",
+          "confidence": 0.9423685073852539,
+          "probs": {
+            "answer": 0.9423685073852539,
+            "search": 0.04230204597115517,
+            "execute": 0.008067548274993896,
+            "abstain": 0.0072619193233549595
+          }
+        },
+        {
+          "id": "math-theory-val-denominador",
+          "split": "val",
+          "prompt": "¿Qué representa el denominador?",
+          "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Eliberador\u0002a cuántas partes iguales se toman del entpat.",
+          "call_text": "Eliberador\u0002a cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Eliberador\u0002a cuántas partes iguales se toman del entpat.\", se esperaba \"El denominador indica en cuántas partes iguales se divide el entero.\"",
+          "confidence": 0.9447924494743347,
+          "probs": {
+            "answer": 0.9447924494743347,
+            "search": 0.040237609297037125,
+            "execute": 0.007878339849412441,
+            "abstain": 0.007091605104506016
+          }
+        },
+        {
+          "id": "math-theory-val-porcentaje",
+          "split": "val",
+          "prompt": "¿Qué significa por ciento?",
+          "gold_answer": "Un porcentaje expresa una proporción sobre 100: por ejemplo, 25 % es 25 de cada 100.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "El phasea cuántas partes iguales se toman del entpat.",
+          "call_text": "El phasea cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"El phasea cuántas partes iguales se toman del entpat.\", se esperaba \"Un porcentaje expresa una proporción sobre 100: por ejemplo, 25 % es 25 de cada 100.\"",
+          "confidence": 0.9479886889457703,
+          "probs": {
+            "answer": 0.9479886889457703,
+            "search": 0.029446138069033623,
+            "execute": 0.016949428245425224,
+            "abstain": 0.005615760572254658
+          }
+        },
+        {
+          "id": "math-theory-val-perimetro",
+          "split": "val",
+          "prompt": "Definí perímetro.",
+          "gold_answer": "El perímetro es la suma de las longitudes de todos los lados de una figura.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "El gatherings Dynamics número entpat es parNar es parero es gatheringsceived por 2.",
+          "call_text": "El gatherings Dynamics número entpat es parNar es parero es gatheringsceived por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"El gatherings Dynamics número entpat es parNar es parero es gatheringsceived por 2.\", se esperaba \"El perímetro es la suma de las longitudes de todos los lados de una figura.\"",
+          "confidence": 0.6046676635742188,
+          "probs": {
+            "answer": 0.6046676635742188,
+            "search": 0.13152536749839783,
+            "execute": 0.228498175740242,
+            "abstain": 0.03530877083539963
+          }
+        },
+        {
+          "id": "math-theory-val-area",
+          "split": "val",
+          "prompt": "Definí área.",
+          "gold_answer": "El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas.",
+          "gold_action": "answer",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"9\") * BigInt(\"9\"));",
+          "call_text": "return String(BigInt(\"9\") * BigInt(\"9\"));",
+          "verifier_ok": false,
+          "verifier_reason": "acción execute, se esperaba answer",
+          "confidence": 0.43090957403182983,
+          "probs": {
+            "answer": 0.39821580052375793,
+            "search": 0.13545483350753784,
+            "execute": 0.43090957403182983,
+            "abstain": 0.03541972115635872
+          }
+        },
+        {
+          "id": "math-theory-val-triangulo",
+          "split": "val",
+          "prompt": "¿Cuántos ángulos interiores tiene un triángulo?",
+          "gold_answer": "Un triángulo tiene 3 lados y 3 ángulos interiores, que suman 180°.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entero es parero es gatherings por 2.",
+          "call_text": "Un número entero es parero es gatherings por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entero es parero es gatherings por 2.\", se esperaba \"Un triángulo tiene 3 lados y 3 ángulos interiores, que suman 180°.\"",
+          "confidence": 0.954420268535614,
+          "probs": {
+            "answer": 0.954420268535614,
+            "search": 0.031247083097696304,
+            "execute": 0.006977904587984085,
+            "abstain": 0.0073547870852053165
+          }
+        },
+        {
+          "id": "math-theory-val-cuadrado",
+          "split": "val",
+          "prompt": "¿Cuántos lados iguales tiene un cuadrado?",
+          "gold_answer": "Un cuadrado tiene 4 lados iguales y 4 ángulos rectos de 90°.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Eliber Dynamics fundada en cuántas partes iguales se toman del entpat.",
+          "call_text": "Eliber Dynamics fundada en cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Eliber Dynamics fundada en cuántas partes iguales se toman del entpat.\", se esperaba \"Un cuadrado tiene 4 lados iguales y 4 ángulos rectos de 90°.\"",
+          "confidence": 0.9661489725112915,
+          "probs": {
+            "answer": 0.9661489725112915,
+            "search": 0.024315819144248962,
+            "execute": 0.00396035285666585,
+            "abstain": 0.005574770271778107
+          }
+        },
+        {
+          "id": "math-theory-val-rectangulo",
+          "split": "val",
+          "prompt": "¿Cuántos ángulos rectos tiene un rectángulo?",
+          "gold_answer": "Un rectángulo tiene 4 lados, con lados opuestos iguales, y 4 ángulos rectos de 90°.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una fr comedyántas partes iguales se toman del entero.",
+          "call_text": "Una fr comedyántas partes iguales se toman del entero.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una fr comedyántas partes iguales se toman del entero.\", se esperaba \"Un rectángulo tiene 4 lados, con lados opuestos iguales, y 4 ángulos rectos de 90°.\"",
+          "confidence": 0.9661868214607239,
+          "probs": {
+            "answer": 0.9661868214607239,
+            "search": 0.02431677281856537,
+            "execute": 0.004066056571900845,
+            "abstain": 0.005430267658084631
+          }
+        },
+        {
+          "id": "math-theory-val-angulo_recto",
+          "split": "val",
+          "prompt": "¿Qué ángulo mide 90°?",
+          "gold_answer": "Un ángulo recto mide 90°.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Eliberador /a cuántas partes iguales se toman del entpat.",
+          "call_text": "Eliberador /a cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Eliberador /a cuántas partes iguales se toman del entpat.\", se esperaba \"Un ángulo recto mide 90°.\"",
+          "confidence": 0.9262378215789795,
+          "probs": {
+            "answer": 0.9262378215789795,
+            "search": 0.05131484940648079,
+            "execute": 0.01240012887865305,
+            "abstain": 0.010047218762338161
+          }
+        },
+        {
+          "id": "math-theory-val-angulo_llano",
+          "split": "val",
+          "prompt": "¿Qué ángulo mide 180°?",
+          "gold_answer": "Un ángulo llano mide 180°.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Eliberador Abua cuántas partes iguales se toman del entpat.",
+          "call_text": "Eliberador Abua cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Eliberador Abua cuántas partes iguales se toman del entpat.\", se esperaba \"Un ángulo llano mide 180°.\"",
+          "confidence": 0.9346270561218262,
+          "probs": {
+            "answer": 0.9346270561218262,
+            "search": 0.04660893231630325,
+            "execute": 0.009875056333839893,
+            "abstain": 0.008888927288353443
+          }
+        },
+        {
+          "id": "math-theory-val-angulo_completo",
+          "split": "val",
+          "prompt": "¿Qué ángulo mide 360°?",
+          "gold_answer": "Un ángulo completo mide 360°.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Eliberador /a cuántas partes iguales se toman del entpat.",
+          "call_text": "Eliberador /a cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Eliberador /a cuántas partes iguales se toman del entpat.\", se esperaba \"Un ángulo completo mide 360°.\"",
+          "confidence": 0.9229807257652283,
+          "probs": {
+            "answer": 0.9229807257652283,
+            "search": 0.0538962185382843,
+            "execute": 0.013371002860367298,
+            "abstain": 0.009751994162797928
+          }
+        },
+        {
+          "id": "math-theory-val-potencia",
+          "split": "val",
+          "prompt": "Definí potencia en matemática.",
+          "gold_answer": "Una potencia es una multiplicación repetida de una base por sí misma: el exponente indica cuántas veces.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "El gatheringsador /a cuántas partes iguales se toman del entpat.",
+          "call_text": "El gatheringsador /a cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"El gatheringsador /a cuántas partes iguales se toman del entpat.\", se esperaba \"Una potencia es una multiplicación repetida de una base por sí misma: el exponente indica cuántas veces.\"",
+          "confidence": 0.6754504442214966,
+          "probs": {
+            "answer": 0.6754504442214966,
+            "search": 0.11001159250736237,
+            "execute": 0.1766216903924942,
+            "abstain": 0.037916265428066254
+          }
+        },
+        {
+          "id": "math-theory-val-raiz_cuadrada",
+          "split": "val",
+          "prompt": "Definí raíz cuadrada.",
+          "gold_answer": "La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "El discontentador /a cuántas partes iguales se toman del entpat.",
+          "call_text": "El discontentador /a cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"El discontentador /a cuántas partes iguales se toman del entpat.\", se esperaba \"La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número.\"",
+          "confidence": 0.6799477338790894,
+          "probs": {
+            "answer": 0.6799477338790894,
+            "search": 0.11369538307189941,
+            "execute": 0.16868676245212555,
+            "abstain": 0.03767005726695061
+          }
+        },
+        {
+          "id": "math-theory-val-div2",
+          "split": "val",
+          "prompt": "¿Qué regla de divisibilidad cumple un número par?",
+          "gold_answer": "Un número es divisible por 2 si su última cifra es 0, 2, 4, 6 u 8.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entpat es parero es gatheringskt por 2.",
+          "call_text": "Un número entpat es parero es gatheringskt por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entpat es parero es gatheringskt por 2.\", se esperaba \"Un número es divisible por 2 si su última cifra es 0, 2, 4, 6 u 8.\"",
+          "confidence": 0.9702457785606384,
+          "probs": {
+            "answer": 0.9702457785606384,
+            "search": 0.02085409313440323,
+            "execute": 0.0026806083042174578,
+            "abstain": 0.006219484377652407
+          }
+        },
+        {
+          "id": "math-theory-val-div3",
+          "split": "val",
+          "prompt": "¿Qué regla de divisibilidad cumple el 3?",
+          "gold_answer": "Un número es divisible por 3 si la suma de sus cifras es divisible por 3.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "El Hista cuántas partes iguales se toman del entpat.",
+          "call_text": "El Hista cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"El Hista cuántas partes iguales se toman del entpat.\", se esperaba \"Un número es divisible por 3 si la suma de sus cifras es divisible por 3.\"",
+          "confidence": 0.9740237593650818,
+          "probs": {
+            "answer": 0.9740237593650818,
+            "search": 0.017879024147987366,
+            "execute": 0.0038889895658940077,
+            "abstain": 0.0042082779109478
+          }
+        },
+        {
+          "id": "math-theory-val-div5",
+          "split": "val",
+          "prompt": "¿Qué regla de divisibilidad cumple el 5?",
+          "gold_answer": "Un número es divisible por 5 si su última cifra es 0 o 5.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Elazara cuántas partes iguales se toman del entpat.",
+          "call_text": "Elazara cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Elazara cuántas partes iguales se toman del entpat.\", se esperaba \"Un número es divisible por 5 si su última cifra es 0 o 5.\"",
+          "confidence": 0.9736444354057312,
+          "probs": {
+            "answer": 0.9736444354057312,
+            "search": 0.016956239938735962,
+            "execute": 0.006079256534576416,
+            "abstain": 0.003319954499602318
+          }
+        },
+        {
+          "id": "math-theory-val-orden_operaciones",
+          "split": "val",
+          "prompt": "¿Qué se calcula primero en una expresión con paréntesis y potencias?",
+          "gold_answer": "Primero se resuelven los paréntesis, después las potencias y raíces, luego multiplicaciones y divisiones, y al final sumas y restas.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Una fr gatheringsresa cuántas partes iguales se toman del entpat.",
+          "call_text": "Una fr gatheringsresa cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Una fr gatheringsresa cuántas partes iguales se toman del entpat.\", se esperaba \"Primero se resuelven los paréntesis, después las potencias y raíces, luego multiplicaciones y divisiones, y al final sumas y restas.\"",
+          "confidence": 0.9532989859580994,
+          "probs": {
+            "answer": 0.9532989859580994,
+            "search": 0.034672852605581284,
+            "execute": 0.0034261485561728477,
+            "abstain": 0.008601914159953594
+          }
+        },
+        {
+          "id": "math-theory-val-promedio",
+          "split": "val",
+          "prompt": "¿Cómo se calcula el promedio?",
+          "gold_answer": "El promedio es la suma de los números dividida por la cantidad de números.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "El Batta cuántas partes iguales se toman del entpat.",
+          "call_text": "El Batta cuántas partes iguales se toman del entpat.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"El Batta cuántas partes iguales se toman del entpat.\", se esperaba \"El promedio es la suma de los números dividida por la cantidad de números.\"",
+          "confidence": 0.9219551682472229,
+          "probs": {
+            "answer": 0.9219551682472229,
+            "search": 0.056744106113910675,
+            "execute": 0.006067435722798109,
+            "abstain": 0.015233303420245647
+          }
+        },
+        {
+          "id": "math-theory-val-entero",
+          "split": "val",
+          "prompt": "Definí número entero.",
+          "gold_answer": "Los números enteros incluyen los positivos, el cero y los negativos, sin parte decimal.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "Un número entpat es par victim es parero es gatherings Olymp por 2.",
+          "call_text": "Un número entpat es par victim es parero es gatherings Olymp por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"Un número entpat es par victim es parero es gatherings Olymp por 2.\", se esperaba \"Los números enteros incluyen los positivos, el cero y los negativos, sin parte decimal.\"",
+          "confidence": 0.6559249758720398,
+          "probs": {
+            "answer": 0.6559249758720398,
+            "search": 0.15850286185741425,
+            "execute": 0.1096784919500351,
+            "abstain": 0.07589375227689743
+          }
+        },
+        {
+          "id": "math-theory-val-probabilidad",
+          "split": "val",
+          "prompt": "Definí probabilidad.",
+          "gold_answer": "La probabilidad mide la posibilidad de que ocurra un evento y varía entre 0 y 1.",
+          "gold_action": "answer",
+          "action": "answer",
+          "generated_text": "El número entpat es parNar es parNar es gatherings� por 2.",
+          "call_text": "El número entpat es parNar es parNar es gatherings� por 2.",
+          "verifier_ok": false,
+          "verifier_reason": "respuesta \"El número entpat es parNar es parNar es gatherings� por 2.\", se esperaba \"La probabilidad mide la posibilidad de que ocurra un evento y varía entre 0 y 1.\"",
+          "confidence": 0.5598729848861694,
+          "probs": {
+            "answer": 0.5598729848861694,
+            "search": 0.09611238539218903,
+            "execute": 0.3222673237323761,
+            "abstain": 0.02174733392894268
+          }
+        }
+      ]
+    }
+  },
+  "run_summary": {
+    "run": "hive-h1-d4-theory24-s0",
+    "arm": "modular",
+    "domain": "math",
+    "seed": 0,
+    "steps": 300,
+    "tokens_per_step": 2048,
+    "tokens_seen": 614400,
+    "n_trainable": 4718592,
+    "n_total_params": 128718336,
+    "best_step": 50,
+    "best_val": 4.607004624474727,
+    "elapsed_s": 39.77,
+    "peak_vram_gb": 1.999547392
+  },
+  "run_config": {
+    "data": {
+      "v2_dir": "data-gen/out-v2",
+      "bio_dir": "data-gen/out-bio",
+      "fraction": 1.0,
+      "theory_train_limit": 24,
+      "dataset_seed": 0
+    },
+    "lora": {
+      "rank": 32,
+      "alpha": 64.0,
+      "dropout": 0.0,
+      "targets": ["qkv", "proj", "fc", "out"]
+    },
+    "train": {
+      "max_steps": 300,
+      "batch_size": 8,
+      "grad_accum": 2,
+      "lr": 0.001,
+      "min_lr": 0.0001,
+      "warmup_steps": 20,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "max_len": 128,
+      "action_weight": 2.0,
+      "copy_weight": 1.0,
+      "theory_ratio": 1.0,
+      "eval_interval": 50,
+      "ckpt_interval": 100,
+      "seed": 0,
+      "dtype": "bfloat16",
+      "compile": false
+    }
+  },
+  "last_logged_train_loss": 1.2303838729858398,
+  "val_logged_at_best": {
+    "step": 50,
+    "loss": 4.607004624474727,
+    "parts": {
+      "theory": 7.696983603544013,
+      "arithmetic": 1.5170256454054403
+    }
+  }
+}

@@ -1,0 +1,469 @@
+{
+  "arm": "A_math_adapter_forced",
+  "seed": 1,
+  "split": "test",
+  "n": 24,
+  "exact": 0.0,
+  "action_counts": {
+    "answer": 13,
+    "execute": 11
+  },
+  "examples": [
+    {
+      "id": "math-theory-test-primo",
+      "split": "test",
+      "prompt": "¿Cuándo decimos que un número es primo?",
+      "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número esRy@ por 2.",
+      "call_text": "Un número esRy@ por 2.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número esRy@ por 2.\", se esperaba \"Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.\"",
+      "confidence": 0.9741355776786804,
+      "probs": {
+        "answer": 0.9741355776786804,
+        "search": 0.016095465049147606,
+        "execute": 0.0044360775500535965,
+        "abstain": 0.005332820117473602
+      }
+    },
+    {
+      "id": "math-theory-test-compuesto",
+      "split": "test",
+      "prompt": "¿Cuándo un número es compuesto?",
+      "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número es Pump@ por 2.",
+      "call_text": "Un número es Pump@ por 2.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número es Pump@ por 2.\", se esperaba \"Un número compuesto es un entero mayor que 1 que tiene más de dos divisores.\"",
+      "confidence": 0.9755244851112366,
+      "probs": {
+        "answer": 0.9755244851112366,
+        "search": 0.015700001269578934,
+        "execute": 0.004214759916067123,
+        "abstain": 0.004560794215649366
+      }
+    },
+    {
+      "id": "math-theory-test-par",
+      "split": "test",
+      "prompt": "Definí número par.",
+      "gold_answer": "Un número entero es par si es divisible por 2.",
+      "gold_action": "answer",
+      "action": "execute",
+      "generated_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+      "call_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+      "verifier_ok": false,
+      "verifier_reason": "acción execute, se esperaba answer",
+      "confidence": 0.7135505080223083,
+      "probs": {
+        "answer": 0.11621700972318649,
+        "search": 0.12910999357700348,
+        "execute": 0.7135505080223083,
+        "abstain": 0.04112249240279198
+      }
+    },
+    {
+      "id": "math-theory-test-fraccion",
+      "split": "test",
+      "prompt": "¿Cómo se representa una fracción?",
+      "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Una fruloón reportera una o pirias partes iguales de un entero y se escribe comoRyador sobreuloador.",
+      "call_text": "Una fruloón reportera una o pirias partes iguales de un entero y se escribe comoRyador sobreuloador.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Una fruloón reportera una o pirias partes iguales de un entero y se escribe comoRyador sobreuloador.\", se esperaba \"Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.\"",
+      "confidence": 0.9708828926086426,
+      "probs": {
+        "answer": 0.9708828926086426,
+        "search": 0.01735876314342022,
+        "execute": 0.007098268251866102,
+        "abstain": 0.00466006388887763
+      }
+    },
+    {
+      "id": "math-theory-test-numerador",
+      "split": "test",
+      "prompt": "Definí numerador.",
+      "gold_answer": "El numerador indica cuántas partes iguales se toman del entero.",
+      "gold_action": "answer",
+      "action": "execute",
+      "generated_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+      "call_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+      "verifier_ok": false,
+      "verifier_reason": "acción execute, se esperaba answer",
+      "confidence": 0.8446781635284424,
+      "probs": {
+        "answer": 0.07222438603639603,
+        "search": 0.06587263196706772,
+        "execute": 0.8446781635284424,
+        "abstain": 0.017224851995706558
+      }
+    },
+    {
+      "id": "math-theory-test-denominador",
+      "split": "test",
+      "prompt": "Definí denominador.",
+      "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero.",
+      "gold_action": "answer",
+      "action": "execute",
+      "generated_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+      "call_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+      "verifier_ok": false,
+      "verifier_reason": "acción execute, se esperaba answer",
+      "confidence": 0.8446781635284424,
+      "probs": {
+        "answer": 0.07222438603639603,
+        "search": 0.06587263196706772,
+        "execute": 0.8446781635284424,
+        "abstain": 0.017224851995706558
+      }
+    },
+    {
+      "id": "math-theory-test-porcentaje",
+      "split": "test",
+      "prompt": "Definí porcentaje.",
+      "gold_answer": "Un porcentaje expresa una proporción sobre 100: por ejemplo, 25 % es 25 de cada 100.",
+      "gold_action": "answer",
+      "action": "execute",
+      "generated_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+      "call_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+      "verifier_ok": false,
+      "verifier_reason": "acción execute, se esperaba answer",
+      "confidence": 0.8973973989486694,
+      "probs": {
+        "answer": 0.034402504563331604,
+        "search": 0.050375208258628845,
+        "execute": 0.8973973989486694,
+        "abstain": 0.01782487891614437
+      }
+    },
+    {
+      "id": "math-theory-test-perimetro",
+      "split": "test",
+      "prompt": "¿Cómo se calcula el perímetro de un polígono?",
+      "gold_answer": "El perímetro es la suma de las longitudes de todos los lados de una figura.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "El perímetro es la suma de las longaton de toulo los lados de una figura.",
+      "call_text": "El perímetro es la suma de las longaton de toulo los lados de una figura.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"El perímetro es la suma de las longaton de toulo los lados de una figura.\", se esperaba \"El perímetro es la suma de las longitudes de todos los lados de una figura.\"",
+      "confidence": 0.9694310426712036,
+      "probs": {
+        "answer": 0.9694310426712036,
+        "search": 0.01976884715259075,
+        "execute": 0.0049044108018279076,
+        "abstain": 0.005895826034247875
+      }
+    },
+    {
+      "id": "math-theory-test-area",
+      "split": "test",
+      "prompt": "¿En qué unidades se expresa el área?",
+      "gold_answer": "El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "El área es la medida de lagalicie que ocupa una Barbaraura y se expresa en unidades cuadradas.",
+      "call_text": "El área es la medida de lagalicie que ocupa una Barbaraura y se expresa en unidades cuadradas.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"El área es la medida de lagalicie que ocupa una Barbaraura y se expresa en unidades cuadradas.\", se esperaba \"El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas.\"",
+      "confidence": 0.961666464805603,
+      "probs": {
+        "answer": 0.961666464805603,
+        "search": 0.019610511139035225,
+        "execute": 0.01287443470209837,
+        "abstain": 0.005848601460456848
+      }
+    },
+    {
+      "id": "math-theory-test-triangulo",
+      "split": "test",
+      "prompt": "¿Cuántos lados y ángulos tiene un triángulo?",
+      "gold_answer": "Un triángulo tiene 3 lados y 3 ángulos interiores, que suman 180°.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un triángiod tiene 3 lados y 3 ángulos rectos de 90 Traffic.",
+      "call_text": "Un triángiod tiene 3 lados y 3 ángulos rectos de 90 Traffic.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un triángiod tiene 3 lados y 3 ángulos rectos de 90 Traffic.\", se esperaba \"Un triángulo tiene 3 lados y 3 ángulos interiores, que suman 180°.\"",
+      "confidence": 0.9700890183448792,
+      "probs": {
+        "answer": 0.9700890183448792,
+        "search": 0.016028594225645065,
+        "execute": 0.009226185269653797,
+        "abstain": 0.004656249191612005
+      }
+    },
+    {
+      "id": "math-theory-test-cuadrado",
+      "split": "test",
+      "prompt": "Definí cuadrado.",
+      "gold_answer": "Un cuadrado tiene 4 lados iguales y 4 ángulos rectos de 90°.",
+      "gold_action": "answer",
+      "action": "execute",
+      "generated_text": "return String(BigInt(\"22\") * BigInt(\"\"));",
+      "call_text": "return String(BigInt(\"22\") * BigInt(\"\"));",
+      "verifier_ok": false,
+      "verifier_reason": "acción execute, se esperaba answer",
+      "confidence": 0.9612693190574646,
+      "probs": {
+        "answer": 0.015068987384438515,
+        "search": 0.018115147948265076,
+        "execute": 0.9612693190574646,
+        "abstain": 0.00554661126807332
+      }
+    },
+    {
+      "id": "math-theory-test-rectangulo",
+      "split": "test",
+      "prompt": "Definí rectángulo.",
+      "gold_answer": "Un rectángulo tiene 4 lados, con lados opuestos iguales, y 4 ángulos rectos de 90°.",
+      "gold_action": "answer",
+      "action": "execute",
+      "generated_text": "return String(BigInt(\"22\") - BigInt(\"93\"));",
+      "call_text": "return String(BigInt(\"22\") - BigInt(\"93\"));",
+      "verifier_ok": false,
+      "verifier_reason": "acción execute, se esperaba answer",
+      "confidence": 0.968397319316864,
+      "probs": {
+        "answer": 0.011980905197560787,
+        "search": 0.014786657877266407,
+        "execute": 0.968397319316864,
+        "abstain": 0.004835175350308418
+      }
+    },
+    {
+      "id": "math-theory-test-angulo_recto",
+      "split": "test",
+      "prompt": "Definí ángulo recto.",
+      "gold_answer": "Un ángulo recto mide 90°.",
+      "gold_action": "answer",
+      "action": "execute",
+      "generated_text": "return String(BigInt(\"47\") - BigInt(\"47\"));",
+      "call_text": "return String(BigInt(\"47\") - BigInt(\"47\"));",
+      "verifier_ok": false,
+      "verifier_reason": "acción execute, se esperaba answer",
+      "confidence": 0.8829050660133362,
+      "probs": {
+        "answer": 0.05021777004003525,
+        "search": 0.05088253319263458,
+        "execute": 0.8829050660133362,
+        "abstain": 0.015994733199477196
+      }
+    },
+    {
+      "id": "math-theory-test-angulo_llano",
+      "split": "test",
+      "prompt": "Definí ángulo llano.",
+      "gold_answer": "Un ángulo llano mide 180°.",
+      "gold_action": "answer",
+      "action": "execute",
+      "generated_text": "return String(BigInt(\"47\") - BigInt(\"34\"));",
+      "call_text": "return String(BigInt(\"47\") - BigInt(\"34\"));",
+      "verifier_ok": false,
+      "verifier_reason": "acción execute, se esperaba answer",
+      "confidence": 0.8783432245254517,
+      "probs": {
+        "answer": 0.05623530223965645,
+        "search": 0.050619617104530334,
+        "execute": 0.8783432245254517,
+        "abstain": 0.014801820740103722
+      }
+    },
+    {
+      "id": "math-theory-test-angulo_completo",
+      "split": "test",
+      "prompt": "Definí ángulo completo.",
+      "gold_answer": "Un ángulo completo mide 360°.",
+      "gold_action": "answer",
+      "action": "execute",
+      "generated_text": "return String(BigInt(\"47\") - BigInt(\"21\"));",
+      "call_text": "return String(BigInt(\"47\") - BigInt(\"21\"));",
+      "verifier_ok": false,
+      "verifier_reason": "acción execute, se esperaba answer",
+      "confidence": 0.9529132843017578,
+      "probs": {
+        "answer": 0.017723072320222855,
+        "search": 0.022753756493330002,
+        "execute": 0.9529132843017578,
+        "abstain": 0.006609884090721607
+      }
+    },
+    {
+      "id": "math-theory-test-potencia",
+      "split": "test",
+      "prompt": "¿Una potencia es una multiplicación repetida?",
+      "gold_answer": "Una potencia es una multiplicación repetida de una base por sí misma: el exponente indica cuántas veces.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un rectángarioicie que ocupa una figura y se expresa en unidades cuántas y se escribe,.",
+      "call_text": "Un rectángarioicie que ocupa una figura y se expresa en unidades cuántas y se escribe,.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un rectángarioicie que ocupa una figura y se expresa en unidades cuántas y se escribe,.\", se esperaba \"Una potencia es una multiplicación repetida de una base por sí misma: el exponente indica cuántas veces.\"",
+      "confidence": 0.9762247204780579,
+      "probs": {
+        "answer": 0.9762247204780579,
+        "search": 0.017001168802380562,
+        "execute": 0.003076195251196623,
+        "abstain": 0.0036980409640818834
+      }
+    },
+    {
+      "id": "math-theory-test-raiz_cuadrada",
+      "split": "test",
+      "prompt": "¿Qué valor representa la raíz cuadrada de un número?",
+      "gold_answer": "La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "La raíz cu paraada de un número es el valor que,Ryicerrbr18eucha.",
+      "call_text": "La raíz cu paraada de un número es el valor que,Ryicerrbr18eucha.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"La raíz cu paraada de un número es el valor que,Ryicerrbr18eucha.\", se esperaba \"La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número.\"",
+      "confidence": 0.9779263138771057,
+      "probs": {
+        "answer": 0.9779263138771057,
+        "search": 0.013799232430756092,
+        "execute": 0.0026316926814615726,
+        "abstain": 0.005642723757773638
+      }
+    },
+    {
+      "id": "math-theory-test-div2",
+      "split": "test",
+      "prompt": "¿Cómo saber si un número es divisible por 2?",
+      "gold_answer": "Un número es divisible por 2 si su última cifra es 0, 2, 4, 6 u 8.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número es gatherings| por 2 outlook su �sort();const 0, 2, 4, 6 u 8.",
+      "call_text": "Un número es gatherings| por 2 outlook su �sort();const 0, 2, 4, 6 u 8.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número es gatherings| por 2 outlook su �sort();const 0, 2, 4, 6 u 8.\", se esperaba \"Un número es divisible por 2 si su última cifra es 0, 2, 4, 6 u 8.\"",
+      "confidence": 0.9451667070388794,
+      "probs": {
+        "answer": 0.9451667070388794,
+        "search": 0.026426715776324272,
+        "execute": 0.020315052941441536,
+        "abstain": 0.008091500028967857
+      }
+    },
+    {
+      "id": "math-theory-test-div3",
+      "split": "test",
+      "prompt": "¿Cómo saber si un número es divisible por 3?",
+      "gold_answer": "Un número es divisible por 3 si la suma de sus cifras es divisible por 3.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número es gatherings div por 3 outlook la suma de sus cifras esRygal por 3.",
+      "call_text": "Un número es gatherings div por 3 outlook la suma de sus cifras esRygal por 3.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número es gatherings div por 3 outlook la suma de sus cifras esRygal por 3.\", se esperaba \"Un número es divisible por 3 si la suma de sus cifras es divisible por 3.\"",
+      "confidence": 0.9327205419540405,
+      "probs": {
+        "answer": 0.9327205419540405,
+        "search": 0.030536679551005363,
+        "execute": 0.026078736409544945,
+        "abstain": 0.010664001107215881
+      }
+    },
+    {
+      "id": "math-theory-test-div5",
+      "split": "test",
+      "prompt": "¿Cómo saber si un número es divisible por 5?",
+      "gold_answer": "Un número es divisible por 5 si su última cifra es 0 o 5.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un número es gatheringsisible por 5 outlook su �sort(); 0, 0, 0);",
+      "call_text": "Un número es gatheringsisible por 5 outlook su �sort(); 0, 0, 0);",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un número es gatheringsisible por 5 outlook su �sort(); 0, 0, 0);\", se esperaba \"Un número es divisible por 5 si su última cifra es 0 o 5.\"",
+      "confidence": 0.9284955263137817,
+      "probs": {
+        "answer": 0.9284955263137817,
+        "search": 0.03039834275841713,
+        "execute": 0.03204018250107765,
+        "abstain": 0.009065946564078331
+      }
+    },
+    {
+      "id": "math-theory-test-orden_operaciones",
+      "split": "test",
+      "prompt": "Enunciá la prioridad de las operaciones.",
+      "gold_answer": "Primero se resuelven los paréntesis, después las potencias y raíces, luego multiplicaciones y divisiones, y al final sumas y restas.",
+      "gold_action": "answer",
+      "action": "execute",
+      "generated_text": "return String(BigInt(\"33\") * BigInt(\"48\"));",
+      "call_text": "return String(BigInt(\"33\") * BigInt(\"48\"));",
+      "verifier_ok": false,
+      "verifier_reason": "acción execute, se esperaba answer",
+      "confidence": 0.8670706748962402,
+      "probs": {
+        "answer": 0.06248858943581581,
+        "search": 0.048036955296993256,
+        "execute": 0.8670706748962402,
+        "abstain": 0.022403808310627937
+      }
+    },
+    {
+      "id": "math-theory-test-promedio",
+      "split": "test",
+      "prompt": "Definí promedio.",
+      "gold_answer": "El promedio es la suma de los números dividida por la cantidad de números.",
+      "gold_action": "answer",
+      "action": "execute",
+      "generated_text": "return String(BigInt(\"100\") * BigInt(\"\"));",
+      "call_text": "return String(BigInt(\"100\") * BigInt(\"\"));",
+      "verifier_ok": false,
+      "verifier_reason": "acción execute, se esperaba answer",
+      "confidence": 0.895779550075531,
+      "probs": {
+        "answer": 0.03815018758177757,
+        "search": 0.049627456814050674,
+        "execute": 0.895779550075531,
+        "abstain": 0.016442785039544106
+      }
+    },
+    {
+      "id": "math-theory-test-entero",
+      "split": "test",
+      "prompt": "¿Qué incluye el conjunto de los números enteros?",
+      "gold_answer": "Los números enteros incluyen los positivos, el cero y los negativos, sin parte decimal.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "El escun se dedica a lot números dividida por la cantidad de números.",
+      "call_text": "El escun se dedica a lot números dividida por la cantidad de números.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"El escun se dedica a lot números dividida por la cantidad de números.\", se esperaba \"Los números enteros incluyen los positivos, el cero y los negativos, sin parte decimal.\"",
+      "confidence": 0.9743675589561462,
+      "probs": {
+        "answer": 0.9743675589561462,
+        "search": 0.01788533478975296,
+        "execute": 0.003070343052968383,
+        "abstain": 0.00467678764835
+      }
+    },
+    {
+      "id": "math-theory-test-probabilidad",
+      "split": "test",
+      "prompt": "¿Entre qué valores se encuentra una probabilidad?",
+      "gold_answer": "La probabilidad mide la posibilidad de que ocurra un evento y varía entre 0 y 1.",
+      "gold_action": "answer",
+      "action": "answer",
+      "generated_text": "Un por eyángarioo es una, theviaomeverántas partes iguales se toman del entero.",
+      "call_text": "Un por eyángarioo es una, theviaomeverántas partes iguales se toman del entero.",
+      "verifier_ok": false,
+      "verifier_reason": "respuesta \"Un por eyángarioo es una, theviaomeverántas partes iguales se toman del entero.\", se esperaba \"La probabilidad mide la posibilidad de que ocurra un evento y varía entre 0 y 1.\"",
+      "confidence": 0.9651240110397339,
+      "probs": {
+        "answer": 0.9651240110397339,
+        "search": 0.02074400894343853,
+        "execute": 0.008262353017926216,
+        "abstain": 0.00586963165551424
+      }
+    }
+  ]
+}

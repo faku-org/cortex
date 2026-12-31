@@ -2,7 +2,7 @@
 
 Investigación: un modelo chico (~125M–300M) que razona en sus pesos y guarda el conocimiento afuera. Un router de acciones calibrado decide si responder, consultar la memoria (WeGraph), ejecutar código (Code Mode) o abstenerse.
 
-Estado: `v0.11.0`. Bases de 124M v1 y v2 entrenadas; router v2 (copy + ext) evaluado en sintético y en externo; experimento Hive H1 (adapters modulares vs fine-tune monolítico + router de dominio). Resultados en [results-2026-12-30-hive-h1.md](results-2026-12-30-hive-h1.md).
+Estado: `v0.11.1`. Bases de 124M v1 y v2 entrenadas; router v2 (copy + ext) evaluado en sintético y en externo; experimento Hive H1 (adapters modulares vs fine-tune monolítico + router de dominio). Resultados en [results-2026-12-30-hive-h1.md](results-2026-12-30-hive-h1.md).
 
 ## Hipótesis
 
