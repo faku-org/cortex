@@ -4,7 +4,7 @@ Date: 2026-12-31
 Status: draft
 Hardware target: local NVIDIA RTX 5070 (12 GB). No training, GPU runs, or paid services are part of this document.
 
-This plan records the Hive 3.1 specification, the hypotheses from Faku's discussion with his AI/ML assistant on 2026-12-30/31, and the experiment phases that follow. Numbers are copied from repository docs, pull requests, and issues. Each number is marked **measured** or **estimated**. Partial numbers from the paused local branch `exp/hive-v3-generalize` are marked **partial / unverified** because they are not in committed `docs/results-*.md`.
+This plan records the Hive 3.1 specification, the hypotheses from Faku's discussion with his AI/ML assistant on 2026-12-30/31, and the experiment phases that follow. Numbers are copied from repository docs, pull requests, and issues. Each number is marked **measured** or **estimated**. P0 close-out numbers come from draft PR [#73](https://github.com/faku-org/cortex/pull/73) (`docs/results-2026-12-30-hive-v3-generalize.md`) and draft PR [#74](https://github.com/faku-org/cortex/pull/74) (`docs/results-2026-12-30-hive-compose.md`). Those PRs are open and not merged; issue #67 stays In Progress until Faku merges them.
 
 ## 1. Framing
 
@@ -38,7 +38,9 @@ A phase that misses its criterion is a result, not a reason to move the goalpost
 
 ## 3. Progress so far
 
-Faku merged PRs #53, #54, #62, #63 and #64 into `dev`. Dev head is `0de9a6b` (`Merge pull request #64`). Those five PRs are Done. The remaining P0 close-out work is the paused generalization experiment. Issue #56 is closed.
+Faku merged PRs #53, #54, #62, #63 and #64 into `dev`. Dev head is `0de9a6b` (`Merge pull request #64`). Those five PRs are Done. Issue #56 is closed.
+
+P0 experiments are finished on draft PRs. [#73](https://github.com/faku-org/cortex/pull/73) reports the paraphrase-generalization run and fails the unseen-phrasing goal. [#74](https://github.com/faku-org/cortex/pull/74) reports the oracle-plan composition probe. Both draft PRs are CI green. Issue [#67](https://github.com/faku-org/cortex/issues/67) stays In Progress until Faku merges those PRs.
 
 The merged docs on `dev` were re-read after `git fetch origin` and `git merge --no-ff origin/dev` (already up to date at `0de9a6b`): [`docs/results-2026-12-30-hive-h1.md`](results-2026-12-30-hive-h1.md), [`docs/results-2026-12-30-hive-rows.md`](results-2026-12-30-hive-rows.md), [`docs/results-2026-12-30-hive-bio-rows.md`](results-2026-12-30-hive-bio-rows.md), [`docs/results-2026-12-30-hive-v3-expand.md`](results-2026-12-30-hive-v3-expand.md), [`docs/results-2026-12-30-hive-trainer-speed.md`](results-2026-12-30-hive-trainer-speed.md), [`docs/hive-v3.md`](hive-v3.md). Baseline numbers in section 3.2 match those files.
 
@@ -99,31 +101,39 @@ Sources: [`docs/results-2026-12-30-hive-h1.md`](results-2026-12-30-hive-h1.md), 
 
 The 92-99% train exact range on the expanded set is memorization: held-out wording stays low for every arm.
 
-### 3.3 Composition probe (not yet in committed results docs)
+### 3.3 Composition probe (draft PR #74)
 
-Issue [#59](https://github.com/faku-org/cortex/issues/59) records a local, uncommitted probe:
+Source: [`docs/results-2026-12-30-hive-compose.md`](https://github.com/faku-org/cortex/blob/exp/hive-compose-oracle-plan-pr/docs/results-2026-12-30-hive-compose.md) on draft PR [#74](https://github.com/faku-org/cortex/pull/74). Inference only, local RTX 5070, gold plan given. No planner was trained. The PR is not merged.
 
-| Finding                                   | Value                                                            | Kind                                    |
-| ----------------------------------------- | ---------------------------------------------------------------- | --------------------------------------- |
-| Two-part questions                        | 100 items (50 independent, 50 dependent), gold plan given        | measured, issue #59                     |
-| Median time to first answer               | 438 ms to 82 ms when each part is emitted as soon as it is ready | measured, issue #59; GPU had other load |
-| Dependent part after a wrong first number | 0/26 correct; the model never abstained                          | measured, issue #59                     |
+| Finding                                             | Value                                                       | Kind             |
+| --------------------------------------------------- | ----------------------------------------------------------- | ---------------- |
+| Two-part questions                                  | 100 items (50 independent, 50 dependent), gold plan given   | measured, PR #74 |
+| Median time to first released answer, all questions | 438.352 ms hold_all to 81.582 ms incremental_sequential     | measured, PR #74 |
+| Dependent part 2 after a wrong first number         | 0/12 seed 0, 0/8 seed 1, 0/6 seed 2; total 0/26; no abstain | measured, PR #74 |
+| Independent both-parts exact, seed 0                | 6.0%                                                        | measured, PR #74 |
+| Independent biology word-answer part 1, seeds 0-2   | 10-16%                                                      | measured, PR #74 |
+| Independent arithmetic execute part 2               | about 46%                                                   | measured, PR #74 |
 
-These numbers must be remeasured on a free GPU with selective adapters before they are treated as Hive 3.1 baselines.
+Incremental sequential release is the scheduling gain. Interleaved concurrent did not beat it on first release (98.149 ms vs 81.582 ms p50 across all questions). Low accuracy is module-bound: after a wrong numeric part 1 the model passed the number through and never abstained.
 
-### 3.4 Paused generalization experiment
+### 3.4 Paraphrase generalization (draft PR #73)
 
-Branch `exp/hive-v3-generalize` exists locally and is unpushed. Conversation notes on 2026-12-30/31: 18/18 trainings done, 41/60 evals done, 19 evals remaining.
+Source: [`docs/results-2026-12-30-hive-v3-generalize.md`](https://github.com/faku-org/cortex/blob/exp/hive-v3-generalize/docs/results-2026-12-30-hive-v3-generalize.md) on draft PR [#73](https://github.com/faku-org/cortex/pull/73). 18/18 trainings and the remaining 19 evals completed. Frozen `data-gen/hive-v3/` hashes unchanged. Adapters forced on; routing was not measured. The PR is not merged.
 
-Partial 2-seed notes, **partial / unverified** (not in committed results docs):
+The run failed the unseen-phrasing goal.
 
-- Augmented templates helped adapter math by +5.0 pt, interval [+0.5, +9.5].
-- Biology change +0.0 pt.
-- Word answers still 4-8%.
-- 75% of math word questions were answered with a number.
-- Base last-token nearest-neighbor probe 2-3%, flagged as a weak method.
+| Finding                                            | Value                                            | Kind             |
+| -------------------------------------------------- | ------------------------------------------------ | ---------------- |
+| Math test mean, orig selective vs aug selective    | 15.87% vs 22.70%                                 | measured, PR #73 |
+| Biology test mean, orig selective vs aug selective | 16.40% vs 16.60%                                 | measured, PR #73 |
+| Math test mean, aug selective vs aug mono          | 22.70% vs 12.38%; selective beat mono every seed | measured, PR #73 |
+| Biology test mean, aug selective vs aug mono       | 16.60% vs 8.76%; selective beat mono every seed  | measured, PR #73 |
+| Math word exact, aug selective                     | 6/124, 5/124, 10/124                             | measured, PR #73 |
+| Combined adapters                                  | 8.73% of 123,999,744                             | measured, PR #73 |
+| Math seed 1, aug minus orig selective              | -0.95 pt, CI [-7.14, +4.76]                      | measured, PR #73 |
+| Biology seed 1, aug minus orig selective           | -4.55 pt, CI [-7.91, -1.38]                      | measured, PR #73 |
 
-P0 finishes those 19 evals, writes `docs/results-*.md`, and opens a draft PR. The frozen test from #62 stays frozen.
+Augmented math rose on the mean, but the gain is almost entirely numeric. Math word exact stayed near 4-8%. Biology selective stayed near 16.5% on the mean, with seed 1 worse than the original recipe. Extra train styles still wrap the same definition. The main remaining failure is math word questions on unseen wording: the adapter still emits a number.
 
 ## 4. Diagnosed failure modes
 
@@ -133,7 +143,7 @@ P0 finishes those 19 evals, writes `docs/results-*.md`, and opens a draft PR. Th
 | Another memorized concept's answer | Biology misses such as `timina` to `uracilo`, `lisosoma` to `membrana`                                       | measured, bio-rows  |
 | Wrong action routing               | Theory prompts sent to `execute`: 11/24 test on H1 expanded adapters; expanded v3 math action errors 2, 1, 1 | measured            |
 | Arithmetic copy errors             | Router v2 arithmetic 50.7% without copy-constraint; Hive math execute still near 50% on the H1 replay set    | measured            |
-| Error cascades                     | Dependent composition: 0/26 after a wrong first number                                                       | measured, issue #59 |
+| Error cascades                     | Dependent composition: 0/26 after a wrong first number                                                       | measured, PR #74    |
 | Small-model overconfidence         | Outcome ECE 0.475 on router v1; Hive theory diagnosis showed high confidence on wrong or garbled answers     | measured            |
 
 ## 5. Hypotheses attributed to Faku
@@ -306,17 +316,17 @@ Expected improvements below are **expected**, not measured. GPU budgets are **es
 
 ### P0. Close current work
 
-**Done.** PRs #53, #54, #62, #63 and #64 are merged into `dev` at `0de9a6b`. Issue #56 (dataset expansion) is closed. Project status for those items is Done.
+**Done for experiments; draft PRs still open.** PRs #53, #54, #62, #63 and #64 are merged into `dev` at `0de9a6b`. Issue #56 (dataset expansion) is closed. Project status for those items is Done.
 
 **Hypothesis.** The paused paraphrase-augmentation run can be finished and reported without changing the frozen #62 test, and the remaining evals will confirm or falsify the partial math gain.
 
-**Success criterion.** 19 remaining evals complete; results doc with 3-seed numbers where available; draft PR from `exp/hive-v3-generalize`; frozen test hashes unchanged.
+**Success criterion.** 19 remaining evals complete; results doc with 3-seed numbers where available; draft PR from `exp/hive-v3-generalize`; frozen test hashes unchanged. Met by draft PRs [#73](https://github.com/faku-org/cortex/pull/73) and [#74](https://github.com/faku-org/cortex/pull/74).
 
-**Expected improvement.** None claimed until the evals finish.
+**Verdict.** Failed the unseen-phrasing goal. Aug selective mean test exact is 22.70% math and 16.60% biology, versus orig selective 15.87% math and 16.40% biology. Aug selective beat aug mono every seed. Math word answers stayed 6-10/124. Composition (PR #74): incremental sequential cut median time to first answer from 438.352 ms to 81.582 ms; dependent part 2 after a wrong first number stayed 0/26 with no abstain.
 
-**Depends on.** Local checkpoints on the paused branch. The merge close-out of #53 #54 #62 #63 #64 is Done.
+**Depends on.** Local checkpoints from the generalization run. The merge close-out of #53 #54 #62 #63 #64 is Done.
 
-**GPU budget.** Eval only, estimated 2-6 h. Issue [#67](https://github.com/faku-org/cortex/issues/67) stays In Progress until those evals finish.
+**GPU budget.** Eval only. Issue [#67](https://github.com/faku-org/cortex/issues/67) stays In Progress until Faku merges PRs #73 and #74.
 
 ### P1. Audit trace and logit lens
 
@@ -453,7 +463,7 @@ The biggest lever is pretraining tokens of our own base. Hive modules do not rep
 
 | Phase | Issues                                                                                                                                                                  |
 | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| P0    | #67 close-out still In Progress; #56 closed and Done; PRs #53 #54 #62 #63 #64 Done                                                                                      |
+| P0    | #67 close-out still In Progress until Faku merges; #56 closed and Done; PRs #53 #54 #62 #63 #64 Done; draft PRs #73 #74 open                                            |
 | P1    | #66 audit traces                                                                                                                                                        |
 | P2    | #58 hybrid router                                                                                                                                                       |
 | P3    | #57, #59, #65 content contracts and consult                                                                                                                             |
