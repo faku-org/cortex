@@ -815,3 +815,127 @@ deterministically into the sandbox call, rather than relying on
 constrained generation alone. No routing, gate, generator, or frozen
 set was changed by Phase 2; the only code change is the flag wiring
 above.
+
+### CPU diagnosis: why the second operand is empty on route-b (no GPU)
+
+Method (CPU only, frozen files untouched): the `ScriptCopy` candidate
+logic from `train/copyconstraint.py` was run directly on prompts. Its
+number set for a prompt is every digit run in the prompt bytes plus the
+constants 0 to 10 (`ScriptCopy.nums`). A gold operand is copyable only
+if it is in that set and aligned-closed in the prompt
+(`_in_p(operand, closed=True)`). The allowed-token set at the second
+operand was measured by feeding the gold script prefix up to
+`BigInt("` for the second operand into `ScriptCopy.allowed`.
+
+Five route-b prompts (first five changed items, all the same template)
+next to the first five v2 arithmetic rows in file order. Token ids are
+GPT-2 ids of the exact prompt text. In every row below, both gold
+operands are in the number set and aligned-closed.
+
+Route-b, template `Calcula A mas B y devolve el total.`:
+
+| Item           | Prompt                                  | Token ids                                                            | Number set (prompt runs + 0..10) | Gold operands allowed at 2nd operand                                                       |
+| -------------- | --------------------------------------- | -------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------ |
+| arithmetic-000 | `Calcula 12 mas 39 y devolve el total.` | [9771, 3129, 64, 1105, 12422, 5014, 331, 1614, 6442, 1288, 2472, 13] | {12, 39, 0..10}                  | 63 tokens allowed incl. `39` (id 2670) and closing-quote tokens (`"` id 1, `");` id 15341) |
+| arithmetic-002 | `Calcula 23 mas 58 y devolve el total.` | [9771, 3129, 64, 2242, 12422, 7618, 331, 1614, 6442, 1288, 2472, 13] | {23, 58, 0..10}                  | 63 tokens incl. `58` (id 3365) and closing quotes                                          |
+| arithmetic-007 | `Calcula 54 mas 86 y devolve el total.` | [9771, 3129, 64, 7175, 12422, 9849, 331, 1614, 6442, 1288, 2472, 13] | {54, 86, 0..10}                  | 63 tokens incl. `86` (id 4521) and closing quotes                                          |
+| arithmetic-009 | `Calcula 67 mas 45 y devolve el total.` | [9771, 3129, 64, 8275, 12422, 4153, 331, 1614, 6442, 1288, 2472, 13] | {67, 45, 0..10}                  | 63 tokens incl. `45` (id 2231) and closing quotes                                          |
+| arithmetic-010 | `Calcula 73 mas 28 y devolve el total.` | [9771, 3129, 64, 8854, 12422, 2579, 331, 1614, 6442, 1288, 2472, 13] | {73, 28, 0..10}                  | 63 tokens incl. `28` (id 2078) and closing quotes                                          |
+
+v2 (first five `aritmetica` rows in `out-v2/test.jsonl` file order):
+
+| Item                 | Prompt                                          | Token ids                                                                                                                     | Number set                                      | Gold at 2nd operand |
+| -------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ------------------- |
+| aritmetica-test-0103 | `Sumá 171701676442194329 y 749119364311398733.` | [13065, 6557, 1596, 1558, 486, 3134, 2414, 3682, 1129, 3559, 1959, 331, 767, 2920, 16315, 26780, 36244, 2670, 5774, 2091, 13] | {171701676442194329, 749119364311398733, 0..10} | 53 tokens allowed   |
+| aritmetica-test-0086 | `¿Qué da 852 más 538?`                          | [126, 123, 4507, 2634, 12379, 807, 4309, 285, 40138, 642, 2548, 30]                                                           | {852, 538, 0..10}                               | 56 tokens allowed   |
+| aritmetica-test-0058 | `Calculá 282 + 470.`                            | [9771, 3129, 6557, 41810, 1343, 38634, 13]                                                                                    | {282, 470, 0..10}                               | 58 tokens allowed   |
+| aritmetica-test-0022 | `Sumá 714 y 386.`                               | [13065, 6557, 767, 1415, 331, 48340, 13]                                                                                      | {714, 386, 0..10}                               | 54 tokens allowed   |
+| aritmetica-test-0068 | `Restá 87 a 106.`                               | [19452, 6557, 10083, 257, 15696, 13]                                                                                          | {87, 106, 0..10}                                | 54 tokens allowed   |
+
+Cause classification for the 60 changed seed-items (20 unique items,
+each generated identically at seeds 0, 1, 2, all with the route-b
+template above). Categories were assigned from the measured extractor
+output and the paired off/on scripts:
+
+| Cause                                                                                        | Seed-items | Unique items |
+| -------------------------------------------------------------------------------------------- | ---------- | ------------ |
+| Extractor misses a gold operand (not in number set or not aligned)                           | 0          | 0            |
+| Gold operands are candidates; copy-on first operand correct, second empty                    | 18         | 6            |
+| Gold operands are candidates; copy-on both operands empty                                    | 30         | 10           |
+| Gold operands are candidates; copy-on first operand is the other prompt number, second empty | 12         | 4            |
+
+Raw examples beyond the three in the Phase 2 section:
+
+- arithmetic-011 `Calcula 79 mas 52 y devolve el total.` Off:
+  `return String(BigInt("33") + BigInt(""));` On:
+  `return String(BigInt("") + BigInt(""));`
+- arithmetic-022 `Calcula 147 mas 26 y devolve el total.` Off:
+  `return String(BigInt("33") + BigInt(""));` On:
+  `return String(BigInt("26") + BigInt(""));` (first operand copied
+  from the second prompt number, second operand empty)
+
+Mechanism: the extractor is not missing the operands. For every changed
+item both gold operands are in `ScriptCopy.nums`, aligned-closed, and
+the gold token id is in the allowed set at the second-operand position
+(63 allowed tokens for the addition template, including the gold
+operand and closing-quote tokens). The failure is a generation choice
+inside the allowed set plus a literal loophole: `ScriptCopy._in_p`
+returns True for the empty string, and `_str_allowed` therefore adds
+closing-quote tokens (for example `"` id 1 and `");` id 15341) even
+when no literal content has been generated yet. On these unseen
+phrasings the gold operand token has very low probability (P2b
+measured operand probabilities 0.004 to 0.05), its unconstrained
+preference (`27`, or an already-empty second operand in some off-mode
+scripts) is masked out or absent, and the argmax among the remaining
+allowed tokens is a closing-quote token. The script stays valid and
+executes with `BigInt("")` = 0, giving the gold first operand or zero
+as the result. On v2 phrasings (in the router training distribution)
+the gold operand token wins inside the same allowed set, which is why
+copy raises v2 exact to 127/150.
+
+Minimal fix proposal (not applied in this run): in
+`ScriptCopy._str_allowed`, do not add closing-quote tokens while the
+current literal is empty (require at least one copied token before a
+literal opened during generation can close). One guard condition in
+`train/copyconstraint.py`, plus a regression test in
+`train/tests/test_copy_constraint.py` asserting that at a
+`BigInt("` prefix the closing-quote tokens are not allowed while the
+gold operand token is. Caveat: this also forbids intentionally empty
+string literals in generated scripts; the arithmetic dataset never
+needs one, but a general fix should scope the guard to literals whose
+content must be copied. The deterministic-parser route from P2b
+remains the more robust option for detected arithmetic.
+
+### Check 5 follow-up: val gold tokens vs unlocked rows and cluster
+
+Val gold tokens are the ordinary tokens (id < 50256) of the 24 val
+theory answers (one per concept, as evaluated by eval-theory at
+limit 24). The 73 unlocked rows are the selective check 5 payload ids.
+Cluster membership reuses the measured nearest-neighbour cosines from
+the CPU counts section above (no recomputation needed; that section
+already reports the TinyStories frequencies, the 35,086-row cluster,
+and per-domain gold membership).
+
+| Val gold tokens (24 answers)         | Unique      | Occurrences  |
+| ------------------------------------ | ----------- | ------------ |
+| All val gold tokens                  | 209         | 640          |
+| Among the 73 unlocked rows           | 71 (33.97%) | 362 (56.56%) |
+| Inside the > 0.999 cluster           | 53 (25.36%) | 99 (15.47%)  |
+| Unlocked and in cluster              | 12 (5.74%)  | 38 (5.94%)   |
+| Locked (not unlocked) and in cluster | 41 (19.62%) | 61 (9.53%)   |
+
+Relation to val exact 4/24 at the final selective checkpoint: the four
+exact items (primo, compuesto, numerador, denominador) have every gold
+token among the 73 unlocked rows (28/28, 27/27, 21/21, 21/21 tokens)
+and zero locked-cluster tokens. The other two trained concepts
+(par 16/16 tokens unlocked, fraccion 34/34 unlocked) still fail val,
+so unlocking is necessary but not sufficient for phrasing
+generalization. All 18 untrained-concept val items contain locked
+tokens (8 to 20 per item); 17 of the 18 also contain locked-cluster
+tokens (1 to 9 per item), and none of them is exact. In short: no val
+item with a locked-cluster gold token is exact, and every exact item
+has all gold tokens unlocked. The 4/24 val result is consistent with
+both barriers together: only 6 of 24 concepts were trained with their
+rows unlocked, and among untrained concepts the frozen near-duplicate
+rows add a second, geometry-level barrier on top of the missing
+knowledge.
