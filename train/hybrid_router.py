@@ -211,6 +211,72 @@ def policy_decision(prompt: str, logits, temperature=1.0) -> dict:
     }
 
 
+def adapter_confidence(probs) -> float:
+    """Learned probability mass on the two adapter routes."""
+    if isinstance(probs, dict):
+        return float(probs["math"] + probs["biology"])
+    return float(probs[ROUTE_IDS["math"]] + probs[ROUTE_IDS["biology"]])
+
+
+def guard_decision(prompt: str, logits, temperature=1.0, tau=0.5) -> dict:
+    """Rule-wins policy plus a calibrated OOD guard for no-rule items.
+
+    When a cue rule fires the rule wins, as in policy_decision. When no rule
+    fires, the learned head may only pick an adapter if its adapter
+    probability mass reaches tau (fit on val). Otherwise the route falls
+    back to the better of base/abstain under the learned head. No template
+    matching is involved.
+    """
+    dec = policy_decision(prompt, logits, temperature)
+    if rule_fired(dec["rule"]):
+        return dec
+    learned = dec["learned"]
+    probs = learned["probs"]
+    conf = adapter_confidence(probs)
+    if learned["route"] in ("math", "biology") and conf >= tau:
+        dec["reason"] = "guard_pass"
+        dec["detail"] = (
+            f"no rule fired; adapter confidence {conf:.3f} >= tau {tau:.2f}; "
+            + learned["route"]
+        )
+        dec["confidence"] = learned["confidence"]
+        return dec
+    base_p = float(probs["base"])
+    abstain_p = float(probs["abstain"])
+    fallback = "base" if base_p >= abstain_p else "abstain"
+    dec["route"] = fallback
+    dec["reason"] = "guard_block"
+    dec["detail"] = (
+        f"no rule fired; adapter confidence {conf:.3f} < tau {tau:.2f}; "
+        + f"fallback {fallback}"
+    )
+    dec["confidence"] = max(base_p, abstain_p)
+    return dec
+
+
+def fit_ood_threshold(prompts, logits, gold_routes, temperature=1.0):
+    """Pick tau on val no-rule items by exact-route accuracy of guard_decision."""
+    best_tau, best_acc, best_n = 0.5, -1.0, 0
+    candidates = [i / 20 for i in range(1, 20)]
+    rows = [
+        (p, lg, g)
+        for p, lg, g in zip(prompts, logits, gold_routes)
+        if not rule_fired(rule_route(p))
+    ]
+    best_n = len(rows)
+    if not rows:
+        return {"tau": 0.5, "val_acc": None, "n_no_rule_val": 0}
+    for tau in candidates:
+        correct = sum(
+            int(guard_decision(p, lg, temperature, tau)["route"] == g)
+            for p, lg, g in rows
+        )
+        acc = correct / len(rows)
+        if acc > best_acc or (acc == best_acc and tau > best_tau):
+            best_acc, best_tau = acc, tau
+    return {"tau": best_tau, "val_acc": best_acc, "n_no_rule_val": best_n}
+
+
 def hybrid_decision(prompt: str, logits, temperature=1.0, margin_min=0.15) -> dict:
     rule = rule_route(prompt)
     learned = learned_decision(logits, temperature)
@@ -294,6 +360,37 @@ def combine_confidence(
         "first_token_entropy": first_token_entropy,
         "operand_min_p": operand_min,
     }
+
+
+def combined_confidence_for(
+    router_confidence,
+    router_margin,
+    first_token_p,
+    first_token_entropy,
+    operand_min,
+    use_margin=True,
+    temperature=1.0,
+):
+    """Combined confidence with a defined score for tokenless items.
+
+    Items routed to abstain (or answered route-only) have no first-token or
+    operand signal. Scoring them 0 inverts fail AUROC, because correct
+    abstentions look like certain failures. For those items the score comes
+    from the router confidence instead.
+    """
+    if first_token_p is None and first_token_entropy is None and operand_min is None:
+        out = combine_confidence(
+            router_confidence, None, None, None,
+            use_margin=True, temperature=temperature,
+        )
+        out["source"] = "router"
+        return out
+    out = combine_confidence(
+        router_margin, first_token_p, first_token_entropy, operand_min,
+        use_margin=use_margin, temperature=temperature,
+    )
+    out["source"] = "tokens"
+    return out
 
 
 def auroc(scores, labels) -> float | None:

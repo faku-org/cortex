@@ -27,6 +27,8 @@ for t in [
     "test_audit_trace.py",
     "test_hybrid_router.py",
     "test_hybrid_router_b.py",
+    "test_hybrid_router_c.py",
+    "test_runtime_exec.py",
 ]:
     print(f"=== {t}", flush=True)
     r = subprocess.run([sys.executable, t], cwd=here)

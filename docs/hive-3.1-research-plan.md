@@ -354,6 +354,8 @@ Reuses [#58](https://github.com/faku-org/cortex/issues/58).
 
 **GPU budget.** Head training is cheap; estimated 1-3 h including eval.
 
+**Outcome (2026-12-31).** Three iterations on the same five pre-registered gates, all FAIL (PRs #76, #77, and the P2c branch). Best in-domain routing reached 82.35% (rule-wins policy) but adapter false activation stayed near 32% because no-rule OOD items fall through to the learned head with high confidence; a val-fit OOD guard did not transfer. Routing ECE never went below 0.16. Two defects were found and fixed along the way: an eval worktree without `node_modules` silently killed every sandbox execute call, and tokenless abstain items scored confidence 0 and inverted calibration AUROC. Arithmetic operand generation on new phrasings remains at 0% on the model path; a labeled deterministic parser baseline scores 100% on the same items. Details: `docs/results-2026-12-31-hive-hybrid-router.md`, `docs/results-2026-12-31-hive-hybrid-router-b.md`, `docs/results-2026-12-31-hive-hybrid-router-c.md`. P2 stays open: the guard needs deployment-like OOD training data, and rule confidence needs calibration from val rule precision.
+
 ### P3. Content contracts, consult, dependency gating
 
 Reuses [#57](https://github.com/faku-org/cortex/issues/57) and [#59](https://github.com/faku-org/cortex/issues/59).

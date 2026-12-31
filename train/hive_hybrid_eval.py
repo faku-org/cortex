@@ -35,6 +35,7 @@ from hybrid_router import (
     ROUTES,
     auroc,
     combine_confidence,
+    combined_confidence_for,
     ece_bins,
     hybrid_decision,
     learned_decision,
@@ -56,6 +57,21 @@ def file_sha256(path: Path) -> str:
     h = hashlib.sha256()
     h.update(path.read_bytes())
     return h.hexdigest()
+
+
+def probe_sandbox():
+    """Fail fast if the QuickJS sandbox Worker cannot run a known script.
+
+    A worktree without node_modules makes every execute call return
+    "The sandbox ended with an error" while validation still passes, which
+    silently zeroes arithmetic accuracy. Probe once before scoring.
+    """
+    from runtime import exec_script
+
+    r = exec_script('return String(BigInt("2") + BigInt("3"));', None, "run", None)
+    if not r.get("ok") or str(r.get("result")) != "5":
+        raise SystemExit(f"sandbox probe failed: {r!r}. Run bun install in this worktree.")
+    return r
 
 
 def _labels(rows):
@@ -357,6 +373,7 @@ class ModuleBank:
         audit_lens=True,
         seed=0,
         force_execute=False,
+        copy_constraint=False,
     ):
         self.base_path = base_path
         self.math_ad = math_ad
@@ -366,6 +383,7 @@ class ModuleBank:
         self.audit_trace = bool(audit_trace)
         self.audit_lens = bool(audit_lens)
         self.force_execute = bool(force_execute)
+        self.copy_constraint = bool(copy_constraint)
         self.seed = seed
         self.math_model = _load_adapter_model(base_path, math_ad, device)
         self.bio_model = _load_adapter_model(base_path, bio_ad, device)
@@ -377,6 +395,7 @@ class ModuleBank:
             device=device,
             grammar=True,
             kv_cache=True,
+            copy_constraint=self.copy_constraint,
             audit_trace=self.audit_trace,
             audit_lens=self.audit_lens,
             audit_seed=seed,
@@ -492,7 +511,8 @@ class ModuleBank:
             "kind": kind or "route",
             "gold": gold,
         }
-        rec["confidence"] = combine_confidence(
+        rec["confidence"] = combined_confidence_for(
+            None if not route_row else route_row.get("confidence"),
             None if not route_row else route_row.get("margin"),
             first_p,
             first_h,

@@ -1,0 +1,2 @@
+data-gen/**/*.jsonl text eol=lf
+data-gen/**/*.json text eol=lf
