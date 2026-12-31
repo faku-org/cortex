@@ -22,6 +22,7 @@ def model_card(ck: dict) -> str:
     t = cfg.get("train", {})
     lines = [
         "---",
+        "license: apache-2.0",
         "library_name: pytorch",
         "tags:",
         "- cortex",
@@ -46,6 +47,10 @@ def model_card(ck: dict) -> str:
             indent=2,
         ),
         "```",
+        "",
+        "## License",
+        "",
+        "The weights and the code are released under the Apache License 2.0.",
         "",
     ]
     return "\n".join(lines)
