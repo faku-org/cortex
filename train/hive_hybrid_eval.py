@@ -356,6 +356,7 @@ class ModuleBank:
         audit_trace=True,
         audit_lens=True,
         seed=0,
+        force_execute=False,
     ):
         self.base_path = base_path
         self.math_ad = math_ad
@@ -364,6 +365,7 @@ class ModuleBank:
         self.device = device
         self.audit_trace = bool(audit_trace)
         self.audit_lens = bool(audit_lens)
+        self.force_execute = bool(force_execute)
         self.seed = seed
         self.math_model = _load_adapter_model(base_path, math_ad, device)
         self.bio_model = _load_adapter_model(base_path, bio_ad, device)
@@ -434,7 +436,8 @@ class ModuleBank:
             self.router.audit_trace = self.audit_trace
             self.router.audit_lens = self.audit_lens
             self.router.audit_query_id = ex.get("id")
-            out = self.router.run(ex["prompt"], world)
+            force = "execute" if self.force_execute else None
+            out = self.router.run(ex["prompt"], world, force_action=force)
             pred = out.get("final") or ""
             expected = None
             if kind == "script_result":
