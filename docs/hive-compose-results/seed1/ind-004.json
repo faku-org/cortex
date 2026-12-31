@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-004",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-lisosoma-0",
+      "arithmetic": "aritmetica-test-0099"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-004-p1",
+        "module": "biology",
+        "prompt": "¿Qué estructura celular degrada materiales mediante enzimas hidrolíticas? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "lisosoma"
+      },
+      {
+        "id": "ind-004-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuál es el resto de dividir 87^359 por 18914?",
+        "depends_on": [],
+        "gold_answer": "18107"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.829688,
+        "first_released_s": 0.142565,
+        "first_correct_s": 0.829688,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-004-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular degrada materiales mediante enzimas hidrolíticas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"lisosoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.142565,
+            "finish_s": 0.142565,
+            "release_s": 0.142565,
+            "tokens_generated": 4
+          },
+          "ind-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 87^359 por 18914?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <359; i++) r = (r * 87n) %18914n;\nreturn String(r);",
+            "output_value": "18107",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.142636,
+            "gen_finish_s": 0.706428,
+            "finish_s": 0.829688,
+            "release_s": 0.829688,
+            "tokens_generated": 39
+          }
+        }
+      }
+    }
+  }
+}

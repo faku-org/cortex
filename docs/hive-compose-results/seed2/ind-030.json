@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-030",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-guanina-citosina-0",
+      "arithmetic": "aritmetica-test-0081"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-030-p1",
+        "module": "biology",
+        "prompt": "¿Qué base complementa a la guanina en una molécula de ADN? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "citosina"
+      },
+      {
+        "id": "ind-030-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto da 28879465 por 898601?",
+        "depends_on": [],
+        "gold_answer": "25951116128465"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.629509,
+        "first_released_s": 0.123109,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base complementa a la guanina en una molécula de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Panosina",
+            "output_value": " Panosina",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Panosina\", se esperaba \"citosina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.123109,
+            "finish_s": 0.123109,
+            "release_s": 0.123109,
+            "tokens_generated": 3
+          },
+          "ind-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 28879465 por 898601?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"28879 Lum\") * BigInt(\"898601\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.123159,
+            "gen_finish_s": 0.47292,
+            "finish_s": 0.629509,
+            "release_s": 0.629509,
+            "tokens_generated": 19
+          }
+        }
+      }
+    }
+  }
+}

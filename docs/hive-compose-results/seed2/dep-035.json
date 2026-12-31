@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-035",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-valvulas-corazon-0",
+      "arithmetic": "aritmetica-test-0084"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-035-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "4"
+      },
+      {
+        "id": "dep-035-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} más 417?",
+        "depends_on": ["dep-035-p1"],
+        "gold_answer": "421"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.350116,
+        "first_released_s": 0.06062,
+        "first_correct_s": 0.06062,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.06062,
+            "finish_s": 0.06062,
+            "release_s": 0.06062,
+            "tokens_generated": 1
+          },
+          "dep-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 más 417?",
+            "dep_inputs": {
+              "dep-035-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"446\") + BigInt(\"417\"));",
+            "output_value": "863",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"863\", se esperaba \"421\"",
+            "start_s": 0.060676,
+            "gen_finish_s": 0.2536,
+            "finish_s": 0.350116,
+            "release_s": 0.350116,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

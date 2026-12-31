@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-010",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-nucleo-0",
+      "arithmetic": "aritmetica-test-0049"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-010-p1",
+        "module": "biology",
+        "prompt": "¿Qué estructura celular alberga el material genético? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "nucleo"
+      },
+      {
+        "id": "ind-010-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 47^361 mod 89475.",
+        "depends_on": [],
+        "gold_answer": "18647"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.568356,
+        "first_released_s": 0.568356,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular alberga el material genético? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>aminoacido",
+            "output_value": "aminoacido",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"aminoacido\", se esperaba \"nucleo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.101696,
+            "finish_s": 0.101696,
+            "release_s": 0.568356,
+            "tokens_generated": 4
+          },
+          "ind-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 47^361 mod 89475.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 81; i++) r = (r * 47n) % 89475n;\nreturn String(r);",
+            "output_value": "67397",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"67397\", se esperaba \"18647\"",
+            "start_s": 0.101741,
+            "gen_finish_s": 0.474583,
+            "finish_s": 0.568253,
+            "release_s": 0.568356,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.910743,
+        "first_released_s": 0.910743,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular alberga el material genético? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>aminoacido",
+            "output_value": "aminoacido",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"aminoacido\", se esperaba \"nucleo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.175658,
+            "finish_s": 0.175658,
+            "release_s": 0.910743,
+            "tokens_generated": 4
+          },
+          "ind-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 47^361 mod 89475.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 81; i++) r = (r * 47n) % 89475n;\nreturn String(r);",
+            "output_value": "67397",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"67397\", se esperaba \"18647\"",
+            "start_s": 0.175734,
+            "gen_finish_s": 0.812874,
+            "finish_s": 0.910615,
+            "release_s": 0.910743,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.791361,
+        "first_released_s": 0.791361,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular alberga el material genético? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>aminoacido",
+            "output_value": "aminoacido",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"aminoacido\", se esperaba \"nucleo\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.144531,
+            "finish_s": 0.144531,
+            "release_s": 0.791361,
+            "tokens_generated": 4
+          },
+          "ind-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 47^361 mod 89475.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 81; i++) r = (r * 47n) % 89475n;\nreturn String(r);",
+            "output_value": "67397",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"67397\", se esperaba \"18647\"",
+            "start_s": 0.144575,
+            "gen_finish_s": 0.67899,
+            "finish_s": 0.791219,
+            "release_s": 0.791361,
+            "tokens_generated": 40
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.871413,
+        "first_released_s": 0.165143,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular alberga el material genético? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>aminoacido",
+            "output_value": "aminoacido",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"aminoacido\", se esperaba \"nucleo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.165143,
+            "finish_s": 0.165143,
+            "release_s": 0.165143,
+            "tokens_generated": 4
+          },
+          "ind-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 47^361 mod 89475.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 81; i++) r = (r * 47n) % 89475n;\nreturn String(r);",
+            "output_value": "67397",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"67397\", se esperaba \"18647\"",
+            "start_s": 0.165182,
+            "gen_finish_s": 0.773383,
+            "finish_s": 0.871413,
+            "release_s": 0.871413,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.585563,
+        "first_released_s": 0.120429,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular alberga el material genético? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>aminoacido",
+            "output_value": "aminoacido",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"aminoacido\", se esperaba \"nucleo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.120429,
+            "finish_s": 0.120429,
+            "release_s": 0.120429,
+            "tokens_generated": 4
+          },
+          "ind-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 47^361 mod 89475.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 81; i++) r = (r * 47n) % 89475n;\nreturn String(r);",
+            "output_value": "67397",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"67397\", se esperaba \"18647\"",
+            "start_s": 0.120472,
+            "gen_finish_s": 0.491857,
+            "finish_s": 0.585563,
+            "release_s": 0.585563,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.782907,
+        "first_released_s": 0.181094,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular alberga el material genético? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>aminoacido",
+            "output_value": "aminoacido",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"aminoacido\", se esperaba \"nucleo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.181094,
+            "finish_s": 0.181094,
+            "release_s": 0.181094,
+            "tokens_generated": 4
+          },
+          "ind-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 47^361 mod 89475.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 81; i++) r = (r * 47n) % 89475n;\nreturn String(r);",
+            "output_value": "67397",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"67397\", se esperaba \"18647\"",
+            "start_s": 0.181175,
+            "gen_finish_s": 0.690819,
+            "finish_s": 0.782907,
+            "release_s": 0.782907,
+            "tokens_generated": 40
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.53008,
+        "first_released_s": 0.134666,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular alberga el material genético? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>aminoacido",
+            "output_value": "aminoacido",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"aminoacido\", se esperaba \"nucleo\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.134666,
+            "finish_s": 0.134666,
+            "release_s": 0.134666,
+            "tokens_generated": 4
+          },
+          "ind-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 47^361 mod 89475.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 81; i++) r = (r * 47n) % 89475n;\nreturn String(r);",
+            "output_value": "67397",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"67397\", se esperaba \"18647\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.437759,
+            "finish_s": 0.53008,
+            "release_s": 0.53008,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.743352,
+        "first_released_s": 0.197995,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular alberga el material genético? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>aminoacido",
+            "output_value": "aminoacido",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"aminoacido\", se esperaba \"nucleo\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.197995,
+            "finish_s": 0.197995,
+            "release_s": 0.197995,
+            "tokens_generated": 4
+          },
+          "ind-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 47^361 mod 89475.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 81; i++) r = (r * 47n) % 89475n;\nreturn String(r);",
+            "output_value": "67397",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"67397\", se esperaba \"18647\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.644432,
+            "finish_s": 0.743352,
+            "release_s": 0.743352,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.871401,
+        "first_released_s": 0.235339,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular alberga el material genético? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>aminoacido",
+            "output_value": "aminoacido",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"aminoacido\", se esperaba \"nucleo\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.235339,
+            "finish_s": 0.235339,
+            "release_s": 0.235339,
+            "tokens_generated": 4
+          },
+          "ind-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 47^361 mod 89475.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 81; i++) r = (r * 47n) % 89475n;\nreturn String(r);",
+            "output_value": "67397",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"67397\", se esperaba \"18647\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.736874,
+            "finish_s": 0.871401,
+            "release_s": 0.871401,
+            "tokens_generated": 40
+          }
+        }
+      }
+    }
+  }
+}

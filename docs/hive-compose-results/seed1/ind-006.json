@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-006",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-hoja-0",
+      "arithmetic": "aritmetica-test-0064"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-006-p1",
+        "module": "biology",
+        "prompt": "¿Qué órgano vegetal realiza la mayor parte de la fotosíntesis? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "hoja"
+      },
+      {
+        "id": "ind-006-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 4 × 5.",
+        "depends_on": [],
+        "gold_answer": "20"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.446227,
+        "first_released_s": 0.103898,
+        "first_correct_s": 0.446227,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órgano vegetal realiza la mayor parte de la fotosíntesis? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>ho Dal",
+            "output_value": "ho Dal",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"ho Dal\", se esperaba \"hoja\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.103898,
+            "finish_s": 0.103898,
+            "release_s": 0.103898,
+            "tokens_generated": 2
+          },
+          "ind-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 4 × 5.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.103954,
+            "gen_finish_s": 0.332153,
+            "finish_s": 0.446227,
+            "release_s": 0.446227,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

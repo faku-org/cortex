@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-026",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-tendon-0",
+      "arithmetic": "aritmetica-test-0125"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-026-p1",
+        "module": "biology",
+        "prompt": "¿Qué tejido conecta un músculo con un hueso? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "tendon"
+      },
+      {
+        "id": "ind-026-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuál es el resto de dividir 98^347 por 56487?",
+        "depends_on": [],
+        "gold_answer": "31745"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.868124,
+        "first_released_s": 0.114487,
+        "first_correct_s": 0.868124,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-026-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido conecta un músculo con un hueso? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>tamento",
+            "output_value": "tamento",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"tamento\", se esperaba \"tendon\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.114487,
+            "finish_s": 0.114487,
+            "release_s": 0.114487,
+            "tokens_generated": 3
+          },
+          "ind-026-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 98^347 por 56487?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <347; i++) r = (r * 98n) % 56487n;\nreturn String(r);",
+            "output_value": "31745",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.114529,
+            "gen_finish_s": 0.770884,
+            "finish_s": 0.868124,
+            "release_s": 0.868124,
+            "tokens_generated": 40
+          }
+        }
+      }
+    }
+  }
+}

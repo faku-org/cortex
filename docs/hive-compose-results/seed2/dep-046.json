@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-046",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-costillas-0",
+      "arithmetic": "aritmetica-test-0018"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-046-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "24"
+      },
+      {
+        "id": "dep-046-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} menos 166?",
+        "depends_on": ["dep-046-p1"],
+        "gold_answer": "-142"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.424792,
+        "first_released_s": 0.085363,
+        "first_correct_s": 0.085363,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>24",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.085363,
+            "finish_s": 0.085363,
+            "release_s": 0.085363,
+            "tokens_generated": 1
+          },
+          "dep-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 24 menos 166?",
+            "dep_inputs": {
+              "dep-046-p1": "24"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"24\") - BigInt(\" 166\"));",
+            "output_value": "-142",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.085655,
+            "gen_finish_s": 0.310394,
+            "finish_s": 0.424792,
+            "release_s": 0.424792,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

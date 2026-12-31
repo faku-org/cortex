@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-011",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-cerebelo-0",
+      "arithmetic": "aritmetica-test-0014"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-011-p1",
+        "module": "biology",
+        "prompt": "La coordinación motriz depende sobre todo del... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "cerebelo"
+      },
+      {
+        "id": "ind-011-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da 279 menos 237?",
+        "depends_on": [],
+        "gold_answer": "42"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 2.576494,
+        "first_released_s": 2.576494,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-011-p1": {
+            "module": "biology",
+            "prompt_used": "La coordinación motriz depende sobre todo del... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "output_value": " seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\", se esperaba \"cerebelo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 2.290303,
+            "finish_s": 2.290303,
+            "release_s": 2.576494,
+            "tokens_generated": 96
+          },
+          "ind-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 279 menos 237?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"279\") - BigInt(\"164\"));",
+            "output_value": "115",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"115\", se esperaba \"42\"",
+            "start_s": 2.290375,
+            "gen_finish_s": 2.478764,
+            "finish_s": 2.576395,
+            "release_s": 2.576494,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 3.062082,
+        "first_released_s": 3.062082,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-011-p1": {
+            "module": "biology",
+            "prompt_used": "La coordinación motriz depende sobre todo del... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "output_value": " seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\", se esperaba \"cerebelo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 2.739533,
+            "finish_s": 2.739533,
+            "release_s": 3.062082,
+            "tokens_generated": 96
+          },
+          "ind-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 279 menos 237?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"279\") - BigInt(\"164\"));",
+            "output_value": "115",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"115\", se esperaba \"42\"",
+            "start_s": 2.739598,
+            "gen_finish_s": 2.942865,
+            "finish_s": 3.061966,
+            "release_s": 3.062082,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 3.241079,
+        "first_released_s": 3.241079,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-011-p1": {
+            "module": "biology",
+            "prompt_used": "La coordinación motriz depende sobre todo del... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "output_value": " seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\", se esperaba \"cerebelo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 2.928996,
+            "finish_s": 2.928996,
+            "release_s": 3.241079,
+            "tokens_generated": 96
+          },
+          "ind-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 279 menos 237?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"279\") - BigInt(\"164\"));",
+            "output_value": "115",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"115\", se esperaba \"42\"",
+            "start_s": 2.929058,
+            "gen_finish_s": 3.134542,
+            "finish_s": 3.240942,
+            "release_s": 3.241079,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 3.509883,
+        "first_released_s": 3.215674,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-011-p1": {
+            "module": "biology",
+            "prompt_used": "La coordinación motriz depende sobre todo del... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "output_value": " seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\", se esperaba \"cerebelo\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 3.215674,
+            "finish_s": 3.215674,
+            "release_s": 3.215674,
+            "tokens_generated": 96
+          },
+          "ind-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 279 menos 237?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"279\") - BigInt(\"164\"));",
+            "output_value": "115",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"115\", se esperaba \"42\"",
+            "start_s": 3.21573,
+            "gen_finish_s": 3.406901,
+            "finish_s": 3.509883,
+            "release_s": 3.509883,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 2.211866,
+        "first_released_s": 1.973277,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-011-p1": {
+            "module": "biology",
+            "prompt_used": "La coordinación motriz depende sobre todo del... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "output_value": " seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\", se esperaba \"cerebelo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 1.973277,
+            "finish_s": 1.973277,
+            "release_s": 1.973277,
+            "tokens_generated": 96
+          },
+          "ind-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 279 menos 237?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"279\") - BigInt(\"164\"));",
+            "output_value": "115",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"115\", se esperaba \"42\"",
+            "start_s": 1.97333,
+            "gen_finish_s": 2.114595,
+            "finish_s": 2.211866,
+            "release_s": 2.211866,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 3.458393,
+        "first_released_s": 3.121002,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-011-p1": {
+            "module": "biology",
+            "prompt_used": "La coordinación motriz depende sobre todo del... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "output_value": " seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\", se esperaba \"cerebelo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 3.121002,
+            "finish_s": 3.121002,
+            "release_s": 3.121002,
+            "tokens_generated": 96
+          },
+          "ind-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 279 menos 237?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"279\") - BigInt(\"164\"));",
+            "output_value": "115",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"115\", se esperaba \"42\"",
+            "start_s": 3.121061,
+            "gen_finish_s": 3.363072,
+            "finish_s": 3.458393,
+            "release_s": 3.458393,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 2.564521,
+        "first_released_s": 0.634688,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-011-p1": {
+            "module": "biology",
+            "prompt_used": "La coordinación motriz depende sobre todo del... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "output_value": " seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\", se esperaba \"cerebelo\"",
+            "start_s": 0.0,
+            "gen_finish_s": 2.564521,
+            "finish_s": 2.564521,
+            "release_s": 2.564521,
+            "tokens_generated": 96
+          },
+          "ind-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 279 menos 237?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"279\") - BigInt(\"164\"));",
+            "output_value": "115",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"115\", se esperaba \"42\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.506254,
+            "finish_s": 0.634688,
+            "release_s": 0.634688,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 2.934934,
+        "first_released_s": 0.800274,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-011-p1": {
+            "module": "biology",
+            "prompt_used": "La coordinación motriz depende sobre todo del... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "output_value": " seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\", se esperaba \"cerebelo\"",
+            "start_s": 0.0,
+            "gen_finish_s": 2.934934,
+            "finish_s": 2.934934,
+            "release_s": 2.934934,
+            "tokens_generated": 96
+          },
+          "ind-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 279 menos 237?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"279\") - BigInt(\"164\"));",
+            "output_value": "115",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"115\", se esperaba \"42\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.69122,
+            "finish_s": 0.800274,
+            "release_s": 0.800274,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 3.233759,
+        "first_released_s": 0.924375,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-011-p1": {
+            "module": "biology",
+            "prompt_used": "La coordinación motriz depende sobre todo del... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "output_value": " seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\n\n",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"seemed to work.\n\nOne day, a little girl named Sarah came to the zoo. She saw the famous elephant and said, \"Wow! He is so big and strong! I wish I could be like him.\"\n\nThe elephant heard her and said, \"Don't worry! I can help you. I can show you how to do things. I can help you with your own special things. Then you can do them with your own special things.\"\", se esperaba \"cerebelo\"",
+            "start_s": 0.0,
+            "gen_finish_s": 3.233759,
+            "finish_s": 3.233759,
+            "release_s": 3.233759,
+            "tokens_generated": 96
+          },
+          "ind-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 279 menos 237?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"279\") - BigInt(\"164\"));",
+            "output_value": "115",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"115\", se esperaba \"42\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.749718,
+            "finish_s": 0.924375,
+            "release_s": 0.924375,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

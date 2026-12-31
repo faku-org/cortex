@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-020",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-adenina-timina-0",
+      "arithmetic": "aritmetica-test-0129"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-020-p1",
+        "module": "biology",
+        "prompt": "En el ADN, la adenina se une con la... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "timina"
+      },
+      {
+        "id": "ind-020-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 736346839755157 más 62895940540028?",
+        "depends_on": [],
+        "gold_answer": "799242780295185"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.878049,
+        "first_released_s": 0.162621,
+        "first_correct_s": 0.878049,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-020-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la adenina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"timina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.162621,
+            "finish_s": 0.162621,
+            "release_s": 0.162621,
+            "tokens_generated": 3
+          },
+          "ind-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 736346839755157 más 62895940540028?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"736346839755157\") + BigInt(\"62895940540028\"));",
+            "output_value": "799242780295185",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.162678,
+            "gen_finish_s": 0.713208,
+            "finish_s": 0.878049,
+            "release_s": 0.878049,
+            "tokens_generated": 27
+          }
+        }
+      }
+    }
+  }
+}

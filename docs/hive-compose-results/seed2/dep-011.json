@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-011",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-cromosomas-chimpance-0",
+      "arithmetic": "aritmetica-test-0094"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-011-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "48"
+      },
+      {
+        "id": "dep-011-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} - 75?",
+        "depends_on": ["dep-011-p1"],
+        "gold_answer": "-27"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.566348,
+        "first_released_s": 0.110191,
+        "first_correct_s": 0.110191,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-011-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.110191,
+            "finish_s": 0.110191,
+            "release_s": 0.110191,
+            "tokens_generated": 1
+          },
+          "dep-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 48 - 75?",
+            "dep_inputs": {
+              "dep-011-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"75\"));",
+            "output_value": "-27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.110322,
+            "gen_finish_s": 0.42939,
+            "finish_s": 0.566348,
+            "release_s": 0.566348,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

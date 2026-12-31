@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-035",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-peces-0",
+      "arithmetic": "aritmetica-test-0031"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-035-p1",
+        "module": "biology",
+        "prompt": "¿Qué grupo de vertebrados respira por branquias durante toda su vida? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "peces"
+      },
+      {
+        "id": "ind-035-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuál es el resto de dividir 85^389 por 62298?",
+        "depends_on": [],
+        "gold_answer": "60199"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 1.18061,
+        "first_released_s": 0.11166,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo de vertebrados respira por branquias durante toda su vida? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pe affordable",
+            "output_value": "pe affordable",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pe affordable\", se esperaba \"peces\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.11166,
+            "finish_s": 0.11166,
+            "release_s": 0.11166,
+            "tokens_generated": 2
+          },
+          "ind-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 85^389 por 62298?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 64; i++) r = (r *85n) % 62298n;\nreturn String(r);",
+            "output_value": "42943",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"42943\", se esperaba \"60199\"",
+            "start_s": 0.111714,
+            "gen_finish_s": 0.967245,
+            "finish_s": 1.18061,
+            "release_s": 1.18061,
+            "tokens_generated": 40
+          }
+        }
+      }
+    }
+  }
+}

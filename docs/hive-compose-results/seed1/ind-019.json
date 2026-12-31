@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-019",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-aminoacido-0",
+      "arithmetic": "aritmetica-test-0017"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-019-p1",
+        "module": "biology",
+        "prompt": "¿Cómo se llama el monómero de una proteína? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "aminoacido"
+      },
+      {
+        "id": "ind-019-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 13989012 × 154515984.",
+        "depends_on": [],
+        "gold_answer": "2161525954367808"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.661941,
+        "first_released_s": 0.200205,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama el monómero de una proteína? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>esname : she",
+            "output_value": "esname : she",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"esname : she\", se esperaba \"aminoacido\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.200205,
+            "finish_s": 0.200205,
+            "release_s": 0.200205,
+            "tokens_generated": 4
+          },
+          "ind-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 13989012 × 154515984.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"137618984\") * BigInt(\"154515984\"));",
+            "output_value": "21264332729840256",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"21264332729840256\", se esperaba \"2161525954367808\"",
+            "start_s": 0.20026,
+            "gen_finish_s": 0.557264,
+            "finish_s": 0.661941,
+            "release_s": 0.661941,
+            "tokens_generated": 23
+          }
+        }
+      }
+    }
+  }
+}

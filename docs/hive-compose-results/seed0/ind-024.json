@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-024",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-atp-0",
+      "arithmetic": "aritmetica-test-0015"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-024-p1",
+        "module": "biology",
+        "prompt": "La molécula que transfiere energía en la célula es el... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "ATP"
+      },
+      {
+        "id": "ind-024-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 308907254398790 más 2692561887125430?",
+        "depends_on": [],
+        "gold_answer": "3001469141524220"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.739618,
+        "first_released_s": 0.739618,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-024-p1": {
+            "module": "biology",
+            "prompt_used": "La molécula que transfiere energía en la célula es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"ATP\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.191458,
+            "finish_s": 0.191458,
+            "release_s": 0.739618,
+            "tokens_generated": 5
+          },
+          "ind-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 308907254398790 más 2692561887125430?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"30890725439890\") + BigInt(\"2692561887125430\"));",
+            "output_value": "2723452612565320",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"2723452612565320\", se esperaba \"3001469141524220\"",
+            "start_s": 0.191536,
+            "gen_finish_s": 0.595518,
+            "finish_s": 0.739439,
+            "release_s": 0.739618,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.653067,
+        "first_released_s": 0.653067,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-024-p1": {
+            "module": "biology",
+            "prompt_used": "La molécula que transfiere energía en la célula es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"ATP\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.176333,
+            "finish_s": 0.176333,
+            "release_s": 0.653067,
+            "tokens_generated": 5
+          },
+          "ind-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 308907254398790 más 2692561887125430?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"30890725439890\") + BigInt(\"2692561887125430\"));",
+            "output_value": "2723452612565320",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"2723452612565320\", se esperaba \"3001469141524220\"",
+            "start_s": 0.176378,
+            "gen_finish_s": 0.537094,
+            "finish_s": 0.652953,
+            "release_s": 0.653067,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.603357,
+        "first_released_s": 0.603357,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-024-p1": {
+            "module": "biology",
+            "prompt_used": "La molécula que transfiere energía en la célula es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"ATP\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.171763,
+            "finish_s": 0.171763,
+            "release_s": 0.603357,
+            "tokens_generated": 5
+          },
+          "ind-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 308907254398790 más 2692561887125430?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"30890725439890\") + BigInt(\"2692561887125430\"));",
+            "output_value": "2723452612565320",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"2723452612565320\", se esperaba \"3001469141524220\"",
+            "start_s": 0.171804,
+            "gen_finish_s": 0.505017,
+            "finish_s": 0.603214,
+            "release_s": 0.603357,
+            "tokens_generated": 26
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.749587,
+        "first_released_s": 0.2131,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-024-p1": {
+            "module": "biology",
+            "prompt_used": "La molécula que transfiere energía en la célula es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"ATP\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.2131,
+            "finish_s": 0.2131,
+            "release_s": 0.2131,
+            "tokens_generated": 5
+          },
+          "ind-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 308907254398790 más 2692561887125430?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"30890725439890\") + BigInt(\"2692561887125430\"));",
+            "output_value": "2723452612565320",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"2723452612565320\", se esperaba \"3001469141524220\"",
+            "start_s": 0.213148,
+            "gen_finish_s": 0.649821,
+            "finish_s": 0.749587,
+            "release_s": 0.749587,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.504565,
+        "first_released_s": 0.164515,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-024-p1": {
+            "module": "biology",
+            "prompt_used": "La molécula que transfiere energía en la célula es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"ATP\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.164515,
+            "finish_s": 0.164515,
+            "release_s": 0.164515,
+            "tokens_generated": 5
+          },
+          "ind-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 308907254398790 más 2692561887125430?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"30890725439890\") + BigInt(\"2692561887125430\"));",
+            "output_value": "2723452612565320",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"2723452612565320\", se esperaba \"3001469141524220\"",
+            "start_s": 0.164569,
+            "gen_finish_s": 0.412869,
+            "finish_s": 0.504565,
+            "release_s": 0.504565,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.580752,
+        "first_released_s": 0.16167,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-024-p1": {
+            "module": "biology",
+            "prompt_used": "La molécula que transfiere energía en la célula es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"ATP\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.16167,
+            "finish_s": 0.16167,
+            "release_s": 0.16167,
+            "tokens_generated": 5
+          },
+          "ind-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 308907254398790 más 2692561887125430?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"30890725439890\") + BigInt(\"2692561887125430\"));",
+            "output_value": "2723452612565320",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"2723452612565320\", se esperaba \"3001469141524220\"",
+            "start_s": 0.161714,
+            "gen_finish_s": 0.486996,
+            "finish_s": 0.580752,
+            "release_s": 0.580752,
+            "tokens_generated": 26
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.532399,
+        "first_released_s": 0.205791,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-024-p1": {
+            "module": "biology",
+            "prompt_used": "La molécula que transfiere energía en la célula es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"ATP\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.205791,
+            "finish_s": 0.205791,
+            "release_s": 0.205791,
+            "tokens_generated": 5
+          },
+          "ind-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 308907254398790 más 2692561887125430?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"30890725439890\") + BigInt(\"2692561887125430\"));",
+            "output_value": "2723452612565320",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"2723452612565320\", se esperaba \"3001469141524220\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.435582,
+            "finish_s": 0.532399,
+            "release_s": 0.532399,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.622319,
+        "first_released_s": 0.260338,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-024-p1": {
+            "module": "biology",
+            "prompt_used": "La molécula que transfiere energía en la célula es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"ATP\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.260338,
+            "finish_s": 0.260338,
+            "release_s": 0.260338,
+            "tokens_generated": 5
+          },
+          "ind-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 308907254398790 más 2692561887125430?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"30890725439890\") + BigInt(\"2692561887125430\"));",
+            "output_value": "2723452612565320",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"2723452612565320\", se esperaba \"3001469141524220\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.526665,
+            "finish_s": 0.622319,
+            "release_s": 0.622319,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.616266,
+        "first_released_s": 0.233269,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-024-p1": {
+            "module": "biology",
+            "prompt_used": "La molécula que transfiere energía en la célula es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alioxirribosa",
+            "output_value": "alioxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alioxirribosa\", se esperaba \"ATP\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.233269,
+            "finish_s": 0.233269,
+            "release_s": 0.233269,
+            "tokens_generated": 5
+          },
+          "ind-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 308907254398790 más 2692561887125430?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"30890725439890\") + BigInt(\"2692561887125430\"));",
+            "output_value": "2723452612565320",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"2723452612565320\", se esperaba \"3001469141524220\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.509729,
+            "finish_s": 0.616266,
+            "release_s": 0.616266,
+            "tokens_generated": 26
+          }
+        }
+      }
+    }
+  }
+}

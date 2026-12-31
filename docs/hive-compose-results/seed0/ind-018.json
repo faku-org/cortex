@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-018",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-timina-adenina-0",
+      "arithmetic": "aritmetica-test-0102"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-018-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es la base complementaria de la timina en el ADN? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "adenina"
+      },
+      {
+        "id": "ind-018-p2",
+        "module": "arithmetic",
+        "prompt": "Multiplicá 22 por 8.",
+        "depends_on": [],
+        "gold_answer": "176"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.380151,
+        "first_released_s": 0.380151,
+        "first_correct_s": 0.380151,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-018-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es la base complementaria de la timina en el ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Narina",
+            "output_value": " Narina",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Narina\", se esperaba \"adenina\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.076126,
+            "finish_s": 0.076126,
+            "release_s": 0.380151,
+            "tokens_generated": 2
+          },
+          "ind-018-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 22 por 8.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") * BigInt(\"8\"));",
+            "output_value": "176",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.076182,
+            "gen_finish_s": 0.280634,
+            "finish_s": 0.380008,
+            "release_s": 0.380151,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.498266,
+        "first_released_s": 0.498266,
+        "first_correct_s": 0.498266,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-018-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es la base complementaria de la timina en el ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Narina",
+            "output_value": " Narina",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Narina\", se esperaba \"adenina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.105652,
+            "finish_s": 0.105652,
+            "release_s": 0.498266,
+            "tokens_generated": 2
+          },
+          "ind-018-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 22 por 8.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") * BigInt(\"8\"));",
+            "output_value": "176",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.105724,
+            "gen_finish_s": 0.359497,
+            "finish_s": 0.498112,
+            "release_s": 0.498266,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.474874,
+        "first_released_s": 0.474874,
+        "first_correct_s": 0.474874,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-018-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es la base complementaria de la timina en el ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Narina",
+            "output_value": " Narina",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Narina\", se esperaba \"adenina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.12319,
+            "finish_s": 0.12319,
+            "release_s": 0.474874,
+            "tokens_generated": 2
+          },
+          "ind-018-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 22 por 8.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") * BigInt(\"8\"));",
+            "output_value": "176",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.123286,
+            "gen_finish_s": 0.375379,
+            "finish_s": 0.474707,
+            "release_s": 0.474874,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.379732,
+        "first_released_s": 0.086648,
+        "first_correct_s": 0.379732,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-018-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es la base complementaria de la timina en el ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Narina",
+            "output_value": " Narina",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Narina\", se esperaba \"adenina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.086648,
+            "finish_s": 0.086648,
+            "release_s": 0.086648,
+            "tokens_generated": 2
+          },
+          "ind-018-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 22 por 8.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") * BigInt(\"8\"));",
+            "output_value": "176",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.086698,
+            "gen_finish_s": 0.283863,
+            "finish_s": 0.379732,
+            "release_s": 0.379732,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.32169,
+        "first_released_s": 0.070241,
+        "first_correct_s": 0.32169,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-018-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es la base complementaria de la timina en el ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Narina",
+            "output_value": " Narina",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Narina\", se esperaba \"adenina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.070241,
+            "finish_s": 0.070241,
+            "release_s": 0.070241,
+            "tokens_generated": 2
+          },
+          "ind-018-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 22 por 8.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") * BigInt(\"8\"));",
+            "output_value": "176",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.070288,
+            "gen_finish_s": 0.225226,
+            "finish_s": 0.32169,
+            "release_s": 0.32169,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.447605,
+        "first_released_s": 0.110732,
+        "first_correct_s": 0.447605,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-018-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es la base complementaria de la timina en el ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Narina",
+            "output_value": " Narina",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Narina\", se esperaba \"adenina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.110732,
+            "finish_s": 0.110732,
+            "release_s": 0.110732,
+            "tokens_generated": 2
+          },
+          "ind-018-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 22 por 8.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") * BigInt(\"8\"));",
+            "output_value": "176",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.110775,
+            "gen_finish_s": 0.358069,
+            "finish_s": 0.447605,
+            "release_s": 0.447605,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.485445,
+        "first_released_s": 0.13907,
+        "first_correct_s": 0.485445,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-018-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es la base complementaria de la timina en el ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Narina",
+            "output_value": " Narina",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Narina\", se esperaba \"adenina\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.13907,
+            "finish_s": 0.13907,
+            "release_s": 0.13907,
+            "tokens_generated": 2
+          },
+          "ind-018-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 22 por 8.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") * BigInt(\"8\"));",
+            "output_value": "176",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.333352,
+            "finish_s": 0.485445,
+            "release_s": 0.485445,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.437925,
+        "first_released_s": 0.141245,
+        "first_correct_s": 0.437925,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-018-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es la base complementaria de la timina en el ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Narina",
+            "output_value": " Narina",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Narina\", se esperaba \"adenina\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.141245,
+            "finish_s": 0.141245,
+            "release_s": 0.141245,
+            "tokens_generated": 2
+          },
+          "ind-018-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 22 por 8.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") * BigInt(\"8\"));",
+            "output_value": "176",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.335014,
+            "finish_s": 0.437925,
+            "release_s": 0.437925,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.40793,
+        "first_released_s": 0.131926,
+        "first_correct_s": 0.40793,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-018-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es la base complementaria de la timina en el ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Narina",
+            "output_value": " Narina",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Narina\", se esperaba \"adenina\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.131926,
+            "finish_s": 0.131926,
+            "release_s": 0.131926,
+            "tokens_generated": 2
+          },
+          "ind-018-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 22 por 8.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") * BigInt(\"8\"));",
+            "output_value": "176",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.305107,
+            "finish_s": 0.40793,
+            "release_s": 0.40793,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

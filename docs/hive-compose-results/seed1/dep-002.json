@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-002",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-cervicales-0",
+      "arithmetic": "aritmetica-test-0040"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-002-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "7"
+      },
+      {
+        "id": "dep-002-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} por 4?",
+        "depends_on": ["dep-002-p1"],
+        "gold_answer": "28"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.453529,
+        "first_released_s": 0.080965,
+        "first_correct_s": 0.080965,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.080965,
+            "finish_s": 0.080965,
+            "release_s": 0.080965,
+            "tokens_generated": 1
+          },
+          "dep-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 por 4?",
+            "dep_inputs": {
+              "dep-002-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"7\") * BigInt(\"4\"));",
+            "output_value": "28",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.081016,
+            "gen_finish_s": 0.345063,
+            "finish_s": 0.453529,
+            "release_s": 0.453529,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

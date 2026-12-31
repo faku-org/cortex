@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-031",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-corazones-pulpo-0",
+      "arithmetic": "aritmetica-test-0110"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-031-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "3"
+      },
+      {
+        "id": "dep-031-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá {dep} y 421.",
+        "depends_on": ["dep-031-p1"],
+        "gold_answer": "424"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.40614,
+        "first_released_s": 0.40614,
+        "first_correct_s": 0.40614,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-031-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.071699,
+            "finish_s": 0.071699,
+            "release_s": 0.40614,
+            "tokens_generated": 1
+          },
+          "dep-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 3 y 421.",
+            "dep_inputs": {
+              "dep-031-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") + BigInt(\"8\"));",
+            "output_value": "11",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"11\", se esperaba \"424\"",
+            "start_s": 0.071735,
+            "gen_finish_s": 0.309043,
+            "finish_s": 0.406018,
+            "release_s": 0.40614,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.407311,
+        "first_released_s": 0.407311,
+        "first_correct_s": 0.407311,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-031-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.054475,
+            "finish_s": 0.054475,
+            "release_s": 0.407311,
+            "tokens_generated": 1
+          },
+          "dep-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 3 y 421.",
+            "dep_inputs": {
+              "dep-031-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") + BigInt(\"8\"));",
+            "output_value": "11",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"11\", se esperaba \"424\"",
+            "start_s": 0.054513,
+            "gen_finish_s": 0.29088,
+            "finish_s": 0.407162,
+            "release_s": 0.407311,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.453628,
+        "first_released_s": 0.453628,
+        "first_correct_s": 0.453628,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-031-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.050288,
+            "finish_s": 0.050288,
+            "release_s": 0.453628,
+            "tokens_generated": 1
+          },
+          "dep-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 3 y 421.",
+            "dep_inputs": {
+              "dep-031-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") + BigInt(\"8\"));",
+            "output_value": "11",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"11\", se esperaba \"424\"",
+            "start_s": 0.05034,
+            "gen_finish_s": 0.317624,
+            "finish_s": 0.453473,
+            "release_s": 0.453628,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.288529,
+        "first_released_s": 0.038425,
+        "first_correct_s": 0.038425,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-031-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.038425,
+            "finish_s": 0.038425,
+            "release_s": 0.038425,
+            "tokens_generated": 1
+          },
+          "dep-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 3 y 421.",
+            "dep_inputs": {
+              "dep-031-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") + BigInt(\"8\"));",
+            "output_value": "11",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"11\", se esperaba \"424\"",
+            "start_s": 0.038474,
+            "gen_finish_s": 0.176335,
+            "finish_s": 0.288529,
+            "release_s": 0.288529,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.345067,
+        "first_released_s": 0.054098,
+        "first_correct_s": 0.054098,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-031-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.054098,
+            "finish_s": 0.054098,
+            "release_s": 0.054098,
+            "tokens_generated": 1
+          },
+          "dep-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 3 y 421.",
+            "dep_inputs": {
+              "dep-031-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") + BigInt(\"8\"));",
+            "output_value": "11",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"11\", se esperaba \"424\"",
+            "start_s": 0.054148,
+            "gen_finish_s": 0.247883,
+            "finish_s": 0.345067,
+            "release_s": 0.345067,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.336927,
+        "first_released_s": 0.0566,
+        "first_correct_s": 0.0566,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-031-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.0566,
+            "finish_s": 0.0566,
+            "release_s": 0.0566,
+            "tokens_generated": 1
+          },
+          "dep-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 3 y 421.",
+            "dep_inputs": {
+              "dep-031-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") + BigInt(\"8\"));",
+            "output_value": "11",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"11\", se esperaba \"424\"",
+            "start_s": 0.056646,
+            "gen_finish_s": 0.22247,
+            "finish_s": 0.336927,
+            "release_s": 0.336927,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.290097,
+        "first_released_s": 0.045748,
+        "first_correct_s": 0.045748,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-031-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.045748,
+            "finish_s": 0.045748,
+            "release_s": 0.045748,
+            "tokens_generated": 1
+          },
+          "dep-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 3 y 421.",
+            "dep_inputs": {
+              "dep-031-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") + BigInt(\"8\"));",
+            "output_value": "11",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"11\", se esperaba \"424\"",
+            "start_s": 0.045791,
+            "gen_finish_s": 0.196606,
+            "finish_s": 0.290097,
+            "release_s": 0.290097,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.341606,
+        "first_released_s": 0.056004,
+        "first_correct_s": 0.056004,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-031-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.056004,
+            "finish_s": 0.056004,
+            "release_s": 0.056004,
+            "tokens_generated": 1
+          },
+          "dep-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 3 y 421.",
+            "dep_inputs": {
+              "dep-031-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") + BigInt(\"8\"));",
+            "output_value": "11",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"11\", se esperaba \"424\"",
+            "start_s": 0.056043,
+            "gen_finish_s": 0.246552,
+            "finish_s": 0.341606,
+            "release_s": 0.341606,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.356904,
+        "first_released_s": 0.057971,
+        "first_correct_s": 0.057971,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-031-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.057971,
+            "finish_s": 0.057971,
+            "release_s": 0.057971,
+            "tokens_generated": 1
+          },
+          "dep-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 3 y 421.",
+            "dep_inputs": {
+              "dep-031-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") + BigInt(\"8\"));",
+            "output_value": "11",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"11\", se esperaba \"424\"",
+            "start_s": 0.058011,
+            "gen_finish_s": 0.257408,
+            "finish_s": 0.356904,
+            "release_s": 0.356904,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

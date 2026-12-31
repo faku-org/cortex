@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-025",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-dientes-leche-0",
+      "arithmetic": "aritmetica-test-0022"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-025-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "20"
+      },
+      {
+        "id": "dep-025-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} más 386?",
+        "depends_on": ["dep-025-p1"],
+        "gold_answer": "406"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.358808,
+        "first_released_s": 0.05903,
+        "first_correct_s": 0.05903,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-025-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.05903,
+            "finish_s": 0.05903,
+            "release_s": 0.05903,
+            "tokens_generated": 1
+          },
+          "dep-025-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 20 más 386?",
+            "dep_inputs": {
+              "dep-025-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") + BigInt(\"89\"));",
+            "output_value": "109",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"109\", se esperaba \"406\"",
+            "start_s": 0.059077,
+            "gen_finish_s": 0.263046,
+            "finish_s": 0.358808,
+            "release_s": 0.358808,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

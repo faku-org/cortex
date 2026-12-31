@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-020",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-adenina-timina-0",
+      "arithmetic": "aritmetica-test-0129"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-020-p1",
+        "module": "biology",
+        "prompt": "En el ADN, la adenina se une con la... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "timina"
+      },
+      {
+        "id": "ind-020-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 736346839755157 más 62895940540028?",
+        "depends_on": [],
+        "gold_answer": "799242780295185"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.608957,
+        "first_released_s": 0.608957,
+        "first_correct_s": 0.608957,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-020-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la adenina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"timina\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.112128,
+            "finish_s": 0.112128,
+            "release_s": 0.608957,
+            "tokens_generated": 3
+          },
+          "ind-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 736346839755157 más 62895940540028?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"736346839755157\") + BigInt(\"62895940540028\"));",
+            "output_value": "799242780295185",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.112173,
+            "gen_finish_s": 0.403912,
+            "finish_s": 0.608778,
+            "release_s": 0.608957,
+            "tokens_generated": 27
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.761548,
+        "first_released_s": 0.761548,
+        "first_correct_s": 0.761548,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-020-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la adenina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"timina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.121429,
+            "finish_s": 0.121429,
+            "release_s": 0.761548,
+            "tokens_generated": 3
+          },
+          "ind-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 736346839755157 más 62895940540028?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"736346839755157\") + BigInt(\"62895940540028\"));",
+            "output_value": "799242780295185",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.121501,
+            "gen_finish_s": 0.586623,
+            "finish_s": 0.761402,
+            "release_s": 0.761548,
+            "tokens_generated": 27
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.662772,
+        "first_released_s": 0.662772,
+        "first_correct_s": 0.662772,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-020-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la adenina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"timina\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.146057,
+            "finish_s": 0.146057,
+            "release_s": 0.662772,
+            "tokens_generated": 3
+          },
+          "ind-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 736346839755157 más 62895940540028?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"736346839755157\") + BigInt(\"62895940540028\"));",
+            "output_value": "799242780295185",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.146096,
+            "gen_finish_s": 0.573234,
+            "finish_s": 0.662645,
+            "release_s": 0.662772,
+            "tokens_generated": 27
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.589593,
+        "first_released_s": 0.110197,
+        "first_correct_s": 0.589593,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-020-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la adenina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"timina\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.110197,
+            "finish_s": 0.110197,
+            "release_s": 0.110197,
+            "tokens_generated": 3
+          },
+          "ind-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 736346839755157 más 62895940540028?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"736346839755157\") + BigInt(\"62895940540028\"));",
+            "output_value": "799242780295185",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.11026,
+            "gen_finish_s": 0.498176,
+            "finish_s": 0.589593,
+            "release_s": 0.589593,
+            "tokens_generated": 27
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.484552,
+        "first_released_s": 0.093363,
+        "first_correct_s": 0.484552,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-020-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la adenina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"timina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.093363,
+            "finish_s": 0.093363,
+            "release_s": 0.093363,
+            "tokens_generated": 3
+          },
+          "ind-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 736346839755157 más 62895940540028?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"736346839755157\") + BigInt(\"62895940540028\"));",
+            "output_value": "799242780295185",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.093427,
+            "gen_finish_s": 0.366484,
+            "finish_s": 0.484552,
+            "release_s": 0.484552,
+            "tokens_generated": 27
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.612726,
+        "first_released_s": 0.13401,
+        "first_correct_s": 0.612726,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-020-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la adenina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"timina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.13401,
+            "finish_s": 0.13401,
+            "release_s": 0.13401,
+            "tokens_generated": 3
+          },
+          "ind-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 736346839755157 más 62895940540028?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"736346839755157\") + BigInt(\"62895940540028\"));",
+            "output_value": "799242780295185",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.134047,
+            "gen_finish_s": 0.517488,
+            "finish_s": 0.612726,
+            "release_s": 0.612726,
+            "tokens_generated": 27
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.723607,
+        "first_released_s": 0.206212,
+        "first_correct_s": 0.723607,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-020-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la adenina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"timina\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.206212,
+            "finish_s": 0.206212,
+            "release_s": 0.206212,
+            "tokens_generated": 3
+          },
+          "ind-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 736346839755157 más 62895940540028?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"736346839755157\") + BigInt(\"62895940540028\"));",
+            "output_value": "799242780295185",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.577033,
+            "finish_s": 0.723607,
+            "release_s": 0.723607,
+            "tokens_generated": 27
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.698,
+        "first_released_s": 0.214119,
+        "first_correct_s": 0.698,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-020-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la adenina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"timina\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.214119,
+            "finish_s": 0.214119,
+            "release_s": 0.214119,
+            "tokens_generated": 3
+          },
+          "ind-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 736346839755157 más 62895940540028?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"736346839755157\") + BigInt(\"62895940540028\"));",
+            "output_value": "799242780295185",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.604056,
+            "finish_s": 0.698,
+            "release_s": 0.698,
+            "tokens_generated": 27
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.652566,
+        "first_released_s": 0.174295,
+        "first_correct_s": 0.652566,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-020-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la adenina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"timina\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.174295,
+            "finish_s": 0.174295,
+            "release_s": 0.174295,
+            "tokens_generated": 3
+          },
+          "ind-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 736346839755157 más 62895940540028?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"736346839755157\") + BigInt(\"62895940540028\"));",
+            "output_value": "799242780295185",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.540689,
+            "finish_s": 0.652566,
+            "release_s": 0.652566,
+            "tokens_generated": 27
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-002",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-floema-0",
+      "arithmetic": "aritmetica-test-0005"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-002-p1",
+        "module": "biology",
+        "prompt": "¿Qué tejido vegetal está formado por tubos cribosos? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "floema"
+      },
+      {
+        "id": "ind-002-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuál es el resto de dividir 19^360 por 75713?",
+        "depends_on": [],
+        "gold_answer": "46828"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.533286,
+        "first_released_s": 0.533286,
+        "first_correct_s": 0.533286,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido vegetal está formado por tubos cribosos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>xilema",
+            "output_value": "xilema",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"xilema\", se esperaba \"floema\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.076978,
+            "finish_s": 0.076978,
+            "release_s": 0.533286,
+            "tokens_generated": 3
+          },
+          "ind-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 19^360 por 75713?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <360; i++) r = (r * 19n) % 75713n;\nreturn String(r);",
+            "output_value": "46828",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.077035,
+            "gen_finish_s": 0.438817,
+            "finish_s": 0.533165,
+            "release_s": 0.533286,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.859669,
+        "first_released_s": 0.859669,
+        "first_correct_s": 0.859669,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido vegetal está formado por tubos cribosos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>xilema",
+            "output_value": "xilema",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"xilema\", se esperaba \"floema\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.140905,
+            "finish_s": 0.140905,
+            "release_s": 0.859669,
+            "tokens_generated": 3
+          },
+          "ind-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 19^360 por 75713?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <360; i++) r = (r * 19n) % 75713n;\nreturn String(r);",
+            "output_value": "46828",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.140949,
+            "gen_finish_s": 0.763588,
+            "finish_s": 0.859537,
+            "release_s": 0.859669,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.900223,
+        "first_released_s": 0.900223,
+        "first_correct_s": 0.900223,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido vegetal está formado por tubos cribosos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>xilema",
+            "output_value": "xilema",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"xilema\", se esperaba \"floema\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.136993,
+            "finish_s": 0.136993,
+            "release_s": 0.900223,
+            "tokens_generated": 3
+          },
+          "ind-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 19^360 por 75713?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <360; i++) r = (r * 19n) % 75713n;\nreturn String(r);",
+            "output_value": "46828",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.137044,
+            "gen_finish_s": 0.795139,
+            "finish_s": 0.900065,
+            "release_s": 0.900223,
+            "tokens_generated": 40
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.746816,
+        "first_released_s": 0.116923,
+        "first_correct_s": 0.746816,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido vegetal está formado por tubos cribosos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>xilema",
+            "output_value": "xilema",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"xilema\", se esperaba \"floema\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.116923,
+            "finish_s": 0.116923,
+            "release_s": 0.116923,
+            "tokens_generated": 3
+          },
+          "ind-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 19^360 por 75713?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <360; i++) r = (r * 19n) % 75713n;\nreturn String(r);",
+            "output_value": "46828",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.116981,
+            "gen_finish_s": 0.651308,
+            "finish_s": 0.746816,
+            "release_s": 0.746816,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.633713,
+        "first_released_s": 0.113497,
+        "first_correct_s": 0.633713,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido vegetal está formado por tubos cribosos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>xilema",
+            "output_value": "xilema",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"xilema\", se esperaba \"floema\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.113497,
+            "finish_s": 0.113497,
+            "release_s": 0.113497,
+            "tokens_generated": 3
+          },
+          "ind-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 19^360 por 75713?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <360; i++) r = (r * 19n) % 75713n;\nreturn String(r);",
+            "output_value": "46828",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.113558,
+            "gen_finish_s": 0.52117,
+            "finish_s": 0.633713,
+            "release_s": 0.633713,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.852011,
+        "first_released_s": 0.128414,
+        "first_correct_s": 0.852011,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido vegetal está formado por tubos cribosos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>xilema",
+            "output_value": "xilema",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"xilema\", se esperaba \"floema\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.128414,
+            "finish_s": 0.128414,
+            "release_s": 0.128414,
+            "tokens_generated": 3
+          },
+          "ind-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 19^360 por 75713?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <360; i++) r = (r * 19n) % 75713n;\nreturn String(r);",
+            "output_value": "46828",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.128472,
+            "gen_finish_s": 0.737708,
+            "finish_s": 0.852011,
+            "release_s": 0.852011,
+            "tokens_generated": 40
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.512581,
+        "first_released_s": 0.108144,
+        "first_correct_s": 0.512581,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido vegetal está formado por tubos cribosos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>xilema",
+            "output_value": "xilema",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"xilema\", se esperaba \"floema\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.108144,
+            "finish_s": 0.108144,
+            "release_s": 0.108144,
+            "tokens_generated": 3
+          },
+          "ind-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 19^360 por 75713?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <360; i++) r = (r * 19n) % 75713n;\nreturn String(r);",
+            "output_value": "46828",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.420953,
+            "finish_s": 0.512581,
+            "release_s": 0.512581,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.826815,
+        "first_released_s": 0.189278,
+        "first_correct_s": 0.826815,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido vegetal está formado por tubos cribosos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>xilema",
+            "output_value": "xilema",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"xilema\", se esperaba \"floema\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.189278,
+            "finish_s": 0.189278,
+            "release_s": 0.189278,
+            "tokens_generated": 3
+          },
+          "ind-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 19^360 por 75713?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <360; i++) r = (r * 19n) % 75713n;\nreturn String(r);",
+            "output_value": "46828",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.727276,
+            "finish_s": 0.826815,
+            "release_s": 0.826815,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.716835,
+        "first_released_s": 0.162538,
+        "first_correct_s": 0.716835,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tejido vegetal está formado por tubos cribosos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>xilema",
+            "output_value": "xilema",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"xilema\", se esperaba \"floema\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.162538,
+            "finish_s": 0.162538,
+            "release_s": 0.162538,
+            "tokens_generated": 3
+          },
+          "ind-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 19^360 por 75713?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <360; i++) r = (r * 19n) % 75713n;\nreturn String(r);",
+            "output_value": "46828",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.618989,
+            "finish_s": 0.716835,
+            "release_s": 0.716835,
+            "tokens_generated": 40
+          }
+        }
+      }
+    }
+  }
+}

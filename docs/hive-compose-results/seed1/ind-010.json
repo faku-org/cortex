@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-010",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-nucleo-0",
+      "arithmetic": "aritmetica-test-0049"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-010-p1",
+        "module": "biology",
+        "prompt": "¿Qué estructura celular alberga el material genético? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "nucleo"
+      },
+      {
+        "id": "ind-010-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 47^361 mod 89475.",
+        "depends_on": [],
+        "gold_answer": "18647"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.89924,
+        "first_released_s": 0.14842,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-010-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular alberga el material genético? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>ribosoma",
+            "output_value": "ribosoma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"ribosoma\", se esperaba \"nucleo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.14842,
+            "finish_s": 0.14842,
+            "release_s": 0.14842,
+            "tokens_generated": 3
+          },
+          "ind-010-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 47^361 mod 89475.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 81; i++) r = (r * 47n) % 89475n;\nreturn String(r);",
+            "output_value": "67397",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"67397\", se esperaba \"18647\"",
+            "start_s": 0.148501,
+            "gen_finish_s": 0.778193,
+            "finish_s": 0.89924,
+            "release_s": 0.89924,
+            "tokens_generated": 40
+          }
+        }
+      }
+    }
+  }
+}

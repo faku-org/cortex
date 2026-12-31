@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-032",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-xilema-0",
+      "arithmetic": "aritmetica-test-0089"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-032-p1",
+        "module": "biology",
+        "prompt": "El transporte ascendente de agua en la planta ocurre por el... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "xilema"
+      },
+      {
+        "id": "ind-032-p2",
+        "module": "arithmetic",
+        "prompt": "Multiplicá 949274521 por 9899821.",
+        "depends_on": [],
+        "gold_answer": "9397647837760741"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.713756,
+        "first_released_s": 0.11008,
+        "first_correct_s": 0.713756,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-032-p1": {
+            "module": "biology",
+            "prompt_used": "El transporte ascendente de agua en la planta ocurre por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>estoma",
+            "output_value": "estoma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"estoma\", se esperaba \"xilema\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.11008,
+            "finish_s": 0.11008,
+            "release_s": 0.11008,
+            "tokens_generated": 2
+          },
+          "ind-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 949274521 por 9899821.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"949274521\") * BigInt(\"9899821\"));",
+            "output_value": "9397647837760741",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.11014,
+            "gen_finish_s": 0.591296,
+            "finish_s": 0.713756,
+            "release_s": 0.713756,
+            "tokens_generated": 21
+          }
+        }
+      }
+    }
+  }
+}

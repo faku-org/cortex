@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-013",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-ventriculos-corazon-0",
+      "arithmetic": "aritmetica-test-0016"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-013-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "2"
+      },
+      {
+        "id": "dep-013-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} + 311.",
+        "depends_on": ["dep-013-p1"],
+        "gold_answer": "313"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.39651,
+        "first_released_s": 0.068481,
+        "first_correct_s": 0.068481,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-013-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.068481,
+            "finish_s": 0.068481,
+            "release_s": 0.068481,
+            "tokens_generated": 1
+          },
+          "dep-013-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 2 + 311.",
+            "dep_inputs": {
+              "dep-013-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"401\"));",
+            "output_value": "423",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"423\", se esperaba \"313\"",
+            "start_s": 0.068534,
+            "gen_finish_s": 0.27924,
+            "finish_s": 0.39651,
+            "release_s": 0.39651,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

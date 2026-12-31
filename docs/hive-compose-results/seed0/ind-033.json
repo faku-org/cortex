@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-033",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-traduccion-0",
+      "arithmetic": "aritmetica-test-0071"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-033-p1",
+        "module": "biology",
+        "prompt": "¿Qué etapa ocurre en el ribosoma y produce proteínas? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "traduccion"
+      },
+      {
+        "id": "ind-033-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 671329930638669 más 58998943390599?",
+        "depends_on": [],
+        "gold_answer": "730328874029268"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.860819,
+        "first_released_s": 0.860819,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué etapa ocurre en el ribosoma y produce proteínas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>tradRyion",
+            "output_value": "tradRyion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"tradRyion\", se esperaba \"traduccion\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.203036,
+            "finish_s": 0.203036,
+            "release_s": 0.860819,
+            "tokens_generated": 4
+          },
+          "ind-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 671329930638669 más 58998943390599?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"671329930638\") + BigInt(\"58998943390599\"));",
+            "output_value": "59670273321237",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"59670273321237\", se esperaba \"730328874029268\"",
+            "start_s": 0.203108,
+            "gen_finish_s": 0.71183,
+            "finish_s": 0.860675,
+            "release_s": 0.860819,
+            "tokens_generated": 25
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.665902,
+        "first_released_s": 0.665902,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué etapa ocurre en el ribosoma y produce proteínas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>tradRyion",
+            "output_value": "tradRyion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"tradRyion\", se esperaba \"traduccion\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.17116,
+            "finish_s": 0.17116,
+            "release_s": 0.665902,
+            "tokens_generated": 4
+          },
+          "ind-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 671329930638669 más 58998943390599?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"671329930638\") + BigInt(\"58998943390599\"));",
+            "output_value": "59670273321237",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"59670273321237\", se esperaba \"730328874029268\"",
+            "start_s": 0.171209,
+            "gen_finish_s": 0.559473,
+            "finish_s": 0.665759,
+            "release_s": 0.665902,
+            "tokens_generated": 25
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.79674,
+        "first_released_s": 0.79674,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué etapa ocurre en el ribosoma y produce proteínas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>tradRyion",
+            "output_value": "tradRyion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"tradRyion\", se esperaba \"traduccion\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.152363,
+            "finish_s": 0.152363,
+            "release_s": 0.79674,
+            "tokens_generated": 4
+          },
+          "ind-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 671329930638669 más 58998943390599?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"671329930638\") + BigInt(\"58998943390599\"));",
+            "output_value": "59670273321237",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"59670273321237\", se esperaba \"730328874029268\"",
+            "start_s": 0.152432,
+            "gen_finish_s": 0.577273,
+            "finish_s": 0.79658,
+            "release_s": 0.79674,
+            "tokens_generated": 25
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.64103,
+        "first_released_s": 0.154483,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué etapa ocurre en el ribosoma y produce proteínas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>tradRyion",
+            "output_value": "tradRyion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"tradRyion\", se esperaba \"traduccion\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.154483,
+            "finish_s": 0.154483,
+            "release_s": 0.154483,
+            "tokens_generated": 4
+          },
+          "ind-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 671329930638669 más 58998943390599?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"671329930638\") + BigInt(\"58998943390599\"));",
+            "output_value": "59670273321237",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"59670273321237\", se esperaba \"730328874029268\"",
+            "start_s": 0.154556,
+            "gen_finish_s": 0.515384,
+            "finish_s": 0.64103,
+            "release_s": 0.64103,
+            "tokens_generated": 25
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.666206,
+        "first_released_s": 0.173123,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué etapa ocurre en el ribosoma y produce proteínas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>tradRyion",
+            "output_value": "tradRyion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"tradRyion\", se esperaba \"traduccion\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.173123,
+            "finish_s": 0.173123,
+            "release_s": 0.173123,
+            "tokens_generated": 4
+          },
+          "ind-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 671329930638669 más 58998943390599?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"671329930638\") + BigInt(\"58998943390599\"));",
+            "output_value": "59670273321237",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"59670273321237\", se esperaba \"730328874029268\"",
+            "start_s": 0.173235,
+            "gen_finish_s": 0.548486,
+            "finish_s": 0.666206,
+            "release_s": 0.666206,
+            "tokens_generated": 25
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.705525,
+        "first_released_s": 0.200546,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué etapa ocurre en el ribosoma y produce proteínas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>tradRyion",
+            "output_value": "tradRyion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"tradRyion\", se esperaba \"traduccion\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.200546,
+            "finish_s": 0.200546,
+            "release_s": 0.200546,
+            "tokens_generated": 4
+          },
+          "ind-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 671329930638669 más 58998943390599?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"671329930638\") + BigInt(\"58998943390599\"));",
+            "output_value": "59670273321237",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"59670273321237\", se esperaba \"730328874029268\"",
+            "start_s": 0.200585,
+            "gen_finish_s": 0.613009,
+            "finish_s": 0.705525,
+            "release_s": 0.705525,
+            "tokens_generated": 25
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.529279,
+        "first_released_s": 0.19712,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué etapa ocurre en el ribosoma y produce proteínas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>tradRyion",
+            "output_value": "tradRyion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"tradRyion\", se esperaba \"traduccion\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.19712,
+            "finish_s": 0.19712,
+            "release_s": 0.19712,
+            "tokens_generated": 4
+          },
+          "ind-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 671329930638669 más 58998943390599?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"671329930638\") + BigInt(\"58998943390599\"));",
+            "output_value": "59670273321237",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"59670273321237\", se esperaba \"730328874029268\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.431295,
+            "finish_s": 0.529279,
+            "release_s": 0.529279,
+            "tokens_generated": 25
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.687283,
+        "first_released_s": 0.25292,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué etapa ocurre en el ribosoma y produce proteínas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>tradRyion",
+            "output_value": "tradRyion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"tradRyion\", se esperaba \"traduccion\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.25292,
+            "finish_s": 0.25292,
+            "release_s": 0.25292,
+            "tokens_generated": 4
+          },
+          "ind-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 671329930638669 más 58998943390599?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"671329930638\") + BigInt(\"58998943390599\"));",
+            "output_value": "59670273321237",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"59670273321237\", se esperaba \"730328874029268\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.580518,
+            "finish_s": 0.687283,
+            "release_s": 0.687283,
+            "tokens_generated": 25
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.522212,
+        "first_released_s": 0.174074,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué etapa ocurre en el ribosoma y produce proteínas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>tradRyion",
+            "output_value": "tradRyion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"tradRyion\", se esperaba \"traduccion\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.174074,
+            "finish_s": 0.174074,
+            "release_s": 0.174074,
+            "tokens_generated": 4
+          },
+          "ind-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 671329930638669 más 58998943390599?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"671329930638\") + BigInt(\"58998943390599\"));",
+            "output_value": "59670273321237",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"59670273321237\", se esperaba \"730328874029268\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.423424,
+            "finish_s": 0.522212,
+            "release_s": 0.522212,
+            "tokens_generated": 25
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-039",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-leucocitos-0",
+      "arithmetic": "aritmetica-test-0059"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-039-p1",
+        "module": "biology",
+        "prompt": "Los glóbulos blancos también se denominan... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "leucocitos"
+      },
+      {
+        "id": "ind-039-p2",
+        "module": "arithmetic",
+        "prompt": "Multiplicá 3171152 por 43847733.",
+        "depends_on": [],
+        "gold_answer": "139047826198416"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.779547,
+        "first_released_s": 0.242454,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-039-p1": {
+            "module": "biology",
+            "prompt_used": "Los glóbulos blancos también se denominan... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alicripcion",
+            "output_value": "alicripcion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alicripcion\", se esperaba \"leucocitos\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.242454,
+            "finish_s": 0.242454,
+            "release_s": 0.242454,
+            "tokens_generated": 5
+          },
+          "ind-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 3171152 por 43847733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4752\") * BigInt(\"43847733\"));",
+            "output_value": "208364427216",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"208364427216\", se esperaba \"139047826198416\"",
+            "start_s": 0.242532,
+            "gen_finish_s": 0.591838,
+            "finish_s": 0.779547,
+            "release_s": 0.779547,
+            "tokens_generated": 19
+          }
+        }
+      }
+    }
+  }
+}

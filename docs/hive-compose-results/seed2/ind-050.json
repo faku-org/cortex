@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-050",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-mamiferos-0",
+      "arithmetic": "aritmetica-test-0033"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-050-p1",
+        "module": "biology",
+        "prompt": "¿Qué clase de vertebrados tiene glándulas mamarias? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "mamiferos"
+      },
+      {
+        "id": "ind-050-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 408851 × 5563780.",
+        "depends_on": [],
+        "gold_answer": "2274757016780"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.599253,
+        "first_released_s": 0.116554,
+        "first_correct_s": 0.599253,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué clase de vertebrados tiene glándulas mamarias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pe affordable",
+            "output_value": "pe affordable",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pe affordable\", se esperaba \"mamiferos\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.116554,
+            "finish_s": 0.116554,
+            "release_s": 0.116554,
+            "tokens_generated": 2
+          },
+          "ind-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 408851 × 5563780.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"408851\") * BigInt(\"5563780\"));",
+            "output_value": "2274757016780",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.116621,
+            "gen_finish_s": 0.459054,
+            "finish_s": 0.599253,
+            "release_s": 0.599253,
+            "tokens_generated": 20
+          }
+        }
+      }
+    }
+  }
+}

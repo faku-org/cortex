@@ -1,0 +1,42 @@
+{
+  "math": {
+    "n_train_original": 735,
+    "n_train_added": 840,
+    "n_train": 1575,
+    "n_concepts": 105,
+    "parse_kinds": {
+      "name": 62,
+      "count": 16,
+      "measure": 5,
+      "raw": 22
+    },
+    "sha256_train": "cea47d83bf2a21e222f141b9d58a13368032bbed436ded5310611417f0253039"
+  },
+  "biology": {
+    "n_train_original": 1771,
+    "n_train_added": 2024,
+    "n_train": 3795,
+    "n_concepts": 253,
+    "parse_kinds": {
+      "count": 43,
+      "name": 209,
+      "raw": 1
+    },
+    "sha256_train": "efb442b642e3b1a45ff8a4c86728c235ad32f76d4c549465e135de1c0e12c9b4"
+  },
+  "styles": [
+    "style-card",
+    "style-rewrite",
+    "style-oral",
+    "style-cloze",
+    "style-reverse",
+    "style-note",
+    "style-check",
+    "style-brief"
+  ],
+  "notes": [
+    "Built from hive-v3 train.jsonl only.",
+    "Frozen hive-v3 files were not modified.",
+    "Val and test jsonl were copied as bytes for loader compatibility."
+  ]
+}

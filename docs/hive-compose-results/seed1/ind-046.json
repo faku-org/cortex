@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-046",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-uracilo-0",
+      "arithmetic": "aritmetica-test-0037"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-046-p1",
+        "module": "biology",
+        "prompt": "¿Qué base propia del ARN se empareja con la adenina? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "uracilo"
+      },
+      {
+        "id": "ind-046-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 610424875153645 + 68903881209871898.",
+        "depends_on": [],
+        "gold_answer": "69514306085025543"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.642241,
+        "first_released_s": 0.11875,
+        "first_correct_s": 0.11875,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-046-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué base propia del ARN se empareja con la adenina? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.11875,
+            "finish_s": 0.11875,
+            "release_s": 0.11875,
+            "tokens_generated": 3
+          },
+          "ind-046-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 610424875153645 + 68903881209871898.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"686224875153645\") + BigInt(\"689038812098718981898\"));",
+            "output_value": "689039498323594135543",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"689039498323594135543\", se esperaba \"69514306085025543\"",
+            "start_s": 0.118799,
+            "gen_finish_s": 0.534057,
+            "finish_s": 0.642241,
+            "release_s": 0.642241,
+            "tokens_generated": 30
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-029",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-glucogeno-0",
+      "arithmetic": "aritmetica-test-0032"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-029-p1",
+        "module": "biology",
+        "prompt": "La reserva de glucosa de los animales es el... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "glucogeno"
+      },
+      {
+        "id": "ind-029-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 825 + 568?",
+        "depends_on": [],
+        "gold_answer": "1393"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.514547,
+        "first_released_s": 0.145834,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-029-p1": {
+            "module": "biology",
+            "prompt_used": "La reserva de glucosa de los animales es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>alBLEon",
+            "output_value": "alBLEon",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"alBLEon\", se esperaba \"glucogeno\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.145834,
+            "finish_s": 0.145834,
+            "release_s": 0.145834,
+            "tokens_generated": 3
+          },
+          "ind-029-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 825 + 568?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"825\") + BigInt(\"556\"));",
+            "output_value": "1381",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"1381\", se esperaba \"1393\"",
+            "start_s": 0.146132,
+            "gen_finish_s": 0.419061,
+            "finish_s": 0.514547,
+            "release_s": 0.514547,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

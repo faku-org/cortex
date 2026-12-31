@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-013",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-ventriculos-corazon-0",
+      "arithmetic": "aritmetica-test-0016"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-013-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "2"
+      },
+      {
+        "id": "dep-013-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} + 311.",
+        "depends_on": ["dep-013-p1"],
+        "gold_answer": "313"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.345721,
+        "first_released_s": 0.345721,
+        "first_correct_s": 0.345721,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-013-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.053777,
+            "finish_s": 0.053777,
+            "release_s": 0.345721,
+            "tokens_generated": 1
+          },
+          "dep-013-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 2 + 311.",
+            "dep_inputs": {
+              "dep-013-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"401\"));",
+            "output_value": "423",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"423\", se esperaba \"313\"",
+            "start_s": 0.05383,
+            "gen_finish_s": 0.253272,
+            "finish_s": 0.345595,
+            "release_s": 0.345721,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.456054,
+        "first_released_s": 0.456054,
+        "first_correct_s": 0.456054,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-013-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.059942,
+            "finish_s": 0.059942,
+            "release_s": 0.456054,
+            "tokens_generated": 1
+          },
+          "dep-013-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 2 + 311.",
+            "dep_inputs": {
+              "dep-013-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"401\"));",
+            "output_value": "423",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"423\", se esperaba \"313\"",
+            "start_s": 0.060008,
+            "gen_finish_s": 0.333325,
+            "finish_s": 0.45595,
+            "release_s": 0.456054,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.347537,
+        "first_released_s": 0.347537,
+        "first_correct_s": 0.347537,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-013-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.055832,
+            "finish_s": 0.055832,
+            "release_s": 0.347537,
+            "tokens_generated": 1
+          },
+          "dep-013-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 2 + 311.",
+            "dep_inputs": {
+              "dep-013-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"401\"));",
+            "output_value": "423",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"423\", se esperaba \"313\"",
+            "start_s": 0.055887,
+            "gen_finish_s": 0.248747,
+            "finish_s": 0.347425,
+            "release_s": 0.347537,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.441668,
+        "first_released_s": 0.066593,
+        "first_correct_s": 0.066593,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-013-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.066593,
+            "finish_s": 0.066593,
+            "release_s": 0.066593,
+            "tokens_generated": 1
+          },
+          "dep-013-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 2 + 311.",
+            "dep_inputs": {
+              "dep-013-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"401\"));",
+            "output_value": "423",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"423\", se esperaba \"313\"",
+            "start_s": 0.066667,
+            "gen_finish_s": 0.32138,
+            "finish_s": 0.441668,
+            "release_s": 0.441668,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.428662,
+        "first_released_s": 0.075343,
+        "first_correct_s": 0.075343,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-013-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.075343,
+            "finish_s": 0.075343,
+            "release_s": 0.075343,
+            "tokens_generated": 1
+          },
+          "dep-013-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 2 + 311.",
+            "dep_inputs": {
+              "dep-013-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"401\"));",
+            "output_value": "423",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"423\", se esperaba \"313\"",
+            "start_s": 0.075386,
+            "gen_finish_s": 0.325405,
+            "finish_s": 0.428662,
+            "release_s": 0.428662,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.420529,
+        "first_released_s": 0.068943,
+        "first_correct_s": 0.068943,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-013-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.068943,
+            "finish_s": 0.068943,
+            "release_s": 0.068943,
+            "tokens_generated": 1
+          },
+          "dep-013-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 2 + 311.",
+            "dep_inputs": {
+              "dep-013-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"401\"));",
+            "output_value": "423",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"423\", se esperaba \"313\"",
+            "start_s": 0.069024,
+            "gen_finish_s": 0.316287,
+            "finish_s": 0.420529,
+            "release_s": 0.420529,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.289917,
+        "first_released_s": 0.042197,
+        "first_correct_s": 0.042197,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-013-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.042197,
+            "finish_s": 0.042197,
+            "release_s": 0.042197,
+            "tokens_generated": 1
+          },
+          "dep-013-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 2 + 311.",
+            "dep_inputs": {
+              "dep-013-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"401\"));",
+            "output_value": "423",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"423\", se esperaba \"313\"",
+            "start_s": 0.042239,
+            "gen_finish_s": 0.196384,
+            "finish_s": 0.289917,
+            "release_s": 0.289917,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.427813,
+        "first_released_s": 0.070795,
+        "first_correct_s": 0.070795,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-013-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.070795,
+            "finish_s": 0.070795,
+            "release_s": 0.070795,
+            "tokens_generated": 1
+          },
+          "dep-013-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 2 + 311.",
+            "dep_inputs": {
+              "dep-013-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"401\"));",
+            "output_value": "423",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"423\", se esperaba \"313\"",
+            "start_s": 0.070848,
+            "gen_finish_s": 0.32259,
+            "finish_s": 0.427813,
+            "release_s": 0.427813,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.404229,
+        "first_released_s": 0.072956,
+        "first_correct_s": 0.072956,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-013-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.072956,
+            "finish_s": 0.072956,
+            "release_s": 0.072956,
+            "tokens_generated": 1
+          },
+          "dep-013-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 2 + 311.",
+            "dep_inputs": {
+              "dep-013-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"401\"));",
+            "output_value": "423",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"423\", se esperaba \"313\"",
+            "start_s": 0.07301,
+            "gen_finish_s": 0.312294,
+            "finish_s": 0.404229,
+            "release_s": 0.404229,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

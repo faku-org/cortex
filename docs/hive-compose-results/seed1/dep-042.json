@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-042",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-patas-arana-0",
+      "arithmetic": "aritmetica-test-0034"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-042-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "8"
+      },
+      {
+        "id": "dep-042-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá {dep} y 506.",
+        "depends_on": ["dep-042-p1"],
+        "gold_answer": "514"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.431813,
+        "first_released_s": 0.072283,
+        "first_correct_s": 0.072283,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.072283,
+            "finish_s": 0.072283,
+            "release_s": 0.072283,
+            "tokens_generated": 1
+          },
+          "dep-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 8 y 506.",
+            "dep_inputs": {
+              "dep-042-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"50\"));",
+            "output_value": "58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"58\", se esperaba \"514\"",
+            "start_s": 0.072328,
+            "gen_finish_s": 0.303945,
+            "finish_s": 0.431813,
+            "release_s": 0.431813,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

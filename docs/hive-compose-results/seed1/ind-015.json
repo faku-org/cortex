@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-015",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-desoxirribosa-0",
+      "arithmetic": "aritmetica-test-0006"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-015-p1",
+        "module": "biology",
+        "prompt": "¿Qué pentosa contiene los nucleótidos del ADN? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "desoxirribosa"
+      },
+      {
+        "id": "ind-015-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 4 × 5?",
+        "depends_on": [],
+        "gold_answer": "20"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.408958,
+        "first_released_s": 0.097025,
+        "first_correct_s": 0.408958,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué pentosa contiene los nucleótidos del ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Selon",
+            "output_value": " Selon",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Selon\", se esperaba \"desoxirribosa\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.097025,
+            "finish_s": 0.097025,
+            "release_s": 0.097025,
+            "tokens_generated": 2
+          },
+          "ind-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 × 5?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.097084,
+            "gen_finish_s": 0.297082,
+            "finish_s": 0.408958,
+            "release_s": 0.408958,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

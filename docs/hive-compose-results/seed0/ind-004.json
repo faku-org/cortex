@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-004",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-lisosoma-0",
+      "arithmetic": "aritmetica-test-0099"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-004-p1",
+        "module": "biology",
+        "prompt": "¿Qué estructura celular degrada materiales mediante enzimas hidrolíticas? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "lisosoma"
+      },
+      {
+        "id": "ind-004-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuál es el resto de dividir 87^359 por 18914?",
+        "depends_on": [],
+        "gold_answer": "18107"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.700901,
+        "first_released_s": 0.700901,
+        "first_correct_s": 0.700901,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-004-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular degrada materiales mediante enzimas hidrolíticas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>nhuso",
+            "output_value": "nhuso",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"nhuso\", se esperaba \"lisosoma\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.116511,
+            "finish_s": 0.116511,
+            "release_s": 0.700901,
+            "tokens_generated": 3
+          },
+          "ind-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 87^359 por 18914?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <359; i++) r = (r * 87n) %18914n;\nreturn String(r);",
+            "output_value": "18107",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.116576,
+            "gen_finish_s": 0.592857,
+            "finish_s": 0.700774,
+            "release_s": 0.700901,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.855417,
+        "first_released_s": 0.855417,
+        "first_correct_s": 0.855417,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-004-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular degrada materiales mediante enzimas hidrolíticas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>nhuso",
+            "output_value": "nhuso",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"nhuso\", se esperaba \"lisosoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.135672,
+            "finish_s": 0.135672,
+            "release_s": 0.855417,
+            "tokens_generated": 3
+          },
+          "ind-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 87^359 por 18914?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <359; i++) r = (r * 87n) %18914n;\nreturn String(r);",
+            "output_value": "18107",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.135715,
+            "gen_finish_s": 0.760509,
+            "finish_s": 0.855277,
+            "release_s": 0.855417,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.886295,
+        "first_released_s": 0.886295,
+        "first_correct_s": 0.886295,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-004-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular degrada materiales mediante enzimas hidrolíticas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>nhuso",
+            "output_value": "nhuso",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"nhuso\", se esperaba \"lisosoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.160772,
+            "finish_s": 0.160772,
+            "release_s": 0.886295,
+            "tokens_generated": 3
+          },
+          "ind-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 87^359 por 18914?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <359; i++) r = (r * 87n) %18914n;\nreturn String(r);",
+            "output_value": "18107",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.160818,
+            "gen_finish_s": 0.788106,
+            "finish_s": 0.886156,
+            "release_s": 0.886295,
+            "tokens_generated": 39
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.801469,
+        "first_released_s": 0.129649,
+        "first_correct_s": 0.801469,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-004-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular degrada materiales mediante enzimas hidrolíticas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>nhuso",
+            "output_value": "nhuso",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"nhuso\", se esperaba \"lisosoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.129649,
+            "finish_s": 0.129649,
+            "release_s": 0.129649,
+            "tokens_generated": 3
+          },
+          "ind-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 87^359 por 18914?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <359; i++) r = (r * 87n) %18914n;\nreturn String(r);",
+            "output_value": "18107",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.12969,
+            "gen_finish_s": 0.704359,
+            "finish_s": 0.801469,
+            "release_s": 0.801469,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.555057,
+        "first_released_s": 0.083264,
+        "first_correct_s": 0.555057,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-004-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular degrada materiales mediante enzimas hidrolíticas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>nhuso",
+            "output_value": "nhuso",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"nhuso\", se esperaba \"lisosoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.083264,
+            "finish_s": 0.083264,
+            "release_s": 0.083264,
+            "tokens_generated": 3
+          },
+          "ind-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 87^359 por 18914?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <359; i++) r = (r * 87n) %18914n;\nreturn String(r);",
+            "output_value": "18107",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.083303,
+            "gen_finish_s": 0.457503,
+            "finish_s": 0.555057,
+            "release_s": 0.555057,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.735041,
+        "first_released_s": 0.118731,
+        "first_correct_s": 0.735041,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-004-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular degrada materiales mediante enzimas hidrolíticas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>nhuso",
+            "output_value": "nhuso",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"nhuso\", se esperaba \"lisosoma\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.118731,
+            "finish_s": 0.118731,
+            "release_s": 0.118731,
+            "tokens_generated": 3
+          },
+          "ind-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 87^359 por 18914?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <359; i++) r = (r * 87n) %18914n;\nreturn String(r);",
+            "output_value": "18107",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.11878,
+            "gen_finish_s": 0.634474,
+            "finish_s": 0.735041,
+            "release_s": 0.735041,
+            "tokens_generated": 39
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.509403,
+        "first_released_s": 0.108214,
+        "first_correct_s": 0.509403,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-004-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular degrada materiales mediante enzimas hidrolíticas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>nhuso",
+            "output_value": "nhuso",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"nhuso\", se esperaba \"lisosoma\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.108214,
+            "finish_s": 0.108214,
+            "release_s": 0.108214,
+            "tokens_generated": 3
+          },
+          "ind-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 87^359 por 18914?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <359; i++) r = (r * 87n) %18914n;\nreturn String(r);",
+            "output_value": "18107",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.414268,
+            "finish_s": 0.509403,
+            "release_s": 0.509403,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.892624,
+        "first_released_s": 0.218831,
+        "first_correct_s": 0.892624,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-004-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular degrada materiales mediante enzimas hidrolíticas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>nhuso",
+            "output_value": "nhuso",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"nhuso\", se esperaba \"lisosoma\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.218831,
+            "finish_s": 0.218831,
+            "release_s": 0.218831,
+            "tokens_generated": 3
+          },
+          "ind-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 87^359 por 18914?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <359; i++) r = (r * 87n) %18914n;\nreturn String(r);",
+            "output_value": "18107",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.794688,
+            "finish_s": 0.892624,
+            "release_s": 0.892624,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.749258,
+        "first_released_s": 0.186488,
+        "first_correct_s": 0.749258,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-004-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular degrada materiales mediante enzimas hidrolíticas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>nhuso",
+            "output_value": "nhuso",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"nhuso\", se esperaba \"lisosoma\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.186488,
+            "finish_s": 0.186488,
+            "release_s": 0.186488,
+            "tokens_generated": 3
+          },
+          "ind-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 87^359 por 18914?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <359; i++) r = (r * 87n) %18914n;\nreturn String(r);",
+            "output_value": "18107",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.642583,
+            "finish_s": 0.749258,
+            "release_s": 0.749258,
+            "tokens_generated": 39
+          }
+        }
+      }
+    }
+  }
+}

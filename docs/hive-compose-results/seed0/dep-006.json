@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-006",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-rinones-0",
+      "arithmetic": "aritmetica-test-0056"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-006-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "2"
+      },
+      {
+        "id": "dep-006-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} - 37?",
+        "depends_on": ["dep-006-p1"],
+        "gold_answer": "-35"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.427001,
+        "first_released_s": 0.427001,
+        "first_correct_s": 0.427001,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.063456,
+            "finish_s": 0.063456,
+            "release_s": 0.427001,
+            "tokens_generated": 1
+          },
+          "dep-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 37?",
+            "dep_inputs": {
+              "dep-006-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"37\"));",
+            "output_value": "-35",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.063538,
+            "gen_finish_s": 0.324145,
+            "finish_s": 0.426784,
+            "release_s": 0.427001,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.347814,
+        "first_released_s": 0.347814,
+        "first_correct_s": 0.347814,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.066549,
+            "finish_s": 0.066549,
+            "release_s": 0.347814,
+            "tokens_generated": 1
+          },
+          "dep-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 37?",
+            "dep_inputs": {
+              "dep-006-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"37\"));",
+            "output_value": "-35",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.066602,
+            "gen_finish_s": 0.249414,
+            "finish_s": 0.347675,
+            "release_s": 0.347814,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.362354,
+        "first_released_s": 0.362354,
+        "first_correct_s": 0.362354,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.057011,
+            "finish_s": 0.057011,
+            "release_s": 0.362354,
+            "tokens_generated": 1
+          },
+          "dep-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 37?",
+            "dep_inputs": {
+              "dep-006-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"37\"));",
+            "output_value": "-35",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.057065,
+            "gen_finish_s": 0.258676,
+            "finish_s": 0.36223,
+            "release_s": 0.362354,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.373328,
+        "first_released_s": 0.061733,
+        "first_correct_s": 0.061733,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.061733,
+            "finish_s": 0.061733,
+            "release_s": 0.061733,
+            "tokens_generated": 1
+          },
+          "dep-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 37?",
+            "dep_inputs": {
+              "dep-006-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"37\"));",
+            "output_value": "-35",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.061773,
+            "gen_finish_s": 0.268051,
+            "finish_s": 0.373328,
+            "release_s": 0.373328,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.431242,
+        "first_released_s": 0.069621,
+        "first_correct_s": 0.069621,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.069621,
+            "finish_s": 0.069621,
+            "release_s": 0.069621,
+            "tokens_generated": 1
+          },
+          "dep-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 37?",
+            "dep_inputs": {
+              "dep-006-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"37\"));",
+            "output_value": "-35",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.069694,
+            "gen_finish_s": 0.322166,
+            "finish_s": 0.431242,
+            "release_s": 0.431242,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.450773,
+        "first_released_s": 0.079019,
+        "first_correct_s": 0.079019,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.079019,
+            "finish_s": 0.079019,
+            "release_s": 0.079019,
+            "tokens_generated": 1
+          },
+          "dep-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 37?",
+            "dep_inputs": {
+              "dep-006-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"37\"));",
+            "output_value": "-35",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.079066,
+            "gen_finish_s": 0.317923,
+            "finish_s": 0.450773,
+            "release_s": 0.450773,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.284273,
+        "first_released_s": 0.04155,
+        "first_correct_s": 0.04155,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.04155,
+            "finish_s": 0.04155,
+            "release_s": 0.04155,
+            "tokens_generated": 1
+          },
+          "dep-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 37?",
+            "dep_inputs": {
+              "dep-006-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"37\"));",
+            "output_value": "-35",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.041591,
+            "gen_finish_s": 0.192131,
+            "finish_s": 0.284273,
+            "release_s": 0.284273,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.364041,
+        "first_released_s": 0.059015,
+        "first_correct_s": 0.059015,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.059015,
+            "finish_s": 0.059015,
+            "release_s": 0.059015,
+            "tokens_generated": 1
+          },
+          "dep-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 37?",
+            "dep_inputs": {
+              "dep-006-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"37\"));",
+            "output_value": "-35",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.059076,
+            "gen_finish_s": 0.271227,
+            "finish_s": 0.364041,
+            "release_s": 0.364041,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.412002,
+        "first_released_s": 0.051963,
+        "first_correct_s": 0.051963,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos riñones forman el sistema urinario humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 6e-6,
+            "gen_finish_s": 0.051963,
+            "finish_s": 0.051963,
+            "release_s": 0.051963,
+            "tokens_generated": 1
+          },
+          "dep-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 37?",
+            "dep_inputs": {
+              "dep-006-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"37\"));",
+            "output_value": "-35",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.052002,
+            "gen_finish_s": 0.273681,
+            "finish_s": 0.412002,
+            "release_s": 0.412002,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

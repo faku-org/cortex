@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-008",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-vacuola-0",
+      "arithmetic": "aritmetica-test-0066"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-008-p1",
+        "module": "biology",
+        "prompt": "¿Qué orgánulo ocupa gran parte de la célula vegetal madura? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "vacuola"
+      },
+      {
+        "id": "ind-008-p2",
+        "module": "arithmetic",
+        "prompt": "Restá 121 a 129.",
+        "depends_on": [],
+        "gold_answer": "8"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.342728,
+        "first_released_s": 0.342728,
+        "first_correct_s": 0.342728,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo ocupa gran parte de la célula vegetal madura? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>vacuola",
+            "output_value": "vacuola",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.098059,
+            "finish_s": 0.098059,
+            "release_s": 0.342728,
+            "tokens_generated": 4
+          },
+          "ind-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 121 a 129.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"129\") - BigInt(\"77\"));",
+            "output_value": "52",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"52\", se esperaba \"8\"",
+            "start_s": 0.098104,
+            "gen_finish_s": 0.24818,
+            "finish_s": 0.342625,
+            "release_s": 0.342728,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.494321,
+        "first_released_s": 0.494321,
+        "first_correct_s": 0.494321,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo ocupa gran parte de la célula vegetal madura? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>vacuola",
+            "output_value": "vacuola",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.167142,
+            "finish_s": 0.167142,
+            "release_s": 0.494321,
+            "tokens_generated": 4
+          },
+          "ind-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 121 a 129.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"129\") - BigInt(\"77\"));",
+            "output_value": "52",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"52\", se esperaba \"8\"",
+            "start_s": 0.167179,
+            "gen_finish_s": 0.398102,
+            "finish_s": 0.494194,
+            "release_s": 0.494321,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.514494,
+        "first_released_s": 0.514494,
+        "first_correct_s": 0.514494,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo ocupa gran parte de la célula vegetal madura? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>vacuola",
+            "output_value": "vacuola",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.163701,
+            "finish_s": 0.163701,
+            "release_s": 0.514494,
+            "tokens_generated": 4
+          },
+          "ind-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 121 a 129.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"129\") - BigInt(\"77\"));",
+            "output_value": "52",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"52\", se esperaba \"8\"",
+            "start_s": 0.163749,
+            "gen_finish_s": 0.392133,
+            "finish_s": 0.514352,
+            "release_s": 0.514494,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.501177,
+        "first_released_s": 0.172119,
+        "first_correct_s": 0.172119,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo ocupa gran parte de la célula vegetal madura? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>vacuola",
+            "output_value": "vacuola",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.172119,
+            "finish_s": 0.172119,
+            "release_s": 0.172119,
+            "tokens_generated": 4
+          },
+          "ind-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 121 a 129.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"129\") - BigInt(\"77\"));",
+            "output_value": "52",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"52\", se esperaba \"8\"",
+            "start_s": 0.172158,
+            "gen_finish_s": 0.406559,
+            "finish_s": 0.501177,
+            "release_s": 0.501177,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.377051,
+        "first_released_s": 0.125963,
+        "first_correct_s": 0.125963,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo ocupa gran parte de la célula vegetal madura? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>vacuola",
+            "output_value": "vacuola",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.125963,
+            "finish_s": 0.125963,
+            "release_s": 0.125963,
+            "tokens_generated": 4
+          },
+          "ind-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 121 a 129.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"129\") - BigInt(\"77\"));",
+            "output_value": "52",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"52\", se esperaba \"8\"",
+            "start_s": 0.126005,
+            "gen_finish_s": 0.279491,
+            "finish_s": 0.377051,
+            "release_s": 0.377051,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.482085,
+        "first_released_s": 0.141117,
+        "first_correct_s": 0.141117,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo ocupa gran parte de la célula vegetal madura? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>vacuola",
+            "output_value": "vacuola",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.141117,
+            "finish_s": 0.141117,
+            "release_s": 0.141117,
+            "tokens_generated": 4
+          },
+          "ind-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 121 a 129.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"129\") - BigInt(\"77\"));",
+            "output_value": "52",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"52\", se esperaba \"8\"",
+            "start_s": 0.141162,
+            "gen_finish_s": 0.365114,
+            "finish_s": 0.482085,
+            "release_s": 0.482085,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.333417,
+        "first_released_s": 0.13775,
+        "first_correct_s": 0.13775,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo ocupa gran parte de la célula vegetal madura? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>vacuola",
+            "output_value": "vacuola",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.13775,
+            "finish_s": 0.13775,
+            "release_s": 0.13775,
+            "tokens_generated": 4
+          },
+          "ind-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 121 a 129.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"129\") - BigInt(\"77\"));",
+            "output_value": "52",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"52\", se esperaba \"8\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.239026,
+            "finish_s": 0.333417,
+            "release_s": 0.333417,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.525553,
+        "first_released_s": 0.261936,
+        "first_correct_s": 0.261936,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo ocupa gran parte de la célula vegetal madura? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>vacuola",
+            "output_value": "vacuola",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.261936,
+            "finish_s": 0.261936,
+            "release_s": 0.261936,
+            "tokens_generated": 4
+          },
+          "ind-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 121 a 129.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"129\") - BigInt(\"77\"));",
+            "output_value": "52",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"52\", se esperaba \"8\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.43048,
+            "finish_s": 0.525553,
+            "release_s": 0.525553,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.506474,
+        "first_released_s": 0.194805,
+        "first_correct_s": 0.194805,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-008-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo ocupa gran parte de la célula vegetal madura? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>vacuola",
+            "output_value": "vacuola",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.194805,
+            "finish_s": 0.194805,
+            "release_s": 0.194805,
+            "tokens_generated": 4
+          },
+          "ind-008-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 121 a 129.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"129\") - BigInt(\"77\"));",
+            "output_value": "52",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"52\", se esperaba \"8\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.356706,
+            "finish_s": 0.506474,
+            "release_s": 0.506474,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

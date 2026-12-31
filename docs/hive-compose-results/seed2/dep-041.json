@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-041",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-camaras-corazon-0",
+      "arithmetic": "aritmetica-test-0122"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-041-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "4"
+      },
+      {
+        "id": "dep-041-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} menos 93?",
+        "depends_on": ["dep-041-p1"],
+        "gold_answer": "-89"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.3228,
+        "first_released_s": 0.053986,
+        "first_correct_s": 0.053986,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.053986,
+            "finish_s": 0.053986,
+            "release_s": 0.053986,
+            "tokens_generated": 1
+          },
+          "dep-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 menos 93?",
+            "dep_inputs": {
+              "dep-041-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"93\") - BigInt(\"93\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-89\"",
+            "start_s": 0.054023,
+            "gen_finish_s": 0.215238,
+            "finish_s": 0.3228,
+            "release_s": 0.3228,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-017",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-camaras-corazon-0",
+      "arithmetic": "aritmetica-test-0068"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-017-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "4"
+      },
+      {
+        "id": "dep-017-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} - 87?",
+        "depends_on": ["dep-017-p1"],
+        "gold_answer": "-83"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.408453,
+        "first_released_s": 0.067843,
+        "first_correct_s": 0.067843,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-017-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.067843,
+            "finish_s": 0.067843,
+            "release_s": 0.067843,
+            "tokens_generated": 1
+          },
+          "dep-017-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 - 87?",
+            "dep_inputs": {
+              "dep-017-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"87\"));",
+            "output_value": "-83",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.067894,
+            "gen_finish_s": 0.297921,
+            "finish_s": 0.408453,
+            "release_s": 0.408453,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

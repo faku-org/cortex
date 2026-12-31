@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-014",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-patas-cangrejo-0",
+      "arithmetic": "aritmetica-test-0114"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-014-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "10"
+      },
+      {
+        "id": "dep-014-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} - 113.",
+        "depends_on": ["dep-014-p1"],
+        "gold_answer": "-103"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.427423,
+        "first_released_s": 0.074761,
+        "first_correct_s": 0.074761,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.074761,
+            "finish_s": 0.074761,
+            "release_s": 0.074761,
+            "tokens_generated": 1
+          },
+          "dep-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 10 - 113.",
+            "dep_inputs": {
+              "dep-014-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"10\") - BigInt(\"113\"));",
+            "output_value": "-103",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.074822,
+            "gen_finish_s": 0.303851,
+            "finish_s": 0.427423,
+            "release_s": 0.427423,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}
