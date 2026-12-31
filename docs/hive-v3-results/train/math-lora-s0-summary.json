@@ -1,0 +1,20 @@
+{
+  "run": "math-lora-s0",
+  "arm": "modular",
+  "domain": "math",
+  "seed": 0,
+  "steps": 600,
+  "tokens_per_step": 2048,
+  "tokens_seen": 1228800,
+  "n_trainable": 4718592,
+  "n_row_params": 0,
+  "n_selected_rows": 0,
+  "embed_mode": "none",
+  "n_total_params": 128718336,
+  "n_base_params": 123999744,
+  "trainable_share_of_base": 0.03805323985185002,
+  "best_step": 600,
+  "best_val": 1.9108422400657012,
+  "elapsed_s": 73.75,
+  "peak_vram_gb": 2.15473664
+}

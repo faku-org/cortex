@@ -22,8 +22,9 @@ export const FAMILIES: readonly Family[] = [
 
 /** Cómo se decide si la salida del modelo es correcta. */
 export type Verify =
-  /** `answer`: el texto coincide con `expected` (normalizado: acentos, mayúsculas, punto final). */
-  | { kind: 'answer_exact'; expected: string }
+  /** `answer`: el texto coincide con `expected` (normalizado: acentos, mayúsculas, punto final).
+   *  `aliases` es una lista corta opcional de variantes aceptadas. */
+  | { kind: 'answer_exact'; expected: string; aliases?: string[] }
   /** `search`: la consulta menciona la entidad; `node` es el nodo del grafo que debe recuperar. */
   | { kind: 'search_query'; expected: { entity: string; node: string } }
   /** `execute`: el script corre en el sandbox contra `world` y devuelve `value`. */

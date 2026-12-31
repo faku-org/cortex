@@ -1,0 +1,45 @@
+{
+  "math": {
+    "n_concepts": 105,
+    "n_old": 24,
+    "n_new": 81,
+    "n_numeric": 43,
+    "n_word": 62,
+    "splits": {
+      "train": 735,
+      "val": 105,
+      "test": 210
+    },
+    "train_phrasings": 7,
+    "val_phrasings": 1,
+    "test_phrasings": 2
+  },
+  "biology": {
+    "n_concepts": 253,
+    "n_old": 86,
+    "n_new": 167,
+    "n_numeric": 43,
+    "n_word": 210,
+    "splits": {
+      "train": 1771,
+      "val": 253,
+      "test": 506
+    },
+    "train_phrasings": 7,
+    "val_phrasings": 1,
+    "test_phrasings": 2
+  },
+  "sha256": {
+    "math-theory/train.jsonl": "7ac8626d353ead38b5c9360ec67c84af67b0ba85e828740eca2255954ea036c4",
+    "math-theory/val.jsonl": "0ce80743b09e196b47ba02d7385fe678e1ec24bab91761d6e5dfceb8bfeb15f3",
+    "math-theory/test.jsonl": "d25508cd62d633f49a7164cddb221c9933e0396508dd6c9da093615b81bfe77b",
+    "biology/train.jsonl": "705690aa4173d74178592b35ec3527c69ae5e42e4904e3d4ff46246d95fdf500",
+    "biology/val.jsonl": "d8efb625e46ed0dd99adabb8cce928df46236fe3b3bad1824984d05429b29ff9",
+    "biology/test.jsonl": "b03c3827d26bac3740fe49e23352e268615f85372d64db670309be88fea87e40"
+  },
+  "near_duplicate_jaccard_threshold": 0.78,
+  "notes": [
+    "Test set frozen before training.",
+    "Old data-gen/out-bio and math_data.THEORY are not modified."
+  ]
+}

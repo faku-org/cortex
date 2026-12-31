@@ -1,0 +1,20 @@
+{
+  "run": "mono-s0",
+  "arm": "monolithic",
+  "domain": "union",
+  "seed": 0,
+  "steps": 1400,
+  "tokens_per_step": 2048,
+  "tokens_seen": 2867200,
+  "n_trainable": 123999744,
+  "n_row_params": 0,
+  "n_selected_rows": 0,
+  "embed_mode": "none",
+  "n_total_params": 123999744,
+  "n_base_params": 123999744,
+  "trainable_share_of_base": 1.0,
+  "best_step": 700,
+  "best_val": 1.9076127459682033,
+  "elapsed_s": 157.87,
+  "peak_vram_gb": 3.55766272
+}

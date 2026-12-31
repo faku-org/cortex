@@ -1,0 +1,20 @@
+{
+  "run": "math-selective-s0-p2",
+  "arm": "modular",
+  "domain": "math",
+  "seed": 0,
+  "steps": 600,
+  "tokens_per_step": 2048,
+  "tokens_seen": 1228800,
+  "n_trainable": 4834560,
+  "n_row_params": 115968,
+  "n_selected_rows": 151,
+  "embed_mode": "selective",
+  "n_total_params": 128834304,
+  "n_base_params": 123999744,
+  "trainable_share_of_base": 0.038988467589094376,
+  "best_step": 500,
+  "best_val": 1.0568904054778743,
+  "elapsed_s": 73.41,
+  "peak_vram_gb": 2.16254976
+}
