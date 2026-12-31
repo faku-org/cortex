@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-048",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-patas-escorpion-0",
+      "arithmetic": "aritmetica-test-0142"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-048-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "8"
+      },
+      {
+        "id": "dep-048-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} menos 505?",
+        "depends_on": ["dep-048-p1"],
+        "gold_answer": "-497"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.42202,
+        "first_released_s": 0.06108,
+        "first_correct_s": 0.06108,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-048-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.06108,
+            "finish_s": 0.06108,
+            "release_s": 0.06108,
+            "tokens_generated": 1
+          },
+          "dep-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 505?",
+            "dep_inputs": {
+              "dep-048-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"221\"));",
+            "output_value": "-213",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-213\", se esperaba \"-497\"",
+            "start_s": 0.061151,
+            "gen_finish_s": 0.294114,
+            "finish_s": 0.42202,
+            "release_s": 0.42202,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-012",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-cromosomas-humanos-0",
+      "arithmetic": "aritmetica-test-0104"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-012-p1",
+        "module": "biology",
+        "prompt": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "46"
+      },
+      {
+        "id": "dep-012-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} menos 52?",
+        "depends_on": ["dep-012-p1"],
+        "gold_answer": "-6"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.343428,
+        "first_released_s": 0.343428,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-012-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.054028,
+            "finish_s": 0.054028,
+            "release_s": 0.343428,
+            "tokens_generated": 1
+          },
+          "dep-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 menos 52?",
+            "dep_inputs": {
+              "dep-012-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"52\"));",
+            "output_value": "-4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-4\", se esperaba \"-6\"",
+            "start_s": 0.054072,
+            "gen_finish_s": 0.246407,
+            "finish_s": 0.343318,
+            "release_s": 0.343428,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.381264,
+        "first_released_s": 0.381264,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-012-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.07576,
+            "finish_s": 0.07576,
+            "release_s": 0.381264,
+            "tokens_generated": 1
+          },
+          "dep-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 menos 52?",
+            "dep_inputs": {
+              "dep-012-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"52\"));",
+            "output_value": "-4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-4\", se esperaba \"-6\"",
+            "start_s": 0.0758,
+            "gen_finish_s": 0.283958,
+            "finish_s": 0.381182,
+            "release_s": 0.381264,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.352202,
+        "first_released_s": 0.352202,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-012-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.053635,
+            "finish_s": 0.053635,
+            "release_s": 0.352202,
+            "tokens_generated": 1
+          },
+          "dep-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 menos 52?",
+            "dep_inputs": {
+              "dep-012-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"52\"));",
+            "output_value": "-4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-4\", se esperaba \"-6\"",
+            "start_s": 0.053688,
+            "gen_finish_s": 0.252244,
+            "finish_s": 0.352082,
+            "release_s": 0.352202,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.467973,
+        "first_released_s": 0.077699,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-012-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.077699,
+            "finish_s": 0.077699,
+            "release_s": 0.077699,
+            "tokens_generated": 1
+          },
+          "dep-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 menos 52?",
+            "dep_inputs": {
+              "dep-012-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"52\"));",
+            "output_value": "-4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-4\", se esperaba \"-6\"",
+            "start_s": 0.077759,
+            "gen_finish_s": 0.3299,
+            "finish_s": 0.467973,
+            "release_s": 0.467973,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.425448,
+        "first_released_s": 0.072296,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-012-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.072296,
+            "finish_s": 0.072296,
+            "release_s": 0.072296,
+            "tokens_generated": 1
+          },
+          "dep-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 menos 52?",
+            "dep_inputs": {
+              "dep-012-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"52\"));",
+            "output_value": "-4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-4\", se esperaba \"-6\"",
+            "start_s": 0.072368,
+            "gen_finish_s": 0.314094,
+            "finish_s": 0.425448,
+            "release_s": 0.425448,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.424953,
+        "first_released_s": 0.061605,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-012-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.061605,
+            "finish_s": 0.061605,
+            "release_s": 0.061605,
+            "tokens_generated": 1
+          },
+          "dep-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 menos 52?",
+            "dep_inputs": {
+              "dep-012-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"52\"));",
+            "output_value": "-4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-4\", se esperaba \"-6\"",
+            "start_s": 0.061645,
+            "gen_finish_s": 0.280527,
+            "finish_s": 0.424953,
+            "release_s": 0.424953,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.307315,
+        "first_released_s": 0.042835,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-012-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.042835,
+            "finish_s": 0.042835,
+            "release_s": 0.042835,
+            "tokens_generated": 1
+          },
+          "dep-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 menos 52?",
+            "dep_inputs": {
+              "dep-012-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"52\"));",
+            "output_value": "-4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-4\", se esperaba \"-6\"",
+            "start_s": 0.042875,
+            "gen_finish_s": 0.216188,
+            "finish_s": 0.307315,
+            "release_s": 0.307315,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.419332,
+        "first_released_s": 0.064077,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-012-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.064077,
+            "finish_s": 0.064077,
+            "release_s": 0.064077,
+            "tokens_generated": 1
+          },
+          "dep-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 menos 52?",
+            "dep_inputs": {
+              "dep-012-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"52\"));",
+            "output_value": "-4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-4\", se esperaba \"-6\"",
+            "start_s": 0.064118,
+            "gen_finish_s": 0.312054,
+            "finish_s": 0.419332,
+            "release_s": 0.419332,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.407201,
+        "first_released_s": 0.075201,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-012-p1": {
+            "module": "biology",
+            "prompt_used": "Una célula somática humana, ¿cuántos cromosomas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"46\"",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.075201,
+            "finish_s": 0.075201,
+            "release_s": 0.075201,
+            "tokens_generated": 1
+          },
+          "dep-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 menos 52?",
+            "dep_inputs": {
+              "dep-012-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") - BigInt(\"52\"));",
+            "output_value": "-4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-4\", se esperaba \"-6\"",
+            "start_s": 0.075238,
+            "gen_finish_s": 0.311326,
+            "finish_s": 0.407201,
+            "release_s": 0.407201,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

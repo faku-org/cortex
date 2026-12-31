@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-043",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-costillas-0",
+      "arithmetic": "aritmetica-test-0054"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-043-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "24"
+      },
+      {
+        "id": "dep-043-p2",
+        "module": "arithmetic",
+        "prompt": "Multiplicá {dep} por 3.",
+        "depends_on": ["dep-043-p1"],
+        "gold_answer": "72"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.34316,
+        "first_released_s": 0.34316,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-043-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.05393,
+            "finish_s": 0.05393,
+            "release_s": 0.34316,
+            "tokens_generated": 1
+          },
+          "dep-043-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-043-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"24\", se esperaba \"72\"",
+            "start_s": 0.053967,
+            "gen_finish_s": 0.248232,
+            "finish_s": 0.343045,
+            "release_s": 0.34316,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.344123,
+        "first_released_s": 0.344123,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-043-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.053491,
+            "finish_s": 0.053491,
+            "release_s": 0.344123,
+            "tokens_generated": 1
+          },
+          "dep-043-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-043-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"24\", se esperaba \"72\"",
+            "start_s": 0.053551,
+            "gen_finish_s": 0.240165,
+            "finish_s": 0.344032,
+            "release_s": 0.344123,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.443345,
+        "first_released_s": 0.443345,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-043-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.080469,
+            "finish_s": 0.080469,
+            "release_s": 0.443345,
+            "tokens_generated": 1
+          },
+          "dep-043-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-043-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"24\", se esperaba \"72\"",
+            "start_s": 0.080509,
+            "gen_finish_s": 0.335351,
+            "finish_s": 0.443102,
+            "release_s": 0.443345,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.282455,
+        "first_released_s": 0.039806,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-043-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.039806,
+            "finish_s": 0.039806,
+            "release_s": 0.039806,
+            "tokens_generated": 1
+          },
+          "dep-043-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-043-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"24\", se esperaba \"72\"",
+            "start_s": 0.039847,
+            "gen_finish_s": 0.188287,
+            "finish_s": 0.282455,
+            "release_s": 0.282455,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.350357,
+        "first_released_s": 0.055099,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-043-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.055099,
+            "finish_s": 0.055099,
+            "release_s": 0.055099,
+            "tokens_generated": 1
+          },
+          "dep-043-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-043-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"24\", se esperaba \"72\"",
+            "start_s": 0.055187,
+            "gen_finish_s": 0.251683,
+            "finish_s": 0.350357,
+            "release_s": 0.350357,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.40376,
+        "first_released_s": 0.059675,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-043-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.059675,
+            "finish_s": 0.059675,
+            "release_s": 0.059675,
+            "tokens_generated": 1
+          },
+          "dep-043-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-043-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"24\", se esperaba \"72\"",
+            "start_s": 0.059729,
+            "gen_finish_s": 0.277653,
+            "finish_s": 0.40376,
+            "release_s": 0.40376,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.284127,
+        "first_released_s": 0.042817,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-043-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.042817,
+            "finish_s": 0.042817,
+            "release_s": 0.042817,
+            "tokens_generated": 1
+          },
+          "dep-043-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-043-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"24\", se esperaba \"72\"",
+            "start_s": 0.042858,
+            "gen_finish_s": 0.186128,
+            "finish_s": 0.284127,
+            "release_s": 0.284127,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.35425,
+        "first_released_s": 0.054482,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-043-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.054482,
+            "finish_s": 0.054482,
+            "release_s": 0.054482,
+            "tokens_generated": 1
+          },
+          "dep-043-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-043-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"24\", se esperaba \"72\"",
+            "start_s": 0.054522,
+            "gen_finish_s": 0.2457,
+            "finish_s": 0.35425,
+            "release_s": 0.35425,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.411912,
+        "first_released_s": 0.064442,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-043-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas costillas forman la caja torácica humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"24\"",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.064442,
+            "finish_s": 0.064442,
+            "release_s": 0.064442,
+            "tokens_generated": 1
+          },
+          "dep-043-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-043-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"24\", se esperaba \"72\"",
+            "start_s": 0.064486,
+            "gen_finish_s": 0.295444,
+            "finish_s": 0.411912,
+            "release_s": 0.411912,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

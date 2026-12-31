@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-043",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-cigoto-0",
+      "arithmetic": "aritmetica-test-0041"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-043-p1",
+        "module": "biology",
+        "prompt": "¿Cómo se llama la primera célula diploide del embrión? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "cigoto"
+      },
+      {
+        "id": "ind-043-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto da 797347266 por 237850181?",
+        "depends_on": [],
+        "gold_answer": "189649191537955146"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.70453,
+        "first_released_s": 0.182047,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-043-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la primera célula diploide del embrión? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"cigoto\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.182047,
+            "finish_s": 0.182047,
+            "release_s": 0.182047,
+            "tokens_generated": 4
+          },
+          "ind-043-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 797347266 por 237850181?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"79347266\") * BigInt(\"237881\"));",
+            "output_value": "18875206983346",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"18875206983346\", se esperaba \"189649191537955146\"",
+            "start_s": 0.182113,
+            "gen_finish_s": 0.526933,
+            "finish_s": 0.70453,
+            "release_s": 0.70453,
+            "tokens_generated": 19
+          }
+        }
+      }
+    }
+  }
+}

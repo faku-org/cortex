@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-007",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-ovulo-0",
+      "arithmetic": "aritmetica-test-0048"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-007-p1",
+        "module": "biology",
+        "prompt": "¿Qué gameto femenino es grande e inmóvil? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "ovulo"
+      },
+      {
+        "id": "ind-007-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 468 + 352?",
+        "depends_on": [],
+        "gold_answer": "820"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.385842,
+        "first_released_s": 0.385842,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué gameto femenino es grande e inmóvil? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>esocratozoide",
+            "output_value": "esocratozoide",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"esocratozoide\", se esperaba \"ovulo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.137038,
+            "finish_s": 0.137038,
+            "release_s": 0.385842,
+            "tokens_generated": 5
+          },
+          "ind-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 468 + 352?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"44\") + BigInt(\"352\"));",
+            "output_value": "396",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"396\", se esperaba \"820\"",
+            "start_s": 0.137078,
+            "gen_finish_s": 0.28896,
+            "finish_s": 0.385729,
+            "release_s": 0.385842,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.552249,
+        "first_released_s": 0.552249,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué gameto femenino es grande e inmóvil? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>esocratozoide",
+            "output_value": "esocratozoide",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"esocratozoide\", se esperaba \"ovulo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.219415,
+            "finish_s": 0.219415,
+            "release_s": 0.552249,
+            "tokens_generated": 5
+          },
+          "ind-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 468 + 352?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"44\") + BigInt(\"352\"));",
+            "output_value": "396",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"396\", se esperaba \"820\"",
+            "start_s": 0.219536,
+            "gen_finish_s": 0.460251,
+            "finish_s": 0.552125,
+            "release_s": 0.552249,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.600525,
+        "first_released_s": 0.600525,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué gameto femenino es grande e inmóvil? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>esocratozoide",
+            "output_value": "esocratozoide",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"esocratozoide\", se esperaba \"ovulo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.220519,
+            "finish_s": 0.220519,
+            "release_s": 0.600525,
+            "tokens_generated": 5
+          },
+          "ind-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 468 + 352?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"44\") + BigInt(\"352\"));",
+            "output_value": "396",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"396\", se esperaba \"820\"",
+            "start_s": 0.220567,
+            "gen_finish_s": 0.475217,
+            "finish_s": 0.600379,
+            "release_s": 0.600525,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.559939,
+        "first_released_s": 0.20654,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué gameto femenino es grande e inmóvil? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>esocratozoide",
+            "output_value": "esocratozoide",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"esocratozoide\", se esperaba \"ovulo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.20654,
+            "finish_s": 0.20654,
+            "release_s": 0.20654,
+            "tokens_generated": 5
+          },
+          "ind-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 468 + 352?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"44\") + BigInt(\"352\"));",
+            "output_value": "396",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"396\", se esperaba \"820\"",
+            "start_s": 0.206578,
+            "gen_finish_s": 0.45688,
+            "finish_s": 0.559939,
+            "release_s": 0.559939,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.358619,
+        "first_released_s": 0.117157,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué gameto femenino es grande e inmóvil? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>esocratozoide",
+            "output_value": "esocratozoide",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"esocratozoide\", se esperaba \"ovulo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.117157,
+            "finish_s": 0.117157,
+            "release_s": 0.117157,
+            "tokens_generated": 5
+          },
+          "ind-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 468 + 352?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"44\") + BigInt(\"352\"));",
+            "output_value": "396",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"396\", se esperaba \"820\"",
+            "start_s": 0.117219,
+            "gen_finish_s": 0.262529,
+            "finish_s": 0.358619,
+            "release_s": 0.358619,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.494761,
+        "first_released_s": 0.170235,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué gameto femenino es grande e inmóvil? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>esocratozoide",
+            "output_value": "esocratozoide",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"esocratozoide\", se esperaba \"ovulo\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.170235,
+            "finish_s": 0.170235,
+            "release_s": 0.170235,
+            "tokens_generated": 5
+          },
+          "ind-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 468 + 352?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"44\") + BigInt(\"352\"));",
+            "output_value": "396",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"396\", se esperaba \"820\"",
+            "start_s": 0.170306,
+            "gen_finish_s": 0.384082,
+            "finish_s": 0.494761,
+            "release_s": 0.494761,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.352529,
+        "first_released_s": 0.172127,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué gameto femenino es grande e inmóvil? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>esocratozoide",
+            "output_value": "esocratozoide",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"esocratozoide\", se esperaba \"ovulo\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.172127,
+            "finish_s": 0.172127,
+            "release_s": 0.172127,
+            "tokens_generated": 5
+          },
+          "ind-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 468 + 352?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"44\") + BigInt(\"352\"));",
+            "output_value": "396",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"396\", se esperaba \"820\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.25923,
+            "finish_s": 0.352529,
+            "release_s": 0.352529,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.575961,
+        "first_released_s": 0.305584,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué gameto femenino es grande e inmóvil? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>esocratozoide",
+            "output_value": "esocratozoide",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"esocratozoide\", se esperaba \"ovulo\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.305584,
+            "finish_s": 0.305584,
+            "release_s": 0.305584,
+            "tokens_generated": 5
+          },
+          "ind-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 468 + 352?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"44\") + BigInt(\"352\"));",
+            "output_value": "396",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"396\", se esperaba \"820\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.469846,
+            "finish_s": 0.575961,
+            "release_s": 0.575961,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.513175,
+        "first_released_s": 0.274272,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué gameto femenino es grande e inmóvil? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>esocratozoide",
+            "output_value": "esocratozoide",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"esocratozoide\", se esperaba \"ovulo\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.274272,
+            "finish_s": 0.274272,
+            "release_s": 0.274272,
+            "tokens_generated": 5
+          },
+          "ind-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 468 + 352?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"44\") + BigInt(\"352\"));",
+            "output_value": "396",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"396\", se esperaba \"820\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.398465,
+            "finish_s": 0.513175,
+            "release_s": 0.513175,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

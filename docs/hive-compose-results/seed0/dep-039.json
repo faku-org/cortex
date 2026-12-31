@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-039",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-dientes-permanentes-0",
+      "arithmetic": "aritmetica-test-0148"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-039-p1",
+        "module": "biology",
+        "prompt": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "32"
+      },
+      {
+        "id": "dep-039-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá {dep} y 799.",
+        "depends_on": ["dep-039-p1"],
+        "gold_answer": "831"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.34131,
+        "first_released_s": 0.34131,
+        "first_correct_s": 0.34131,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-039-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.052747,
+            "finish_s": 0.052747,
+            "release_s": 0.34131,
+            "tokens_generated": 1
+          },
+          "dep-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 32 y 799.",
+            "dep_inputs": {
+              "dep-039-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") + BigInt(\"783\"));",
+            "output_value": "815",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"815\", se esperaba \"831\"",
+            "start_s": 0.052787,
+            "gen_finish_s": 0.244986,
+            "finish_s": 0.341182,
+            "release_s": 0.34131,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.330485,
+        "first_released_s": 0.330485,
+        "first_correct_s": 0.330485,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-039-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.046942,
+            "finish_s": 0.046942,
+            "release_s": 0.330485,
+            "tokens_generated": 1
+          },
+          "dep-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 32 y 799.",
+            "dep_inputs": {
+              "dep-039-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") + BigInt(\"783\"));",
+            "output_value": "815",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"815\", se esperaba \"831\"",
+            "start_s": 0.046989,
+            "gen_finish_s": 0.214947,
+            "finish_s": 0.330314,
+            "release_s": 0.330485,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.417387,
+        "first_released_s": 0.417387,
+        "first_correct_s": 0.417387,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-039-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.068631,
+            "finish_s": 0.068631,
+            "release_s": 0.417387,
+            "tokens_generated": 1
+          },
+          "dep-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 32 y 799.",
+            "dep_inputs": {
+              "dep-039-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") + BigInt(\"783\"));",
+            "output_value": "815",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"815\", se esperaba \"831\"",
+            "start_s": 0.068693,
+            "gen_finish_s": 0.308132,
+            "finish_s": 0.417244,
+            "release_s": 0.417387,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.267719,
+        "first_released_s": 0.038212,
+        "first_correct_s": 0.038212,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-039-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.038212,
+            "finish_s": 0.038212,
+            "release_s": 0.038212,
+            "tokens_generated": 1
+          },
+          "dep-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 32 y 799.",
+            "dep_inputs": {
+              "dep-039-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") + BigInt(\"783\"));",
+            "output_value": "815",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"815\", se esperaba \"831\"",
+            "start_s": 0.038251,
+            "gen_finish_s": 0.173238,
+            "finish_s": 0.267719,
+            "release_s": 0.267719,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.326101,
+        "first_released_s": 0.050869,
+        "first_correct_s": 0.050869,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-039-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.050869,
+            "finish_s": 0.050869,
+            "release_s": 0.050869,
+            "tokens_generated": 1
+          },
+          "dep-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 32 y 799.",
+            "dep_inputs": {
+              "dep-039-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") + BigInt(\"783\"));",
+            "output_value": "815",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"815\", se esperaba \"831\"",
+            "start_s": 0.050911,
+            "gen_finish_s": 0.234383,
+            "finish_s": 0.326101,
+            "release_s": 0.326101,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.333207,
+        "first_released_s": 0.040532,
+        "first_correct_s": 0.040532,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-039-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.040532,
+            "finish_s": 0.040532,
+            "release_s": 0.040532,
+            "tokens_generated": 1
+          },
+          "dep-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 32 y 799.",
+            "dep_inputs": {
+              "dep-039-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") + BigInt(\"783\"));",
+            "output_value": "815",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"815\", se esperaba \"831\"",
+            "start_s": 0.040584,
+            "gen_finish_s": 0.223419,
+            "finish_s": 0.333207,
+            "release_s": 0.333207,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.411576,
+        "first_released_s": 0.048511,
+        "first_correct_s": 0.048511,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-039-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.048511,
+            "finish_s": 0.048511,
+            "release_s": 0.048511,
+            "tokens_generated": 1
+          },
+          "dep-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 32 y 799.",
+            "dep_inputs": {
+              "dep-039-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") + BigInt(\"783\"));",
+            "output_value": "815",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"815\", se esperaba \"831\"",
+            "start_s": 0.048562,
+            "gen_finish_s": 0.240849,
+            "finish_s": 0.411576,
+            "release_s": 0.411576,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.337675,
+        "first_released_s": 0.052092,
+        "first_correct_s": 0.052092,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-039-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.052092,
+            "finish_s": 0.052092,
+            "release_s": 0.052092,
+            "tokens_generated": 1
+          },
+          "dep-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 32 y 799.",
+            "dep_inputs": {
+              "dep-039-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") + BigInt(\"783\"));",
+            "output_value": "815",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"815\", se esperaba \"831\"",
+            "start_s": 0.05214,
+            "gen_finish_s": 0.243691,
+            "finish_s": 0.337675,
+            "release_s": 0.337675,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.38175,
+        "first_released_s": 0.072853,
+        "first_correct_s": 0.072853,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-039-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.072853,
+            "finish_s": 0.072853,
+            "release_s": 0.072853,
+            "tokens_generated": 1
+          },
+          "dep-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 32 y 799.",
+            "dep_inputs": {
+              "dep-039-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") + BigInt(\"783\"));",
+            "output_value": "815",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"815\", se esperaba \"831\"",
+            "start_s": 0.072909,
+            "gen_finish_s": 0.280581,
+            "finish_s": 0.38175,
+            "release_s": 0.38175,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

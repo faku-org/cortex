@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-009",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-cromosomas-mosca-0",
+      "arithmetic": "aritmetica-test-0098"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-009-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos cromosomas posee la mosca del vinagre? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "8"
+      },
+      {
+        "id": "dep-009-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} + 569?",
+        "depends_on": ["dep-009-p1"],
+        "gold_answer": "577"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.459073,
+        "first_released_s": 0.07505,
+        "first_correct_s": 0.07505,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas posee la mosca del vinagre? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.07505,
+            "finish_s": 0.07505,
+            "release_s": 0.07505,
+            "tokens_generated": 1
+          },
+          "dep-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 569?",
+            "dep_inputs": {
+              "dep-009-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"556\"));",
+            "output_value": "564",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"564\", se esperaba \"577\"",
+            "start_s": 0.075103,
+            "gen_finish_s": 0.319489,
+            "finish_s": 0.459073,
+            "release_s": 0.459073,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

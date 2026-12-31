@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-009",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-fecundacion-0",
+      "arithmetic": "aritmetica-test-0103"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-009-p1",
+        "module": "biology",
+        "prompt": "¿Cómo se llama la unión de un óvulo y un espermatozoide? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "fecundacion"
+      },
+      {
+        "id": "ind-009-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá 171701676442194329 y 749119364311398733.",
+        "depends_on": [],
+        "gold_answer": "920821040753593062"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.47363,
+        "first_released_s": 0.47363,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la unión de un óvulo y un espermatozoide? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"mamiferos\", se esperaba \"fecundacion\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.099981,
+            "finish_s": 0.099981,
+            "release_s": 0.47363,
+            "tokens_generated": 4
+          },
+          "ind-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 171701676442194329 y 749119364311398733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"171701676442194329\") + BigInt(\"749119364398733\"));",
+            "output_value": "172450795806593062",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"172450795806593062\", se esperaba \"920821040753593062\"",
+            "start_s": 0.100022,
+            "gen_finish_s": 0.380815,
+            "finish_s": 0.473527,
+            "release_s": 0.47363,
+            "tokens_generated": 29
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.71226,
+        "first_released_s": 0.71226,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la unión de un óvulo y un espermatozoide? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"mamiferos\", se esperaba \"fecundacion\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.164376,
+            "finish_s": 0.164376,
+            "release_s": 0.71226,
+            "tokens_generated": 4
+          },
+          "ind-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 171701676442194329 y 749119364311398733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"171701676442194329\") + BigInt(\"749119364398733\"));",
+            "output_value": "172450795806593062",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"172450795806593062\", se esperaba \"920821040753593062\"",
+            "start_s": 0.164419,
+            "gen_finish_s": 0.611408,
+            "finish_s": 0.712116,
+            "release_s": 0.71226,
+            "tokens_generated": 29
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.667721,
+        "first_released_s": 0.667721,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la unión de un óvulo y un espermatozoide? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"mamiferos\", se esperaba \"fecundacion\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.164109,
+            "finish_s": 0.164109,
+            "release_s": 0.667721,
+            "tokens_generated": 4
+          },
+          "ind-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 171701676442194329 y 749119364311398733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"171701676442194329\") + BigInt(\"749119364398733\"));",
+            "output_value": "172450795806593062",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"172450795806593062\", se esperaba \"920821040753593062\"",
+            "start_s": 0.164182,
+            "gen_finish_s": 0.565125,
+            "finish_s": 0.667534,
+            "release_s": 0.667721,
+            "tokens_generated": 29
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.728446,
+        "first_released_s": 0.174134,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la unión de un óvulo y un espermatozoide? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"mamiferos\", se esperaba \"fecundacion\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.174134,
+            "finish_s": 0.174134,
+            "release_s": 0.174134,
+            "tokens_generated": 4
+          },
+          "ind-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 171701676442194329 y 749119364311398733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"171701676442194329\") + BigInt(\"749119364398733\"));",
+            "output_value": "172450795806593062",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"172450795806593062\", se esperaba \"920821040753593062\"",
+            "start_s": 0.174186,
+            "gen_finish_s": 0.631572,
+            "finish_s": 0.728446,
+            "release_s": 0.728446,
+            "tokens_generated": 29
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.591685,
+        "first_released_s": 0.118686,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la unión de un óvulo y un espermatozoide? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"mamiferos\", se esperaba \"fecundacion\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.118686,
+            "finish_s": 0.118686,
+            "release_s": 0.118686,
+            "tokens_generated": 4
+          },
+          "ind-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 171701676442194329 y 749119364311398733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"171701676442194329\") + BigInt(\"749119364398733\"));",
+            "output_value": "172450795806593062",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"172450795806593062\", se esperaba \"920821040753593062\"",
+            "start_s": 0.11873,
+            "gen_finish_s": 0.489016,
+            "finish_s": 0.591685,
+            "release_s": 0.591685,
+            "tokens_generated": 29
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.692908,
+        "first_released_s": 0.152258,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la unión de un óvulo y un espermatozoide? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"mamiferos\", se esperaba \"fecundacion\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.152258,
+            "finish_s": 0.152258,
+            "release_s": 0.152258,
+            "tokens_generated": 4
+          },
+          "ind-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 171701676442194329 y 749119364311398733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"171701676442194329\") + BigInt(\"749119364398733\"));",
+            "output_value": "172450795806593062",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"172450795806593062\", se esperaba \"920821040753593062\"",
+            "start_s": 0.152327,
+            "gen_finish_s": 0.575768,
+            "finish_s": 0.692908,
+            "release_s": 0.692908,
+            "tokens_generated": 29
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.452907,
+        "first_released_s": 0.14513,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la unión de un óvulo y un espermatozoide? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"mamiferos\", se esperaba \"fecundacion\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.14513,
+            "finish_s": 0.14513,
+            "release_s": 0.14513,
+            "tokens_generated": 4
+          },
+          "ind-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 171701676442194329 y 749119364311398733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"171701676442194329\") + BigInt(\"749119364398733\"));",
+            "output_value": "172450795806593062",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"172450795806593062\", se esperaba \"920821040753593062\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.359792,
+            "finish_s": 0.452907,
+            "release_s": 0.452907,
+            "tokens_generated": 29
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.723968,
+        "first_released_s": 0.240828,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la unión de un óvulo y un espermatozoide? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"mamiferos\", se esperaba \"fecundacion\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.240828,
+            "finish_s": 0.240828,
+            "release_s": 0.240828,
+            "tokens_generated": 4
+          },
+          "ind-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 171701676442194329 y 749119364311398733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"171701676442194329\") + BigInt(\"749119364398733\"));",
+            "output_value": "172450795806593062",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"172450795806593062\", se esperaba \"920821040753593062\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.616937,
+            "finish_s": 0.723968,
+            "release_s": 0.723968,
+            "tokens_generated": 29
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.737185,
+        "first_released_s": 0.250752,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la unión de un óvulo y un espermatozoide? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"mamiferos\", se esperaba \"fecundacion\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.250752,
+            "finish_s": 0.250752,
+            "release_s": 0.250752,
+            "tokens_generated": 4
+          },
+          "ind-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 171701676442194329 y 749119364311398733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"171701676442194329\") + BigInt(\"749119364398733\"));",
+            "output_value": "172450795806593062",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"172450795806593062\", se esperaba \"920821040753593062\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.626946,
+            "finish_s": 0.737185,
+            "release_s": 0.737185,
+            "tokens_generated": 29
+          }
+        }
+      }
+    }
+  }
+}

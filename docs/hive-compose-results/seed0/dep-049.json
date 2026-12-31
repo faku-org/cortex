@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-049",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-cromosomas-perro-0",
+      "arithmetic": "aritmetica-test-0028"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-049-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos cromosomas tiene el perro doméstico? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "78"
+      },
+      {
+        "id": "dep-049-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} × 7.",
+        "depends_on": ["dep-049-p1"],
+        "gold_answer": "546"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.340406,
+        "first_released_s": 0.340406,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-049-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas tiene el perro doméstico? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"78\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.052114,
+            "finish_s": 0.052114,
+            "release_s": 0.340406,
+            "tokens_generated": 1
+          },
+          "dep-049-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 48 × 7.",
+            "dep_inputs": {
+              "dep-049-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") * BigInt(\"7\"));",
+            "output_value": "336",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"336\", se esperaba \"546\"",
+            "start_s": 0.052152,
+            "gen_finish_s": 0.241289,
+            "finish_s": 0.340291,
+            "release_s": 0.340406,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.407859,
+        "first_released_s": 0.407859,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-049-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas tiene el perro doméstico? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"78\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.067131,
+            "finish_s": 0.067131,
+            "release_s": 0.407859,
+            "tokens_generated": 1
+          },
+          "dep-049-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 48 × 7.",
+            "dep_inputs": {
+              "dep-049-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") * BigInt(\"7\"));",
+            "output_value": "336",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"336\", se esperaba \"546\"",
+            "start_s": 0.067201,
+            "gen_finish_s": 0.286702,
+            "finish_s": 0.407732,
+            "release_s": 0.407859,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.419331,
+        "first_released_s": 0.419331,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-049-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas tiene el perro doméstico? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"78\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.062287,
+            "finish_s": 0.062287,
+            "release_s": 0.419331,
+            "tokens_generated": 1
+          },
+          "dep-049-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 48 × 7.",
+            "dep_inputs": {
+              "dep-049-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") * BigInt(\"7\"));",
+            "output_value": "336",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"336\", se esperaba \"546\"",
+            "start_s": 0.062334,
+            "gen_finish_s": 0.316481,
+            "finish_s": 0.419186,
+            "release_s": 0.419331,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.26881,
+        "first_released_s": 0.039378,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-049-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas tiene el perro doméstico? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"78\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.039378,
+            "finish_s": 0.039378,
+            "release_s": 0.039378,
+            "tokens_generated": 1
+          },
+          "dep-049-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 48 × 7.",
+            "dep_inputs": {
+              "dep-049-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") * BigInt(\"7\"));",
+            "output_value": "336",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"336\", se esperaba \"546\"",
+            "start_s": 0.039414,
+            "gen_finish_s": 0.179929,
+            "finish_s": 0.26881,
+            "release_s": 0.26881,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.429443,
+        "first_released_s": 0.075182,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-049-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas tiene el perro doméstico? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"78\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.075182,
+            "finish_s": 0.075182,
+            "release_s": 0.075182,
+            "tokens_generated": 1
+          },
+          "dep-049-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 48 × 7.",
+            "dep_inputs": {
+              "dep-049-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") * BigInt(\"7\"));",
+            "output_value": "336",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"336\", se esperaba \"546\"",
+            "start_s": 0.075221,
+            "gen_finish_s": 0.330793,
+            "finish_s": 0.429443,
+            "release_s": 0.429443,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.419279,
+        "first_released_s": 0.061835,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-049-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas tiene el perro doméstico? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"78\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.061835,
+            "finish_s": 0.061835,
+            "release_s": 0.061835,
+            "tokens_generated": 1
+          },
+          "dep-049-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 48 × 7.",
+            "dep_inputs": {
+              "dep-049-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") * BigInt(\"7\"));",
+            "output_value": "336",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"336\", se esperaba \"546\"",
+            "start_s": 0.06192,
+            "gen_finish_s": 0.296681,
+            "finish_s": 0.419279,
+            "release_s": 0.419279,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.278965,
+        "first_released_s": 0.042653,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-049-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas tiene el perro doméstico? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"78\"",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.042653,
+            "finish_s": 0.042653,
+            "release_s": 0.042653,
+            "tokens_generated": 1
+          },
+          "dep-049-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 48 × 7.",
+            "dep_inputs": {
+              "dep-049-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") * BigInt(\"7\"));",
+            "output_value": "336",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"336\", se esperaba \"546\"",
+            "start_s": 0.042696,
+            "gen_finish_s": 0.188959,
+            "finish_s": 0.278965,
+            "release_s": 0.278965,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.416693,
+        "first_released_s": 0.074198,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-049-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas tiene el perro doméstico? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"78\"",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.074198,
+            "finish_s": 0.074198,
+            "release_s": 0.074198,
+            "tokens_generated": 1
+          },
+          "dep-049-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 48 × 7.",
+            "dep_inputs": {
+              "dep-049-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") * BigInt(\"7\"));",
+            "output_value": "336",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"336\", se esperaba \"546\"",
+            "start_s": 0.07424,
+            "gen_finish_s": 0.324291,
+            "finish_s": 0.416693,
+            "release_s": 0.416693,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.452063,
+        "first_released_s": 0.072841,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-049-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas tiene el perro doméstico? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"78\"",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.072841,
+            "finish_s": 0.072841,
+            "release_s": 0.072841,
+            "tokens_generated": 1
+          },
+          "dep-049-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 48 × 7.",
+            "dep_inputs": {
+              "dep-049-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") * BigInt(\"7\"));",
+            "output_value": "336",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"336\", se esperaba \"546\"",
+            "start_s": 0.072913,
+            "gen_finish_s": 0.347789,
+            "finish_s": 0.452063,
+            "release_s": 0.452063,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

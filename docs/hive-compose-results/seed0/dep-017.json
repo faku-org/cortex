@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-017",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-camaras-corazon-0",
+      "arithmetic": "aritmetica-test-0068"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-017-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "4"
+      },
+      {
+        "id": "dep-017-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} - 87?",
+        "depends_on": ["dep-017-p1"],
+        "gold_answer": "-83"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.394545,
+        "first_released_s": 0.394545,
+        "first_correct_s": 0.394545,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-017-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.060647,
+            "finish_s": 0.060647,
+            "release_s": 0.394545,
+            "tokens_generated": 1
+          },
+          "dep-017-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 - 87?",
+            "dep_inputs": {
+              "dep-017-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"87\"));",
+            "output_value": "-83",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.060687,
+            "gen_finish_s": 0.298567,
+            "finish_s": 0.394411,
+            "release_s": 0.394545,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.401375,
+        "first_released_s": 0.401375,
+        "first_correct_s": 0.401375,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-017-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.057221,
+            "finish_s": 0.057221,
+            "release_s": 0.401375,
+            "tokens_generated": 1
+          },
+          "dep-017-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 - 87?",
+            "dep_inputs": {
+              "dep-017-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"87\"));",
+            "output_value": "-83",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.057271,
+            "gen_finish_s": 0.271948,
+            "finish_s": 0.401256,
+            "release_s": 0.401375,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.316464,
+        "first_released_s": 0.316464,
+        "first_correct_s": 0.316464,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-017-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.058634,
+            "finish_s": 0.058634,
+            "release_s": 0.316464,
+            "tokens_generated": 1
+          },
+          "dep-017-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 - 87?",
+            "dep_inputs": {
+              "dep-017-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"87\"));",
+            "output_value": "-83",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.058672,
+            "gen_finish_s": 0.224852,
+            "finish_s": 0.316362,
+            "release_s": 0.316464,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.289022,
+        "first_released_s": 0.042033,
+        "first_correct_s": 0.042033,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-017-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.042033,
+            "finish_s": 0.042033,
+            "release_s": 0.042033,
+            "tokens_generated": 1
+          },
+          "dep-017-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 - 87?",
+            "dep_inputs": {
+              "dep-017-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"87\"));",
+            "output_value": "-83",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.042073,
+            "gen_finish_s": 0.185589,
+            "finish_s": 0.289022,
+            "release_s": 0.289022,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.434552,
+        "first_released_s": 0.070271,
+        "first_correct_s": 0.070271,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-017-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.070271,
+            "finish_s": 0.070271,
+            "release_s": 0.070271,
+            "tokens_generated": 1
+          },
+          "dep-017-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 - 87?",
+            "dep_inputs": {
+              "dep-017-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"87\"));",
+            "output_value": "-83",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.070325,
+            "gen_finish_s": 0.328198,
+            "finish_s": 0.434552,
+            "release_s": 0.434552,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.411197,
+        "first_released_s": 0.057308,
+        "first_correct_s": 0.057308,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-017-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.057308,
+            "finish_s": 0.057308,
+            "release_s": 0.057308,
+            "tokens_generated": 1
+          },
+          "dep-017-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 - 87?",
+            "dep_inputs": {
+              "dep-017-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"87\"));",
+            "output_value": "-83",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.057374,
+            "gen_finish_s": 0.286107,
+            "finish_s": 0.411197,
+            "release_s": 0.411197,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.301493,
+        "first_released_s": 0.044072,
+        "first_correct_s": 0.044072,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-017-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.044072,
+            "finish_s": 0.044072,
+            "release_s": 0.044072,
+            "tokens_generated": 1
+          },
+          "dep-017-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 - 87?",
+            "dep_inputs": {
+              "dep-017-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"87\"));",
+            "output_value": "-83",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.044117,
+            "gen_finish_s": 0.208282,
+            "finish_s": 0.301493,
+            "release_s": 0.301493,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.430202,
+        "first_released_s": 0.072796,
+        "first_correct_s": 0.072796,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-017-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.072796,
+            "finish_s": 0.072796,
+            "release_s": 0.072796,
+            "tokens_generated": 1
+          },
+          "dep-017-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 - 87?",
+            "dep_inputs": {
+              "dep-017-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"87\"));",
+            "output_value": "-83",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.07285,
+            "gen_finish_s": 0.333331,
+            "finish_s": 0.430202,
+            "release_s": 0.430202,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.42565,
+        "first_released_s": 0.071554,
+        "first_correct_s": 0.071554,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-017-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.071554,
+            "finish_s": 0.071554,
+            "release_s": 0.071554,
+            "tokens_generated": 1
+          },
+          "dep-017-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 - 87?",
+            "dep_inputs": {
+              "dep-017-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"87\"));",
+            "output_value": "-83",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.071596,
+            "gen_finish_s": 0.326715,
+            "finish_s": 0.42565,
+            "release_s": 0.42565,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

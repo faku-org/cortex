@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-040",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-patas-insecto-0",
+      "arithmetic": "aritmetica-test-0144"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-040-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas patas poseen los insectos? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "6"
+      },
+      {
+        "id": "dep-040-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} + 344.",
+        "depends_on": ["dep-040-p1"],
+        "gold_answer": "350"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.370652,
+        "first_released_s": 0.063433,
+        "first_correct_s": 0.063433,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas patas poseen los insectos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>6",
+            "output_value": "6",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.063433,
+            "finish_s": 0.063433,
+            "release_s": 0.063433,
+            "tokens_generated": 1
+          },
+          "dep-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 6 + 344.",
+            "dep_inputs": {
+              "dep-040-p1": "6"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\" 344\") + BigInt(\" 344\"));",
+            "output_value": "688",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"688\", se esperaba \"350\"",
+            "start_s": 0.063485,
+            "gen_finish_s": 0.264498,
+            "finish_s": 0.370652,
+            "release_s": 0.370652,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

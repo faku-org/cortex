@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-028",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-ribosoma-0",
+      "arithmetic": "aritmetica-test-0138"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-028-p1",
+        "module": "biology",
+        "prompt": "¿Qué estructura celular ensambla los aminoácidos? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "ribosoma"
+      },
+      {
+        "id": "ind-028-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 993 - 176.",
+        "depends_on": [],
+        "gold_answer": "817"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.517567,
+        "first_released_s": 0.150653,
+        "first_correct_s": 0.150653,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-028-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué estructura celular ensambla los aminoácidos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>ribosoma",
+            "output_value": "ribosoma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.150653,
+            "finish_s": 0.150653,
+            "release_s": 0.150653,
+            "tokens_generated": 3
+          },
+          "ind-028-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 993 - 176.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"993\") - BigInt(\"176\"));",
+            "output_value": "817",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.150691,
+            "gen_finish_s": 0.421173,
+            "finish_s": 0.517567,
+            "release_s": 0.517567,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

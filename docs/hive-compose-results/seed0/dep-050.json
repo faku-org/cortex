@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-050",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-patas-arana-0",
+      "arithmetic": "aritmetica-test-0042"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-050-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "8"
+      },
+      {
+        "id": "dep-050-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} por 2?",
+        "depends_on": ["dep-050-p1"],
+        "gold_answer": "16"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.353846,
+        "first_released_s": 0.353846,
+        "first_correct_s": 0.353846,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.053384,
+            "finish_s": 0.053384,
+            "release_s": 0.353846,
+            "tokens_generated": 1
+          },
+          "dep-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 por 2?",
+            "dep_inputs": {
+              "dep-050-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"2\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.053449,
+            "gen_finish_s": 0.257724,
+            "finish_s": 0.353734,
+            "release_s": 0.353846,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.389105,
+        "first_released_s": 0.389105,
+        "first_correct_s": 0.389105,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.070171,
+            "finish_s": 0.070171,
+            "release_s": 0.389105,
+            "tokens_generated": 1
+          },
+          "dep-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 por 2?",
+            "dep_inputs": {
+              "dep-050-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"2\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.070233,
+            "gen_finish_s": 0.278285,
+            "finish_s": 0.389003,
+            "release_s": 0.389105,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.417147,
+        "first_released_s": 0.417147,
+        "first_correct_s": 0.417147,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.072443,
+            "finish_s": 0.072443,
+            "release_s": 0.417147,
+            "tokens_generated": 1
+          },
+          "dep-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 por 2?",
+            "dep_inputs": {
+              "dep-050-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"2\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.072492,
+            "gen_finish_s": 0.30401,
+            "finish_s": 0.41701,
+            "release_s": 0.417147,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.266585,
+        "first_released_s": 0.037948,
+        "first_correct_s": 0.037948,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.037948,
+            "finish_s": 0.037948,
+            "release_s": 0.037948,
+            "tokens_generated": 1
+          },
+          "dep-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 por 2?",
+            "dep_inputs": {
+              "dep-050-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"2\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.037984,
+            "gen_finish_s": 0.177373,
+            "finish_s": 0.266585,
+            "release_s": 0.266585,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.431616,
+        "first_released_s": 0.079172,
+        "first_correct_s": 0.079172,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.079172,
+            "finish_s": 0.079172,
+            "release_s": 0.079172,
+            "tokens_generated": 1
+          },
+          "dep-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 por 2?",
+            "dep_inputs": {
+              "dep-050-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"2\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.079222,
+            "gen_finish_s": 0.33623,
+            "finish_s": 0.431616,
+            "release_s": 0.431616,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.401087,
+        "first_released_s": 0.073054,
+        "first_correct_s": 0.073054,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.073054,
+            "finish_s": 0.073054,
+            "release_s": 0.073054,
+            "tokens_generated": 1
+          },
+          "dep-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 por 2?",
+            "dep_inputs": {
+              "dep-050-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"2\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.073118,
+            "gen_finish_s": 0.279323,
+            "finish_s": 0.401087,
+            "release_s": 0.401087,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.285938,
+        "first_released_s": 0.040326,
+        "first_correct_s": 0.040326,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.040326,
+            "finish_s": 0.040326,
+            "release_s": 0.040326,
+            "tokens_generated": 1
+          },
+          "dep-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 por 2?",
+            "dep_inputs": {
+              "dep-050-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"2\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.040364,
+            "gen_finish_s": 0.195663,
+            "finish_s": 0.285938,
+            "release_s": 0.285938,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.426466,
+        "first_released_s": 0.068241,
+        "first_correct_s": 0.068241,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.068241,
+            "finish_s": 0.068241,
+            "release_s": 0.068241,
+            "tokens_generated": 1
+          },
+          "dep-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 por 2?",
+            "dep_inputs": {
+              "dep-050-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"2\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.068281,
+            "gen_finish_s": 0.325294,
+            "finish_s": 0.426466,
+            "release_s": 0.426466,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.44939,
+        "first_released_s": 0.084656,
+        "first_correct_s": 0.084656,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.084656,
+            "finish_s": 0.084656,
+            "release_s": 0.084656,
+            "tokens_generated": 1
+          },
+          "dep-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 por 2?",
+            "dep_inputs": {
+              "dep-050-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"2\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.084725,
+            "gen_finish_s": 0.356228,
+            "finish_s": 0.44939,
+            "release_s": 0.44939,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-050",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-mamiferos-0",
+      "arithmetic": "aritmetica-test-0033"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-050-p1",
+        "module": "biology",
+        "prompt": "¿Qué clase de vertebrados tiene glándulas mamarias? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "mamiferos"
+      },
+      {
+        "id": "ind-050-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 408851 × 5563780.",
+        "depends_on": [],
+        "gold_answer": "2274757016780"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.534161,
+        "first_released_s": 0.534161,
+        "first_correct_s": 0.534161,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué clase de vertebrados tiene glándulas mamarias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.159746,
+            "finish_s": 0.159746,
+            "release_s": 0.534161,
+            "tokens_generated": 4
+          },
+          "ind-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 408851 × 5563780.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"408851\") * BigInt(\"5563780\"));",
+            "output_value": "2274757016780",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.159813,
+            "gen_finish_s": 0.431332,
+            "finish_s": 0.534032,
+            "release_s": 0.534161,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.564386,
+        "first_released_s": 0.564386,
+        "first_correct_s": 0.564386,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué clase de vertebrados tiene glándulas mamarias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.159201,
+            "finish_s": 0.159201,
+            "release_s": 0.564386,
+            "tokens_generated": 4
+          },
+          "ind-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 408851 × 5563780.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"408851\") * BigInt(\"5563780\"));",
+            "output_value": "2274757016780",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.159277,
+            "gen_finish_s": 0.461145,
+            "finish_s": 0.56425,
+            "release_s": 0.564386,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.466065,
+        "first_released_s": 0.466065,
+        "first_correct_s": 0.466065,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué clase de vertebrados tiene glándulas mamarias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.134351,
+            "finish_s": 0.134351,
+            "release_s": 0.466065,
+            "tokens_generated": 4
+          },
+          "ind-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 408851 × 5563780.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"408851\") * BigInt(\"5563780\"));",
+            "output_value": "2274757016780",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.134405,
+            "gen_finish_s": 0.368124,
+            "finish_s": 0.465968,
+            "release_s": 0.466065,
+            "tokens_generated": 20
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.521127,
+        "first_released_s": 0.150225,
+        "first_correct_s": 0.150225,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué clase de vertebrados tiene glándulas mamarias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.150225,
+            "finish_s": 0.150225,
+            "release_s": 0.150225,
+            "tokens_generated": 4
+          },
+          "ind-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 408851 × 5563780.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"408851\") * BigInt(\"5563780\"));",
+            "output_value": "2274757016780",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.150273,
+            "gen_finish_s": 0.417006,
+            "finish_s": 0.521127,
+            "release_s": 0.521127,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.84203,
+        "first_released_s": 0.210208,
+        "first_correct_s": 0.210208,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué clase de vertebrados tiene glándulas mamarias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.210208,
+            "finish_s": 0.210208,
+            "release_s": 0.210208,
+            "tokens_generated": 4
+          },
+          "ind-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 408851 × 5563780.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"408851\") * BigInt(\"5563780\"));",
+            "output_value": "2274757016780",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.210291,
+            "gen_finish_s": 0.666633,
+            "finish_s": 0.84203,
+            "release_s": 0.84203,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.534915,
+        "first_released_s": 0.135452,
+        "first_correct_s": 0.135452,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué clase de vertebrados tiene glándulas mamarias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.135452,
+            "finish_s": 0.135452,
+            "release_s": 0.135452,
+            "tokens_generated": 4
+          },
+          "ind-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 408851 × 5563780.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"408851\") * BigInt(\"5563780\"));",
+            "output_value": "2274757016780",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.135494,
+            "gen_finish_s": 0.44182,
+            "finish_s": 0.534915,
+            "release_s": 0.534915,
+            "tokens_generated": 20
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.393239,
+        "first_released_s": 0.152737,
+        "first_correct_s": 0.152737,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué clase de vertebrados tiene glándulas mamarias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.152737,
+            "finish_s": 0.152737,
+            "release_s": 0.152737,
+            "tokens_generated": 4
+          },
+          "ind-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 408851 × 5563780.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"408851\") * BigInt(\"5563780\"));",
+            "output_value": "2274757016780",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.297961,
+            "finish_s": 0.393239,
+            "release_s": 0.393239,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.501619,
+        "first_released_s": 0.20728,
+        "first_correct_s": 0.20728,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué clase de vertebrados tiene glándulas mamarias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.20728,
+            "finish_s": 0.20728,
+            "release_s": 0.20728,
+            "tokens_generated": 4
+          },
+          "ind-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 408851 × 5563780.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"408851\") * BigInt(\"5563780\"));",
+            "output_value": "2274757016780",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.405961,
+            "finish_s": 0.501619,
+            "release_s": 0.501619,
+            "tokens_generated": 20
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.513875,
+        "first_released_s": 0.195902,
+        "first_correct_s": 0.195902,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-050-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué clase de vertebrados tiene glándulas mamarias? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>mamiferos",
+            "output_value": "mamiferos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.195902,
+            "finish_s": 0.195902,
+            "release_s": 0.195902,
+            "tokens_generated": 4
+          },
+          "ind-050-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 408851 × 5563780.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"408851\") * BigInt(\"5563780\"));",
+            "output_value": "2274757016780",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.411863,
+            "finish_s": 0.513875,
+            "release_s": 0.513875,
+            "tokens_generated": 20
+          }
+        }
+      }
+    }
+  }
+}

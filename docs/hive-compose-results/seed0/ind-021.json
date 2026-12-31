@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-021",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-aves-0",
+      "arithmetic": "aritmetica-test-0085"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-021-p1",
+        "module": "biology",
+        "prompt": "¿Qué grupo animal tiene el cuerpo cubierto de plumas y alas? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "aves"
+      },
+      {
+        "id": "ind-021-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuál es el resto de dividir 59^96 por 90657?",
+        "depends_on": [],
+        "gold_answer": "66970"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.78751,
+        "first_released_s": 0.78751,
+        "first_correct_s": 0.78751,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-021-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo animal tiene el cuerpo cubierto de plumas y alas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"aves\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.161231,
+            "finish_s": 0.161231,
+            "release_s": 0.78751,
+            "tokens_generated": 4
+          },
+          "ind-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 59^96 por 90657?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <96; i++) r = (r * 59n) % 90657n;\nreturn String(r);",
+            "output_value": "66970",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.161298,
+            "gen_finish_s": 0.674817,
+            "finish_s": 0.78737,
+            "release_s": 0.78751,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.931625,
+        "first_released_s": 0.931625,
+        "first_correct_s": 0.931625,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-021-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo animal tiene el cuerpo cubierto de plumas y alas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"aves\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.176836,
+            "finish_s": 0.176836,
+            "release_s": 0.931625,
+            "tokens_generated": 4
+          },
+          "ind-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 59^96 por 90657?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <96; i++) r = (r * 59n) % 90657n;\nreturn String(r);",
+            "output_value": "66970",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.176904,
+            "gen_finish_s": 0.812054,
+            "finish_s": 0.931402,
+            "release_s": 0.931625,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.909693,
+        "first_released_s": 0.909693,
+        "first_correct_s": 0.909693,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-021-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo animal tiene el cuerpo cubierto de plumas y alas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"aves\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.171873,
+            "finish_s": 0.171873,
+            "release_s": 0.909693,
+            "tokens_generated": 4
+          },
+          "ind-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 59^96 por 90657?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <96; i++) r = (r * 59n) % 90657n;\nreturn String(r);",
+            "output_value": "66970",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.17191,
+            "gen_finish_s": 0.816981,
+            "finish_s": 0.90955,
+            "release_s": 0.909693,
+            "tokens_generated": 39
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.846914,
+        "first_released_s": 0.16531,
+        "first_correct_s": 0.846914,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-021-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo animal tiene el cuerpo cubierto de plumas y alas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"aves\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.16531,
+            "finish_s": 0.16531,
+            "release_s": 0.16531,
+            "tokens_generated": 4
+          },
+          "ind-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 59^96 por 90657?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <96; i++) r = (r * 59n) % 90657n;\nreturn String(r);",
+            "output_value": "66970",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.165379,
+            "gen_finish_s": 0.750977,
+            "finish_s": 0.846914,
+            "release_s": 0.846914,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.802807,
+        "first_released_s": 0.158957,
+        "first_correct_s": 0.802807,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-021-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo animal tiene el cuerpo cubierto de plumas y alas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"aves\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.158957,
+            "finish_s": 0.158957,
+            "release_s": 0.158957,
+            "tokens_generated": 4
+          },
+          "ind-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 59^96 por 90657?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <96; i++) r = (r * 59n) % 90657n;\nreturn String(r);",
+            "output_value": "66970",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.15901,
+            "gen_finish_s": 0.688135,
+            "finish_s": 0.802807,
+            "release_s": 0.802807,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.722441,
+        "first_released_s": 0.135076,
+        "first_correct_s": 0.722441,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-021-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo animal tiene el cuerpo cubierto de plumas y alas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"aves\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.135076,
+            "finish_s": 0.135076,
+            "release_s": 0.135076,
+            "tokens_generated": 4
+          },
+          "ind-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 59^96 por 90657?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <96; i++) r = (r * 59n) % 90657n;\nreturn String(r);",
+            "output_value": "66970",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.135126,
+            "gen_finish_s": 0.630309,
+            "finish_s": 0.722441,
+            "release_s": 0.722441,
+            "tokens_generated": 39
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.968802,
+        "first_released_s": 0.234266,
+        "first_correct_s": 0.968802,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-021-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo animal tiene el cuerpo cubierto de plumas y alas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"aves\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.234266,
+            "finish_s": 0.234266,
+            "release_s": 0.234266,
+            "tokens_generated": 4
+          },
+          "ind-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 59^96 por 90657?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <96; i++) r = (r * 59n) % 90657n;\nreturn String(r);",
+            "output_value": "66970",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.840604,
+            "finish_s": 0.968802,
+            "release_s": 0.968802,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.881589,
+        "first_released_s": 0.229711,
+        "first_correct_s": 0.881589,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-021-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo animal tiene el cuerpo cubierto de plumas y alas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"aves\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.229711,
+            "finish_s": 0.229711,
+            "release_s": 0.229711,
+            "tokens_generated": 4
+          },
+          "ind-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 59^96 por 90657?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <96; i++) r = (r * 59n) % 90657n;\nreturn String(r);",
+            "output_value": "66970",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.774354,
+            "finish_s": 0.881589,
+            "release_s": 0.881589,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.989303,
+        "first_released_s": 0.270766,
+        "first_correct_s": 0.989303,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-021-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo animal tiene el cuerpo cubierto de plumas y alas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"aves\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.270766,
+            "finish_s": 0.270766,
+            "release_s": 0.270766,
+            "tokens_generated": 4
+          },
+          "ind-021-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 59^96 por 90657?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <96; i++) r = (r * 59n) % 90657n;\nreturn String(r);",
+            "output_value": "66970",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.84611,
+            "finish_s": 0.989303,
+            "release_s": 0.989303,
+            "tokens_generated": 39
+          }
+        }
+      }
+    }
+  }
+}

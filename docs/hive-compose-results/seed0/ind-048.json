@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-048",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-eucariota-0",
+      "arithmetic": "aritmetica-test-0029"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-048-p1",
+        "module": "biology",
+        "prompt": "Las células con núcleo verdadero son... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "eucariota"
+      },
+      {
+        "id": "ind-048-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 32^388 mod 93774.",
+        "depends_on": [],
+        "gold_answer": "42778"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 1.04815,
+        "first_released_s": 1.04815,
+        "first_correct_s": 1.04815,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-048-p1": {
+            "module": "biology",
+            "prompt_used": "Las células con núcleo verdadero son... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eritrocitos",
+            "output_value": "eritrocitos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eritrocitos\", se esperaba \"eucariota\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.26358,
+            "finish_s": 0.26358,
+            "release_s": 1.04815,
+            "tokens_generated": 5
+          },
+          "ind-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32^388 mod 93774.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <388; i++) r = (r *32n) % 93774n;\nreturn String(r);",
+            "output_value": "42778",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.263642,
+            "gen_finish_s": 0.905362,
+            "finish_s": 1.047989,
+            "release_s": 1.04815,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.778375,
+        "first_released_s": 0.778375,
+        "first_correct_s": 0.778375,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-048-p1": {
+            "module": "biology",
+            "prompt_used": "Las células con núcleo verdadero son... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eritrocitos",
+            "output_value": "eritrocitos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eritrocitos\", se esperaba \"eucariota\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.150062,
+            "finish_s": 0.150062,
+            "release_s": 0.778375,
+            "tokens_generated": 5
+          },
+          "ind-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32^388 mod 93774.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <388; i++) r = (r *32n) % 93774n;\nreturn String(r);",
+            "output_value": "42778",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.150122,
+            "gen_finish_s": 0.671985,
+            "finish_s": 0.778237,
+            "release_s": 0.778375,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.795964,
+        "first_released_s": 0.795964,
+        "first_correct_s": 0.795964,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-048-p1": {
+            "module": "biology",
+            "prompt_used": "Las células con núcleo verdadero son... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eritrocitos",
+            "output_value": "eritrocitos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eritrocitos\", se esperaba \"eucariota\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.165848,
+            "finish_s": 0.165848,
+            "release_s": 0.795964,
+            "tokens_generated": 5
+          },
+          "ind-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32^388 mod 93774.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <388; i++) r = (r *32n) % 93774n;\nreturn String(r);",
+            "output_value": "42778",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.165891,
+            "gen_finish_s": 0.681103,
+            "finish_s": 0.79585,
+            "release_s": 0.795964,
+            "tokens_generated": 40
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.786032,
+        "first_released_s": 0.180928,
+        "first_correct_s": 0.786032,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-048-p1": {
+            "module": "biology",
+            "prompt_used": "Las células con núcleo verdadero son... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eritrocitos",
+            "output_value": "eritrocitos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eritrocitos\", se esperaba \"eucariota\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.180928,
+            "finish_s": 0.180928,
+            "release_s": 0.180928,
+            "tokens_generated": 5
+          },
+          "ind-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32^388 mod 93774.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <388; i++) r = (r *32n) % 93774n;\nreturn String(r);",
+            "output_value": "42778",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.180985,
+            "gen_finish_s": 0.690628,
+            "finish_s": 0.786032,
+            "release_s": 0.786032,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 1.236098,
+        "first_released_s": 0.186532,
+        "first_correct_s": 1.236098,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-048-p1": {
+            "module": "biology",
+            "prompt_used": "Las células con núcleo verdadero son... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eritrocitos",
+            "output_value": "eritrocitos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eritrocitos\", se esperaba \"eucariota\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.186532,
+            "finish_s": 0.186532,
+            "release_s": 0.186532,
+            "tokens_generated": 5
+          },
+          "ind-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32^388 mod 93774.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <388; i++) r = (r *32n) % 93774n;\nreturn String(r);",
+            "output_value": "42778",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.186584,
+            "gen_finish_s": 1.041235,
+            "finish_s": 1.236098,
+            "release_s": 1.236098,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.758391,
+        "first_released_s": 0.162823,
+        "first_correct_s": 0.758391,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-048-p1": {
+            "module": "biology",
+            "prompt_used": "Las células con núcleo verdadero son... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eritrocitos",
+            "output_value": "eritrocitos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eritrocitos\", se esperaba \"eucariota\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.162823,
+            "finish_s": 0.162823,
+            "release_s": 0.162823,
+            "tokens_generated": 5
+          },
+          "ind-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32^388 mod 93774.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <388; i++) r = (r *32n) % 93774n;\nreturn String(r);",
+            "output_value": "42778",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.162866,
+            "gen_finish_s": 0.667437,
+            "finish_s": 0.758391,
+            "release_s": 0.758391,
+            "tokens_generated": 40
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.593074,
+        "first_released_s": 0.174136,
+        "first_correct_s": 0.593074,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-048-p1": {
+            "module": "biology",
+            "prompt_used": "Las células con núcleo verdadero son... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eritrocitos",
+            "output_value": "eritrocitos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eritrocitos\", se esperaba \"eucariota\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.174136,
+            "finish_s": 0.174136,
+            "release_s": 0.174136,
+            "tokens_generated": 5
+          },
+          "ind-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32^388 mod 93774.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <388; i++) r = (r *32n) % 93774n;\nreturn String(r);",
+            "output_value": "42778",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.496106,
+            "finish_s": 0.593074,
+            "release_s": 0.593074,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.770748,
+        "first_released_s": 0.251301,
+        "first_correct_s": 0.770748,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-048-p1": {
+            "module": "biology",
+            "prompt_used": "Las células con núcleo verdadero son... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eritrocitos",
+            "output_value": "eritrocitos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eritrocitos\", se esperaba \"eucariota\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.251301,
+            "finish_s": 0.251301,
+            "release_s": 0.251301,
+            "tokens_generated": 5
+          },
+          "ind-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32^388 mod 93774.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <388; i++) r = (r *32n) % 93774n;\nreturn String(r);",
+            "output_value": "42778",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.673008,
+            "finish_s": 0.770748,
+            "release_s": 0.770748,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.780785,
+        "first_released_s": 0.239132,
+        "first_correct_s": 0.780785,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-048-p1": {
+            "module": "biology",
+            "prompt_used": "Las células con núcleo verdadero son... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eritrocitos",
+            "output_value": "eritrocitos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eritrocitos\", se esperaba \"eucariota\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.239132,
+            "finish_s": 0.239132,
+            "release_s": 0.239132,
+            "tokens_generated": 5
+          },
+          "ind-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 32^388 mod 93774.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <388; i++) r = (r *32n) % 93774n;\nreturn String(r);",
+            "output_value": "42778",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.679549,
+            "finish_s": 0.780785,
+            "release_s": 0.780785,
+            "tokens_generated": 40
+          }
+        }
+      }
+    }
+  }
+}

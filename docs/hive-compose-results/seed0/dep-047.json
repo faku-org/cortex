@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-047",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-huesos-mano-0",
+      "arithmetic": "aritmetica-test-0126"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-047-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "27"
+      },
+      {
+        "id": "dep-047-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} más 927?",
+        "depends_on": ["dep-047-p1"],
+        "gold_answer": "954"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.34662,
+        "first_released_s": 0.34662,
+        "first_correct_s": 0.34662,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.053026,
+            "finish_s": 0.053026,
+            "release_s": 0.34662,
+            "tokens_generated": 1
+          },
+          "dep-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 27 más 927?",
+            "dep_inputs": {
+              "dep-047-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") + BigInt(\"927\"));",
+            "output_value": "954",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.053065,
+            "gen_finish_s": 0.254854,
+            "finish_s": 0.346496,
+            "release_s": 0.34662,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.385095,
+        "first_released_s": 0.385095,
+        "first_correct_s": 0.385095,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.042688,
+            "finish_s": 0.042688,
+            "release_s": 0.385095,
+            "tokens_generated": 1
+          },
+          "dep-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 27 más 927?",
+            "dep_inputs": {
+              "dep-047-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") + BigInt(\"927\"));",
+            "output_value": "954",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.042732,
+            "gen_finish_s": 0.26998,
+            "finish_s": 0.385002,
+            "release_s": 0.385095,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.51996,
+        "first_released_s": 0.51996,
+        "first_correct_s": 0.51996,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.091657,
+            "finish_s": 0.091657,
+            "release_s": 0.51996,
+            "tokens_generated": 1
+          },
+          "dep-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 27 más 927?",
+            "dep_inputs": {
+              "dep-047-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") + BigInt(\"927\"));",
+            "output_value": "954",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.091706,
+            "gen_finish_s": 0.393082,
+            "finish_s": 0.519826,
+            "release_s": 0.51996,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.286798,
+        "first_released_s": 0.049911,
+        "first_correct_s": 0.049911,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.049911,
+            "finish_s": 0.049911,
+            "release_s": 0.049911,
+            "tokens_generated": 1
+          },
+          "dep-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 27 más 927?",
+            "dep_inputs": {
+              "dep-047-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") + BigInt(\"927\"));",
+            "output_value": "954",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.049955,
+            "gen_finish_s": 0.193335,
+            "finish_s": 0.286798,
+            "release_s": 0.286798,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.428197,
+        "first_released_s": 0.068473,
+        "first_correct_s": 0.068473,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.068473,
+            "finish_s": 0.068473,
+            "release_s": 0.068473,
+            "tokens_generated": 1
+          },
+          "dep-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 27 más 927?",
+            "dep_inputs": {
+              "dep-047-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") + BigInt(\"927\"));",
+            "output_value": "954",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.068537,
+            "gen_finish_s": 0.326279,
+            "finish_s": 0.428197,
+            "release_s": 0.428197,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.447521,
+        "first_released_s": 0.077309,
+        "first_correct_s": 0.077309,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.077309,
+            "finish_s": 0.077309,
+            "release_s": 0.077309,
+            "tokens_generated": 1
+          },
+          "dep-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 27 más 927?",
+            "dep_inputs": {
+              "dep-047-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") + BigInt(\"927\"));",
+            "output_value": "954",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.077373,
+            "gen_finish_s": 0.337207,
+            "finish_s": 0.447521,
+            "release_s": 0.447521,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.281957,
+        "first_released_s": 0.04018,
+        "first_correct_s": 0.04018,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.04018,
+            "finish_s": 0.04018,
+            "release_s": 0.04018,
+            "tokens_generated": 1
+          },
+          "dep-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 27 más 927?",
+            "dep_inputs": {
+              "dep-047-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") + BigInt(\"927\"));",
+            "output_value": "954",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.040217,
+            "gen_finish_s": 0.18768,
+            "finish_s": 0.281957,
+            "release_s": 0.281957,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.358452,
+        "first_released_s": 0.05606,
+        "first_correct_s": 0.05606,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.05606,
+            "finish_s": 0.05606,
+            "release_s": 0.05606,
+            "tokens_generated": 1
+          },
+          "dep-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 27 más 927?",
+            "dep_inputs": {
+              "dep-047-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") + BigInt(\"927\"));",
+            "output_value": "954",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.056098,
+            "gen_finish_s": 0.251096,
+            "finish_s": 0.358452,
+            "release_s": 0.358452,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.448185,
+        "first_released_s": 0.072351,
+        "first_correct_s": 0.072351,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.072351,
+            "finish_s": 0.072351,
+            "release_s": 0.072351,
+            "tokens_generated": 1
+          },
+          "dep-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 27 más 927?",
+            "dep_inputs": {
+              "dep-047-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") + BigInt(\"927\"));",
+            "output_value": "954",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.072423,
+            "gen_finish_s": 0.348869,
+            "finish_s": 0.448185,
+            "release_s": 0.448185,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

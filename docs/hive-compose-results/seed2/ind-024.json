@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-024",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-atp-0",
+      "arithmetic": "aritmetica-test-0015"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-024-p1",
+        "module": "biology",
+        "prompt": "La molécula que transfiere energía en la célula es el... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "ATP"
+      },
+      {
+        "id": "ind-024-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 308907254398790 más 2692561887125430?",
+        "depends_on": [],
+        "gold_answer": "3001469141524220"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.742075,
+        "first_released_s": 0.151532,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-024-p1": {
+            "module": "biology",
+            "prompt_used": "La molécula que transfiere energía en la célula es el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>n Depo",
+            "output_value": "n Depo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"n Depo\", se esperaba \"ATP\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.151532,
+            "finish_s": 0.151532,
+            "release_s": 0.151532,
+            "tokens_generated": 3
+          },
+          "ind-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 308907254398790 más 2692561887125430?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"30890725439890\") + BigInt(\"2692561887125430\"));",
+            "output_value": "2723452612565320",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"2723452612565320\", se esperaba \"3001469141524220\"",
+            "start_s": 0.151607,
+            "gen_finish_s": 0.589155,
+            "finish_s": 0.742075,
+            "release_s": 0.742075,
+            "tokens_generated": 26
+          }
+        }
+      }
+    }
+  }
+}

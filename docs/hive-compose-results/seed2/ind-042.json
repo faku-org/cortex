@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-042",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-transcripcion-0",
+      "arithmetic": "aritmetica-test-0093"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-042-p1",
+        "module": "biology",
+        "prompt": "¿Cómo se llama la síntesis de ARN a partir de ADN? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "transcripcion"
+      },
+      {
+        "id": "ind-042-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 580717018070951 más 20927636927232414?",
+        "depends_on": [],
+        "gold_answer": "21508353945303365"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.909242,
+        "first_released_s": 0.258252,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la síntesis de ARN a partir de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>desoxirribosa",
+            "output_value": "desoxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"desoxirribosa\", se esperaba \"transcripcion\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.258252,
+            "finish_s": 0.258252,
+            "release_s": 0.258252,
+            "tokens_generated": 5
+          },
+          "ind-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 580717018070951 más 20927636927232414?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5517018070951\") + BigInt(\"385627636927232414\"));",
+            "output_value": "385633153945303365",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"385633153945303365\", se esperaba \"21508353945303365\"",
+            "start_s": 0.258306,
+            "gen_finish_s": 0.770091,
+            "finish_s": 0.909242,
+            "release_s": 0.909242,
+            "tokens_generated": 27
+          }
+        }
+      }
+    }
+  }
+}

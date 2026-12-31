@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-027",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-valvulas-corazon-0",
+      "arithmetic": "aritmetica-test-0062"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-027-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "4"
+      },
+      {
+        "id": "dep-027-p2",
+        "module": "arithmetic",
+        "prompt": "Multiplicá {dep} por 4.",
+        "depends_on": ["dep-027-p1"],
+        "gold_answer": "16"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.390174,
+        "first_released_s": 0.390174,
+        "first_correct_s": 0.390174,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-027-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.070658,
+            "finish_s": 0.070658,
+            "release_s": 0.390174,
+            "tokens_generated": 1
+          },
+          "dep-027-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 4 por 4.",
+            "dep_inputs": {
+              "dep-027-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"4\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.070696,
+            "gen_finish_s": 0.298641,
+            "finish_s": 0.390058,
+            "release_s": 0.390174,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.354503,
+        "first_released_s": 0.354503,
+        "first_correct_s": 0.354503,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-027-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.049423,
+            "finish_s": 0.049423,
+            "release_s": 0.354503,
+            "tokens_generated": 1
+          },
+          "dep-027-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 4 por 4.",
+            "dep_inputs": {
+              "dep-027-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"4\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.049465,
+            "gen_finish_s": 0.255484,
+            "finish_s": 0.354383,
+            "release_s": 0.354503,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.394989,
+        "first_released_s": 0.394989,
+        "first_correct_s": 0.394989,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-027-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.073349,
+            "finish_s": 0.073349,
+            "release_s": 0.394989,
+            "tokens_generated": 1
+          },
+          "dep-027-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 4 por 4.",
+            "dep_inputs": {
+              "dep-027-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"4\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.073409,
+            "gen_finish_s": 0.288902,
+            "finish_s": 0.394867,
+            "release_s": 0.394989,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.267164,
+        "first_released_s": 0.038562,
+        "first_correct_s": 0.038562,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-027-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.038562,
+            "finish_s": 0.038562,
+            "release_s": 0.038562,
+            "tokens_generated": 1
+          },
+          "dep-027-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 4 por 4.",
+            "dep_inputs": {
+              "dep-027-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"4\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.038601,
+            "gen_finish_s": 0.175746,
+            "finish_s": 0.267164,
+            "release_s": 0.267164,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.35387,
+        "first_released_s": 0.053595,
+        "first_correct_s": 0.053595,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-027-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.053595,
+            "finish_s": 0.053595,
+            "release_s": 0.053595,
+            "tokens_generated": 1
+          },
+          "dep-027-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 4 por 4.",
+            "dep_inputs": {
+              "dep-027-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"4\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.053649,
+            "gen_finish_s": 0.25396,
+            "finish_s": 0.35387,
+            "release_s": 0.35387,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.360778,
+        "first_released_s": 0.065719,
+        "first_correct_s": 0.065719,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-027-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.065719,
+            "finish_s": 0.065719,
+            "release_s": 0.065719,
+            "tokens_generated": 1
+          },
+          "dep-027-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 4 por 4.",
+            "dep_inputs": {
+              "dep-027-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"4\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.065774,
+            "gen_finish_s": 0.256497,
+            "finish_s": 0.360778,
+            "release_s": 0.360778,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.289244,
+        "first_released_s": 0.04012,
+        "first_correct_s": 0.04012,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-027-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.04012,
+            "finish_s": 0.04012,
+            "release_s": 0.04012,
+            "tokens_generated": 1
+          },
+          "dep-027-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 4 por 4.",
+            "dep_inputs": {
+              "dep-027-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"4\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.04016,
+            "gen_finish_s": 0.187052,
+            "finish_s": 0.289244,
+            "release_s": 0.289244,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.394147,
+        "first_released_s": 0.058652,
+        "first_correct_s": 0.058652,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-027-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.058652,
+            "finish_s": 0.058652,
+            "release_s": 0.058652,
+            "tokens_generated": 1
+          },
+          "dep-027-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 4 por 4.",
+            "dep_inputs": {
+              "dep-027-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"4\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.058691,
+            "gen_finish_s": 0.300625,
+            "finish_s": 0.394147,
+            "release_s": 0.394147,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.346816,
+        "first_released_s": 0.057541,
+        "first_correct_s": 0.057541,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-027-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 6e-6,
+            "gen_finish_s": 0.057541,
+            "finish_s": 0.057541,
+            "release_s": 0.057541,
+            "tokens_generated": 1
+          },
+          "dep-027-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 4 por 4.",
+            "dep_inputs": {
+              "dep-027-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"4\"));",
+            "output_value": "16",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.057579,
+            "gen_finish_s": 0.250967,
+            "finish_s": 0.346816,
+            "release_s": 0.346816,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-011",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-cerebelo-0",
+      "arithmetic": "aritmetica-test-0014"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-011-p1",
+        "module": "biology",
+        "prompt": "La coordinación motriz depende sobre todo del... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "cerebelo"
+      },
+      {
+        "id": "ind-011-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da 279 menos 237?",
+        "depends_on": [],
+        "gold_answer": "42"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.435673,
+        "first_released_s": 0.103949,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-011-p1": {
+            "module": "biology",
+            "prompt_used": "La coordinación motriz depende sobre todo del... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>zorem",
+            "output_value": "zorem",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"zorem\", se esperaba \"cerebelo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.103949,
+            "finish_s": 0.103949,
+            "release_s": 0.103949,
+            "tokens_generated": 2
+          },
+          "ind-011-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 279 menos 237?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"279\") - BigInt(\"164\"));",
+            "output_value": "115",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"115\", se esperaba \"42\"",
+            "start_s": 0.104018,
+            "gen_finish_s": 0.316021,
+            "finish_s": 0.435673,
+            "release_s": 0.435673,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

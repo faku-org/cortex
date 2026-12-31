@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-013",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-higado-0",
+      "arithmetic": "aritmetica-test-0021"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-013-p1",
+        "module": "biology",
+        "prompt": "¿Qué glándula grande del abdomen metaboliza toxinas y nutrientes? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "higado"
+      },
+      {
+        "id": "ind-013-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 30094391538084 más 8849983943740668?",
+        "depends_on": [],
+        "gold_answer": "8880078335278752"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.55469,
+        "first_released_s": 0.078573,
+        "first_correct_s": 0.55469,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-013-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué glándula grande del abdomen metaboliza toxinas y nutrientes? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>raiz",
+            "output_value": "raiz",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"raiz\", se esperaba \"higado\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.078573,
+            "finish_s": 0.078573,
+            "release_s": 0.078573,
+            "tokens_generated": 2
+          },
+          "ind-013-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 30094391538084 más 8849983943740668?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"30094391538084\") + BigInt(\"8849983943740668\"));",
+            "output_value": "8880078335278752",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.078634,
+            "gen_finish_s": 0.435377,
+            "finish_s": 0.55469,
+            "release_s": 0.55469,
+            "tokens_generated": 26
+          }
+        }
+      }
+    }
+  }
+}

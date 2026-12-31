@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-015",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-desoxirribosa-0",
+      "arithmetic": "aritmetica-test-0006"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-015-p1",
+        "module": "biology",
+        "prompt": "¿Qué pentosa contiene los nucleótidos del ADN? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "desoxirribosa"
+      },
+      {
+        "id": "ind-015-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 4 × 5?",
+        "depends_on": [],
+        "gold_answer": "20"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.442127,
+        "first_released_s": 0.442127,
+        "first_correct_s": 0.442127,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué pentosa contiene los nucleótidos del ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Seloxirribosa",
+            "output_value": " Seloxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Seloxirribosa\", se esperaba \"desoxirribosa\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.13659,
+            "finish_s": 0.13659,
+            "release_s": 0.442127,
+            "tokens_generated": 5
+          },
+          "ind-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 × 5?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.136648,
+            "gen_finish_s": 0.33486,
+            "finish_s": 0.441996,
+            "release_s": 0.442127,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.494702,
+        "first_released_s": 0.494702,
+        "first_correct_s": 0.494702,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué pentosa contiene los nucleótidos del ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Seloxirribosa",
+            "output_value": " Seloxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Seloxirribosa\", se esperaba \"desoxirribosa\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.195838,
+            "finish_s": 0.195838,
+            "release_s": 0.494702,
+            "tokens_generated": 5
+          },
+          "ind-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 × 5?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.195886,
+            "gen_finish_s": 0.395322,
+            "finish_s": 0.494575,
+            "release_s": 0.494702,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.566409,
+        "first_released_s": 0.566409,
+        "first_correct_s": 0.566409,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué pentosa contiene los nucleótidos del ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Seloxirribosa",
+            "output_value": " Seloxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Seloxirribosa\", se esperaba \"desoxirribosa\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.226908,
+            "finish_s": 0.226908,
+            "release_s": 0.566409,
+            "tokens_generated": 5
+          },
+          "ind-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 × 5?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.226951,
+            "gen_finish_s": 0.472499,
+            "finish_s": 0.566284,
+            "release_s": 0.566409,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.528133,
+        "first_released_s": 0.196511,
+        "first_correct_s": 0.528133,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué pentosa contiene los nucleótidos del ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Seloxirribosa",
+            "output_value": " Seloxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Seloxirribosa\", se esperaba \"desoxirribosa\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.196511,
+            "finish_s": 0.196511,
+            "release_s": 0.196511,
+            "tokens_generated": 5
+          },
+          "ind-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 × 5?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.196566,
+            "gen_finish_s": 0.426704,
+            "finish_s": 0.528133,
+            "release_s": 0.528133,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.402328,
+        "first_released_s": 0.117849,
+        "first_correct_s": 0.402328,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué pentosa contiene los nucleótidos del ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Seloxirribosa",
+            "output_value": " Seloxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Seloxirribosa\", se esperaba \"desoxirribosa\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.117849,
+            "finish_s": 0.117849,
+            "release_s": 0.117849,
+            "tokens_generated": 5
+          },
+          "ind-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 × 5?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.117887,
+            "gen_finish_s": 0.265431,
+            "finish_s": 0.402328,
+            "release_s": 0.402328,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.547482,
+        "first_released_s": 0.21523,
+        "first_correct_s": 0.547482,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué pentosa contiene los nucleótidos del ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Seloxirribosa",
+            "output_value": " Seloxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Seloxirribosa\", se esperaba \"desoxirribosa\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.21523,
+            "finish_s": 0.21523,
+            "release_s": 0.21523,
+            "tokens_generated": 5
+          },
+          "ind-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 × 5?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.215267,
+            "gen_finish_s": 0.449858,
+            "finish_s": 0.547482,
+            "release_s": 0.547482,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.656225,
+        "first_released_s": 0.294195,
+        "first_correct_s": 0.656225,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué pentosa contiene los nucleótidos del ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Seloxirribosa",
+            "output_value": " Seloxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Seloxirribosa\", se esperaba \"desoxirribosa\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.294195,
+            "finish_s": 0.294195,
+            "release_s": 0.294195,
+            "tokens_generated": 5
+          },
+          "ind-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 × 5?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.496584,
+            "finish_s": 0.656225,
+            "release_s": 0.656225,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.596215,
+        "first_released_s": 0.328269,
+        "first_correct_s": 0.596215,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué pentosa contiene los nucleótidos del ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Seloxirribosa",
+            "output_value": " Seloxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Seloxirribosa\", se esperaba \"desoxirribosa\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.328269,
+            "finish_s": 0.328269,
+            "release_s": 0.328269,
+            "tokens_generated": 5
+          },
+          "ind-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 × 5?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.477529,
+            "finish_s": 0.596215,
+            "release_s": 0.596215,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.502839,
+        "first_released_s": 0.24517,
+        "first_correct_s": 0.502839,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué pentosa contiene los nucleótidos del ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Seloxirribosa",
+            "output_value": " Seloxirribosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Seloxirribosa\", se esperaba \"desoxirribosa\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.24517,
+            "finish_s": 0.24517,
+            "release_s": 0.24517,
+            "tokens_generated": 5
+          },
+          "ind-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 × 5?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.396405,
+            "finish_s": 0.502839,
+            "release_s": 0.502839,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

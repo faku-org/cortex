@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-037",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-citosina-guanina-0",
+      "arithmetic": "aritmetica-test-0019"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-037-p1",
+        "module": "biology",
+        "prompt": "En el ADN, la citosina se une con la... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "guanina"
+      },
+      {
+        "id": "ind-037-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto da 225503391 por 399462?",
+        "depends_on": [],
+        "gold_answer": "90080035575642"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.741709,
+        "first_released_s": 0.146796,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-037-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la citosina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"guanina\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.146796,
+            "finish_s": 0.146796,
+            "release_s": 0.146796,
+            "tokens_generated": 3
+          },
+          "ind-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 225503391 por 399462?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"385833\") * BigInt(\"399 Lum\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.147041,
+            "gen_finish_s": 0.501242,
+            "finish_s": 0.741709,
+            "release_s": 0.741709,
+            "tokens_generated": 18
+          }
+        }
+      }
+    }
+  }
+}

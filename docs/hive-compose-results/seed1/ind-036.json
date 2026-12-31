@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-036",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-gen-0",
+      "arithmetic": "aritmetica-test-0076"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-036-p1",
+        "module": "biology",
+        "prompt": "¿Qué fragmento del genoma se transcribe para dar un producto funcional? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "gen"
+      },
+      {
+        "id": "ind-036-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da 602 menos 19?",
+        "depends_on": [],
+        "gold_answer": "583"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.49632,
+        "first_released_s": 0.14259,
+        "first_correct_s": 0.49632,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-036-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué fragmento del genoma se transcribe para dar un producto funcional? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>estomago",
+            "output_value": "estomago",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"estomago\", se esperaba \"gen\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.14259,
+            "finish_s": 0.14259,
+            "release_s": 0.14259,
+            "tokens_generated": 3
+          },
+          "ind-036-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 602 menos 19?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"602\") - BigInt(\"19\"));",
+            "output_value": "583",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.142632,
+            "gen_finish_s": 0.397642,
+            "finish_s": 0.49632,
+            "release_s": 0.49632,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

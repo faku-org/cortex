@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-012",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-cloroplasto-0",
+      "arithmetic": "aritmetica-test-0007"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-012-p1",
+        "module": "biology",
+        "prompt": "¿Qué orgánulo capta la luz solar para producir glucosa? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "cloroplasto"
+      },
+      {
+        "id": "ind-012-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuál es el resto de dividir 8^283 por 64421?",
+        "depends_on": [],
+        "gold_answer": "11936"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.921481,
+        "first_released_s": 0.1969,
+        "first_correct_s": 0.921481,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-012-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo capta la luz solar para producir glucosa? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>clorop Lumo",
+            "output_value": "clorop Lumo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"clorop Lumo\", se esperaba \"cloroplasto\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.1969,
+            "finish_s": 0.1969,
+            "release_s": 0.1969,
+            "tokens_generated": 5
+          },
+          "ind-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 8^283 por 64421?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <283; i++) r = (r * 8n) % 64421n;\nreturn String(r);",
+            "output_value": "11936",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.196973,
+            "gen_finish_s": 0.813913,
+            "finish_s": 0.921481,
+            "release_s": 0.921481,
+            "tokens_generated": 40
+          }
+        }
+      }
+    }
+  }
+}

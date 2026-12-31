@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-007",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-tentaculos-pulpo-0",
+      "arithmetic": "aritmetica-test-0108"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-007-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "8"
+      },
+      {
+        "id": "dep-007-p2",
+        "module": "arithmetic",
+        "prompt": "Multiplicá {dep} por 3.",
+        "depends_on": ["dep-007-p1"],
+        "gold_answer": "24"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.409254,
+        "first_released_s": 0.409254,
+        "first_correct_s": 0.409254,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.056498,
+            "finish_s": 0.056498,
+            "release_s": 0.409254,
+            "tokens_generated": 1
+          },
+          "dep-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-007-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.056543,
+            "gen_finish_s": 0.301195,
+            "finish_s": 0.409105,
+            "release_s": 0.409254,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.408368,
+        "first_released_s": 0.408368,
+        "first_correct_s": 0.408368,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.059332,
+            "finish_s": 0.059332,
+            "release_s": 0.408368,
+            "tokens_generated": 1
+          },
+          "dep-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-007-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.059387,
+            "gen_finish_s": 0.290172,
+            "finish_s": 0.408217,
+            "release_s": 0.408368,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.358262,
+        "first_released_s": 0.358262,
+        "first_correct_s": 0.358262,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.054093,
+            "finish_s": 0.054093,
+            "release_s": 0.358262,
+            "tokens_generated": 1
+          },
+          "dep-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-007-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.054152,
+            "gen_finish_s": 0.250572,
+            "finish_s": 0.358121,
+            "release_s": 0.358262,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.530733,
+        "first_released_s": 0.057342,
+        "first_correct_s": 0.057342,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.057342,
+            "finish_s": 0.057342,
+            "release_s": 0.057342,
+            "tokens_generated": 1
+          },
+          "dep-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-007-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.057387,
+            "gen_finish_s": 0.29176,
+            "finish_s": 0.530733,
+            "release_s": 0.530733,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.454461,
+        "first_released_s": 0.078399,
+        "first_correct_s": 0.078399,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.078399,
+            "finish_s": 0.078399,
+            "release_s": 0.078399,
+            "tokens_generated": 1
+          },
+          "dep-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-007-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.078463,
+            "gen_finish_s": 0.345443,
+            "finish_s": 0.454461,
+            "release_s": 0.454461,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.451545,
+        "first_released_s": 0.069444,
+        "first_correct_s": 0.069444,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.069444,
+            "finish_s": 0.069444,
+            "release_s": 0.069444,
+            "tokens_generated": 1
+          },
+          "dep-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-007-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.069506,
+            "gen_finish_s": 0.324778,
+            "finish_s": 0.451545,
+            "release_s": 0.451545,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.281727,
+        "first_released_s": 0.040662,
+        "first_correct_s": 0.040662,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.040662,
+            "finish_s": 0.040662,
+            "release_s": 0.040662,
+            "tokens_generated": 1
+          },
+          "dep-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-007-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.040697,
+            "gen_finish_s": 0.186301,
+            "finish_s": 0.281727,
+            "release_s": 0.281727,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.33768,
+        "first_released_s": 0.053392,
+        "first_correct_s": 0.053392,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.053392,
+            "finish_s": 0.053392,
+            "release_s": 0.053392,
+            "tokens_generated": 1
+          },
+          "dep-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-007-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.05343,
+            "gen_finish_s": 0.242581,
+            "finish_s": 0.33768,
+            "release_s": 0.33768,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.425701,
+        "first_released_s": 0.076223,
+        "first_correct_s": 0.076223,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-5,
+            "gen_finish_s": 0.076223,
+            "finish_s": 0.076223,
+            "release_s": 0.076223,
+            "tokens_generated": 1
+          },
+          "dep-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 8 por 3.",
+            "dep_inputs": {
+              "dep-007-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"3\"));",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.076336,
+            "gen_finish_s": 0.328833,
+            "finish_s": 0.425701,
+            "release_s": 0.425701,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

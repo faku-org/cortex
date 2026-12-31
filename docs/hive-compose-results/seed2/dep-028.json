@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-028",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-pares-cromosomas-0",
+      "arithmetic": "aritmetica-test-0118"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-028-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de pares cromosómicos de una persona? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "23"
+      },
+      {
+        "id": "dep-028-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} × 6.",
+        "depends_on": ["dep-028-p1"],
+        "gold_answer": "138"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.379981,
+        "first_released_s": 0.052229,
+        "first_correct_s": 0.052229,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-028-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pares cromosómicos de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>23",
+            "output_value": "23",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.052229,
+            "finish_s": 0.052229,
+            "release_s": 0.052229,
+            "tokens_generated": 1
+          },
+          "dep-028-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 23 × 6.",
+            "dep_inputs": {
+              "dep-028-p1": "23"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"23\") * BigInt(\"6\"));",
+            "output_value": "138",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.052298,
+            "gen_finish_s": 0.275208,
+            "finish_s": 0.379981,
+            "release_s": 0.379981,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

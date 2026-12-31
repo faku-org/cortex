@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-045",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-toracicas-0",
+      "arithmetic": "aritmetica-test-0002"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-045-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "12"
+      },
+      {
+        "id": "dep-045-p2",
+        "module": "arithmetic",
+        "prompt": "Restá 14 a {dep}.",
+        "depends_on": ["dep-045-p1"],
+        "gold_answer": "-2"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.40243,
+        "first_released_s": 0.047096,
+        "first_correct_s": 0.047096,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-045-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.047096,
+            "finish_s": 0.047096,
+            "release_s": 0.047096,
+            "tokens_generated": 1
+          },
+          "dep-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 14 a 12.",
+            "dep_inputs": {
+              "dep-045-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"14\") - BigInt(\"14\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-2\"",
+            "start_s": 0.047157,
+            "gen_finish_s": 0.290342,
+            "finish_s": 0.40243,
+            "release_s": 0.40243,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

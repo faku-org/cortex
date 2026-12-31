@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-018",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-timina-adenina-0",
+      "arithmetic": "aritmetica-test-0102"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-018-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es la base complementaria de la timina en el ADN? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "adenina"
+      },
+      {
+        "id": "ind-018-p2",
+        "module": "arithmetic",
+        "prompt": "Multiplicá 22 por 8.",
+        "depends_on": [],
+        "gold_answer": "176"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.394402,
+        "first_released_s": 0.063733,
+        "first_correct_s": 0.394402,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-018-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es la base complementaria de la timina en el ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Alasina",
+            "output_value": " Alasina",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Alasina\", se esperaba \"adenina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.063733,
+            "finish_s": 0.063733,
+            "release_s": 0.063733,
+            "tokens_generated": 2
+          },
+          "ind-018-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 22 por 8.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") * BigInt(\"8\"));",
+            "output_value": "176",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.063776,
+            "gen_finish_s": 0.293247,
+            "finish_s": 0.394402,
+            "release_s": 0.394402,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

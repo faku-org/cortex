@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-034",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-tentaculos-pulpo-0",
+      "arithmetic": "aritmetica-test-0026"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-034-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "8"
+      },
+      {
+        "id": "dep-034-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} - 317.",
+        "depends_on": ["dep-034-p1"],
+        "gold_answer": "-309"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.353619,
+        "first_released_s": 0.052626,
+        "first_correct_s": 0.052626,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-034-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.052626,
+            "finish_s": 0.052626,
+            "release_s": 0.052626,
+            "tokens_generated": 1
+          },
+          "dep-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 - 317.",
+            "dep_inputs": {
+              "dep-034-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"86\"));",
+            "output_value": "-78",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-78\", se esperaba \"-309\"",
+            "start_s": 0.052681,
+            "gen_finish_s": 0.251901,
+            "finish_s": 0.353619,
+            "release_s": 0.353619,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

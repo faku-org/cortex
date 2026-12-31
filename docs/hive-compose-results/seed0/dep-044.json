@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-044",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-patas-cangrejo-0",
+      "arithmetic": "aritmetica-test-0120"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-044-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "10"
+      },
+      {
+        "id": "dep-044-p2",
+        "module": "arithmetic",
+        "prompt": "Restá 394 a {dep}.",
+        "depends_on": ["dep-044-p1"],
+        "gold_answer": "-384"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.338521,
+        "first_released_s": 0.338521,
+        "first_correct_s": 0.338521,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.053176,
+            "finish_s": 0.053176,
+            "release_s": 0.338521,
+            "tokens_generated": 1
+          },
+          "dep-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 394 a 10.",
+            "dep_inputs": {
+              "dep-044-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"4\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-384\"",
+            "start_s": 0.053215,
+            "gen_finish_s": 0.241708,
+            "finish_s": 0.338386,
+            "release_s": 0.338521,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.405565,
+        "first_released_s": 0.405565,
+        "first_correct_s": 0.405565,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.056709,
+            "finish_s": 0.056709,
+            "release_s": 0.405565,
+            "tokens_generated": 1
+          },
+          "dep-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 394 a 10.",
+            "dep_inputs": {
+              "dep-044-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"4\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-384\"",
+            "start_s": 0.056773,
+            "gen_finish_s": 0.288881,
+            "finish_s": 0.405422,
+            "release_s": 0.405565,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.459111,
+        "first_released_s": 0.459111,
+        "first_correct_s": 0.459111,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.080412,
+            "finish_s": 0.080412,
+            "release_s": 0.459111,
+            "tokens_generated": 1
+          },
+          "dep-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 394 a 10.",
+            "dep_inputs": {
+              "dep-044-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"4\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-384\"",
+            "start_s": 0.0805,
+            "gen_finish_s": 0.353457,
+            "finish_s": 0.458998,
+            "release_s": 0.459111,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.282424,
+        "first_released_s": 0.040439,
+        "first_correct_s": 0.040439,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.040439,
+            "finish_s": 0.040439,
+            "release_s": 0.040439,
+            "tokens_generated": 1
+          },
+          "dep-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 394 a 10.",
+            "dep_inputs": {
+              "dep-044-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"4\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-384\"",
+            "start_s": 0.04049,
+            "gen_finish_s": 0.188015,
+            "finish_s": 0.282424,
+            "release_s": 0.282424,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.41116,
+        "first_released_s": 0.056875,
+        "first_correct_s": 0.056875,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.056875,
+            "finish_s": 0.056875,
+            "release_s": 0.056875,
+            "tokens_generated": 1
+          },
+          "dep-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 394 a 10.",
+            "dep_inputs": {
+              "dep-044-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"4\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-384\"",
+            "start_s": 0.05692,
+            "gen_finish_s": 0.263201,
+            "finish_s": 0.41116,
+            "release_s": 0.41116,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.452575,
+        "first_released_s": 0.069466,
+        "first_correct_s": 0.069466,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.069466,
+            "finish_s": 0.069466,
+            "release_s": 0.069466,
+            "tokens_generated": 1
+          },
+          "dep-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 394 a 10.",
+            "dep_inputs": {
+              "dep-044-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"4\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-384\"",
+            "start_s": 0.069538,
+            "gen_finish_s": 0.31223,
+            "finish_s": 0.452575,
+            "release_s": 0.452575,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.274555,
+        "first_released_s": 0.041496,
+        "first_correct_s": 0.041496,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.041496,
+            "finish_s": 0.041496,
+            "release_s": 0.041496,
+            "tokens_generated": 1
+          },
+          "dep-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 394 a 10.",
+            "dep_inputs": {
+              "dep-044-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"4\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-384\"",
+            "start_s": 0.041531,
+            "gen_finish_s": 0.18243,
+            "finish_s": 0.274555,
+            "release_s": 0.274555,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.348567,
+        "first_released_s": 0.052597,
+        "first_correct_s": 0.052597,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.052597,
+            "finish_s": 0.052597,
+            "release_s": 0.052597,
+            "tokens_generated": 1
+          },
+          "dep-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 394 a 10.",
+            "dep_inputs": {
+              "dep-044-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"4\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-384\"",
+            "start_s": 0.052635,
+            "gen_finish_s": 0.248712,
+            "finish_s": 0.348567,
+            "release_s": 0.348567,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.366548,
+        "first_released_s": 0.059383,
+        "first_correct_s": 0.059383,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.059383,
+            "finish_s": 0.059383,
+            "release_s": 0.059383,
+            "tokens_generated": 1
+          },
+          "dep-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 394 a 10.",
+            "dep_inputs": {
+              "dep-044-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"4\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-384\"",
+            "start_s": 0.059445,
+            "gen_finish_s": 0.26956,
+            "finish_s": 0.366548,
+            "release_s": 0.366548,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-047",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-raiz-0",
+      "arithmetic": "aritmetica-test-0055"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-047-p1",
+        "module": "biology",
+        "prompt": "¿Qué parte de la planta la fija al suelo y toma nutrientes? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "raiz"
+      },
+      {
+        "id": "ind-047-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 136407332 × 270219910.",
+        "depends_on": [],
+        "gold_answer": "36859976976380120"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.537057,
+        "first_released_s": 0.104325,
+        "first_correct_s": 0.537057,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-047-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué parte de la planta la fija al suelo y toma nutrientes? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> yex",
+            "output_value": " yex",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"yex\", se esperaba \"raiz\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.104325,
+            "finish_s": 0.104325,
+            "release_s": 0.104325,
+            "tokens_generated": 2
+          },
+          "ind-047-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 136407332 × 270219910.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"136407332\") * BigInt(\"270219910\"));",
+            "output_value": "36859976976380120",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.104395,
+            "gen_finish_s": 0.424651,
+            "finish_s": 0.537057,
+            "release_s": 0.537057,
+            "tokens_generated": 20
+          }
+        }
+      }
+    }
+  }
+}

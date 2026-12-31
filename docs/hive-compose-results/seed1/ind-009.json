@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-009",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-fecundacion-0",
+      "arithmetic": "aritmetica-test-0103"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-009-p1",
+        "module": "biology",
+        "prompt": "¿Cómo se llama la unión de un óvulo y un espermatozoide? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "fecundacion"
+      },
+      {
+        "id": "ind-009-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá 171701676442194329 y 749119364311398733.",
+        "depends_on": [],
+        "gold_answer": "920821040753593062"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.712593,
+        "first_released_s": 0.165073,
+        "first_correct_s": 0.165073,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la unión de un óvulo y un espermatozoide? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.165073,
+            "finish_s": 0.165073,
+            "release_s": 0.165073,
+            "tokens_generated": 4
+          },
+          "ind-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 171701676442194329 y 749119364311398733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"171701676442194329\") + BigInt(\"749119364398733\"));",
+            "output_value": "172450795806593062",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"172450795806593062\", se esperaba \"920821040753593062\"",
+            "start_s": 0.165154,
+            "gen_finish_s": 0.584301,
+            "finish_s": 0.712593,
+            "release_s": 0.712593,
+            "tokens_generated": 29
+          }
+        }
+      }
+    }
+  }
+}

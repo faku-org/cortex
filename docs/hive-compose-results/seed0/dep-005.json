@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-005",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-alas-mariposa-0",
+      "arithmetic": "aritmetica-test-0000"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-005-p1",
+        "module": "biology",
+        "prompt": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "4"
+      },
+      {
+        "id": "dep-005-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} + 647?",
+        "depends_on": ["dep-005-p1"],
+        "gold_answer": "651"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.371989,
+        "first_released_s": 0.371989,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-005-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.065796,
+            "finish_s": 0.065796,
+            "release_s": 0.371989,
+            "tokens_generated": 1
+          },
+          "dep-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 647?",
+            "dep_inputs": {
+              "dep-005-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"647\"));",
+            "output_value": "655",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"655\", se esperaba \"651\"",
+            "start_s": 0.06586,
+            "gen_finish_s": 0.269473,
+            "finish_s": 0.371875,
+            "release_s": 0.371989,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.368081,
+        "first_released_s": 0.368081,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-005-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.055772,
+            "finish_s": 0.055772,
+            "release_s": 0.368081,
+            "tokens_generated": 1
+          },
+          "dep-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 647?",
+            "dep_inputs": {
+              "dep-005-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"647\"));",
+            "output_value": "655",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"655\", se esperaba \"651\"",
+            "start_s": 0.055832,
+            "gen_finish_s": 0.273016,
+            "finish_s": 0.367976,
+            "release_s": 0.368081,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.359837,
+        "first_released_s": 0.359837,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-005-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.050439,
+            "finish_s": 0.050439,
+            "release_s": 0.359837,
+            "tokens_generated": 1
+          },
+          "dep-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 647?",
+            "dep_inputs": {
+              "dep-005-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"647\"));",
+            "output_value": "655",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"655\", se esperaba \"651\"",
+            "start_s": 0.050491,
+            "gen_finish_s": 0.255814,
+            "finish_s": 0.359706,
+            "release_s": 0.359837,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.430628,
+        "first_released_s": 0.058394,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-005-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.058394,
+            "finish_s": 0.058394,
+            "release_s": 0.058394,
+            "tokens_generated": 1
+          },
+          "dep-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 647?",
+            "dep_inputs": {
+              "dep-005-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"647\"));",
+            "output_value": "655",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"655\", se esperaba \"651\"",
+            "start_s": 0.058461,
+            "gen_finish_s": 0.310558,
+            "finish_s": 0.430628,
+            "release_s": 0.430628,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.51644,
+        "first_released_s": 0.07861,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-005-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.07861,
+            "finish_s": 0.07861,
+            "release_s": 0.07861,
+            "tokens_generated": 1
+          },
+          "dep-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 647?",
+            "dep_inputs": {
+              "dep-005-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"647\"));",
+            "output_value": "655",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"655\", se esperaba \"651\"",
+            "start_s": 0.078681,
+            "gen_finish_s": 0.389267,
+            "finish_s": 0.51644,
+            "release_s": 0.51644,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.409103,
+        "first_released_s": 0.071077,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-005-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.071077,
+            "finish_s": 0.071077,
+            "release_s": 0.071077,
+            "tokens_generated": 1
+          },
+          "dep-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 647?",
+            "dep_inputs": {
+              "dep-005-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"647\"));",
+            "output_value": "655",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"655\", se esperaba \"651\"",
+            "start_s": 0.071124,
+            "gen_finish_s": 0.315779,
+            "finish_s": 0.409103,
+            "release_s": 0.409103,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.2926,
+        "first_released_s": 0.040288,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-005-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 6e-6,
+            "gen_finish_s": 0.040288,
+            "finish_s": 0.040288,
+            "release_s": 0.040288,
+            "tokens_generated": 1
+          },
+          "dep-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 647?",
+            "dep_inputs": {
+              "dep-005-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"647\"));",
+            "output_value": "655",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"655\", se esperaba \"651\"",
+            "start_s": 0.040336,
+            "gen_finish_s": 0.198823,
+            "finish_s": 0.2926,
+            "release_s": 0.2926,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.352245,
+        "first_released_s": 0.055519,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-005-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.055519,
+            "finish_s": 0.055519,
+            "release_s": 0.055519,
+            "tokens_generated": 1
+          },
+          "dep-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 647?",
+            "dep_inputs": {
+              "dep-005-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"647\"));",
+            "output_value": "655",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"655\", se esperaba \"651\"",
+            "start_s": 0.055558,
+            "gen_finish_s": 0.260748,
+            "finish_s": 0.352245,
+            "release_s": 0.352245,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.383506,
+        "first_released_s": 0.057103,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-005-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.057103,
+            "finish_s": 0.057103,
+            "release_s": 0.057103,
+            "tokens_generated": 1
+          },
+          "dep-005-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 647?",
+            "dep_inputs": {
+              "dep-005-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"647\"));",
+            "output_value": "655",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"655\", se esperaba \"651\"",
+            "start_s": 0.057169,
+            "gen_finish_s": 0.285133,
+            "finish_s": 0.383506,
+            "release_s": 0.383506,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

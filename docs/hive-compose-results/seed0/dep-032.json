@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-032",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-cromosomas-chimpance-0",
+      "arithmetic": "aritmetica-test-0038"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-032-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "48"
+      },
+      {
+        "id": "dep-032-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} más 987?",
+        "depends_on": ["dep-032-p1"],
+        "gold_answer": "1035"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.438352,
+        "first_released_s": 0.438352,
+        "first_correct_s": 0.438352,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-032-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.079305,
+            "finish_s": 0.079305,
+            "release_s": 0.438352,
+            "tokens_generated": 1
+          },
+          "dep-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 más 987?",
+            "dep_inputs": {
+              "dep-032-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"987\"));",
+            "output_value": "1035",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.079344,
+            "gen_finish_s": 0.335374,
+            "finish_s": 0.438187,
+            "release_s": 0.438352,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.35968,
+        "first_released_s": 0.35968,
+        "first_correct_s": 0.35968,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-032-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.047961,
+            "finish_s": 0.047961,
+            "release_s": 0.35968,
+            "tokens_generated": 1
+          },
+          "dep-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 más 987?",
+            "dep_inputs": {
+              "dep-032-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"987\"));",
+            "output_value": "1035",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.048027,
+            "gen_finish_s": 0.26127,
+            "finish_s": 0.35956,
+            "release_s": 0.35968,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.497097,
+        "first_released_s": 0.497097,
+        "first_correct_s": 0.497097,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-032-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.101096,
+            "finish_s": 0.101096,
+            "release_s": 0.497097,
+            "tokens_generated": 1
+          },
+          "dep-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 más 987?",
+            "dep_inputs": {
+              "dep-032-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"987\"));",
+            "output_value": "1035",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.101181,
+            "gen_finish_s": 0.377703,
+            "finish_s": 0.496974,
+            "release_s": 0.497097,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.277056,
+        "first_released_s": 0.040232,
+        "first_correct_s": 0.040232,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-032-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.040232,
+            "finish_s": 0.040232,
+            "release_s": 0.040232,
+            "tokens_generated": 1
+          },
+          "dep-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 más 987?",
+            "dep_inputs": {
+              "dep-032-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"987\"));",
+            "output_value": "1035",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.04027,
+            "gen_finish_s": 0.186067,
+            "finish_s": 0.277056,
+            "release_s": 0.277056,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.354173,
+        "first_released_s": 0.054014,
+        "first_correct_s": 0.054014,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-032-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.054014,
+            "finish_s": 0.054014,
+            "release_s": 0.054014,
+            "tokens_generated": 1
+          },
+          "dep-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 más 987?",
+            "dep_inputs": {
+              "dep-032-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"987\"));",
+            "output_value": "1035",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.054052,
+            "gen_finish_s": 0.258577,
+            "finish_s": 0.354173,
+            "release_s": 0.354173,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.454807,
+        "first_released_s": 0.069922,
+        "first_correct_s": 0.069922,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-032-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.069922,
+            "finish_s": 0.069922,
+            "release_s": 0.069922,
+            "tokens_generated": 1
+          },
+          "dep-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 más 987?",
+            "dep_inputs": {
+              "dep-032-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"987\"));",
+            "output_value": "1035",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.070007,
+            "gen_finish_s": 0.325771,
+            "finish_s": 0.454807,
+            "release_s": 0.454807,
+            "tokens_generated": 16
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.331196,
+        "first_released_s": 0.043357,
+        "first_correct_s": 0.043357,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-032-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.043357,
+            "finish_s": 0.043357,
+            "release_s": 0.043357,
+            "tokens_generated": 1
+          },
+          "dep-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 más 987?",
+            "dep_inputs": {
+              "dep-032-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"987\"));",
+            "output_value": "1035",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.043405,
+            "gen_finish_s": 0.230554,
+            "finish_s": 0.331196,
+            "release_s": 0.331196,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.360837,
+        "first_released_s": 0.04999,
+        "first_correct_s": 0.04999,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-032-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.04999,
+            "finish_s": 0.04999,
+            "release_s": 0.04999,
+            "tokens_generated": 1
+          },
+          "dep-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 más 987?",
+            "dep_inputs": {
+              "dep-032-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"987\"));",
+            "output_value": "1035",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.050038,
+            "gen_finish_s": 0.247633,
+            "finish_s": 0.360837,
+            "release_s": 0.360837,
+            "tokens_generated": 16
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.361617,
+        "first_released_s": 0.055682,
+        "first_correct_s": 0.055682,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-032-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de cromosomas de un chimpancé? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.055682,
+            "finish_s": 0.055682,
+            "release_s": 0.055682,
+            "tokens_generated": 1
+          },
+          "dep-032-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 48 más 987?",
+            "dep_inputs": {
+              "dep-032-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") + BigInt(\"987\"));",
+            "output_value": "1035",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.055727,
+            "gen_finish_s": 0.265247,
+            "finish_s": 0.361617,
+            "release_s": 0.361617,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

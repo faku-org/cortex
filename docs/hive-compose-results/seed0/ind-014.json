@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-014",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-meiosis-0",
+      "arithmetic": "aritmetica-test-0072"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-014-p1",
+        "module": "biology",
+        "prompt": "¿Qué división celular produce gametos? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "meiosis"
+      },
+      {
+        "id": "ind-014-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da 550 menos 529?",
+        "depends_on": [],
+        "gold_answer": "21"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.395701,
+        "first_released_s": 0.395701,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué división celular produce gametos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"meiosis\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.126658,
+            "finish_s": 0.126658,
+            "release_s": 0.395701,
+            "tokens_generated": 4
+          },
+          "ind-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 550 menos 529?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"550\") - BigInt(\"38\"));",
+            "output_value": "512",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"512\", se esperaba \"21\"",
+            "start_s": 0.126736,
+            "gen_finish_s": 0.299259,
+            "finish_s": 0.395586,
+            "release_s": 0.395701,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.511189,
+        "first_released_s": 0.511189,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué división celular produce gametos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"meiosis\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.15817,
+            "finish_s": 0.15817,
+            "release_s": 0.511189,
+            "tokens_generated": 4
+          },
+          "ind-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 550 menos 529?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"550\") - BigInt(\"38\"));",
+            "output_value": "512",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"512\", se esperaba \"21\"",
+            "start_s": 0.158218,
+            "gen_finish_s": 0.382459,
+            "finish_s": 0.511041,
+            "release_s": 0.511189,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.571599,
+        "first_released_s": 0.571599,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué división celular produce gametos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"meiosis\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.181419,
+            "finish_s": 0.181419,
+            "release_s": 0.571599,
+            "tokens_generated": 4
+          },
+          "ind-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 550 menos 529?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"550\") - BigInt(\"38\"));",
+            "output_value": "512",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"512\", se esperaba \"21\"",
+            "start_s": 0.181464,
+            "gen_finish_s": 0.446884,
+            "finish_s": 0.571433,
+            "release_s": 0.571599,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.480134,
+        "first_released_s": 0.152688,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué división celular produce gametos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"meiosis\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.152688,
+            "finish_s": 0.152688,
+            "release_s": 0.152688,
+            "tokens_generated": 4
+          },
+          "ind-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 550 menos 529?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"550\") - BigInt(\"38\"));",
+            "output_value": "512",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"512\", se esperaba \"21\"",
+            "start_s": 0.152736,
+            "gen_finish_s": 0.367442,
+            "finish_s": 0.480134,
+            "release_s": 0.480134,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.342732,
+        "first_released_s": 0.103988,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué división celular produce gametos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"meiosis\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.103988,
+            "finish_s": 0.103988,
+            "release_s": 0.103988,
+            "tokens_generated": 4
+          },
+          "ind-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 550 menos 529?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"550\") - BigInt(\"38\"));",
+            "output_value": "512",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"512\", se esperaba \"21\"",
+            "start_s": 0.104027,
+            "gen_finish_s": 0.249472,
+            "finish_s": 0.342732,
+            "release_s": 0.342732,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.522826,
+        "first_released_s": 0.193582,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué división celular produce gametos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"meiosis\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.193582,
+            "finish_s": 0.193582,
+            "release_s": 0.193582,
+            "tokens_generated": 4
+          },
+          "ind-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 550 menos 529?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"550\") - BigInt(\"38\"));",
+            "output_value": "512",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"512\", se esperaba \"21\"",
+            "start_s": 0.193624,
+            "gen_finish_s": 0.43278,
+            "finish_s": 0.522826,
+            "release_s": 0.522826,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.52592,
+        "first_released_s": 0.258557,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué división celular produce gametos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"meiosis\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.258557,
+            "finish_s": 0.258557,
+            "release_s": 0.258557,
+            "tokens_generated": 4
+          },
+          "ind-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 550 menos 529?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"550\") - BigInt(\"38\"));",
+            "output_value": "512",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"512\", se esperaba \"21\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.417256,
+            "finish_s": 0.52592,
+            "release_s": 0.52592,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.43978,
+        "first_released_s": 0.200229,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué división celular produce gametos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"meiosis\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.200229,
+            "finish_s": 0.200229,
+            "release_s": 0.200229,
+            "tokens_generated": 4
+          },
+          "ind-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 550 menos 529?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"550\") - BigInt(\"38\"));",
+            "output_value": "512",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"512\", se esperaba \"21\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.341716,
+            "finish_s": 0.43978,
+            "release_s": 0.43978,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.529834,
+        "first_released_s": 0.235665,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué división celular produce gametos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"meiosis\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.235665,
+            "finish_s": 0.235665,
+            "release_s": 0.235665,
+            "tokens_generated": 4
+          },
+          "ind-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 550 menos 529?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"550\") - BigInt(\"38\"));",
+            "output_value": "512",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"512\", se esperaba \"21\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.398636,
+            "finish_s": 0.529834,
+            "release_s": 0.529834,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

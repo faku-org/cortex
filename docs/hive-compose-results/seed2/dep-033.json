@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-033",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-huesos-adulto-0",
+      "arithmetic": "aritmetica-test-0090"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-033-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos huesos tiene el cuerpo humano adulto? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "206"
+      },
+      {
+        "id": "dep-033-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} menos 65?",
+        "depends_on": ["dep-033-p1"],
+        "gold_answer": "141"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.365822,
+        "first_released_s": 0.054046,
+        "first_correct_s": 0.054046,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene el cuerpo humano adulto? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>206",
+            "output_value": "206",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.054046,
+            "finish_s": 0.054046,
+            "release_s": 0.054046,
+            "tokens_generated": 1
+          },
+          "dep-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 206 menos 65?",
+            "dep_inputs": {
+              "dep-033-p1": "206"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"206\") - BigInt(\"65\"));",
+            "output_value": "141",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.054202,
+            "gen_finish_s": 0.256812,
+            "finish_s": 0.365822,
+            "release_s": 0.365822,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

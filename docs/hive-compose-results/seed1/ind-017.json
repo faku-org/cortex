@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-017",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-corazon-organo-0",
+      "arithmetic": "aritmetica-test-0003"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-017-p1",
+        "module": "biology",
+        "prompt": "¿Qué órgano tiene cuatro cámaras en el ser humano? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "corazon"
+      },
+      {
+        "id": "ind-017-p2",
+        "module": "arithmetic",
+        "prompt": "Multiplicá 809735 por 190617411.",
+        "depends_on": [],
+        "gold_answer": "154349589296085"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.505295,
+        "first_released_s": 0.142387,
+        "first_correct_s": 0.505295,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-017-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órgano tiene cuatro cámaras en el ser humano? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>estomago",
+            "output_value": "estomago",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"estomago\", se esperaba \"corazon\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.142387,
+            "finish_s": 0.142387,
+            "release_s": 0.142387,
+            "tokens_generated": 3
+          },
+          "ind-017-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 809735 por 190617411.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"809735\") * BigInt(\" 190617411\"));",
+            "output_value": "154349589296085",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.142434,
+            "gen_finish_s": 0.407525,
+            "finish_s": 0.505295,
+            "release_s": 0.505295,
+            "tokens_generated": 20
+          }
+        }
+      }
+    }
+  }
+}

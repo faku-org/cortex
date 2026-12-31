@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-033",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-huesos-adulto-0",
+      "arithmetic": "aritmetica-test-0090"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-033-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos huesos tiene el cuerpo humano adulto? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "206"
+      },
+      {
+        "id": "dep-033-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} menos 65?",
+        "depends_on": ["dep-033-p1"],
+        "gold_answer": "141"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.421075,
+        "first_released_s": 0.421075,
+        "first_correct_s": 0.421075,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene el cuerpo humano adulto? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>206",
+            "output_value": "206",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.076664,
+            "finish_s": 0.076664,
+            "release_s": 0.421075,
+            "tokens_generated": 1
+          },
+          "dep-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 206 menos 65?",
+            "dep_inputs": {
+              "dep-033-p1": "206"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"206\") - BigInt(\"65\"));",
+            "output_value": "141",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.076717,
+            "gen_finish_s": 0.326743,
+            "finish_s": 0.420958,
+            "release_s": 0.421075,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.316676,
+        "first_released_s": 0.316676,
+        "first_correct_s": 0.316676,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene el cuerpo humano adulto? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>206",
+            "output_value": "206",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.054378,
+            "finish_s": 0.054378,
+            "release_s": 0.316676,
+            "tokens_generated": 1
+          },
+          "dep-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 206 menos 65?",
+            "dep_inputs": {
+              "dep-033-p1": "206"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"206\") - BigInt(\"65\"));",
+            "output_value": "141",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.054431,
+            "gen_finish_s": 0.217491,
+            "finish_s": 0.316567,
+            "release_s": 0.316676,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.34641,
+        "first_released_s": 0.34641,
+        "first_correct_s": 0.34641,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene el cuerpo humano adulto? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>206",
+            "output_value": "206",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.056806,
+            "finish_s": 0.056806,
+            "release_s": 0.34641,
+            "tokens_generated": 1
+          },
+          "dep-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 206 menos 65?",
+            "dep_inputs": {
+              "dep-033-p1": "206"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"206\") - BigInt(\"65\"));",
+            "output_value": "141",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.05685,
+            "gen_finish_s": 0.254482,
+            "finish_s": 0.346277,
+            "release_s": 0.34641,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.264914,
+        "first_released_s": 0.038785,
+        "first_correct_s": 0.038785,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene el cuerpo humano adulto? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>206",
+            "output_value": "206",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.038785,
+            "finish_s": 0.038785,
+            "release_s": 0.038785,
+            "tokens_generated": 1
+          },
+          "dep-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 206 menos 65?",
+            "dep_inputs": {
+              "dep-033-p1": "206"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"206\") - BigInt(\"65\"));",
+            "output_value": "141",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.038823,
+            "gen_finish_s": 0.173312,
+            "finish_s": 0.264914,
+            "release_s": 0.264914,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.345426,
+        "first_released_s": 0.062559,
+        "first_correct_s": 0.062559,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene el cuerpo humano adulto? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>206",
+            "output_value": "206",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.062559,
+            "finish_s": 0.062559,
+            "release_s": 0.062559,
+            "tokens_generated": 1
+          },
+          "dep-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 206 menos 65?",
+            "dep_inputs": {
+              "dep-033-p1": "206"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"206\") - BigInt(\"65\"));",
+            "output_value": "141",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.062609,
+            "gen_finish_s": 0.253018,
+            "finish_s": 0.345426,
+            "release_s": 0.345426,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.385955,
+        "first_released_s": 0.060082,
+        "first_correct_s": 0.060082,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene el cuerpo humano adulto? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>206",
+            "output_value": "206",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.060082,
+            "finish_s": 0.060082,
+            "release_s": 0.060082,
+            "tokens_generated": 1
+          },
+          "dep-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 206 menos 65?",
+            "dep_inputs": {
+              "dep-033-p1": "206"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"206\") - BigInt(\"65\"));",
+            "output_value": "141",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.060156,
+            "gen_finish_s": 0.278845,
+            "finish_s": 0.385955,
+            "release_s": 0.385955,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.285152,
+        "first_released_s": 0.04238,
+        "first_correct_s": 0.04238,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene el cuerpo humano adulto? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>206",
+            "output_value": "206",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.04238,
+            "finish_s": 0.04238,
+            "release_s": 0.04238,
+            "tokens_generated": 1
+          },
+          "dep-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 206 menos 65?",
+            "dep_inputs": {
+              "dep-033-p1": "206"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"206\") - BigInt(\"65\"));",
+            "output_value": "141",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.04242,
+            "gen_finish_s": 0.192708,
+            "finish_s": 0.285152,
+            "release_s": 0.285152,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.33358,
+        "first_released_s": 0.053263,
+        "first_correct_s": 0.053263,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene el cuerpo humano adulto? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>206",
+            "output_value": "206",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.053263,
+            "finish_s": 0.053263,
+            "release_s": 0.053263,
+            "tokens_generated": 1
+          },
+          "dep-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 206 menos 65?",
+            "dep_inputs": {
+              "dep-033-p1": "206"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"206\") - BigInt(\"65\"));",
+            "output_value": "141",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.053303,
+            "gen_finish_s": 0.241618,
+            "finish_s": 0.33358,
+            "release_s": 0.33358,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.354431,
+        "first_released_s": 0.055428,
+        "first_correct_s": 0.055428,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene el cuerpo humano adulto? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>206",
+            "output_value": "206",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.055428,
+            "finish_s": 0.055428,
+            "release_s": 0.055428,
+            "tokens_generated": 1
+          },
+          "dep-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 206 menos 65?",
+            "dep_inputs": {
+              "dep-033-p1": "206"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"206\") - BigInt(\"65\"));",
+            "output_value": "141",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.055485,
+            "gen_finish_s": 0.253553,
+            "finish_s": 0.354431,
+            "release_s": 0.354431,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-036",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-cromosomas-perro-0",
+      "arithmetic": "aritmetica-test-0024"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-036-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos cromosomas tiene el perro doméstico? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "78"
+      },
+      {
+        "id": "dep-036-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} × 5?",
+        "depends_on": ["dep-036-p1"],
+        "gold_answer": "390"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.449581,
+        "first_released_s": 0.081995,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-036-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas tiene el perro doméstico? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>48",
+            "output_value": "48",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"48\", se esperaba \"78\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.081995,
+            "finish_s": 0.081995,
+            "release_s": 0.081995,
+            "tokens_generated": 1
+          },
+          "dep-036-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 48 × 5?",
+            "dep_inputs": {
+              "dep-036-p1": "48"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"48\") * BigInt(\"5\"));",
+            "output_value": "240",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"240\", se esperaba \"390\"",
+            "start_s": 0.082036,
+            "gen_finish_s": 0.3471,
+            "finish_s": 0.449581,
+            "release_s": 0.449581,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-035",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-peces-0",
+      "arithmetic": "aritmetica-test-0031"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-035-p1",
+        "module": "biology",
+        "prompt": "¿Qué grupo de vertebrados respira por branquias durante toda su vida? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "peces"
+      },
+      {
+        "id": "ind-035-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuál es el resto de dividir 85^389 por 62298?",
+        "depends_on": [],
+        "gold_answer": "60199"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.848379,
+        "first_released_s": 0.848379,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo de vertebrados respira por branquias durante toda su vida? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pe affordable",
+            "output_value": "pe affordable",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pe affordable\", se esperaba \"peces\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.086233,
+            "finish_s": 0.086233,
+            "release_s": 0.848379,
+            "tokens_generated": 2
+          },
+          "ind-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 85^389 por 62298?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 64; i++) r = (r *85n) % 62298n;\nreturn String(r);",
+            "output_value": "42943",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"42943\", se esperaba \"60199\"",
+            "start_s": 0.086296,
+            "gen_finish_s": 0.668542,
+            "finish_s": 0.848197,
+            "release_s": 0.848379,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.828254,
+        "first_released_s": 0.828254,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo de vertebrados respira por branquias durante toda su vida? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pe affordable",
+            "output_value": "pe affordable",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pe affordable\", se esperaba \"peces\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.112098,
+            "finish_s": 0.112098,
+            "release_s": 0.828254,
+            "tokens_generated": 2
+          },
+          "ind-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 85^389 por 62298?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 64; i++) r = (r *85n) % 62298n;\nreturn String(r);",
+            "output_value": "42943",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"42943\", se esperaba \"60199\"",
+            "start_s": 0.112143,
+            "gen_finish_s": 0.734241,
+            "finish_s": 0.828095,
+            "release_s": 0.828254,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 1.079673,
+        "first_released_s": 1.079673,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo de vertebrados respira por branquias durante toda su vida? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pe affordable",
+            "output_value": "pe affordable",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pe affordable\", se esperaba \"peces\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.122,
+            "finish_s": 0.122,
+            "release_s": 1.079673,
+            "tokens_generated": 2
+          },
+          "ind-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 85^389 por 62298?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 64; i++) r = (r *85n) % 62298n;\nreturn String(r);",
+            "output_value": "42943",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"42943\", se esperaba \"60199\"",
+            "start_s": 0.122082,
+            "gen_finish_s": 0.912927,
+            "finish_s": 1.079527,
+            "release_s": 1.079673,
+            "tokens_generated": 40
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.702981,
+        "first_released_s": 0.087409,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo de vertebrados respira por branquias durante toda su vida? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pe affordable",
+            "output_value": "pe affordable",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pe affordable\", se esperaba \"peces\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.087409,
+            "finish_s": 0.087409,
+            "release_s": 0.087409,
+            "tokens_generated": 2
+          },
+          "ind-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 85^389 por 62298?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 64; i++) r = (r *85n) % 62298n;\nreturn String(r);",
+            "output_value": "42943",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"42943\", se esperaba \"60199\"",
+            "start_s": 0.08748,
+            "gen_finish_s": 0.612363,
+            "finish_s": 0.702981,
+            "release_s": 0.702981,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.756589,
+        "first_released_s": 0.096108,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo de vertebrados respira por branquias durante toda su vida? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pe affordable",
+            "output_value": "pe affordable",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pe affordable\", se esperaba \"peces\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.096108,
+            "finish_s": 0.096108,
+            "release_s": 0.096108,
+            "tokens_generated": 2
+          },
+          "ind-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 85^389 por 62298?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 64; i++) r = (r *85n) % 62298n;\nreturn String(r);",
+            "output_value": "42943",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"42943\", se esperaba \"60199\"",
+            "start_s": 0.096179,
+            "gen_finish_s": 0.644807,
+            "finish_s": 0.756589,
+            "release_s": 0.756589,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.819991,
+        "first_released_s": 0.101462,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo de vertebrados respira por branquias durante toda su vida? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pe affordable",
+            "output_value": "pe affordable",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pe affordable\", se esperaba \"peces\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.101462,
+            "finish_s": 0.101462,
+            "release_s": 0.101462,
+            "tokens_generated": 2
+          },
+          "ind-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 85^389 por 62298?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 64; i++) r = (r *85n) % 62298n;\nreturn String(r);",
+            "output_value": "42943",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"42943\", se esperaba \"60199\"",
+            "start_s": 0.101502,
+            "gen_finish_s": 0.726322,
+            "finish_s": 0.819991,
+            "release_s": 0.819991,
+            "tokens_generated": 40
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.615079,
+        "first_released_s": 0.084491,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo de vertebrados respira por branquias durante toda su vida? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pe affordable",
+            "output_value": "pe affordable",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pe affordable\", se esperaba \"peces\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.084491,
+            "finish_s": 0.084491,
+            "release_s": 0.084491,
+            "tokens_generated": 2
+          },
+          "ind-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 85^389 por 62298?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 64; i++) r = (r *85n) % 62298n;\nreturn String(r);",
+            "output_value": "42943",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"42943\", se esperaba \"60199\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.519348,
+            "finish_s": 0.615079,
+            "release_s": 0.615079,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.833836,
+        "first_released_s": 0.132632,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo de vertebrados respira por branquias durante toda su vida? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pe affordable",
+            "output_value": "pe affordable",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pe affordable\", se esperaba \"peces\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.132632,
+            "finish_s": 0.132632,
+            "release_s": 0.132632,
+            "tokens_generated": 2
+          },
+          "ind-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 85^389 por 62298?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 64; i++) r = (r *85n) % 62298n;\nreturn String(r);",
+            "output_value": "42943",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"42943\", se esperaba \"60199\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.736948,
+            "finish_s": 0.833836,
+            "release_s": 0.833836,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.708531,
+        "first_released_s": 0.098149,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué grupo de vertebrados respira por branquias durante toda su vida? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pe affordable",
+            "output_value": "pe affordable",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pe affordable\", se esperaba \"peces\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.098149,
+            "finish_s": 0.098149,
+            "release_s": 0.098149,
+            "tokens_generated": 2
+          },
+          "ind-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 85^389 por 62298?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i < 64; i++) r = (r *85n) % 62298n;\nreturn String(r);",
+            "output_value": "42943",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"42943\", se esperaba \"60199\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.599718,
+            "finish_s": 0.708531,
+            "release_s": 0.708531,
+            "tokens_generated": 40
+          }
+        }
+      }
+    }
+  }
+}

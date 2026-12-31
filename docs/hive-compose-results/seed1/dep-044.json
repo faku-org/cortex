@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-044",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-patas-cangrejo-0",
+      "arithmetic": "aritmetica-test-0120"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-044-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "10"
+      },
+      {
+        "id": "dep-044-p2",
+        "module": "arithmetic",
+        "prompt": "Restá 394 a {dep}.",
+        "depends_on": ["dep-044-p1"],
+        "gold_answer": "-384"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.455086,
+        "first_released_s": 0.080398,
+        "first_correct_s": 0.080398,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.080398,
+            "finish_s": 0.080398,
+            "release_s": 0.080398,
+            "tokens_generated": 1
+          },
+          "dep-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 394 a 10.",
+            "dep_inputs": {
+              "dep-044-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") - BigInt(\"4\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-384\"",
+            "start_s": 0.080439,
+            "gen_finish_s": 0.352541,
+            "finish_s": 0.455086,
+            "release_s": 0.455086,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

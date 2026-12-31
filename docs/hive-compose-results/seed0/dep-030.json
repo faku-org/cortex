@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-030",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-patas-escorpion-0",
+      "arithmetic": "aritmetica-test-0010"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-030-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "8"
+      },
+      {
+        "id": "dep-030-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} × 9.",
+        "depends_on": ["dep-030-p1"],
+        "gold_answer": "72"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.404081,
+        "first_released_s": 0.404081,
+        "first_correct_s": 0.404081,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.071624,
+            "finish_s": 0.071624,
+            "release_s": 0.404081,
+            "tokens_generated": 1
+          },
+          "dep-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 × 9.",
+            "dep_inputs": {
+              "dep-030-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"9\"));",
+            "output_value": "72",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.071662,
+            "gen_finish_s": 0.309863,
+            "finish_s": 0.403958,
+            "release_s": 0.404081,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.379858,
+        "first_released_s": 0.379858,
+        "first_correct_s": 0.379858,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.076719,
+            "finish_s": 0.076719,
+            "release_s": 0.379858,
+            "tokens_generated": 1
+          },
+          "dep-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 × 9.",
+            "dep_inputs": {
+              "dep-030-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"9\"));",
+            "output_value": "72",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.076772,
+            "gen_finish_s": 0.281123,
+            "finish_s": 0.379732,
+            "release_s": 0.379858,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.331733,
+        "first_released_s": 0.331733,
+        "first_correct_s": 0.331733,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.050545,
+            "finish_s": 0.050545,
+            "release_s": 0.331733,
+            "tokens_generated": 1
+          },
+          "dep-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 × 9.",
+            "dep_inputs": {
+              "dep-030-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"9\"));",
+            "output_value": "72",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.05071,
+            "gen_finish_s": 0.236182,
+            "finish_s": 0.331609,
+            "release_s": 0.331733,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.26457,
+        "first_released_s": 0.038105,
+        "first_correct_s": 0.038105,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.038105,
+            "finish_s": 0.038105,
+            "release_s": 0.038105,
+            "tokens_generated": 1
+          },
+          "dep-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 × 9.",
+            "dep_inputs": {
+              "dep-030-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"9\"));",
+            "output_value": "72",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.038137,
+            "gen_finish_s": 0.173497,
+            "finish_s": 0.26457,
+            "release_s": 0.26457,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.339546,
+        "first_released_s": 0.053952,
+        "first_correct_s": 0.053952,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.053952,
+            "finish_s": 0.053952,
+            "release_s": 0.053952,
+            "tokens_generated": 1
+          },
+          "dep-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 × 9.",
+            "dep_inputs": {
+              "dep-030-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"9\"));",
+            "output_value": "72",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.05401,
+            "gen_finish_s": 0.245803,
+            "finish_s": 0.339546,
+            "release_s": 0.339546,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.389757,
+        "first_released_s": 0.056841,
+        "first_correct_s": 0.056841,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.056841,
+            "finish_s": 0.056841,
+            "release_s": 0.056841,
+            "tokens_generated": 1
+          },
+          "dep-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 × 9.",
+            "dep_inputs": {
+              "dep-030-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"9\"));",
+            "output_value": "72",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.056888,
+            "gen_finish_s": 0.275024,
+            "finish_s": 0.389757,
+            "release_s": 0.389757,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.32911,
+        "first_released_s": 0.066915,
+        "first_correct_s": 0.066915,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.066915,
+            "finish_s": 0.066915,
+            "release_s": 0.066915,
+            "tokens_generated": 1
+          },
+          "dep-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 × 9.",
+            "dep_inputs": {
+              "dep-030-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"9\"));",
+            "output_value": "72",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.066978,
+            "gen_finish_s": 0.220038,
+            "finish_s": 0.32911,
+            "release_s": 0.32911,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.350248,
+        "first_released_s": 0.054428,
+        "first_correct_s": 0.054428,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 6e-6,
+            "gen_finish_s": 0.054428,
+            "finish_s": 0.054428,
+            "release_s": 0.054428,
+            "tokens_generated": 1
+          },
+          "dep-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 × 9.",
+            "dep_inputs": {
+              "dep-030-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"9\"));",
+            "output_value": "72",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.05448,
+            "gen_finish_s": 0.249104,
+            "finish_s": 0.350248,
+            "release_s": 0.350248,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.352538,
+        "first_released_s": 0.055857,
+        "first_correct_s": 0.055857,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.055857,
+            "finish_s": 0.055857,
+            "release_s": 0.055857,
+            "tokens_generated": 1
+          },
+          "dep-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 × 9.",
+            "dep_inputs": {
+              "dep-030-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"9\"));",
+            "output_value": "72",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.055902,
+            "gen_finish_s": 0.257808,
+            "finish_s": 0.352538,
+            "release_s": 0.352538,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

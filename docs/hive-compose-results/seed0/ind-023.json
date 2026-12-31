@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-023",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-pulmones-organo-0",
+      "arithmetic": "aritmetica-test-0069"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-023-p1",
+        "module": "biology",
+        "prompt": "¿Qué órganos realizan el intercambio de gases en el cuerpo humano? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "pulmones"
+      },
+      {
+        "id": "ind-023-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 65615782703104 + 3103775762265758.",
+        "depends_on": [],
+        "gold_answer": "3169391544968862"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.815293,
+        "first_released_s": 0.815293,
+        "first_correct_s": 0.815293,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órganos realizan el intercambio de gases en el cuerpo humano? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.191663,
+            "finish_s": 0.191663,
+            "release_s": 0.815293,
+            "tokens_generated": 4
+          },
+          "ind-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 65615782703104 + 3103775762265758.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"61578272703104\") + BigInt(\"3103775762265758\"));",
+            "output_value": "3165354034968862",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"3165354034968862\", se esperaba \"3169391544968862\"",
+            "start_s": 0.191717,
+            "gen_finish_s": 0.676399,
+            "finish_s": 0.815123,
+            "release_s": 0.815293,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.634866,
+        "first_released_s": 0.634866,
+        "first_correct_s": 0.634866,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órganos realizan el intercambio de gases en el cuerpo humano? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.145192,
+            "finish_s": 0.145192,
+            "release_s": 0.634866,
+            "tokens_generated": 4
+          },
+          "ind-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 65615782703104 + 3103775762265758.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"61578272703104\") + BigInt(\"3103775762265758\"));",
+            "output_value": "3165354034968862",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"3165354034968862\", se esperaba \"3169391544968862\"",
+            "start_s": 0.145241,
+            "gen_finish_s": 0.532337,
+            "finish_s": 0.634721,
+            "release_s": 0.634866,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.600074,
+        "first_released_s": 0.600074,
+        "first_correct_s": 0.600074,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órganos realizan el intercambio de gases en el cuerpo humano? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.13973,
+            "finish_s": 0.13973,
+            "release_s": 0.600074,
+            "tokens_generated": 4
+          },
+          "ind-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 65615782703104 + 3103775762265758.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"61578272703104\") + BigInt(\"3103775762265758\"));",
+            "output_value": "3165354034968862",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"3165354034968862\", se esperaba \"3169391544968862\"",
+            "start_s": 0.139772,
+            "gen_finish_s": 0.480615,
+            "finish_s": 0.599935,
+            "release_s": 0.600074,
+            "tokens_generated": 26
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.710785,
+        "first_released_s": 0.181827,
+        "first_correct_s": 0.181827,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órganos realizan el intercambio de gases en el cuerpo humano? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.181827,
+            "finish_s": 0.181827,
+            "release_s": 0.181827,
+            "tokens_generated": 4
+          },
+          "ind-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 65615782703104 + 3103775762265758.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"61578272703104\") + BigInt(\"3103775762265758\"));",
+            "output_value": "3165354034968862",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"3165354034968862\", se esperaba \"3169391544968862\"",
+            "start_s": 0.181893,
+            "gen_finish_s": 0.607901,
+            "finish_s": 0.710785,
+            "release_s": 0.710785,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.548486,
+        "first_released_s": 0.103028,
+        "first_correct_s": 0.103028,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órganos realizan el intercambio de gases en el cuerpo humano? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.103028,
+            "finish_s": 0.103028,
+            "release_s": 0.103028,
+            "tokens_generated": 4
+          },
+          "ind-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 65615782703104 + 3103775762265758.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"61578272703104\") + BigInt(\"3103775762265758\"));",
+            "output_value": "3165354034968862",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"3165354034968862\", se esperaba \"3169391544968862\"",
+            "start_s": 0.103071,
+            "gen_finish_s": 0.427369,
+            "finish_s": 0.548486,
+            "release_s": 0.548486,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.558427,
+        "first_released_s": 0.142816,
+        "first_correct_s": 0.142816,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órganos realizan el intercambio de gases en el cuerpo humano? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.142816,
+            "finish_s": 0.142816,
+            "release_s": 0.142816,
+            "tokens_generated": 4
+          },
+          "ind-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 65615782703104 + 3103775762265758.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"61578272703104\") + BigInt(\"3103775762265758\"));",
+            "output_value": "3165354034968862",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"3165354034968862\", se esperaba \"3169391544968862\"",
+            "start_s": 0.142858,
+            "gen_finish_s": 0.463972,
+            "finish_s": 0.558427,
+            "release_s": 0.558427,
+            "tokens_generated": 26
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.562028,
+        "first_released_s": 0.198452,
+        "first_correct_s": 0.198452,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órganos realizan el intercambio de gases en el cuerpo humano? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.198452,
+            "finish_s": 0.198452,
+            "release_s": 0.198452,
+            "tokens_generated": 4
+          },
+          "ind-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 65615782703104 + 3103775762265758.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"61578272703104\") + BigInt(\"3103775762265758\"));",
+            "output_value": "3165354034968862",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"3165354034968862\", se esperaba \"3169391544968862\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.467226,
+            "finish_s": 0.562028,
+            "release_s": 0.562028,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.610086,
+        "first_released_s": 0.212489,
+        "first_correct_s": 0.212489,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órganos realizan el intercambio de gases en el cuerpo humano? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.212489,
+            "finish_s": 0.212489,
+            "release_s": 0.212489,
+            "tokens_generated": 4
+          },
+          "ind-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 65615782703104 + 3103775762265758.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"61578272703104\") + BigInt(\"3103775762265758\"));",
+            "output_value": "3165354034968862",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"3165354034968862\", se esperaba \"3169391544968862\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.489084,
+            "finish_s": 0.610086,
+            "release_s": 0.610086,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.540462,
+        "first_released_s": 0.16725,
+        "first_correct_s": 0.16725,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órganos realizan el intercambio de gases en el cuerpo humano? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.16725,
+            "finish_s": 0.16725,
+            "release_s": 0.16725,
+            "tokens_generated": 4
+          },
+          "ind-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 65615782703104 + 3103775762265758.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"61578272703104\") + BigInt(\"3103775762265758\"));",
+            "output_value": "3165354034968862",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"3165354034968862\", se esperaba \"3169391544968862\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.436439,
+            "finish_s": 0.540462,
+            "release_s": 0.540462,
+            "tokens_generated": 26
+          }
+        }
+      }
+    }
+  }
+}

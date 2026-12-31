@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-019",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-aminoacido-0",
+      "arithmetic": "aritmetica-test-0017"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-019-p1",
+        "module": "biology",
+        "prompt": "¿Cómo se llama el monómero de una proteína? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "aminoacido"
+      },
+      {
+        "id": "ind-019-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 13989012 × 154515984.",
+        "depends_on": [],
+        "gold_answer": "2161525954367808"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.589328,
+        "first_released_s": 0.589328,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama el monómero de una proteína? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Amy and his momma",
+            "output_value": " Amy and his momma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Amy and his momma\", se esperaba \"aminoacido\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.170172,
+            "finish_s": 0.170172,
+            "release_s": 0.589328,
+            "tokens_generated": 5
+          },
+          "ind-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 13989012 × 154515984.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"137618984\") * BigInt(\"154515984\"));",
+            "output_value": "21264332729840256",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"21264332729840256\", se esperaba \"2161525954367808\"",
+            "start_s": 0.170229,
+            "gen_finish_s": 0.491407,
+            "finish_s": 0.589222,
+            "release_s": 0.589328,
+            "tokens_generated": 23
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.724997,
+        "first_released_s": 0.724997,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama el monómero de una proteína? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Amy and his momma",
+            "output_value": " Amy and his momma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Amy and his momma\", se esperaba \"aminoacido\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.208482,
+            "finish_s": 0.208482,
+            "release_s": 0.724997,
+            "tokens_generated": 5
+          },
+          "ind-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 13989012 × 154515984.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"137618984\") * BigInt(\"154515984\"));",
+            "output_value": "21264332729840256",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"21264332729840256\", se esperaba \"2161525954367808\"",
+            "start_s": 0.208559,
+            "gen_finish_s": 0.597249,
+            "finish_s": 0.724887,
+            "release_s": 0.724997,
+            "tokens_generated": 23
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.671164,
+        "first_released_s": 0.671164,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama el monómero de una proteína? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Amy and his momma",
+            "output_value": " Amy and his momma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Amy and his momma\", se esperaba \"aminoacido\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.197559,
+            "finish_s": 0.197559,
+            "release_s": 0.671164,
+            "tokens_generated": 5
+          },
+          "ind-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 13989012 × 154515984.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"137618984\") * BigInt(\"154515984\"));",
+            "output_value": "21264332729840256",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"21264332729840256\", se esperaba \"2161525954367808\"",
+            "start_s": 0.197602,
+            "gen_finish_s": 0.55661,
+            "finish_s": 0.670964,
+            "release_s": 0.671164,
+            "tokens_generated": 23
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.584611,
+        "first_released_s": 0.165511,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama el monómero de una proteína? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Amy and his momma",
+            "output_value": " Amy and his momma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Amy and his momma\", se esperaba \"aminoacido\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.165511,
+            "finish_s": 0.165511,
+            "release_s": 0.165511,
+            "tokens_generated": 5
+          },
+          "ind-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 13989012 × 154515984.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"137618984\") * BigInt(\"154515984\"));",
+            "output_value": "21264332729840256",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"21264332729840256\", se esperaba \"2161525954367808\"",
+            "start_s": 0.165569,
+            "gen_finish_s": 0.478758,
+            "finish_s": 0.584611,
+            "release_s": 0.584611,
+            "tokens_generated": 23
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.546834,
+        "first_released_s": 0.182154,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama el monómero de una proteína? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Amy and his momma",
+            "output_value": " Amy and his momma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Amy and his momma\", se esperaba \"aminoacido\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.182154,
+            "finish_s": 0.182154,
+            "release_s": 0.182154,
+            "tokens_generated": 5
+          },
+          "ind-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 13989012 × 154515984.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"137618984\") * BigInt(\"154515984\"));",
+            "output_value": "21264332729840256",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"21264332729840256\", se esperaba \"2161525954367808\"",
+            "start_s": 0.182216,
+            "gen_finish_s": 0.45081,
+            "finish_s": 0.546834,
+            "release_s": 0.546834,
+            "tokens_generated": 23
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.680783,
+        "first_released_s": 0.206958,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama el monómero de una proteína? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Amy and his momma",
+            "output_value": " Amy and his momma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Amy and his momma\", se esperaba \"aminoacido\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.206958,
+            "finish_s": 0.206958,
+            "release_s": 0.206958,
+            "tokens_generated": 5
+          },
+          "ind-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 13989012 × 154515984.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"137618984\") * BigInt(\"154515984\"));",
+            "output_value": "21264332729840256",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"21264332729840256\", se esperaba \"2161525954367808\"",
+            "start_s": 0.206997,
+            "gen_finish_s": 0.584962,
+            "finish_s": 0.680783,
+            "release_s": 0.680783,
+            "tokens_generated": 23
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.738331,
+        "first_released_s": 0.362607,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama el monómero de una proteína? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Amy and his momma",
+            "output_value": " Amy and his momma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Amy and his momma\", se esperaba \"aminoacido\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.362607,
+            "finish_s": 0.362607,
+            "release_s": 0.362607,
+            "tokens_generated": 5
+          },
+          "ind-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 13989012 × 154515984.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"137618984\") * BigInt(\"154515984\"));",
+            "output_value": "21264332729840256",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"21264332729840256\", se esperaba \"2161525954367808\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.624317,
+            "finish_s": 0.738331,
+            "release_s": 0.738331,
+            "tokens_generated": 23
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.654551,
+        "first_released_s": 0.301312,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama el monómero de una proteína? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Amy and his momma",
+            "output_value": " Amy and his momma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Amy and his momma\", se esperaba \"aminoacido\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.301312,
+            "finish_s": 0.301312,
+            "release_s": 0.301312,
+            "tokens_generated": 5
+          },
+          "ind-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 13989012 × 154515984.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"137618984\") * BigInt(\"154515984\"));",
+            "output_value": "21264332729840256",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"21264332729840256\", se esperaba \"2161525954367808\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.561699,
+            "finish_s": 0.654551,
+            "release_s": 0.654551,
+            "tokens_generated": 23
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.694211,
+        "first_released_s": 0.283705,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-019-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama el monómero de una proteína? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> Amy and his momma",
+            "output_value": " Amy and his momma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"Amy and his momma\", se esperaba \"aminoacido\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.283705,
+            "finish_s": 0.283705,
+            "release_s": 0.283705,
+            "tokens_generated": 5
+          },
+          "ind-019-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 13989012 × 154515984.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"137618984\") * BigInt(\"154515984\"));",
+            "output_value": "21264332729840256",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"21264332729840256\", se esperaba \"2161525954367808\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.568058,
+            "finish_s": 0.694211,
+            "release_s": 0.694211,
+            "tokens_generated": 23
+          }
+        }
+      }
+    }
+  }
+}
