@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-031",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-glucosa-0",
+      "arithmetic": "aritmetica-test-0091"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-031-p1",
+        "module": "biology",
+        "prompt": "La principal fuente de energía de las células es la... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "glucosa"
+      },
+      {
+        "id": "ind-031-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 95^117 mod 48480.",
+        "depends_on": [],
+        "gold_answer": "32255"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.879521,
+        "first_released_s": 0.10367,
+        "first_correct_s": 0.879521,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-031-p1": {
+            "module": "biology",
+            "prompt_used": "La principal fuente de energía de las células es la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>raiz",
+            "output_value": "raiz",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"raiz\", se esperaba \"glucosa\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.10367,
+            "finish_s": 0.10367,
+            "release_s": 0.10367,
+            "tokens_generated": 2
+          },
+          "ind-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 95^117 mod 48480.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <117; i++) r = (r * 95n) % 48480n;\nreturn String(r);",
+            "output_value": "32255",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.103709,
+            "gen_finish_s": 0.780685,
+            "finish_s": 0.879521,
+            "release_s": 0.879521,
+            "tokens_generated": 39
+          }
+        }
+      }
+    }
+  }
+}

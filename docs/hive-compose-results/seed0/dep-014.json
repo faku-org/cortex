@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-014",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-patas-cangrejo-0",
+      "arithmetic": "aritmetica-test-0114"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-014-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "10"
+      },
+      {
+        "id": "dep-014-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} - 113.",
+        "depends_on": ["dep-014-p1"],
+        "gold_answer": "-103"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.36386,
+        "first_released_s": 0.36386,
+        "first_correct_s": 0.36386,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.055524,
+            "finish_s": 0.055524,
+            "release_s": 0.36386,
+            "tokens_generated": 1
+          },
+          "dep-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 10 - 113.",
+            "dep_inputs": {
+              "dep-014-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"10\") - BigInt(\"113\"));",
+            "output_value": "-103",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.055563,
+            "gen_finish_s": 0.265038,
+            "finish_s": 0.363722,
+            "release_s": 0.36386,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.361345,
+        "first_released_s": 0.361345,
+        "first_correct_s": 0.361345,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.059896,
+            "finish_s": 0.059896,
+            "release_s": 0.361345,
+            "tokens_generated": 1
+          },
+          "dep-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 10 - 113.",
+            "dep_inputs": {
+              "dep-014-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"10\") - BigInt(\"113\"));",
+            "output_value": "-103",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.059943,
+            "gen_finish_s": 0.248713,
+            "finish_s": 0.361232,
+            "release_s": 0.361345,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.336904,
+        "first_released_s": 0.336904,
+        "first_correct_s": 0.336904,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.0464,
+            "finish_s": 0.0464,
+            "release_s": 0.336904,
+            "tokens_generated": 1
+          },
+          "dep-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 10 - 113.",
+            "dep_inputs": {
+              "dep-014-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"10\") - BigInt(\"113\"));",
+            "output_value": "-103",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.046437,
+            "gen_finish_s": 0.231625,
+            "finish_s": 0.336775,
+            "release_s": 0.336904,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.306179,
+        "first_released_s": 0.049797,
+        "first_correct_s": 0.049797,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.049797,
+            "finish_s": 0.049797,
+            "release_s": 0.049797,
+            "tokens_generated": 1
+          },
+          "dep-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 10 - 113.",
+            "dep_inputs": {
+              "dep-014-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"10\") - BigInt(\"113\"));",
+            "output_value": "-103",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.049856,
+            "gen_finish_s": 0.208974,
+            "finish_s": 0.306179,
+            "release_s": 0.306179,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.410658,
+        "first_released_s": 0.072884,
+        "first_correct_s": 0.072884,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.072884,
+            "finish_s": 0.072884,
+            "release_s": 0.072884,
+            "tokens_generated": 1
+          },
+          "dep-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 10 - 113.",
+            "dep_inputs": {
+              "dep-014-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"10\") - BigInt(\"113\"));",
+            "output_value": "-103",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.072943,
+            "gen_finish_s": 0.309344,
+            "finish_s": 0.410658,
+            "release_s": 0.410658,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.356148,
+        "first_released_s": 0.04416,
+        "first_correct_s": 0.04416,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.04416,
+            "finish_s": 0.04416,
+            "release_s": 0.04416,
+            "tokens_generated": 1
+          },
+          "dep-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 10 - 113.",
+            "dep_inputs": {
+              "dep-014-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"10\") - BigInt(\"113\"));",
+            "output_value": "-103",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.044204,
+            "gen_finish_s": 0.234819,
+            "finish_s": 0.356148,
+            "release_s": 0.356148,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.294176,
+        "first_released_s": 0.044664,
+        "first_correct_s": 0.044664,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 6e-6,
+            "gen_finish_s": 0.044664,
+            "finish_s": 0.044664,
+            "release_s": 0.044664,
+            "tokens_generated": 1
+          },
+          "dep-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 10 - 113.",
+            "dep_inputs": {
+              "dep-014-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"10\") - BigInt(\"113\"));",
+            "output_value": "-103",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.044708,
+            "gen_finish_s": 0.198864,
+            "finish_s": 0.294176,
+            "release_s": 0.294176,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.423862,
+        "first_released_s": 0.069721,
+        "first_correct_s": 0.069721,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.069721,
+            "finish_s": 0.069721,
+            "release_s": 0.069721,
+            "tokens_generated": 1
+          },
+          "dep-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 10 - 113.",
+            "dep_inputs": {
+              "dep-014-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"10\") - BigInt(\"113\"));",
+            "output_value": "-103",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.069763,
+            "gen_finish_s": 0.327968,
+            "finish_s": 0.423862,
+            "release_s": 0.423862,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.40306,
+        "first_released_s": 0.071466,
+        "first_correct_s": 0.071466,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un cangrejo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>10",
+            "output_value": "10",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.071466,
+            "finish_s": 0.071466,
+            "release_s": 0.071466,
+            "tokens_generated": 1
+          },
+          "dep-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 10 - 113.",
+            "dep_inputs": {
+              "dep-014-p1": "10"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"10\") - BigInt(\"113\"));",
+            "output_value": "-103",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.071501,
+            "gen_finish_s": 0.307754,
+            "finish_s": 0.40306,
+            "release_s": 0.40306,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

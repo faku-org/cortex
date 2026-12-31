@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-015",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-pulmones-0",
+      "arithmetic": "aritmetica-test-0008"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-015-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "2"
+      },
+      {
+        "id": "dep-015-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} menos 782?",
+        "depends_on": ["dep-015-p1"],
+        "gold_answer": "-780"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.402001,
+        "first_released_s": 0.065063,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"4\", se esperaba \"2\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.065063,
+            "finish_s": 0.065063,
+            "release_s": 0.065063,
+            "tokens_generated": 1
+          },
+          "dep-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 menos 782?",
+            "dep_inputs": {
+              "dep-015-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"446\") - BigInt(\"82\"));",
+            "output_value": "364",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"364\", se esperaba \"-780\"",
+            "start_s": 0.06512,
+            "gen_finish_s": 0.293144,
+            "finish_s": 0.402001,
+            "release_s": 0.402001,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

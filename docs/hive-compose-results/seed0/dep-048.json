@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-048",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-patas-escorpion-0",
+      "arithmetic": "aritmetica-test-0142"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-048-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "8"
+      },
+      {
+        "id": "dep-048-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} menos 505?",
+        "depends_on": ["dep-048-p1"],
+        "gold_answer": "-497"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.343035,
+        "first_released_s": 0.343035,
+        "first_correct_s": 0.343035,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-048-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.043995,
+            "finish_s": 0.043995,
+            "release_s": 0.343035,
+            "tokens_generated": 1
+          },
+          "dep-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 505?",
+            "dep_inputs": {
+              "dep-048-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"221\"));",
+            "output_value": "-213",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-213\", se esperaba \"-497\"",
+            "start_s": 0.044049,
+            "gen_finish_s": 0.245716,
+            "finish_s": 0.342912,
+            "release_s": 0.343035,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.385525,
+        "first_released_s": 0.385525,
+        "first_correct_s": 0.385525,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-048-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.067299,
+            "finish_s": 0.067299,
+            "release_s": 0.385525,
+            "tokens_generated": 1
+          },
+          "dep-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 505?",
+            "dep_inputs": {
+              "dep-048-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"221\"));",
+            "output_value": "-213",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-213\", se esperaba \"-497\"",
+            "start_s": 0.067433,
+            "gen_finish_s": 0.282061,
+            "finish_s": 0.385402,
+            "release_s": 0.385525,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.419019,
+        "first_released_s": 0.419019,
+        "first_correct_s": 0.419019,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-048-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.069685,
+            "finish_s": 0.069685,
+            "release_s": 0.419019,
+            "tokens_generated": 1
+          },
+          "dep-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 505?",
+            "dep_inputs": {
+              "dep-048-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"221\"));",
+            "output_value": "-213",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-213\", se esperaba \"-497\"",
+            "start_s": 0.069734,
+            "gen_finish_s": 0.313259,
+            "finish_s": 0.418868,
+            "release_s": 0.419019,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.276421,
+        "first_released_s": 0.038039,
+        "first_correct_s": 0.038039,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-048-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.038039,
+            "finish_s": 0.038039,
+            "release_s": 0.038039,
+            "tokens_generated": 1
+          },
+          "dep-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 505?",
+            "dep_inputs": {
+              "dep-048-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"221\"));",
+            "output_value": "-213",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-213\", se esperaba \"-497\"",
+            "start_s": 0.038074,
+            "gen_finish_s": 0.181298,
+            "finish_s": 0.276421,
+            "release_s": 0.276421,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.406474,
+        "first_released_s": 0.069171,
+        "first_correct_s": 0.069171,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-048-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.069171,
+            "finish_s": 0.069171,
+            "release_s": 0.069171,
+            "tokens_generated": 1
+          },
+          "dep-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 505?",
+            "dep_inputs": {
+              "dep-048-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"221\"));",
+            "output_value": "-213",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-213\", se esperaba \"-497\"",
+            "start_s": 0.069218,
+            "gen_finish_s": 0.303297,
+            "finish_s": 0.406474,
+            "release_s": 0.406474,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.42051,
+        "first_released_s": 0.062344,
+        "first_correct_s": 0.062344,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-048-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.062344,
+            "finish_s": 0.062344,
+            "release_s": 0.062344,
+            "tokens_generated": 1
+          },
+          "dep-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 505?",
+            "dep_inputs": {
+              "dep-048-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"221\"));",
+            "output_value": "-213",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-213\", se esperaba \"-497\"",
+            "start_s": 0.062428,
+            "gen_finish_s": 0.293945,
+            "finish_s": 0.42051,
+            "release_s": 0.42051,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.27328,
+        "first_released_s": 0.040674,
+        "first_correct_s": 0.040674,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-048-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.040674,
+            "finish_s": 0.040674,
+            "release_s": 0.040674,
+            "tokens_generated": 1
+          },
+          "dep-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 505?",
+            "dep_inputs": {
+              "dep-048-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"221\"));",
+            "output_value": "-213",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-213\", se esperaba \"-497\"",
+            "start_s": 0.04071,
+            "gen_finish_s": 0.181588,
+            "finish_s": 0.27328,
+            "release_s": 0.27328,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.3636,
+        "first_released_s": 0.051275,
+        "first_correct_s": 0.051275,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-048-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.051275,
+            "finish_s": 0.051275,
+            "release_s": 0.051275,
+            "tokens_generated": 1
+          },
+          "dep-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 505?",
+            "dep_inputs": {
+              "dep-048-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"221\"));",
+            "output_value": "-213",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-213\", se esperaba \"-497\"",
+            "start_s": 0.051313,
+            "gen_finish_s": 0.270476,
+            "finish_s": 0.3636,
+            "release_s": 0.3636,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.435606,
+        "first_released_s": 0.074311,
+        "first_correct_s": 0.074311,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-048-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.074311,
+            "finish_s": 0.074311,
+            "release_s": 0.074311,
+            "tokens_generated": 1
+          },
+          "dep-048-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 menos 505?",
+            "dep_inputs": {
+              "dep-048-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"221\"));",
+            "output_value": "-213",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-213\", se esperaba \"-497\"",
+            "start_s": 0.074362,
+            "gen_finish_s": 0.324368,
+            "finish_s": 0.435606,
+            "release_s": 0.435606,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

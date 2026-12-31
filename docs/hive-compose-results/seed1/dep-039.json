@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-039",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-dientes-permanentes-0",
+      "arithmetic": "aritmetica-test-0148"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-039-p1",
+        "module": "biology",
+        "prompt": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "32"
+      },
+      {
+        "id": "dep-039-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá {dep} y 799.",
+        "depends_on": ["dep-039-p1"],
+        "gold_answer": "831"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.490412,
+        "first_released_s": 0.063912,
+        "first_correct_s": 0.063912,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-039-p1": {
+            "module": "biology",
+            "prompt_used": "Un adulto, ¿cuántos dientes permanentes tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>32",
+            "output_value": "32",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.063912,
+            "finish_s": 0.063912,
+            "release_s": 0.063912,
+            "tokens_generated": 1
+          },
+          "dep-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 32 y 799.",
+            "dep_inputs": {
+              "dep-039-p1": "32"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"32\") + BigInt(\"783\"));",
+            "output_value": "815",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"815\", se esperaba \"831\"",
+            "start_s": 0.063962,
+            "gen_finish_s": 0.331601,
+            "finish_s": 0.490412,
+            "release_s": 0.490412,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

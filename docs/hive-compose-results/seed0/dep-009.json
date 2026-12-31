@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-009",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-cromosomas-mosca-0",
+      "arithmetic": "aritmetica-test-0098"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-009-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos cromosomas posee la mosca del vinagre? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "8"
+      },
+      {
+        "id": "dep-009-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} + 569?",
+        "depends_on": ["dep-009-p1"],
+        "gold_answer": "577"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.370126,
+        "first_released_s": 0.370126,
+        "first_correct_s": 0.370126,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas posee la mosca del vinagre? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.062269,
+            "finish_s": 0.062269,
+            "release_s": 0.370126,
+            "tokens_generated": 1
+          },
+          "dep-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 569?",
+            "dep_inputs": {
+              "dep-009-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"556\"));",
+            "output_value": "564",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"564\", se esperaba \"577\"",
+            "start_s": 0.062313,
+            "gen_finish_s": 0.270707,
+            "finish_s": 0.369988,
+            "release_s": 0.370126,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.379338,
+        "first_released_s": 0.379338,
+        "first_correct_s": 0.379338,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas posee la mosca del vinagre? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.05725,
+            "finish_s": 0.05725,
+            "release_s": 0.379338,
+            "tokens_generated": 1
+          },
+          "dep-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 569?",
+            "dep_inputs": {
+              "dep-009-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"556\"));",
+            "output_value": "564",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"564\", se esperaba \"577\"",
+            "start_s": 0.057289,
+            "gen_finish_s": 0.27174,
+            "finish_s": 0.379216,
+            "release_s": 0.379338,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.401675,
+        "first_released_s": 0.401675,
+        "first_correct_s": 0.401675,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas posee la mosca del vinagre? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.073324,
+            "finish_s": 0.073324,
+            "release_s": 0.401675,
+            "tokens_generated": 1
+          },
+          "dep-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 569?",
+            "dep_inputs": {
+              "dep-009-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"556\"));",
+            "output_value": "564",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"564\", se esperaba \"577\"",
+            "start_s": 0.073374,
+            "gen_finish_s": 0.298615,
+            "finish_s": 0.401557,
+            "release_s": 0.401675,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.565683,
+        "first_released_s": 0.074668,
+        "first_correct_s": 0.074668,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas posee la mosca del vinagre? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.074668,
+            "finish_s": 0.074668,
+            "release_s": 0.074668,
+            "tokens_generated": 1
+          },
+          "dep-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 569?",
+            "dep_inputs": {
+              "dep-009-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"556\"));",
+            "output_value": "564",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"564\", se esperaba \"577\"",
+            "start_s": 0.074714,
+            "gen_finish_s": 0.344605,
+            "finish_s": 0.565683,
+            "release_s": 0.565683,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.408347,
+        "first_released_s": 0.060255,
+        "first_correct_s": 0.060255,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas posee la mosca del vinagre? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.060255,
+            "finish_s": 0.060255,
+            "release_s": 0.060255,
+            "tokens_generated": 1
+          },
+          "dep-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 569?",
+            "dep_inputs": {
+              "dep-009-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"556\"));",
+            "output_value": "564",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"564\", se esperaba \"577\"",
+            "start_s": 0.060329,
+            "gen_finish_s": 0.305994,
+            "finish_s": 0.408347,
+            "release_s": 0.408347,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.464956,
+        "first_released_s": 0.077506,
+        "first_correct_s": 0.077506,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas posee la mosca del vinagre? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.077506,
+            "finish_s": 0.077506,
+            "release_s": 0.077506,
+            "tokens_generated": 1
+          },
+          "dep-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 569?",
+            "dep_inputs": {
+              "dep-009-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"556\"));",
+            "output_value": "564",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"564\", se esperaba \"577\"",
+            "start_s": 0.077552,
+            "gen_finish_s": 0.353708,
+            "finish_s": 0.464956,
+            "release_s": 0.464956,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.289684,
+        "first_released_s": 0.042208,
+        "first_correct_s": 0.042208,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas posee la mosca del vinagre? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.042208,
+            "finish_s": 0.042208,
+            "release_s": 0.042208,
+            "tokens_generated": 1
+          },
+          "dep-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 569?",
+            "dep_inputs": {
+              "dep-009-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"556\"));",
+            "output_value": "564",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"564\", se esperaba \"577\"",
+            "start_s": 0.042246,
+            "gen_finish_s": 0.195518,
+            "finish_s": 0.289684,
+            "release_s": 0.289684,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.389572,
+        "first_released_s": 0.052228,
+        "first_correct_s": 0.052228,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas posee la mosca del vinagre? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.052228,
+            "finish_s": 0.052228,
+            "release_s": 0.052228,
+            "tokens_generated": 1
+          },
+          "dep-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 569?",
+            "dep_inputs": {
+              "dep-009-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"556\"));",
+            "output_value": "564",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"564\", se esperaba \"577\"",
+            "start_s": 0.052274,
+            "gen_finish_s": 0.296429,
+            "finish_s": 0.389572,
+            "release_s": 0.389572,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.400641,
+        "first_released_s": 0.069384,
+        "first_correct_s": 0.069384,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-009-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos cromosomas posee la mosca del vinagre? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 6e-6,
+            "gen_finish_s": 0.069384,
+            "finish_s": 0.069384,
+            "release_s": 0.069384,
+            "tokens_generated": 1
+          },
+          "dep-009-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 8 + 569?",
+            "dep_inputs": {
+              "dep-009-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"556\"));",
+            "output_value": "564",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"564\", se esperaba \"577\"",
+            "start_s": 0.069427,
+            "gen_finish_s": 0.301894,
+            "finish_s": 0.400641,
+            "release_s": 0.400641,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

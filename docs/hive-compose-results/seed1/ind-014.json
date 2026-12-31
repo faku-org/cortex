@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-014",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-meiosis-0",
+      "arithmetic": "aritmetica-test-0072"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-014-p1",
+        "module": "biology",
+        "prompt": "¿Qué división celular produce gametos? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "meiosis"
+      },
+      {
+        "id": "ind-014-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da 550 menos 529?",
+        "depends_on": [],
+        "gold_answer": "21"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.435722,
+        "first_released_s": 0.110542,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-014-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué división celular produce gametos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>opamento",
+            "output_value": "opamento",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"opamento\", se esperaba \"meiosis\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.110542,
+            "finish_s": 0.110542,
+            "release_s": 0.110542,
+            "tokens_generated": 3
+          },
+          "ind-014-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 550 menos 529?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"550\") - BigInt(\"38\"));",
+            "output_value": "512",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"512\", se esperaba \"21\"",
+            "start_s": 0.110593,
+            "gen_finish_s": 0.327743,
+            "finish_s": 0.435722,
+            "release_s": 0.435722,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

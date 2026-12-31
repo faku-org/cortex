@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-004",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-alas-mariposa-0",
+      "arithmetic": "aritmetica-test-0088"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-004-p1",
+        "module": "biology",
+        "prompt": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "4"
+      },
+      {
+        "id": "dep-004-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} más 124?",
+        "depends_on": ["dep-004-p1"],
+        "gold_answer": "128"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.500564,
+        "first_released_s": 0.061302,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-004-p1": {
+            "module": "biology",
+            "prompt_used": "Una mariposa, ¿cuántas alas tiene? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"8\", se esperaba \"4\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.061302,
+            "finish_s": 0.061302,
+            "release_s": 0.061302,
+            "tokens_generated": 1
+          },
+          "dep-004-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 8 más 124?",
+            "dep_inputs": {
+              "dep-004-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\" 124\"));",
+            "output_value": "132",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"132\", se esperaba \"128\"",
+            "start_s": 0.061377,
+            "gen_finish_s": 0.370478,
+            "finish_s": 0.500564,
+            "release_s": 0.500564,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

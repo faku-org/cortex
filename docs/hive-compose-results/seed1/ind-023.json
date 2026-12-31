@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-023",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-pulmones-organo-0",
+      "arithmetic": "aritmetica-test-0069"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-023-p1",
+        "module": "biology",
+        "prompt": "¿Qué órganos realizan el intercambio de gases en el cuerpo humano? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "pulmones"
+      },
+      {
+        "id": "ind-023-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 65615782703104 + 3103775762265758.",
+        "depends_on": [],
+        "gold_answer": "3169391544968862"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.608315,
+        "first_released_s": 0.148558,
+        "first_correct_s": 0.148558,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órganos realizan el intercambio de gases en el cuerpo humano? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.148558,
+            "finish_s": 0.148558,
+            "release_s": 0.148558,
+            "tokens_generated": 4
+          },
+          "ind-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 65615782703104 + 3103775762265758.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"61578272703104\") + BigInt(\"3103775762265758\"));",
+            "output_value": "3165354034968862",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"3165354034968862\", se esperaba \"3169391544968862\"",
+            "start_s": 0.148607,
+            "gen_finish_s": 0.502095,
+            "finish_s": 0.608315,
+            "release_s": 0.608315,
+            "tokens_generated": 26
+          }
+        }
+      }
+    }
+  }
+}

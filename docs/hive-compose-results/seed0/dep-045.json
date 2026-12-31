@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-045",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-toracicas-0",
+      "arithmetic": "aritmetica-test-0002"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-045-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "12"
+      },
+      {
+        "id": "dep-045-p2",
+        "module": "arithmetic",
+        "prompt": "Restá 14 a {dep}.",
+        "depends_on": ["dep-045-p1"],
+        "gold_answer": "-2"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.344894,
+        "first_released_s": 0.344894,
+        "first_correct_s": 0.344894,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-045-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.057678,
+            "finish_s": 0.057678,
+            "release_s": 0.344894,
+            "tokens_generated": 1
+          },
+          "dep-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 14 a 12.",
+            "dep_inputs": {
+              "dep-045-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"14\") - BigInt(\"14\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-2\"",
+            "start_s": 0.057721,
+            "gen_finish_s": 0.251109,
+            "finish_s": 0.344766,
+            "release_s": 0.344894,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.413415,
+        "first_released_s": 0.413415,
+        "first_correct_s": 0.413415,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-045-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.061938,
+            "finish_s": 0.061938,
+            "release_s": 0.413415,
+            "tokens_generated": 1
+          },
+          "dep-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 14 a 12.",
+            "dep_inputs": {
+              "dep-045-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"14\") - BigInt(\"14\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-2\"",
+            "start_s": 0.062118,
+            "gen_finish_s": 0.306806,
+            "finish_s": 0.413293,
+            "release_s": 0.413415,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.445104,
+        "first_released_s": 0.445104,
+        "first_correct_s": 0.445104,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-045-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.067858,
+            "finish_s": 0.067858,
+            "release_s": 0.445104,
+            "tokens_generated": 1
+          },
+          "dep-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 14 a 12.",
+            "dep_inputs": {
+              "dep-045-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"14\") - BigInt(\"14\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-2\"",
+            "start_s": 0.067902,
+            "gen_finish_s": 0.32214,
+            "finish_s": 0.444988,
+            "release_s": 0.445104,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.275579,
+        "first_released_s": 0.043421,
+        "first_correct_s": 0.043421,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-045-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.043421,
+            "finish_s": 0.043421,
+            "release_s": 0.043421,
+            "tokens_generated": 1
+          },
+          "dep-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 14 a 12.",
+            "dep_inputs": {
+              "dep-045-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"14\") - BigInt(\"14\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-2\"",
+            "start_s": 0.043458,
+            "gen_finish_s": 0.177904,
+            "finish_s": 0.275579,
+            "release_s": 0.275579,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.379206,
+        "first_released_s": 0.069463,
+        "first_correct_s": 0.069463,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-045-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.069463,
+            "finish_s": 0.069463,
+            "release_s": 0.069463,
+            "tokens_generated": 1
+          },
+          "dep-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 14 a 12.",
+            "dep_inputs": {
+              "dep-045-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"14\") - BigInt(\"14\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-2\"",
+            "start_s": 0.06951,
+            "gen_finish_s": 0.280736,
+            "finish_s": 0.379206,
+            "release_s": 0.379206,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.336869,
+        "first_released_s": 0.063462,
+        "first_correct_s": 0.063462,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-045-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.063462,
+            "finish_s": 0.063462,
+            "release_s": 0.063462,
+            "tokens_generated": 1
+          },
+          "dep-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 14 a 12.",
+            "dep_inputs": {
+              "dep-045-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"14\") - BigInt(\"14\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-2\"",
+            "start_s": 0.063506,
+            "gen_finish_s": 0.236576,
+            "finish_s": 0.336869,
+            "release_s": 0.336869,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.305414,
+        "first_released_s": 0.045495,
+        "first_correct_s": 0.045495,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-045-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.045495,
+            "finish_s": 0.045495,
+            "release_s": 0.045495,
+            "tokens_generated": 1
+          },
+          "dep-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 14 a 12.",
+            "dep_inputs": {
+              "dep-045-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"14\") - BigInt(\"14\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-2\"",
+            "start_s": 0.045541,
+            "gen_finish_s": 0.201845,
+            "finish_s": 0.305414,
+            "release_s": 0.305414,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.358024,
+        "first_released_s": 0.055026,
+        "first_correct_s": 0.055026,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-045-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.055026,
+            "finish_s": 0.055026,
+            "release_s": 0.055026,
+            "tokens_generated": 1
+          },
+          "dep-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 14 a 12.",
+            "dep_inputs": {
+              "dep-045-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"14\") - BigInt(\"14\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-2\"",
+            "start_s": 0.055069,
+            "gen_finish_s": 0.260805,
+            "finish_s": 0.358024,
+            "release_s": 0.358024,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.428424,
+        "first_released_s": 0.06966,
+        "first_correct_s": 0.06966,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-045-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.06966,
+            "finish_s": 0.06966,
+            "release_s": 0.06966,
+            "tokens_generated": 1
+          },
+          "dep-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Restá 14 a 12.",
+            "dep_inputs": {
+              "dep-045-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"14\") - BigInt(\"14\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-2\"",
+            "start_s": 0.069699,
+            "gen_finish_s": 0.305031,
+            "finish_s": 0.428424,
+            "release_s": 0.428424,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

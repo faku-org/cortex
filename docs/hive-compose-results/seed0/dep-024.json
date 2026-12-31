@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-024",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-ventriculos-corazon-0",
+      "arithmetic": "aritmetica-test-0146"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-024-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "2"
+      },
+      {
+        "id": "dep-024-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} - 242?",
+        "depends_on": ["dep-024-p1"],
+        "gold_answer": "-240"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.392917,
+        "first_released_s": 0.392917,
+        "first_correct_s": 0.392917,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-024-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.078321,
+            "finish_s": 0.078321,
+            "release_s": 0.392917,
+            "tokens_generated": 1
+          },
+          "dep-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 242?",
+            "dep_inputs": {
+              "dep-024-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"130\"));",
+            "output_value": "-128",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-128\", se esperaba \"-240\"",
+            "start_s": 0.078357,
+            "gen_finish_s": 0.30241,
+            "finish_s": 0.392797,
+            "release_s": 0.392917,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.399012,
+        "first_released_s": 0.399012,
+        "first_correct_s": 0.399012,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-024-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.061919,
+            "finish_s": 0.061919,
+            "release_s": 0.399012,
+            "tokens_generated": 1
+          },
+          "dep-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 242?",
+            "dep_inputs": {
+              "dep-024-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"130\"));",
+            "output_value": "-128",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-128\", se esperaba \"-240\"",
+            "start_s": 0.061993,
+            "gen_finish_s": 0.291806,
+            "finish_s": 0.398893,
+            "release_s": 0.399012,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.418479,
+        "first_released_s": 0.418479,
+        "first_correct_s": 0.418479,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-024-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.057721,
+            "finish_s": 0.057721,
+            "release_s": 0.418479,
+            "tokens_generated": 1
+          },
+          "dep-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 242?",
+            "dep_inputs": {
+              "dep-024-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"130\"));",
+            "output_value": "-128",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-128\", se esperaba \"-240\"",
+            "start_s": 0.057788,
+            "gen_finish_s": 0.272216,
+            "finish_s": 0.418328,
+            "release_s": 0.418479,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.289086,
+        "first_released_s": 0.042064,
+        "first_correct_s": 0.042064,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-024-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.042064,
+            "finish_s": 0.042064,
+            "release_s": 0.042064,
+            "tokens_generated": 1
+          },
+          "dep-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 242?",
+            "dep_inputs": {
+              "dep-024-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"130\"));",
+            "output_value": "-128",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-128\", se esperaba \"-240\"",
+            "start_s": 0.042103,
+            "gen_finish_s": 0.188411,
+            "finish_s": 0.289086,
+            "release_s": 0.289086,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.41991,
+        "first_released_s": 0.072434,
+        "first_correct_s": 0.072434,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-024-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.072434,
+            "finish_s": 0.072434,
+            "release_s": 0.072434,
+            "tokens_generated": 1
+          },
+          "dep-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 242?",
+            "dep_inputs": {
+              "dep-024-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"130\"));",
+            "output_value": "-128",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-128\", se esperaba \"-240\"",
+            "start_s": 0.072474,
+            "gen_finish_s": 0.312721,
+            "finish_s": 0.41991,
+            "release_s": 0.41991,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.371837,
+        "first_released_s": 0.061683,
+        "first_correct_s": 0.061683,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-024-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.061683,
+            "finish_s": 0.061683,
+            "release_s": 0.061683,
+            "tokens_generated": 1
+          },
+          "dep-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 242?",
+            "dep_inputs": {
+              "dep-024-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"130\"));",
+            "output_value": "-128",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-128\", se esperaba \"-240\"",
+            "start_s": 0.061728,
+            "gen_finish_s": 0.259793,
+            "finish_s": 0.371837,
+            "release_s": 0.371837,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.32873,
+        "first_released_s": 0.061868,
+        "first_correct_s": 0.061868,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-024-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.061868,
+            "finish_s": 0.061868,
+            "release_s": 0.061868,
+            "tokens_generated": 1
+          },
+          "dep-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 242?",
+            "dep_inputs": {
+              "dep-024-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"130\"));",
+            "output_value": "-128",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-128\", se esperaba \"-240\"",
+            "start_s": 0.061953,
+            "gen_finish_s": 0.231662,
+            "finish_s": 0.32873,
+            "release_s": 0.32873,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.428637,
+        "first_released_s": 0.076375,
+        "first_correct_s": 0.076375,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-024-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.076375,
+            "finish_s": 0.076375,
+            "release_s": 0.076375,
+            "tokens_generated": 1
+          },
+          "dep-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 242?",
+            "dep_inputs": {
+              "dep-024-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"130\"));",
+            "output_value": "-128",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-128\", se esperaba \"-240\"",
+            "start_s": 0.076437,
+            "gen_finish_s": 0.332338,
+            "finish_s": 0.428637,
+            "release_s": 0.428637,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.387424,
+        "first_released_s": 0.053411,
+        "first_correct_s": 0.053411,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-024-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos ventrículos tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.053411,
+            "finish_s": 0.053411,
+            "release_s": 0.053411,
+            "tokens_generated": 1
+          },
+          "dep-024-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 - 242?",
+            "dep_inputs": {
+              "dep-024-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"2\") - BigInt(\"130\"));",
+            "output_value": "-128",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-128\", se esperaba \"-240\"",
+            "start_s": 0.053447,
+            "gen_finish_s": 0.289394,
+            "finish_s": 0.387424,
+            "release_s": 0.387424,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

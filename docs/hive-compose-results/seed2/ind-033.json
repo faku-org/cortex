@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-033",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-traduccion-0",
+      "arithmetic": "aritmetica-test-0071"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-033-p1",
+        "module": "biology",
+        "prompt": "¿Qué etapa ocurre en el ribosoma y produce proteínas? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "traduccion"
+      },
+      {
+        "id": "ind-033-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 671329930638669 más 58998943390599?",
+        "depends_on": [],
+        "gold_answer": "730328874029268"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.781621,
+        "first_released_s": 0.098898,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-033-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué etapa ocurre en el ribosoma y produce proteínas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|> yummy",
+            "output_value": " yummy",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"yummy\", se esperaba \"traduccion\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.098898,
+            "finish_s": 0.098898,
+            "release_s": 0.098898,
+            "tokens_generated": 2
+          },
+          "ind-033-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 671329930638669 más 58998943390599?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"671329930638\") + BigInt(\"58998943390599\"));",
+            "output_value": "59670273321237",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"59670273321237\", se esperaba \"730328874029268\"",
+            "start_s": 0.09897,
+            "gen_finish_s": 0.602845,
+            "finish_s": 0.781621,
+            "release_s": 0.781621,
+            "tokens_generated": 25
+          }
+        }
+      }
+    }
+  }
+}

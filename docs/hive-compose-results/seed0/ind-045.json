@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-045",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-pancreas-0",
+      "arithmetic": "aritmetica-test-0113"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-045-p1",
+        "module": "biology",
+        "prompt": "La insulina es producida por el... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "pancreas"
+      },
+      {
+        "id": "ind-045-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá 7343345486473294 y 48439099217651.",
+        "depends_on": [],
+        "gold_answer": "7391784585690945"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 1.013375,
+        "first_released_s": 1.013375,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-045-p1": {
+            "module": "biology",
+            "prompt_used": "La insulina es producida por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulm all over.",
+            "output_value": "pulm all over.",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulm all over.\", se esperaba \"pancreas\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.309885,
+            "finish_s": 0.309885,
+            "release_s": 1.013375,
+            "tokens_generated": 6
+          },
+          "ind-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 7343345486473294 y 48439099217651.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"73433454864294\") + BigInt(\"48439099217651\"));",
+            "output_value": "121872554081945",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"121872554081945\", se esperaba \"7391784585690945\"",
+            "start_s": 0.309972,
+            "gen_finish_s": 0.879258,
+            "finish_s": 1.013254,
+            "release_s": 1.013375,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.698679,
+        "first_released_s": 0.698679,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-045-p1": {
+            "module": "biology",
+            "prompt_used": "La insulina es producida por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulm all over.",
+            "output_value": "pulm all over.",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulm all over.\", se esperaba \"pancreas\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.205765,
+            "finish_s": 0.205765,
+            "release_s": 0.698679,
+            "tokens_generated": 6
+          },
+          "ind-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 7343345486473294 y 48439099217651.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"73433454864294\") + BigInt(\"48439099217651\"));",
+            "output_value": "121872554081945",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"121872554081945\", se esperaba \"7391784585690945\"",
+            "start_s": 0.205829,
+            "gen_finish_s": 0.576474,
+            "finish_s": 0.698552,
+            "release_s": 0.698679,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.654736,
+        "first_released_s": 0.654736,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-045-p1": {
+            "module": "biology",
+            "prompt_used": "La insulina es producida por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulm all over.",
+            "output_value": "pulm all over.",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulm all over.\", se esperaba \"pancreas\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.201184,
+            "finish_s": 0.201184,
+            "release_s": 0.654736,
+            "tokens_generated": 6
+          },
+          "ind-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 7343345486473294 y 48439099217651.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"73433454864294\") + BigInt(\"48439099217651\"));",
+            "output_value": "121872554081945",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"121872554081945\", se esperaba \"7391784585690945\"",
+            "start_s": 0.201243,
+            "gen_finish_s": 0.550481,
+            "finish_s": 0.654595,
+            "release_s": 0.654736,
+            "tokens_generated": 26
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.72168,
+        "first_released_s": 0.225759,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-045-p1": {
+            "module": "biology",
+            "prompt_used": "La insulina es producida por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulm all over.",
+            "output_value": "pulm all over.",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulm all over.\", se esperaba \"pancreas\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.225759,
+            "finish_s": 0.225759,
+            "release_s": 0.225759,
+            "tokens_generated": 6
+          },
+          "ind-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 7343345486473294 y 48439099217651.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"73433454864294\") + BigInt(\"48439099217651\"));",
+            "output_value": "121872554081945",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"121872554081945\", se esperaba \"7391784585690945\"",
+            "start_s": 0.225799,
+            "gen_finish_s": 0.628509,
+            "finish_s": 0.72168,
+            "release_s": 0.72168,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.762195,
+        "first_released_s": 0.254934,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-045-p1": {
+            "module": "biology",
+            "prompt_used": "La insulina es producida por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulm all over.",
+            "output_value": "pulm all over.",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulm all over.\", se esperaba \"pancreas\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.254934,
+            "finish_s": 0.254934,
+            "release_s": 0.254934,
+            "tokens_generated": 6
+          },
+          "ind-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 7343345486473294 y 48439099217651.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"73433454864294\") + BigInt(\"48439099217651\"));",
+            "output_value": "121872554081945",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"121872554081945\", se esperaba \"7391784585690945\"",
+            "start_s": 0.254994,
+            "gen_finish_s": 0.646447,
+            "finish_s": 0.762195,
+            "release_s": 0.762195,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.597315,
+        "first_released_s": 0.185475,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-045-p1": {
+            "module": "biology",
+            "prompt_used": "La insulina es producida por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulm all over.",
+            "output_value": "pulm all over.",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulm all over.\", se esperaba \"pancreas\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.185475,
+            "finish_s": 0.185475,
+            "release_s": 0.185475,
+            "tokens_generated": 6
+          },
+          "ind-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 7343345486473294 y 48439099217651.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"73433454864294\") + BigInt(\"48439099217651\"));",
+            "output_value": "121872554081945",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"121872554081945\", se esperaba \"7391784585690945\"",
+            "start_s": 0.185514,
+            "gen_finish_s": 0.507694,
+            "finish_s": 0.597315,
+            "release_s": 0.597315,
+            "tokens_generated": 26
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.497064,
+        "first_released_s": 0.215071,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-045-p1": {
+            "module": "biology",
+            "prompt_used": "La insulina es producida por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulm all over.",
+            "output_value": "pulm all over.",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulm all over.\", se esperaba \"pancreas\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.215071,
+            "finish_s": 0.215071,
+            "release_s": 0.215071,
+            "tokens_generated": 6
+          },
+          "ind-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 7343345486473294 y 48439099217651.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"73433454864294\") + BigInt(\"48439099217651\"));",
+            "output_value": "121872554081945",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"121872554081945\", se esperaba \"7391784585690945\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.404006,
+            "finish_s": 0.497064,
+            "release_s": 0.497064,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.661072,
+        "first_released_s": 0.298123,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-045-p1": {
+            "module": "biology",
+            "prompt_used": "La insulina es producida por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulm all over.",
+            "output_value": "pulm all over.",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulm all over.\", se esperaba \"pancreas\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.298123,
+            "finish_s": 0.298123,
+            "release_s": 0.298123,
+            "tokens_generated": 6
+          },
+          "ind-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 7343345486473294 y 48439099217651.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"73433454864294\") + BigInt(\"48439099217651\"));",
+            "output_value": "121872554081945",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"121872554081945\", se esperaba \"7391784585690945\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.560519,
+            "finish_s": 0.661072,
+            "release_s": 0.661072,
+            "tokens_generated": 26
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.623705,
+        "first_released_s": 0.280464,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-045-p1": {
+            "module": "biology",
+            "prompt_used": "La insulina es producida por el... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulm all over.",
+            "output_value": "pulm all over.",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulm all over.\", se esperaba \"pancreas\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.280464,
+            "finish_s": 0.280464,
+            "release_s": 0.280464,
+            "tokens_generated": 6
+          },
+          "ind-045-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 7343345486473294 y 48439099217651.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"73433454864294\") + BigInt(\"48439099217651\"));",
+            "output_value": "121872554081945",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"121872554081945\", se esperaba \"7391784585690945\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.527884,
+            "finish_s": 0.623705,
+            "release_s": 0.623705,
+            "tokens_generated": 26
+          }
+        }
+      }
+    }
+  }
+}

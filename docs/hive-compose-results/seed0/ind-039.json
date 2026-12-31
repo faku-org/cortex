@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-039",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-leucocitos-0",
+      "arithmetic": "aritmetica-test-0059"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-039-p1",
+        "module": "biology",
+        "prompt": "Los glóbulos blancos también se denominan... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "leucocitos"
+      },
+      {
+        "id": "ind-039-p2",
+        "module": "arithmetic",
+        "prompt": "Multiplicá 3171152 por 43847733.",
+        "depends_on": [],
+        "gold_answer": "139047826198416"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.591752,
+        "first_released_s": 0.591752,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-039-p1": {
+            "module": "biology",
+            "prompt_used": "Los glóbulos blancos también se denominan... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"leucocitos\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.170433,
+            "finish_s": 0.170433,
+            "release_s": 0.591752,
+            "tokens_generated": 4
+          },
+          "ind-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 3171152 por 43847733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4752\") * BigInt(\"43847733\"));",
+            "output_value": "208364427216",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"208364427216\", se esperaba \"139047826198416\"",
+            "start_s": 0.170481,
+            "gen_finish_s": 0.465735,
+            "finish_s": 0.591507,
+            "release_s": 0.591752,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.554621,
+        "first_released_s": 0.554621,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-039-p1": {
+            "module": "biology",
+            "prompt_used": "Los glóbulos blancos también se denominan... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"leucocitos\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.146905,
+            "finish_s": 0.146905,
+            "release_s": 0.554621,
+            "tokens_generated": 4
+          },
+          "ind-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 3171152 por 43847733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4752\") * BigInt(\"43847733\"));",
+            "output_value": "208364427216",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"208364427216\", se esperaba \"139047826198416\"",
+            "start_s": 0.146961,
+            "gen_finish_s": 0.443536,
+            "finish_s": 0.554507,
+            "release_s": 0.554621,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.642735,
+        "first_released_s": 0.642735,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-039-p1": {
+            "module": "biology",
+            "prompt_used": "Los glóbulos blancos también se denominan... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"leucocitos\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.166995,
+            "finish_s": 0.166995,
+            "release_s": 0.642735,
+            "tokens_generated": 4
+          },
+          "ind-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 3171152 por 43847733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4752\") * BigInt(\"43847733\"));",
+            "output_value": "208364427216",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"208364427216\", se esperaba \"139047826198416\"",
+            "start_s": 0.167061,
+            "gen_finish_s": 0.509304,
+            "finish_s": 0.64253,
+            "release_s": 0.642735,
+            "tokens_generated": 19
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.797858,
+        "first_released_s": 0.182103,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-039-p1": {
+            "module": "biology",
+            "prompt_used": "Los glóbulos blancos también se denominan... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"leucocitos\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.182103,
+            "finish_s": 0.182103,
+            "release_s": 0.182103,
+            "tokens_generated": 4
+          },
+          "ind-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 3171152 por 43847733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4752\") * BigInt(\"43847733\"));",
+            "output_value": "208364427216",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"208364427216\", se esperaba \"139047826198416\"",
+            "start_s": 0.182216,
+            "gen_finish_s": 0.610038,
+            "finish_s": 0.797858,
+            "release_s": 0.797858,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.580607,
+        "first_released_s": 0.17963,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-039-p1": {
+            "module": "biology",
+            "prompt_used": "Los glóbulos blancos también se denominan... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"leucocitos\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.17963,
+            "finish_s": 0.17963,
+            "release_s": 0.17963,
+            "tokens_generated": 4
+          },
+          "ind-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 3171152 por 43847733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4752\") * BigInt(\"43847733\"));",
+            "output_value": "208364427216",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"208364427216\", se esperaba \"139047826198416\"",
+            "start_s": 0.179681,
+            "gen_finish_s": 0.479999,
+            "finish_s": 0.580607,
+            "release_s": 0.580607,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.511217,
+        "first_released_s": 0.179943,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-039-p1": {
+            "module": "biology",
+            "prompt_used": "Los glóbulos blancos también se denominan... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"leucocitos\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.179943,
+            "finish_s": 0.179943,
+            "release_s": 0.179943,
+            "tokens_generated": 4
+          },
+          "ind-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 3171152 por 43847733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4752\") * BigInt(\"43847733\"));",
+            "output_value": "208364427216",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"208364427216\", se esperaba \"139047826198416\"",
+            "start_s": 0.179983,
+            "gen_finish_s": 0.422014,
+            "finish_s": 0.511217,
+            "release_s": 0.511217,
+            "tokens_generated": 19
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.365727,
+        "first_released_s": 0.135953,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-039-p1": {
+            "module": "biology",
+            "prompt_used": "Los glóbulos blancos también se denominan... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"leucocitos\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.135953,
+            "finish_s": 0.135953,
+            "release_s": 0.135953,
+            "tokens_generated": 4
+          },
+          "ind-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 3171152 por 43847733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4752\") * BigInt(\"43847733\"));",
+            "output_value": "208364427216",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"208364427216\", se esperaba \"139047826198416\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.262139,
+            "finish_s": 0.365727,
+            "release_s": 0.365727,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.598735,
+        "first_released_s": 0.252244,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-039-p1": {
+            "module": "biology",
+            "prompt_used": "Los glóbulos blancos también se denominan... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"leucocitos\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.252244,
+            "finish_s": 0.252244,
+            "release_s": 0.252244,
+            "tokens_generated": 4
+          },
+          "ind-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 3171152 por 43847733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4752\") * BigInt(\"43847733\"));",
+            "output_value": "208364427216",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"208364427216\", se esperaba \"139047826198416\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.494244,
+            "finish_s": 0.598735,
+            "release_s": 0.598735,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.487084,
+        "first_released_s": 0.200195,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-039-p1": {
+            "module": "biology",
+            "prompt_used": "Los glóbulos blancos también se denominan... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>fecundacion",
+            "output_value": "fecundacion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"fecundacion\", se esperaba \"leucocitos\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.200195,
+            "finish_s": 0.200195,
+            "release_s": 0.200195,
+            "tokens_generated": 4
+          },
+          "ind-039-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 3171152 por 43847733.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4752\") * BigInt(\"43847733\"));",
+            "output_value": "208364427216",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"208364427216\", se esperaba \"139047826198416\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.381085,
+            "finish_s": 0.487084,
+            "release_s": 0.487084,
+            "tokens_generated": 19
+          }
+        }
+      }
+    }
+  }
+}

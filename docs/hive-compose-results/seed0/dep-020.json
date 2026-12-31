@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-020",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-toracicas-0",
+      "arithmetic": "aritmetica-test-0044"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-020-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "12"
+      },
+      {
+        "id": "dep-020-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} más 263?",
+        "depends_on": ["dep-020-p1"],
+        "gold_answer": "275"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.435986,
+        "first_released_s": 0.435986,
+        "first_correct_s": 0.435986,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-020-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.068211,
+            "finish_s": 0.068211,
+            "release_s": 0.435986,
+            "tokens_generated": 1
+          },
+          "dep-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 12 más 263?",
+            "dep_inputs": {
+              "dep-020-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"12\") + BigInt(\"24\"));",
+            "output_value": "36",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"36\", se esperaba \"275\"",
+            "start_s": 0.068253,
+            "gen_finish_s": 0.333242,
+            "finish_s": 0.435856,
+            "release_s": 0.435986,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.3984,
+        "first_released_s": 0.3984,
+        "first_correct_s": 0.3984,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-020-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.08645,
+            "finish_s": 0.08645,
+            "release_s": 0.3984,
+            "tokens_generated": 1
+          },
+          "dep-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 12 más 263?",
+            "dep_inputs": {
+              "dep-020-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"12\") + BigInt(\"24\"));",
+            "output_value": "36",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"36\", se esperaba \"275\"",
+            "start_s": 0.086504,
+            "gen_finish_s": 0.29016,
+            "finish_s": 0.398274,
+            "release_s": 0.3984,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.433567,
+        "first_released_s": 0.433567,
+        "first_correct_s": 0.433567,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-020-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.064833,
+            "finish_s": 0.064833,
+            "release_s": 0.433567,
+            "tokens_generated": 1
+          },
+          "dep-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 12 más 263?",
+            "dep_inputs": {
+              "dep-020-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"12\") + BigInt(\"24\"));",
+            "output_value": "36",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"36\", se esperaba \"275\"",
+            "start_s": 0.06491,
+            "gen_finish_s": 0.302958,
+            "finish_s": 0.433354,
+            "release_s": 0.433567,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.28652,
+        "first_released_s": 0.041141,
+        "first_correct_s": 0.041141,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-020-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.041141,
+            "finish_s": 0.041141,
+            "release_s": 0.041141,
+            "tokens_generated": 1
+          },
+          "dep-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 12 más 263?",
+            "dep_inputs": {
+              "dep-020-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"12\") + BigInt(\"24\"));",
+            "output_value": "36",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"36\", se esperaba \"275\"",
+            "start_s": 0.04118,
+            "gen_finish_s": 0.186616,
+            "finish_s": 0.28652,
+            "release_s": 0.28652,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.352538,
+        "first_released_s": 0.063036,
+        "first_correct_s": 0.063036,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-020-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.063036,
+            "finish_s": 0.063036,
+            "release_s": 0.063036,
+            "tokens_generated": 1
+          },
+          "dep-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 12 más 263?",
+            "dep_inputs": {
+              "dep-020-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"12\") + BigInt(\"24\"));",
+            "output_value": "36",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"36\", se esperaba \"275\"",
+            "start_s": 0.063077,
+            "gen_finish_s": 0.250477,
+            "finish_s": 0.352538,
+            "release_s": 0.352538,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.373711,
+        "first_released_s": 0.045975,
+        "first_correct_s": 0.045975,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-020-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.045975,
+            "finish_s": 0.045975,
+            "release_s": 0.045975,
+            "tokens_generated": 1
+          },
+          "dep-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 12 más 263?",
+            "dep_inputs": {
+              "dep-020-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"12\") + BigInt(\"24\"));",
+            "output_value": "36",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"36\", se esperaba \"275\"",
+            "start_s": 0.04602,
+            "gen_finish_s": 0.253174,
+            "finish_s": 0.373711,
+            "release_s": 0.373711,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.273821,
+        "first_released_s": 0.038867,
+        "first_correct_s": 0.038867,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-020-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.038867,
+            "finish_s": 0.038867,
+            "release_s": 0.038867,
+            "tokens_generated": 1
+          },
+          "dep-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 12 más 263?",
+            "dep_inputs": {
+              "dep-020-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"12\") + BigInt(\"24\"));",
+            "output_value": "36",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"36\", se esperaba \"275\"",
+            "start_s": 0.038901,
+            "gen_finish_s": 0.182457,
+            "finish_s": 0.273821,
+            "release_s": 0.273821,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.435199,
+        "first_released_s": 0.079215,
+        "first_correct_s": 0.079215,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-020-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.079215,
+            "finish_s": 0.079215,
+            "release_s": 0.079215,
+            "tokens_generated": 1
+          },
+          "dep-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 12 más 263?",
+            "dep_inputs": {
+              "dep-020-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"12\") + BigInt(\"24\"));",
+            "output_value": "36",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"36\", se esperaba \"275\"",
+            "start_s": 0.079255,
+            "gen_finish_s": 0.33734,
+            "finish_s": 0.435199,
+            "release_s": 0.435199,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.402451,
+        "first_released_s": 0.062607,
+        "first_correct_s": 0.062607,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-020-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras torácicas tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>12",
+            "output_value": "12",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-5,
+            "gen_finish_s": 0.062607,
+            "finish_s": 0.062607,
+            "release_s": 0.062607,
+            "tokens_generated": 1
+          },
+          "dep-020-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 12 más 263?",
+            "dep_inputs": {
+              "dep-020-p1": "12"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"12\") + BigInt(\"24\"));",
+            "output_value": "36",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"36\", se esperaba \"275\"",
+            "start_s": 0.06267,
+            "gen_finish_s": 0.308047,
+            "finish_s": 0.402451,
+            "release_s": 0.402451,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

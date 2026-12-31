@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-023",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-huesos-mano-0",
+      "arithmetic": "aritmetica-test-0112"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-023-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "27"
+      },
+      {
+        "id": "dep-023-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} × 2.",
+        "depends_on": ["dep-023-p1"],
+        "gold_answer": "54"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.429704,
+        "first_released_s": 0.429704,
+        "first_correct_s": 0.429704,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.068136,
+            "finish_s": 0.068136,
+            "release_s": 0.429704,
+            "tokens_generated": 1
+          },
+          "dep-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 27 × 2.",
+            "dep_inputs": {
+              "dep-023-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") * BigInt(\"2\"));",
+            "output_value": "54",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.068174,
+            "gen_finish_s": 0.316374,
+            "finish_s": 0.429272,
+            "release_s": 0.429704,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.364924,
+        "first_released_s": 0.364924,
+        "first_correct_s": 0.364924,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.051053,
+            "finish_s": 0.051053,
+            "release_s": 0.364924,
+            "tokens_generated": 1
+          },
+          "dep-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 27 × 2.",
+            "dep_inputs": {
+              "dep-023-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") * BigInt(\"2\"));",
+            "output_value": "54",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.051107,
+            "gen_finish_s": 0.25603,
+            "finish_s": 0.364819,
+            "release_s": 0.364924,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.40632,
+        "first_released_s": 0.40632,
+        "first_correct_s": 0.40632,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.060645,
+            "finish_s": 0.060645,
+            "release_s": 0.40632,
+            "tokens_generated": 1
+          },
+          "dep-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 27 × 2.",
+            "dep_inputs": {
+              "dep-023-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") * BigInt(\"2\"));",
+            "output_value": "54",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.060694,
+            "gen_finish_s": 0.299064,
+            "finish_s": 0.406221,
+            "release_s": 0.40632,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.282995,
+        "first_released_s": 0.042714,
+        "first_correct_s": 0.042714,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.042714,
+            "finish_s": 0.042714,
+            "release_s": 0.042714,
+            "tokens_generated": 1
+          },
+          "dep-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 27 × 2.",
+            "dep_inputs": {
+              "dep-023-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") * BigInt(\"2\"));",
+            "output_value": "54",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.042753,
+            "gen_finish_s": 0.188741,
+            "finish_s": 0.282995,
+            "release_s": 0.282995,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.425501,
+        "first_released_s": 0.076737,
+        "first_correct_s": 0.076737,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.076737,
+            "finish_s": 0.076737,
+            "release_s": 0.076737,
+            "tokens_generated": 1
+          },
+          "dep-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 27 × 2.",
+            "dep_inputs": {
+              "dep-023-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") * BigInt(\"2\"));",
+            "output_value": "54",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.076777,
+            "gen_finish_s": 0.329341,
+            "finish_s": 0.425501,
+            "release_s": 0.425501,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.396569,
+        "first_released_s": 0.063798,
+        "first_correct_s": 0.063798,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.063798,
+            "finish_s": 0.063798,
+            "release_s": 0.063798,
+            "tokens_generated": 1
+          },
+          "dep-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 27 × 2.",
+            "dep_inputs": {
+              "dep-023-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") * BigInt(\"2\"));",
+            "output_value": "54",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.063849,
+            "gen_finish_s": 0.271,
+            "finish_s": 0.396569,
+            "release_s": 0.396569,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.325589,
+        "first_released_s": 0.04683,
+        "first_correct_s": 0.04683,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-5,
+            "gen_finish_s": 0.04683,
+            "finish_s": 0.04683,
+            "release_s": 0.04683,
+            "tokens_generated": 1
+          },
+          "dep-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 27 × 2.",
+            "dep_inputs": {
+              "dep-023-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") * BigInt(\"2\"));",
+            "output_value": "54",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.046867,
+            "gen_finish_s": 0.201941,
+            "finish_s": 0.325589,
+            "release_s": 0.325589,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.403981,
+        "first_released_s": 0.056966,
+        "first_correct_s": 0.056966,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.056966,
+            "finish_s": 0.056966,
+            "release_s": 0.056966,
+            "tokens_generated": 1
+          },
+          "dep-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 27 × 2.",
+            "dep_inputs": {
+              "dep-023-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") * BigInt(\"2\"));",
+            "output_value": "54",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.057004,
+            "gen_finish_s": 0.297973,
+            "finish_s": 0.403981,
+            "release_s": 0.403981,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.412337,
+        "first_released_s": 0.071789,
+        "first_correct_s": 0.071789,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-023-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos huesos tiene una mano humana? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>27",
+            "output_value": "27",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.071789,
+            "finish_s": 0.071789,
+            "release_s": 0.071789,
+            "tokens_generated": 1
+          },
+          "dep-023-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 27 × 2.",
+            "dep_inputs": {
+              "dep-023-p1": "27"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"27\") * BigInt(\"2\"));",
+            "output_value": "54",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.071834,
+            "gen_finish_s": 0.318144,
+            "finish_s": 0.412337,
+            "release_s": 0.412337,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

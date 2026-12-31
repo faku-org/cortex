@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-040",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-eritrocitos-0",
+      "arithmetic": "aritmetica-test-0117"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-040-p1",
+        "module": "biology",
+        "prompt": "¿Cómo se llaman los glóbulos rojos? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "eritrocitos"
+      },
+      {
+        "id": "ind-040-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 887428840436296332 + 66022333849534.",
+        "depends_on": [],
+        "gold_answer": "887494862770145866"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.771106,
+        "first_released_s": 0.233997,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llaman los glóbulos rojos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>leucocitos",
+            "output_value": "leucocitos",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"leucocitos\", se esperaba \"eritrocitos\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.233997,
+            "finish_s": 0.233997,
+            "release_s": 0.233997,
+            "tokens_generated": 5
+          },
+          "ind-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 887428840436296332 + 66022333849534.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"887428840436296\") + BigInt(\"66022333849534\"));",
+            "output_value": "953451174285830",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"953451174285830\", se esperaba \"887494862770145866\"",
+            "start_s": 0.234049,
+            "gen_finish_s": 0.643348,
+            "finish_s": 0.771106,
+            "release_s": 0.771106,
+            "tokens_generated": 25
+          }
+        }
+      }
+    }
+  }
+}

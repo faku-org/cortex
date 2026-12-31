@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-034",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-tentaculos-pulpo-0",
+      "arithmetic": "aritmetica-test-0026"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-034-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "8"
+      },
+      {
+        "id": "dep-034-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} - 317.",
+        "depends_on": ["dep-034-p1"],
+        "gold_answer": "-309"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.416842,
+        "first_released_s": 0.416842,
+        "first_correct_s": 0.416842,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-034-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.071695,
+            "finish_s": 0.071695,
+            "release_s": 0.416842,
+            "tokens_generated": 1
+          },
+          "dep-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 - 317.",
+            "dep_inputs": {
+              "dep-034-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"86\"));",
+            "output_value": "-78",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-78\", se esperaba \"-309\"",
+            "start_s": 0.07175,
+            "gen_finish_s": 0.328004,
+            "finish_s": 0.416681,
+            "release_s": 0.416842,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.326828,
+        "first_released_s": 0.326828,
+        "first_correct_s": 0.326828,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-034-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.048961,
+            "finish_s": 0.048961,
+            "release_s": 0.326828,
+            "tokens_generated": 1
+          },
+          "dep-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 - 317.",
+            "dep_inputs": {
+              "dep-034-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"86\"));",
+            "output_value": "-78",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-78\", se esperaba \"-309\"",
+            "start_s": 0.049022,
+            "gen_finish_s": 0.225422,
+            "finish_s": 0.326696,
+            "release_s": 0.326828,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.359265,
+        "first_released_s": 0.359265,
+        "first_correct_s": 0.359265,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-034-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.061343,
+            "finish_s": 0.061343,
+            "release_s": 0.359265,
+            "tokens_generated": 1
+          },
+          "dep-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 - 317.",
+            "dep_inputs": {
+              "dep-034-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"86\"));",
+            "output_value": "-78",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-78\", se esperaba \"-309\"",
+            "start_s": 0.06139,
+            "gen_finish_s": 0.262346,
+            "finish_s": 0.359146,
+            "release_s": 0.359265,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.264783,
+        "first_released_s": 0.038039,
+        "first_correct_s": 0.038039,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-034-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.038039,
+            "finish_s": 0.038039,
+            "release_s": 0.038039,
+            "tokens_generated": 1
+          },
+          "dep-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 - 317.",
+            "dep_inputs": {
+              "dep-034-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"86\"));",
+            "output_value": "-78",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-78\", se esperaba \"-309\"",
+            "start_s": 0.038073,
+            "gen_finish_s": 0.173551,
+            "finish_s": 0.264783,
+            "release_s": 0.264783,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.347436,
+        "first_released_s": 0.052901,
+        "first_correct_s": 0.052901,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-034-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.052901,
+            "finish_s": 0.052901,
+            "release_s": 0.052901,
+            "tokens_generated": 1
+          },
+          "dep-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 - 317.",
+            "dep_inputs": {
+              "dep-034-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"86\"));",
+            "output_value": "-78",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-78\", se esperaba \"-309\"",
+            "start_s": 0.052939,
+            "gen_finish_s": 0.249344,
+            "finish_s": 0.347436,
+            "release_s": 0.347436,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.38994,
+        "first_released_s": 0.048799,
+        "first_correct_s": 0.048799,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-034-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.048799,
+            "finish_s": 0.048799,
+            "release_s": 0.048799,
+            "tokens_generated": 1
+          },
+          "dep-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 - 317.",
+            "dep_inputs": {
+              "dep-034-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"86\"));",
+            "output_value": "-78",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-78\", se esperaba \"-309\"",
+            "start_s": 0.048867,
+            "gen_finish_s": 0.263834,
+            "finish_s": 0.38994,
+            "release_s": 0.38994,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.296774,
+        "first_released_s": 0.042035,
+        "first_correct_s": 0.042035,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-034-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.042035,
+            "finish_s": 0.042035,
+            "release_s": 0.042035,
+            "tokens_generated": 1
+          },
+          "dep-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 - 317.",
+            "dep_inputs": {
+              "dep-034-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"86\"));",
+            "output_value": "-78",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-78\", se esperaba \"-309\"",
+            "start_s": 0.042079,
+            "gen_finish_s": 0.192751,
+            "finish_s": 0.296774,
+            "release_s": 0.296774,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.339911,
+        "first_released_s": 0.054536,
+        "first_correct_s": 0.054536,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-034-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.054536,
+            "finish_s": 0.054536,
+            "release_s": 0.054536,
+            "tokens_generated": 1
+          },
+          "dep-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 - 317.",
+            "dep_inputs": {
+              "dep-034-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"86\"));",
+            "output_value": "-78",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-78\", se esperaba \"-309\"",
+            "start_s": 0.054572,
+            "gen_finish_s": 0.246067,
+            "finish_s": 0.339911,
+            "release_s": 0.339911,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.352246,
+        "first_released_s": 0.054881,
+        "first_correct_s": 0.054881,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-034-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de tentáculos de un pulpo? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.054881,
+            "finish_s": 0.054881,
+            "release_s": 0.054881,
+            "tokens_generated": 1
+          },
+          "dep-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 - 317.",
+            "dep_inputs": {
+              "dep-034-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") - BigInt(\"86\"));",
+            "output_value": "-78",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-78\", se esperaba \"-309\"",
+            "start_s": 0.054939,
+            "gen_finish_s": 0.255265,
+            "finish_s": 0.352246,
+            "release_s": 0.352246,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

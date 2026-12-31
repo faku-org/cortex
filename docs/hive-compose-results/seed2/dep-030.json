@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-030",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-patas-escorpion-0",
+      "arithmetic": "aritmetica-test-0010"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-030-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "8"
+      },
+      {
+        "id": "dep-030-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá {dep} × 9.",
+        "depends_on": ["dep-030-p1"],
+        "gold_answer": "72"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.360843,
+        "first_released_s": 0.059238,
+        "first_correct_s": 0.059238,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-030-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de un escorpión? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.059238,
+            "finish_s": 0.059238,
+            "release_s": 0.059238,
+            "tokens_generated": 1
+          },
+          "dep-030-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 8 × 9.",
+            "dep_inputs": {
+              "dep-030-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") * BigInt(\"9\"));",
+            "output_value": "72",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.059285,
+            "gen_finish_s": 0.262506,
+            "finish_s": 0.360843,
+            "release_s": 0.360843,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

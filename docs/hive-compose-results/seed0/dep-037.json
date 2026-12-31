@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-037",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-dientes-leche-0",
+      "arithmetic": "aritmetica-test-0124"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-037-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "20"
+      },
+      {
+        "id": "dep-037-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} × 5?",
+        "depends_on": ["dep-037-p1"],
+        "gold_answer": "100"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.346522,
+        "first_released_s": 0.346522,
+        "first_correct_s": 0.346522,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-037-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.054882,
+            "finish_s": 0.054882,
+            "release_s": 0.346522,
+            "tokens_generated": 1
+          },
+          "dep-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 20 × 5?",
+            "dep_inputs": {
+              "dep-037-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") * BigInt(\"5\"));",
+            "output_value": "100",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.05492,
+            "gen_finish_s": 0.247393,
+            "finish_s": 0.346396,
+            "release_s": 0.346522,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.314095,
+        "first_released_s": 0.314095,
+        "first_correct_s": 0.314095,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-037-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.042436,
+            "finish_s": 0.042436,
+            "release_s": 0.314095,
+            "tokens_generated": 1
+          },
+          "dep-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 20 × 5?",
+            "dep_inputs": {
+              "dep-037-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") * BigInt(\"5\"));",
+            "output_value": "100",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.042484,
+            "gen_finish_s": 0.218042,
+            "finish_s": 0.313924,
+            "release_s": 0.314095,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.418781,
+        "first_released_s": 0.418781,
+        "first_correct_s": 0.418781,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-037-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.061781,
+            "finish_s": 0.061781,
+            "release_s": 0.418781,
+            "tokens_generated": 1
+          },
+          "dep-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 20 × 5?",
+            "dep_inputs": {
+              "dep-037-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") * BigInt(\"5\"));",
+            "output_value": "100",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.061846,
+            "gen_finish_s": 0.312703,
+            "finish_s": 0.41864,
+            "release_s": 0.418781,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.274836,
+        "first_released_s": 0.038414,
+        "first_correct_s": 0.038414,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-037-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.038414,
+            "finish_s": 0.038414,
+            "release_s": 0.038414,
+            "tokens_generated": 1
+          },
+          "dep-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 20 × 5?",
+            "dep_inputs": {
+              "dep-037-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") * BigInt(\"5\"));",
+            "output_value": "100",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.038451,
+            "gen_finish_s": 0.173867,
+            "finish_s": 0.274836,
+            "release_s": 0.274836,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.33242,
+        "first_released_s": 0.05039,
+        "first_correct_s": 0.05039,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-037-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.05039,
+            "finish_s": 0.05039,
+            "release_s": 0.05039,
+            "tokens_generated": 1
+          },
+          "dep-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 20 × 5?",
+            "dep_inputs": {
+              "dep-037-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") * BigInt(\"5\"));",
+            "output_value": "100",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.050426,
+            "gen_finish_s": 0.241429,
+            "finish_s": 0.33242,
+            "release_s": 0.33242,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.402347,
+        "first_released_s": 0.059971,
+        "first_correct_s": 0.059971,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-037-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.059971,
+            "finish_s": 0.059971,
+            "release_s": 0.059971,
+            "tokens_generated": 1
+          },
+          "dep-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 20 × 5?",
+            "dep_inputs": {
+              "dep-037-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") * BigInt(\"5\"));",
+            "output_value": "100",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.060051,
+            "gen_finish_s": 0.295872,
+            "finish_s": 0.402347,
+            "release_s": 0.402347,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.318657,
+        "first_released_s": 0.046703,
+        "first_correct_s": 0.046703,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-037-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.046703,
+            "finish_s": 0.046703,
+            "release_s": 0.046703,
+            "tokens_generated": 1
+          },
+          "dep-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 20 × 5?",
+            "dep_inputs": {
+              "dep-037-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") * BigInt(\"5\"));",
+            "output_value": "100",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.046771,
+            "gen_finish_s": 0.217793,
+            "finish_s": 0.318657,
+            "release_s": 0.318657,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.349824,
+        "first_released_s": 0.0685,
+        "first_correct_s": 0.0685,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-037-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.0685,
+            "finish_s": 0.0685,
+            "release_s": 0.0685,
+            "tokens_generated": 1
+          },
+          "dep-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 20 × 5?",
+            "dep_inputs": {
+              "dep-037-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") * BigInt(\"5\"));",
+            "output_value": "100",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.068538,
+            "gen_finish_s": 0.256691,
+            "finish_s": 0.349824,
+            "release_s": 0.349824,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.352613,
+        "first_released_s": 0.056528,
+        "first_correct_s": 0.056528,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-037-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-5,
+            "gen_finish_s": 0.056528,
+            "finish_s": 0.056528,
+            "release_s": 0.056528,
+            "tokens_generated": 1
+          },
+          "dep-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 20 × 5?",
+            "dep_inputs": {
+              "dep-037-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") * BigInt(\"5\"));",
+            "output_value": "100",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.056572,
+            "gen_finish_s": 0.255372,
+            "finish_s": 0.352613,
+            "release_s": 0.352613,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

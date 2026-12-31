@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-037",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-dientes-leche-0",
+      "arithmetic": "aritmetica-test-0124"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-037-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "20"
+      },
+      {
+        "id": "dep-037-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} × 5?",
+        "depends_on": ["dep-037-p1"],
+        "gold_answer": "100"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.425596,
+        "first_released_s": 0.068026,
+        "first_correct_s": 0.068026,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-037-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos dientes de leche tiene un niño? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>20",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.068026,
+            "finish_s": 0.068026,
+            "release_s": 0.068026,
+            "tokens_generated": 1
+          },
+          "dep-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 20 × 5?",
+            "dep_inputs": {
+              "dep-037-p1": "20"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"20\") * BigInt(\"5\"));",
+            "output_value": "100",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.068066,
+            "gen_finish_s": 0.323338,
+            "finish_s": 0.425596,
+            "release_s": 0.425596,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

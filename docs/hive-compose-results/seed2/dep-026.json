@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-026",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-pulmones-0",
+      "arithmetic": "aritmetica-test-0030"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-026-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "2"
+      },
+      {
+        "id": "dep-026-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} - 202?",
+        "depends_on": ["dep-026-p1"],
+        "gold_answer": "-200"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.42663,
+        "first_released_s": 0.082373,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-026-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"4\", se esperaba \"2\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.082373,
+            "finish_s": 0.082373,
+            "release_s": 0.082373,
+            "tokens_generated": 1
+          },
+          "dep-026-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 4 - 202?",
+            "dep_inputs": {
+              "dep-026-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"489\") - BigInt(\"202\"));",
+            "output_value": "287",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"287\", se esperaba \"-200\"",
+            "start_s": 0.082442,
+            "gen_finish_s": 0.296709,
+            "finish_s": 0.42663,
+            "release_s": 0.42663,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-016",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-almidon-0",
+      "arithmetic": "aritmetica-test-0063"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-016-p1",
+        "module": "biology",
+        "prompt": "¿Qué carbohidrato de reserva se encuentra en las papas? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "almidon"
+      },
+      {
+        "id": "ind-016-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 9531923704553138 + 926854388179288884.",
+        "depends_on": [],
+        "gold_answer": "936386311883842022"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.677053,
+        "first_released_s": 0.158524,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-016-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué carbohidrato de reserva se encuentra en las papas? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>clorofila",
+            "output_value": "clorofila",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"clorofila\", se esperaba \"almidon\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.158524,
+            "finish_s": 0.158524,
+            "release_s": 0.158524,
+            "tokens_generated": 4
+          },
+          "ind-016-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 9531923704553138 + 926854388179288884.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"9531923704513853\") + BigInt(\"926854388179288884\"));",
+            "output_value": "936386311883802737",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"936386311883802737\", se esperaba \"936386311883842022\"",
+            "start_s": 0.158568,
+            "gen_finish_s": 0.559607,
+            "finish_s": 0.677053,
+            "release_s": 0.677053,
+            "tokens_generated": 29
+          }
+        }
+      }
+    }
+  }
+}

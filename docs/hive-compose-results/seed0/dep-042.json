@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-042",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-patas-arana-0",
+      "arithmetic": "aritmetica-test-0034"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-042-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "8"
+      },
+      {
+        "id": "dep-042-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá {dep} y 506.",
+        "depends_on": ["dep-042-p1"],
+        "gold_answer": "514"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.329113,
+        "first_released_s": 0.329113,
+        "first_correct_s": 0.329113,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.052797,
+            "finish_s": 0.052797,
+            "release_s": 0.329113,
+            "tokens_generated": 1
+          },
+          "dep-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 8 y 506.",
+            "dep_inputs": {
+              "dep-042-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"50\"));",
+            "output_value": "58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"58\", se esperaba \"514\"",
+            "start_s": 0.052848,
+            "gen_finish_s": 0.24067,
+            "finish_s": 0.328987,
+            "release_s": 0.329113,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.339711,
+        "first_released_s": 0.339711,
+        "first_correct_s": 0.339711,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.0459,
+            "finish_s": 0.0459,
+            "release_s": 0.339711,
+            "tokens_generated": 1
+          },
+          "dep-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 8 y 506.",
+            "dep_inputs": {
+              "dep-042-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"50\"));",
+            "output_value": "58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"58\", se esperaba \"514\"",
+            "start_s": 0.045952,
+            "gen_finish_s": 0.226109,
+            "finish_s": 0.339589,
+            "release_s": 0.339711,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.428812,
+        "first_released_s": 0.428812,
+        "first_correct_s": 0.428812,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.071909,
+            "finish_s": 0.071909,
+            "release_s": 0.428812,
+            "tokens_generated": 1
+          },
+          "dep-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 8 y 506.",
+            "dep_inputs": {
+              "dep-042-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"50\"));",
+            "output_value": "58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"58\", se esperaba \"514\"",
+            "start_s": 0.071949,
+            "gen_finish_s": 0.30267,
+            "finish_s": 0.428673,
+            "release_s": 0.428812,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.266607,
+        "first_released_s": 0.037572,
+        "first_correct_s": 0.037572,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.037572,
+            "finish_s": 0.037572,
+            "release_s": 0.037572,
+            "tokens_generated": 1
+          },
+          "dep-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 8 y 506.",
+            "dep_inputs": {
+              "dep-042-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"50\"));",
+            "output_value": "58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"58\", se esperaba \"514\"",
+            "start_s": 0.037608,
+            "gen_finish_s": 0.173556,
+            "finish_s": 0.266607,
+            "release_s": 0.266607,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.370896,
+        "first_released_s": 0.069872,
+        "first_correct_s": 0.069872,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.069872,
+            "finish_s": 0.069872,
+            "release_s": 0.069872,
+            "tokens_generated": 1
+          },
+          "dep-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 8 y 506.",
+            "dep_inputs": {
+              "dep-042-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"50\"));",
+            "output_value": "58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"58\", se esperaba \"514\"",
+            "start_s": 0.069936,
+            "gen_finish_s": 0.272142,
+            "finish_s": 0.370896,
+            "release_s": 0.370896,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.385007,
+        "first_released_s": 0.052575,
+        "first_correct_s": 0.052575,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.052575,
+            "finish_s": 0.052575,
+            "release_s": 0.052575,
+            "tokens_generated": 1
+          },
+          "dep-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 8 y 506.",
+            "dep_inputs": {
+              "dep-042-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"50\"));",
+            "output_value": "58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"58\", se esperaba \"514\"",
+            "start_s": 0.052643,
+            "gen_finish_s": 0.282677,
+            "finish_s": 0.385007,
+            "release_s": 0.385007,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.295796,
+        "first_released_s": 0.04722,
+        "first_correct_s": 0.04722,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 6e-6,
+            "gen_finish_s": 0.04722,
+            "finish_s": 0.04722,
+            "release_s": 0.04722,
+            "tokens_generated": 1
+          },
+          "dep-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 8 y 506.",
+            "dep_inputs": {
+              "dep-042-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"50\"));",
+            "output_value": "58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"58\", se esperaba \"514\"",
+            "start_s": 0.047255,
+            "gen_finish_s": 0.201717,
+            "finish_s": 0.295796,
+            "release_s": 0.295796,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.342153,
+        "first_released_s": 0.054272,
+        "first_correct_s": 0.054272,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.054272,
+            "finish_s": 0.054272,
+            "release_s": 0.054272,
+            "tokens_generated": 1
+          },
+          "dep-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 8 y 506.",
+            "dep_inputs": {
+              "dep-042-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"50\"));",
+            "output_value": "58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"58\", se esperaba \"514\"",
+            "start_s": 0.054309,
+            "gen_finish_s": 0.248803,
+            "finish_s": 0.342153,
+            "release_s": 0.342153,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.441771,
+        "first_released_s": 0.056785,
+        "first_correct_s": 0.056785,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de patas de una araña? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>8",
+            "output_value": "8",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.056785,
+            "finish_s": 0.056785,
+            "release_s": 0.056785,
+            "tokens_generated": 1
+          },
+          "dep-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 8 y 506.",
+            "dep_inputs": {
+              "dep-042-p1": "8"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"8\") + BigInt(\"50\"));",
+            "output_value": "58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"58\", se esperaba \"514\"",
+            "start_s": 0.056828,
+            "gen_finish_s": 0.319531,
+            "finish_s": 0.441771,
+            "release_s": 0.441771,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

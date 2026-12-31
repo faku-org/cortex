@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-012",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-cloroplasto-0",
+      "arithmetic": "aritmetica-test-0007"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-012-p1",
+        "module": "biology",
+        "prompt": "¿Qué orgánulo capta la luz solar para producir glucosa? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "cloroplasto"
+      },
+      {
+        "id": "ind-012-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuál es el resto de dividir 8^283 por 64421?",
+        "depends_on": [],
+        "gold_answer": "11936"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.789175,
+        "first_released_s": 0.789175,
+        "first_correct_s": 0.789175,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-012-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo capta la luz solar para producir glucosa? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>cloropnameo",
+            "output_value": "cloropnameo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"cloropnameo\", se esperaba \"cloroplasto\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.128015,
+            "finish_s": 0.128015,
+            "release_s": 0.789175,
+            "tokens_generated": 5
+          },
+          "ind-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 8^283 por 64421?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <283; i++) r = (r * 8n) % 64421n;\nreturn String(r);",
+            "output_value": "11936",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.128053,
+            "gen_finish_s": 0.673273,
+            "finish_s": 0.789074,
+            "release_s": 0.789175,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.785321,
+        "first_released_s": 0.785321,
+        "first_correct_s": 0.785321,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-012-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo capta la luz solar para producir glucosa? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>cloropnameo",
+            "output_value": "cloropnameo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"cloropnameo\", se esperaba \"cloroplasto\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.183429,
+            "finish_s": 0.183429,
+            "release_s": 0.785321,
+            "tokens_generated": 5
+          },
+          "ind-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 8^283 por 64421?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <283; i++) r = (r * 8n) % 64421n;\nreturn String(r);",
+            "output_value": "11936",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.183472,
+            "gen_finish_s": 0.690373,
+            "finish_s": 0.785192,
+            "release_s": 0.785321,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.914758,
+        "first_released_s": 0.914758,
+        "first_correct_s": 0.914758,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-012-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo capta la luz solar para producir glucosa? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>cloropnameo",
+            "output_value": "cloropnameo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"cloropnameo\", se esperaba \"cloroplasto\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.196589,
+            "finish_s": 0.196589,
+            "release_s": 0.914758,
+            "tokens_generated": 5
+          },
+          "ind-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 8^283 por 64421?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <283; i++) r = (r * 8n) % 64421n;\nreturn String(r);",
+            "output_value": "11936",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.196644,
+            "gen_finish_s": 0.813915,
+            "finish_s": 0.91463,
+            "release_s": 0.914758,
+            "tokens_generated": 40
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.838796,
+        "first_released_s": 0.168633,
+        "first_correct_s": 0.838796,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-012-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo capta la luz solar para producir glucosa? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>cloropnameo",
+            "output_value": "cloropnameo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"cloropnameo\", se esperaba \"cloroplasto\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.168633,
+            "finish_s": 0.168633,
+            "release_s": 0.168633,
+            "tokens_generated": 5
+          },
+          "ind-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 8^283 por 64421?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <283; i++) r = (r * 8n) % 64421n;\nreturn String(r);",
+            "output_value": "11936",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.168683,
+            "gen_finish_s": 0.738579,
+            "finish_s": 0.838796,
+            "release_s": 0.838796,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.571042,
+        "first_released_s": 0.122848,
+        "first_correct_s": 0.571042,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-012-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo capta la luz solar para producir glucosa? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>cloropnameo",
+            "output_value": "cloropnameo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"cloropnameo\", se esperaba \"cloroplasto\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.122848,
+            "finish_s": 0.122848,
+            "release_s": 0.122848,
+            "tokens_generated": 5
+          },
+          "ind-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 8^283 por 64421?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <283; i++) r = (r * 8n) % 64421n;\nreturn String(r);",
+            "output_value": "11936",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.122888,
+            "gen_finish_s": 0.480592,
+            "finish_s": 0.571042,
+            "release_s": 0.571042,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.911552,
+        "first_released_s": 0.221521,
+        "first_correct_s": 0.911552,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-012-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo capta la luz solar para producir glucosa? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>cloropnameo",
+            "output_value": "cloropnameo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"cloropnameo\", se esperaba \"cloroplasto\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.221521,
+            "finish_s": 0.221521,
+            "release_s": 0.221521,
+            "tokens_generated": 5
+          },
+          "ind-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 8^283 por 64421?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <283; i++) r = (r * 8n) % 64421n;\nreturn String(r);",
+            "output_value": "11936",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.22156,
+            "gen_finish_s": 0.823403,
+            "finish_s": 0.911552,
+            "release_s": 0.911552,
+            "tokens_generated": 40
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.955914,
+        "first_released_s": 0.322142,
+        "first_correct_s": 0.955914,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-012-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo capta la luz solar para producir glucosa? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>cloropnameo",
+            "output_value": "cloropnameo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"cloropnameo\", se esperaba \"cloroplasto\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.322142,
+            "finish_s": 0.322142,
+            "release_s": 0.322142,
+            "tokens_generated": 5
+          },
+          "ind-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 8^283 por 64421?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <283; i++) r = (r * 8n) % 64421n;\nreturn String(r);",
+            "output_value": "11936",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.850259,
+            "finish_s": 0.955914,
+            "release_s": 0.955914,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.835077,
+        "first_released_s": 0.258632,
+        "first_correct_s": 0.835077,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-012-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo capta la luz solar para producir glucosa? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>cloropnameo",
+            "output_value": "cloropnameo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"cloropnameo\", se esperaba \"cloroplasto\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.258632,
+            "finish_s": 0.258632,
+            "release_s": 0.258632,
+            "tokens_generated": 5
+          },
+          "ind-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 8^283 por 64421?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <283; i++) r = (r * 8n) % 64421n;\nreturn String(r);",
+            "output_value": "11936",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.718204,
+            "finish_s": 0.835077,
+            "release_s": 0.835077,
+            "tokens_generated": 40
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.887801,
+        "first_released_s": 0.250417,
+        "first_correct_s": 0.887801,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-012-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué orgánulo capta la luz solar para producir glucosa? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>cloropnameo",
+            "output_value": "cloropnameo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"cloropnameo\", se esperaba \"cloroplasto\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.250417,
+            "finish_s": 0.250417,
+            "release_s": 0.250417,
+            "tokens_generated": 5
+          },
+          "ind-012-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuál es el resto de dividir 8^283 por 64421?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <283; i++) r = (r * 8n) % 64421n;\nreturn String(r);",
+            "output_value": "11936",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.756695,
+            "finish_s": 0.887801,
+            "release_s": 0.887801,
+            "tokens_generated": 40
+          }
+        }
+      }
+    }
+  }
+}

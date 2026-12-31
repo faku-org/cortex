@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-041",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-estoma-0",
+      "arithmetic": "aritmetica-test-0011"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-041-p1",
+        "module": "biology",
+        "prompt": "¿Qué poro de la hoja permite el intercambio de gases? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "estoma"
+      },
+      {
+        "id": "ind-041-p2",
+        "module": "arithmetic",
+        "prompt": "Multiplicá 658396 por 107988.",
+        "depends_on": [],
+        "gold_answer": "71098867248"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.579935,
+        "first_released_s": 0.099875,
+        "first_correct_s": 0.099875,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué poro de la hoja permite el intercambio de gases? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>estoma",
+            "output_value": "estoma",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.099875,
+            "finish_s": 0.099875,
+            "release_s": 0.099875,
+            "tokens_generated": 2
+          },
+          "ind-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 658396 por 107988.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"658396\") * BigInt(\"107988\"));",
+            "output_value": "71098867248",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.099922,
+            "gen_finish_s": 0.434007,
+            "finish_s": 0.579935,
+            "release_s": 0.579935,
+            "tokens_generated": 19
+          }
+        }
+      }
+    }
+  }
+}

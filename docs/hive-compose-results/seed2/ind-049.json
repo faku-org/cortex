@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-049",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-osmosis-0",
+      "arithmetic": "aritmetica-test-0046"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-049-p1",
+        "module": "biology",
+        "prompt": "¿Cómo se llama la difusión del agua desde una zona hipotónica a una hipertónica? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "osmosis"
+      },
+      {
+        "id": "ind-049-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da 441 más 848?",
+        "depends_on": [],
+        "gold_answer": "1289"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.528528,
+        "first_released_s": 0.109208,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-049-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la difusión del agua desde una zona hipotónica a una hipertónica? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>hoja",
+            "output_value": "hoja",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"hoja\", se esperaba \"osmosis\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.109208,
+            "finish_s": 0.109208,
+            "release_s": 0.109208,
+            "tokens_generated": 2
+          },
+          "ind-049-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 441 más 848?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"446\") + BigInt(\"848\"));",
+            "output_value": "1294",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"1294\", se esperaba \"1289\"",
+            "start_s": 0.109273,
+            "gen_finish_s": 0.383396,
+            "finish_s": 0.528528,
+            "release_s": 0.528528,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

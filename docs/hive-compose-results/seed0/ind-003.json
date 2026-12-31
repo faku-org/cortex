@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-003",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-hemoglobina-0",
+      "arithmetic": "aritmetica-test-0083"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-003-p1",
+        "module": "biology",
+        "prompt": "El oxígeno viaja por la sangre unido a la... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "hemoglobina"
+      },
+      {
+        "id": "ind-003-p2",
+        "module": "arithmetic",
+        "prompt": "Multiplicá 5736396 por 80237232.",
+        "depends_on": [],
+        "gold_answer": "460272536695872"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.39821,
+        "first_released_s": 0.39821,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-003-p1": {
+            "module": "biology",
+            "prompt_used": "El oxígeno viaja por la sangre unido a la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"hemoglobina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.098434,
+            "finish_s": 0.098434,
+            "release_s": 0.39821,
+            "tokens_generated": 4
+          },
+          "ind-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 5736396 por 80237232.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5736396\") * BigInt(\"80 /232\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.098475,
+            "gen_finish_s": 0.292796,
+            "finish_s": 0.398102,
+            "release_s": 0.39821,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.580455,
+        "first_released_s": 0.580455,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-003-p1": {
+            "module": "biology",
+            "prompt_used": "El oxígeno viaja por la sangre unido a la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"hemoglobina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.190359,
+            "finish_s": 0.190359,
+            "release_s": 0.580455,
+            "tokens_generated": 4
+          },
+          "ind-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 5736396 por 80237232.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5736396\") * BigInt(\"80 /232\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.190405,
+            "gen_finish_s": 0.482941,
+            "finish_s": 0.580328,
+            "release_s": 0.580455,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.611284,
+        "first_released_s": 0.611284,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-003-p1": {
+            "module": "biology",
+            "prompt_used": "El oxígeno viaja por la sangre unido a la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"hemoglobina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.18492,
+            "finish_s": 0.18492,
+            "release_s": 0.611284,
+            "tokens_generated": 4
+          },
+          "ind-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 5736396 por 80237232.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5736396\") * BigInt(\"80 /232\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.184961,
+            "gen_finish_s": 0.510337,
+            "finish_s": 0.611143,
+            "release_s": 0.611284,
+            "tokens_generated": 19
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.547,
+        "first_released_s": 0.178431,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-003-p1": {
+            "module": "biology",
+            "prompt_used": "El oxígeno viaja por la sangre unido a la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"hemoglobina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.178431,
+            "finish_s": 0.178431,
+            "release_s": 0.178431,
+            "tokens_generated": 4
+          },
+          "ind-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 5736396 por 80237232.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5736396\") * BigInt(\"80 /232\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.178469,
+            "gen_finish_s": 0.454146,
+            "finish_s": 0.547,
+            "release_s": 0.547,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.377907,
+        "first_released_s": 0.104449,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-003-p1": {
+            "module": "biology",
+            "prompt_used": "El oxígeno viaja por la sangre unido a la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"hemoglobina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.104449,
+            "finish_s": 0.104449,
+            "release_s": 0.104449,
+            "tokens_generated": 4
+          },
+          "ind-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 5736396 por 80237232.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5736396\") * BigInt(\"80 /232\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.104484,
+            "gen_finish_s": 0.282085,
+            "finish_s": 0.377907,
+            "release_s": 0.377907,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.519711,
+        "first_released_s": 0.143411,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-003-p1": {
+            "module": "biology",
+            "prompt_used": "El oxígeno viaja por la sangre unido a la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"hemoglobina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.143411,
+            "finish_s": 0.143411,
+            "release_s": 0.143411,
+            "tokens_generated": 4
+          },
+          "ind-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 5736396 por 80237232.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5736396\") * BigInt(\"80 /232\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.143477,
+            "gen_finish_s": 0.424467,
+            "finish_s": 0.519711,
+            "release_s": 0.519711,
+            "tokens_generated": 19
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.371811,
+        "first_released_s": 0.137188,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-003-p1": {
+            "module": "biology",
+            "prompt_used": "El oxígeno viaja por la sangre unido a la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"hemoglobina\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.137188,
+            "finish_s": 0.137188,
+            "release_s": 0.137188,
+            "tokens_generated": 4
+          },
+          "ind-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 5736396 por 80237232.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5736396\") * BigInt(\"80 /232\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.0,
+            "gen_finish_s": 0.273366,
+            "finish_s": 0.371811,
+            "release_s": 0.371811,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.610048,
+        "first_released_s": 0.262068,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-003-p1": {
+            "module": "biology",
+            "prompt_used": "El oxígeno viaja por la sangre unido a la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"hemoglobina\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.262068,
+            "finish_s": 0.262068,
+            "release_s": 0.262068,
+            "tokens_generated": 4
+          },
+          "ind-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 5736396 por 80237232.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5736396\") * BigInt(\"80 /232\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.0,
+            "gen_finish_s": 0.505411,
+            "finish_s": 0.610048,
+            "release_s": 0.610048,
+            "tokens_generated": 19
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.544672,
+        "first_released_s": 0.200345,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-003-p1": {
+            "module": "biology",
+            "prompt_used": "El oxígeno viaja por la sangre unido a la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"hemoglobina\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.200345,
+            "finish_s": 0.200345,
+            "release_s": 0.200345,
+            "tokens_generated": 4
+          },
+          "ind-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 5736396 por 80237232.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5736396\") * BigInt(\"80 /232\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.0,
+            "gen_finish_s": 0.414147,
+            "finish_s": 0.544672,
+            "release_s": 0.544672,
+            "tokens_generated": 19
+          }
+        }
+      }
+    }
+  }
+}

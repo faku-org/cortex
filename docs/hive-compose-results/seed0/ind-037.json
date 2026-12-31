@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-037",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-citosina-guanina-0",
+      "arithmetic": "aritmetica-test-0019"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-037-p1",
+        "module": "biology",
+        "prompt": "En el ADN, la citosina se une con la... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "guanina"
+      },
+      {
+        "id": "ind-037-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto da 225503391 por 399462?",
+        "depends_on": [],
+        "gold_answer": "90080035575642"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.690673,
+        "first_released_s": 0.690673,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-037-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la citosina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"guanina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.167274,
+            "finish_s": 0.167274,
+            "release_s": 0.690673,
+            "tokens_generated": 3
+          },
+          "ind-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 225503391 por 399462?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"385833\") * BigInt(\"399 Lum\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.167349,
+            "gen_finish_s": 0.526851,
+            "finish_s": 0.690538,
+            "release_s": 0.690673,
+            "tokens_generated": 18
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.542041,
+        "first_released_s": 0.542041,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-037-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la citosina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"guanina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.146601,
+            "finish_s": 0.146601,
+            "release_s": 0.542041,
+            "tokens_generated": 3
+          },
+          "ind-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 225503391 por 399462?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"385833\") * BigInt(\"399 Lum\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.146642,
+            "gen_finish_s": 0.434533,
+            "finish_s": 0.541911,
+            "release_s": 0.542041,
+            "tokens_generated": 18
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.596887,
+        "first_released_s": 0.596887,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-037-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la citosina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"guanina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.13432,
+            "finish_s": 0.13432,
+            "release_s": 0.596887,
+            "tokens_generated": 3
+          },
+          "ind-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 225503391 por 399462?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"385833\") * BigInt(\"399 Lum\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.134396,
+            "gen_finish_s": 0.464188,
+            "finish_s": 0.596706,
+            "release_s": 0.596887,
+            "tokens_generated": 18
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.523549,
+        "first_released_s": 0.141872,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-037-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la citosina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"guanina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.141872,
+            "finish_s": 0.141872,
+            "release_s": 0.141872,
+            "tokens_generated": 3
+          },
+          "ind-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 225503391 por 399462?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"385833\") * BigInt(\"399 Lum\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.141935,
+            "gen_finish_s": 0.429025,
+            "finish_s": 0.523549,
+            "release_s": 0.523549,
+            "tokens_generated": 18
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.484459,
+        "first_released_s": 0.128704,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-037-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la citosina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"guanina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.128704,
+            "finish_s": 0.128704,
+            "release_s": 0.128704,
+            "tokens_generated": 3
+          },
+          "ind-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 225503391 por 399462?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"385833\") * BigInt(\"399 Lum\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.128763,
+            "gen_finish_s": 0.372807,
+            "finish_s": 0.484459,
+            "release_s": 0.484459,
+            "tokens_generated": 18
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.545679,
+        "first_released_s": 0.158421,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-037-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la citosina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"guanina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.158421,
+            "finish_s": 0.158421,
+            "release_s": 0.158421,
+            "tokens_generated": 3
+          },
+          "ind-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 225503391 por 399462?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"385833\") * BigInt(\"399 Lum\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.158462,
+            "gen_finish_s": 0.454745,
+            "finish_s": 0.545679,
+            "release_s": 0.545679,
+            "tokens_generated": 18
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.331743,
+        "first_released_s": 0.109269,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-037-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la citosina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"guanina\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.109269,
+            "finish_s": 0.109269,
+            "release_s": 0.109269,
+            "tokens_generated": 3
+          },
+          "ind-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 225503391 por 399462?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"385833\") * BigInt(\"399 Lum\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.0,
+            "gen_finish_s": 0.236257,
+            "finish_s": 0.331743,
+            "release_s": 0.331743,
+            "tokens_generated": 18
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.510347,
+        "first_released_s": 0.187458,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-037-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la citosina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"guanina\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.187458,
+            "finish_s": 0.187458,
+            "release_s": 0.187458,
+            "tokens_generated": 3
+          },
+          "ind-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 225503391 por 399462?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"385833\") * BigInt(\"399 Lum\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.0,
+            "gen_finish_s": 0.417674,
+            "finish_s": 0.510347,
+            "release_s": 0.510347,
+            "tokens_generated": 18
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.404025,
+        "first_released_s": 0.130652,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-037-p1": {
+            "module": "biology",
+            "prompt_used": "En el ADN, la citosina se une con la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>uracilo",
+            "output_value": "uracilo",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"uracilo\", se esperaba \"guanina\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.130652,
+            "finish_s": 0.130652,
+            "release_s": 0.130652,
+            "tokens_generated": 3
+          },
+          "ind-037-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto da 225503391 por 399462?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"385833\") * BigInt(\"399 Lum\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.0,
+            "gen_finish_s": 0.299463,
+            "finish_s": 0.404025,
+            "release_s": 0.404025,
+            "tokens_generated": 18
+          }
+        }
+      }
+    }
+  }
+}

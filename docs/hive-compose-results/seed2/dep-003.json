@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-003",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-cervicales-0",
+      "arithmetic": "aritmetica-test-0134"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-003-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "7"
+      },
+      {
+        "id": "dep-003-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} menos 13?",
+        "depends_on": ["dep-003-p1"],
+        "gold_answer": "-6"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.503102,
+        "first_released_s": 0.075922,
+        "first_correct_s": 0.075922,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-003-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.075922,
+            "finish_s": 0.075922,
+            "release_s": 0.075922,
+            "tokens_generated": 1
+          },
+          "dep-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 menos 13?",
+            "dep_inputs": {
+              "dep-003-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"13\") - BigInt(\"13\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-6\"",
+            "start_s": 0.075968,
+            "gen_finish_s": 0.372274,
+            "finish_s": 0.503102,
+            "release_s": 0.503102,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-022",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-auriculas-corazon-0",
+      "arithmetic": "aritmetica-test-0100"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-022-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "2"
+      },
+      {
+        "id": "dep-022-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es {dep} + 766?",
+        "depends_on": ["dep-022-p1"],
+        "gold_answer": "768"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.356353,
+        "first_released_s": 0.044252,
+        "first_correct_s": 0.044252,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-022-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas aurículas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>2",
+            "output_value": "2",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.044252,
+            "finish_s": 0.044252,
+            "release_s": 0.044252,
+            "tokens_generated": 1
+          },
+          "dep-022-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 2 + 766?",
+            "dep_inputs": {
+              "dep-022-p1": "2"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"22\") + BigInt(\"766\"));",
+            "output_value": "788",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"788\", se esperaba \"768\"",
+            "start_s": 0.044307,
+            "gen_finish_s": 0.256558,
+            "finish_s": 0.356353,
+            "release_s": 0.356353,
+            "tokens_generated": 16
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-031",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-glucosa-0",
+      "arithmetic": "aritmetica-test-0091"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-031-p1",
+        "module": "biology",
+        "prompt": "La principal fuente de energía de las células es la... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "glucosa"
+      },
+      {
+        "id": "ind-031-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 95^117 mod 48480.",
+        "depends_on": [],
+        "gold_answer": "32255"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.94367,
+        "first_released_s": 0.94367,
+        "first_correct_s": 0.94367,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-031-p1": {
+            "module": "biology",
+            "prompt_used": "La principal fuente de energía de las células es la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>glucosa",
+            "output_value": "glucosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.151181,
+            "finish_s": 0.151181,
+            "release_s": 0.94367,
+            "tokens_generated": 3
+          },
+          "ind-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 95^117 mod 48480.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <117; i++) r = (r * 95n) % 48480n;\nreturn String(r);",
+            "output_value": "32255",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.151246,
+            "gen_finish_s": 0.813472,
+            "finish_s": 0.943513,
+            "release_s": 0.94367,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.955059,
+        "first_released_s": 0.955059,
+        "first_correct_s": 0.955059,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-031-p1": {
+            "module": "biology",
+            "prompt_used": "La principal fuente de energía de las células es la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>glucosa",
+            "output_value": "glucosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.14515,
+            "finish_s": 0.14515,
+            "release_s": 0.955059,
+            "tokens_generated": 3
+          },
+          "ind-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 95^117 mod 48480.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <117; i++) r = (r * 95n) % 48480n;\nreturn String(r);",
+            "output_value": "32255",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.145231,
+            "gen_finish_s": 0.847801,
+            "finish_s": 0.954932,
+            "release_s": 0.955059,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.780735,
+        "first_released_s": 0.780735,
+        "first_correct_s": 0.780735,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-031-p1": {
+            "module": "biology",
+            "prompt_used": "La principal fuente de energía de las células es la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>glucosa",
+            "output_value": "glucosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.148522,
+            "finish_s": 0.148522,
+            "release_s": 0.780735,
+            "tokens_generated": 3
+          },
+          "ind-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 95^117 mod 48480.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <117; i++) r = (r * 95n) % 48480n;\nreturn String(r);",
+            "output_value": "32255",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.148596,
+            "gen_finish_s": 0.684718,
+            "finish_s": 0.780574,
+            "release_s": 0.780735,
+            "tokens_generated": 39
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.780028,
+        "first_released_s": 0.133451,
+        "first_correct_s": 0.133451,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-031-p1": {
+            "module": "biology",
+            "prompt_used": "La principal fuente de energía de las células es la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>glucosa",
+            "output_value": "glucosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.133451,
+            "finish_s": 0.133451,
+            "release_s": 0.133451,
+            "tokens_generated": 3
+          },
+          "ind-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 95^117 mod 48480.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <117; i++) r = (r * 95n) % 48480n;\nreturn String(r);",
+            "output_value": "32255",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.1335,
+            "gen_finish_s": 0.666032,
+            "finish_s": 0.780028,
+            "release_s": 0.780028,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.698814,
+        "first_released_s": 0.117772,
+        "first_correct_s": 0.117772,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-031-p1": {
+            "module": "biology",
+            "prompt_used": "La principal fuente de energía de las células es la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>glucosa",
+            "output_value": "glucosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.117772,
+            "finish_s": 0.117772,
+            "release_s": 0.117772,
+            "tokens_generated": 3
+          },
+          "ind-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 95^117 mod 48480.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <117; i++) r = (r * 95n) % 48480n;\nreturn String(r);",
+            "output_value": "32255",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.117814,
+            "gen_finish_s": 0.573756,
+            "finish_s": 0.698814,
+            "release_s": 0.698814,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.841893,
+        "first_released_s": 0.152819,
+        "first_correct_s": 0.152819,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-031-p1": {
+            "module": "biology",
+            "prompt_used": "La principal fuente de energía de las células es la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>glucosa",
+            "output_value": "glucosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.152819,
+            "finish_s": 0.152819,
+            "release_s": 0.152819,
+            "tokens_generated": 3
+          },
+          "ind-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 95^117 mod 48480.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <117; i++) r = (r * 95n) % 48480n;\nreturn String(r);",
+            "output_value": "32255",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.152859,
+            "gen_finish_s": 0.750249,
+            "finish_s": 0.841893,
+            "release_s": 0.841893,
+            "tokens_generated": 39
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.692637,
+        "first_released_s": 0.143481,
+        "first_correct_s": 0.143481,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-031-p1": {
+            "module": "biology",
+            "prompt_used": "La principal fuente de energía de las células es la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>glucosa",
+            "output_value": "glucosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.143481,
+            "finish_s": 0.143481,
+            "release_s": 0.143481,
+            "tokens_generated": 3
+          },
+          "ind-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 95^117 mod 48480.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <117; i++) r = (r * 95n) % 48480n;\nreturn String(r);",
+            "output_value": "32255",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.545562,
+            "finish_s": 0.692637,
+            "release_s": 0.692637,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.780304,
+        "first_released_s": 0.187112,
+        "first_correct_s": 0.187112,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-031-p1": {
+            "module": "biology",
+            "prompt_used": "La principal fuente de energía de las células es la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>glucosa",
+            "output_value": "glucosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.187112,
+            "finish_s": 0.187112,
+            "release_s": 0.187112,
+            "tokens_generated": 3
+          },
+          "ind-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 95^117 mod 48480.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <117; i++) r = (r * 95n) % 48480n;\nreturn String(r);",
+            "output_value": "32255",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.678908,
+            "finish_s": 0.780304,
+            "release_s": 0.780304,
+            "tokens_generated": 39
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.673509,
+        "first_released_s": 0.164109,
+        "first_correct_s": 0.164109,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-031-p1": {
+            "module": "biology",
+            "prompt_used": "La principal fuente de energía de las células es la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>glucosa",
+            "output_value": "glucosa",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 0.0,
+            "gen_finish_s": 0.164109,
+            "finish_s": 0.164109,
+            "release_s": 0.164109,
+            "tokens_generated": 3
+          },
+          "ind-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 95^117 mod 48480.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>let r = 1n;\nfor (let i = 0; i <117; i++) r = (r * 95n) % 48480n;\nreturn String(r);",
+            "output_value": "32255",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.564911,
+            "finish_s": 0.673509,
+            "release_s": 0.673509,
+            "tokens_generated": 39
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "question": {
+    "id": "dep-031",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-corazones-pulpo-0",
+      "arithmetic": "aritmetica-test-0110"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-031-p1",
+        "module": "biology",
+        "prompt": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "3"
+      },
+      {
+        "id": "dep-031-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá {dep} y 421.",
+        "depends_on": ["dep-031-p1"],
+        "gold_answer": "424"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.395333,
+        "first_released_s": 0.066455,
+        "first_correct_s": 0.066455,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-031-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántos corazones poseen los pulpos? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>3",
+            "output_value": "3",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.066455,
+            "finish_s": 0.066455,
+            "release_s": 0.066455,
+            "tokens_generated": 1
+          },
+          "dep-031-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 3 y 421.",
+            "dep_inputs": {
+              "dep-031-p1": "3"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"3\") + BigInt(\"8\"));",
+            "output_value": "11",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"11\", se esperaba \"424\"",
+            "start_s": 0.066514,
+            "gen_finish_s": 0.299293,
+            "finish_s": 0.395333,
+            "release_s": 0.395333,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

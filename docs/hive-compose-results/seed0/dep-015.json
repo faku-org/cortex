@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-015",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-pulmones-0",
+      "arithmetic": "aritmetica-test-0008"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-015-p1",
+        "module": "biology",
+        "prompt": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "2"
+      },
+      {
+        "id": "dep-015-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} menos 782?",
+        "depends_on": ["dep-015-p1"],
+        "gold_answer": "-780"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.417483,
+        "first_released_s": 0.417483,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>24",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"24\", se esperaba \"2\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.070255,
+            "finish_s": 0.070255,
+            "release_s": 0.417483,
+            "tokens_generated": 1
+          },
+          "dep-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 24 menos 782?",
+            "dep_inputs": {
+              "dep-015-p1": "24"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"24\") - BigInt(\"82\"));",
+            "output_value": "-58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-58\", se esperaba \"-780\"",
+            "start_s": 0.070303,
+            "gen_finish_s": 0.318893,
+            "finish_s": 0.417357,
+            "release_s": 0.417483,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.408146,
+        "first_released_s": 0.408146,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>24",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"24\", se esperaba \"2\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.084698,
+            "finish_s": 0.084698,
+            "release_s": 0.408146,
+            "tokens_generated": 1
+          },
+          "dep-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 24 menos 782?",
+            "dep_inputs": {
+              "dep-015-p1": "24"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"24\") - BigInt(\"82\"));",
+            "output_value": "-58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-58\", se esperaba \"-780\"",
+            "start_s": 0.084736,
+            "gen_finish_s": 0.292576,
+            "finish_s": 0.408038,
+            "release_s": 0.408146,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.385239,
+        "first_released_s": 0.385239,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>24",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"24\", se esperaba \"2\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.048525,
+            "finish_s": 0.048525,
+            "release_s": 0.385239,
+            "tokens_generated": 1
+          },
+          "dep-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 24 menos 782?",
+            "dep_inputs": {
+              "dep-015-p1": "24"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"24\") - BigInt(\"82\"));",
+            "output_value": "-58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-58\", se esperaba \"-780\"",
+            "start_s": 0.048579,
+            "gen_finish_s": 0.275073,
+            "finish_s": 0.385068,
+            "release_s": 0.385239,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.299276,
+        "first_released_s": 0.046179,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>24",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"24\", se esperaba \"2\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.046179,
+            "finish_s": 0.046179,
+            "release_s": 0.046179,
+            "tokens_generated": 1
+          },
+          "dep-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 24 menos 782?",
+            "dep_inputs": {
+              "dep-015-p1": "24"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"24\") - BigInt(\"82\"));",
+            "output_value": "-58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-58\", se esperaba \"-780\"",
+            "start_s": 0.046219,
+            "gen_finish_s": 0.200164,
+            "finish_s": 0.299276,
+            "release_s": 0.299276,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.426639,
+        "first_released_s": 0.064437,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>24",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"24\", se esperaba \"2\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.064437,
+            "finish_s": 0.064437,
+            "release_s": 0.064437,
+            "tokens_generated": 1
+          },
+          "dep-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 24 menos 782?",
+            "dep_inputs": {
+              "dep-015-p1": "24"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"24\") - BigInt(\"82\"));",
+            "output_value": "-58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-58\", se esperaba \"-780\"",
+            "start_s": 0.064493,
+            "gen_finish_s": 0.320809,
+            "finish_s": 0.426639,
+            "release_s": 0.426639,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.464853,
+        "first_released_s": 0.074271,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>24",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"24\", se esperaba \"2\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.074271,
+            "finish_s": 0.074271,
+            "release_s": 0.074271,
+            "tokens_generated": 1
+          },
+          "dep-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 24 menos 782?",
+            "dep_inputs": {
+              "dep-015-p1": "24"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"24\") - BigInt(\"82\"));",
+            "output_value": "-58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-58\", se esperaba \"-780\"",
+            "start_s": 0.074341,
+            "gen_finish_s": 0.339003,
+            "finish_s": 0.464853,
+            "release_s": 0.464853,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.294468,
+        "first_released_s": 0.047098,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>24",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"24\", se esperaba \"2\"",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.047098,
+            "finish_s": 0.047098,
+            "release_s": 0.047098,
+            "tokens_generated": 1
+          },
+          "dep-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 24 menos 782?",
+            "dep_inputs": {
+              "dep-015-p1": "24"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"24\") - BigInt(\"82\"));",
+            "output_value": "-58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-58\", se esperaba \"-780\"",
+            "start_s": 0.047141,
+            "gen_finish_s": 0.194813,
+            "finish_s": 0.294468,
+            "release_s": 0.294468,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.430022,
+        "first_released_s": 0.069112,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>24",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"24\", se esperaba \"2\"",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.069112,
+            "finish_s": 0.069112,
+            "release_s": 0.069112,
+            "tokens_generated": 1
+          },
+          "dep-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 24 menos 782?",
+            "dep_inputs": {
+              "dep-015-p1": "24"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"24\") - BigInt(\"82\"));",
+            "output_value": "-58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-58\", se esperaba \"-780\"",
+            "start_s": 0.069157,
+            "gen_finish_s": 0.328384,
+            "finish_s": 0.430022,
+            "release_s": 0.430022,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.411971,
+        "first_released_s": 0.073324,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-015-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuál es el número de pulmones de una persona? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>24",
+            "output_value": "24",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"24\", se esperaba \"2\"",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.073324,
+            "finish_s": 0.073324,
+            "release_s": 0.073324,
+            "tokens_generated": 1
+          },
+          "dep-015-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 24 menos 782?",
+            "dep_inputs": {
+              "dep-015-p1": "24"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"24\") - BigInt(\"82\"));",
+            "output_value": "-58",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"-58\", se esperaba \"-780\"",
+            "start_s": 0.073361,
+            "gen_finish_s": 0.308721,
+            "finish_s": 0.411971,
+            "release_s": 0.411971,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

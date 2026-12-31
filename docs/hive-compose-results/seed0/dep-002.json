@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-002",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-cervicales-0",
+      "arithmetic": "aritmetica-test-0040"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-002-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "7"
+      },
+      {
+        "id": "dep-002-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} por 4?",
+        "depends_on": ["dep-002-p1"],
+        "gold_answer": "28"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.349665,
+        "first_released_s": 0.349665,
+        "first_correct_s": 0.349665,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.051819,
+            "finish_s": 0.051819,
+            "release_s": 0.349665,
+            "tokens_generated": 1
+          },
+          "dep-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 por 4?",
+            "dep_inputs": {
+              "dep-002-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"7\") * BigInt(\"4\"));",
+            "output_value": "28",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.051865,
+            "gen_finish_s": 0.246017,
+            "finish_s": 0.349565,
+            "release_s": 0.349665,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.358412,
+        "first_released_s": 0.358412,
+        "first_correct_s": 0.358412,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.056712,
+            "finish_s": 0.056712,
+            "release_s": 0.358412,
+            "tokens_generated": 1
+          },
+          "dep-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 por 4?",
+            "dep_inputs": {
+              "dep-002-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"7\") * BigInt(\"4\"));",
+            "output_value": "28",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.056768,
+            "gen_finish_s": 0.255358,
+            "finish_s": 0.358259,
+            "release_s": 0.358412,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.298162,
+        "first_released_s": 0.298162,
+        "first_correct_s": 0.298162,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.044138,
+            "finish_s": 0.044138,
+            "release_s": 0.298162,
+            "tokens_generated": 1
+          },
+          "dep-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 por 4?",
+            "dep_inputs": {
+              "dep-002-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"7\") * BigInt(\"4\"));",
+            "output_value": "28",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.044197,
+            "gen_finish_s": 0.200167,
+            "finish_s": 0.298036,
+            "release_s": 0.298162,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.345855,
+        "first_released_s": 0.052567,
+        "first_correct_s": 0.052567,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.052567,
+            "finish_s": 0.052567,
+            "release_s": 0.052567,
+            "tokens_generated": 1
+          },
+          "dep-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 por 4?",
+            "dep_inputs": {
+              "dep-002-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"7\") * BigInt(\"4\"));",
+            "output_value": "28",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.052606,
+            "gen_finish_s": 0.244444,
+            "finish_s": 0.345855,
+            "release_s": 0.345855,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.610673,
+        "first_released_s": 0.083206,
+        "first_correct_s": 0.083206,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 4e-6,
+            "gen_finish_s": 0.083206,
+            "finish_s": 0.083206,
+            "release_s": 0.083206,
+            "tokens_generated": 1
+          },
+          "dep-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 por 4?",
+            "dep_inputs": {
+              "dep-002-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"7\") * BigInt(\"4\"));",
+            "output_value": "28",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.083273,
+            "gen_finish_s": 0.403773,
+            "finish_s": 0.610673,
+            "release_s": 0.610673,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.521984,
+        "first_released_s": 0.079299,
+        "first_correct_s": 0.079299,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.079299,
+            "finish_s": 0.079299,
+            "release_s": 0.079299,
+            "tokens_generated": 1
+          },
+          "dep-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 por 4?",
+            "dep_inputs": {
+              "dep-002-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"7\") * BigInt(\"4\"));",
+            "output_value": "28",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.079359,
+            "gen_finish_s": 0.396434,
+            "finish_s": 0.521984,
+            "release_s": 0.521984,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.29033,
+        "first_released_s": 0.041253,
+        "first_correct_s": 0.041253,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.041253,
+            "finish_s": 0.041253,
+            "release_s": 0.041253,
+            "tokens_generated": 1
+          },
+          "dep-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 por 4?",
+            "dep_inputs": {
+              "dep-002-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"7\") * BigInt(\"4\"));",
+            "output_value": "28",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.041298,
+            "gen_finish_s": 0.198123,
+            "finish_s": 0.29033,
+            "release_s": 0.29033,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.340058,
+        "first_released_s": 0.05454,
+        "first_correct_s": 0.05454,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.05454,
+            "finish_s": 0.05454,
+            "release_s": 0.05454,
+            "tokens_generated": 1
+          },
+          "dep-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 por 4?",
+            "dep_inputs": {
+              "dep-002-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"7\") * BigInt(\"4\"));",
+            "output_value": "28",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.054577,
+            "gen_finish_s": 0.24469,
+            "finish_s": 0.340058,
+            "release_s": 0.340058,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.352018,
+        "first_released_s": 0.054617,
+        "first_correct_s": 0.054617,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-002-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas vértebras cervicales tiene el ser humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>7",
+            "output_value": "7",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.054617,
+            "finish_s": 0.054617,
+            "release_s": 0.054617,
+            "tokens_generated": 1
+          },
+          "dep-002-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 7 por 4?",
+            "dep_inputs": {
+              "dep-002-p1": "7"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"7\") * BigInt(\"4\"));",
+            "output_value": "28",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.054658,
+            "gen_finish_s": 0.25453,
+            "finish_s": 0.352018,
+            "release_s": 0.352018,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

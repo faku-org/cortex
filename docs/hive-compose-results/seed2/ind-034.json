@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-034",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-mitocondria-0",
+      "arithmetic": "aritmetica-test-0057"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-034-p1",
+        "module": "biology",
+        "prompt": "La energía celular en ATP se produce sobre todo en la... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "mitocondria"
+      },
+      {
+        "id": "ind-034-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 531513135 × 830306.",
+        "depends_on": [],
+        "gold_answer": "441318545069310"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.653615,
+        "first_released_s": 0.1648,
+        "first_correct_s": 0.653615,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-034-p1": {
+            "module": "biology",
+            "prompt_used": "La energía celular en ATP se produce sobre todo en la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>anderbrana",
+            "output_value": "anderbrana",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"anderbrana\", se esperaba \"mitocondria\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.1648,
+            "finish_s": 0.1648,
+            "release_s": 0.1648,
+            "tokens_generated": 3
+          },
+          "ind-034-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 531513135 × 830306.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"531513135\") * BigInt(\"830306\"));",
+            "output_value": "441318545069310",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.164864,
+            "gen_finish_s": 0.528636,
+            "finish_s": 0.653615,
+            "release_s": 0.653615,
+            "tokens_generated": 20
+          }
+        }
+      }
+    }
+  }
+}

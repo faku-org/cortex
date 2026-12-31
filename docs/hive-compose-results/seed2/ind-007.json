@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-007",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-ovulo-0",
+      "arithmetic": "aritmetica-test-0048"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-007-p1",
+        "module": "biology",
+        "prompt": "¿Qué gameto femenino es grande e inmóvil? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "ovulo"
+      },
+      {
+        "id": "ind-007-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 468 + 352?",
+        "depends_on": [],
+        "gold_answer": "820"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.43345,
+        "first_released_s": 0.107493,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-007-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué gameto femenino es grande e inmóvil? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>peinate",
+            "output_value": "peinate",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"peinate\", se esperaba \"ovulo\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.107493,
+            "finish_s": 0.107493,
+            "release_s": 0.107493,
+            "tokens_generated": 2
+          },
+          "ind-007-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 468 + 352?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"44\") + BigInt(\"352\"));",
+            "output_value": "396",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"396\", se esperaba \"820\"",
+            "start_s": 0.107541,
+            "gen_finish_s": 0.323375,
+            "finish_s": 0.43345,
+            "release_s": 0.43345,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

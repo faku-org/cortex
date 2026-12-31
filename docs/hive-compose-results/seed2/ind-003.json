@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-003",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-hemoglobina-0",
+      "arithmetic": "aritmetica-test-0083"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-003-p1",
+        "module": "biology",
+        "prompt": "El oxígeno viaja por la sangre unido a la... Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "hemoglobina"
+      },
+      {
+        "id": "ind-003-p2",
+        "module": "arithmetic",
+        "prompt": "Multiplicá 5736396 por 80237232.",
+        "depends_on": [],
+        "gold_answer": "460272536695872"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.527619,
+        "first_released_s": 0.152678,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-003-p1": {
+            "module": "biology",
+            "prompt_used": "El oxígeno viaja por la sangre unido a la... Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>vacuola",
+            "output_value": "vacuola",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"vacuola\", se esperaba \"hemoglobina\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.152678,
+            "finish_s": 0.152678,
+            "release_s": 0.152678,
+            "tokens_generated": 4
+          },
+          "ind-003-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Multiplicá 5736396 por 80237232.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5736396\") * BigInt(\"80 /232\"));",
+            "output_value": null,
+            "abstained": false,
+            "failed": true,
+            "error": "invalid bigint literal",
+            "verified_ok": false,
+            "verified_reason": "el script falló: invalid bigint literal",
+            "start_s": 0.152745,
+            "gen_finish_s": 0.411891,
+            "finish_s": 0.527619,
+            "release_s": 0.527619,
+            "tokens_generated": 19
+          }
+        }
+      }
+    }
+  }
+}

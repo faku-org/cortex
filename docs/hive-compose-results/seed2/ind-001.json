@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-001",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-codon-0",
+      "arithmetic": "aritmetica-test-0075"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-001-p1",
+        "module": "biology",
+        "prompt": "¿Qué conjunto de tres nucleótidos del ARNm especifica un aminoácido? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "codon"
+      },
+      {
+        "id": "ind-001-p2",
+        "module": "arithmetic",
+        "prompt": "Sumá 770734123697772 y 385777784827716991.",
+        "depends_on": [],
+        "gold_answer": "386548518951414763"
+      }
+    ]
+  },
+  "seed": 2,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.750385,
+        "first_released_s": 0.132605,
+        "first_correct_s": 0.750385,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-001-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué conjunto de tres nucleótidos del ARNm especifica un aminoácido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>tradaliion",
+            "output_value": "tradaliion",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"tradaliion\", se esperaba \"codon\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.132605,
+            "finish_s": 0.132605,
+            "release_s": 0.132605,
+            "tokens_generated": 4
+          },
+          "ind-001-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Sumá 770734123697772 y 385777784827716991.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"770734123697772\") + BigInt(\"385777784827716991\"));",
+            "output_value": "386548518951414763",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.13265,
+            "gen_finish_s": 0.628219,
+            "finish_s": 0.750385,
+            "release_s": 0.750385,
+            "tokens_generated": 28
+          }
+        }
+      }
+    }
+  }
+}

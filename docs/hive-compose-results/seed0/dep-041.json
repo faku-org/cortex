@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-041",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-camaras-corazon-0",
+      "arithmetic": "aritmetica-test-0122"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-041-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "4"
+      },
+      {
+        "id": "dep-041-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} menos 93?",
+        "depends_on": ["dep-041-p1"],
+        "gold_answer": "-89"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.344279,
+        "first_released_s": 0.344279,
+        "first_correct_s": 0.344279,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.051253,
+            "finish_s": 0.051253,
+            "release_s": 0.344279,
+            "tokens_generated": 1
+          },
+          "dep-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 menos 93?",
+            "dep_inputs": {
+              "dep-041-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"93\") - BigInt(\"93\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-89\"",
+            "start_s": 0.051294,
+            "gen_finish_s": 0.251842,
+            "finish_s": 0.344146,
+            "release_s": 0.344279,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.381022,
+        "first_released_s": 0.381022,
+        "first_correct_s": 0.381022,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.060161,
+            "finish_s": 0.060161,
+            "release_s": 0.381022,
+            "tokens_generated": 1
+          },
+          "dep-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 menos 93?",
+            "dep_inputs": {
+              "dep-041-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"93\") - BigInt(\"93\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-89\"",
+            "start_s": 0.060218,
+            "gen_finish_s": 0.272246,
+            "finish_s": 0.380897,
+            "release_s": 0.381022,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.405393,
+        "first_released_s": 0.405393,
+        "first_correct_s": 0.405393,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.068371,
+            "finish_s": 0.068371,
+            "release_s": 0.405393,
+            "tokens_generated": 1
+          },
+          "dep-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 menos 93?",
+            "dep_inputs": {
+              "dep-041-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"93\") - BigInt(\"93\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-89\"",
+            "start_s": 0.068437,
+            "gen_finish_s": 0.303089,
+            "finish_s": 0.405268,
+            "release_s": 0.405393,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.261112,
+        "first_released_s": 0.038153,
+        "first_correct_s": 0.038153,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.038153,
+            "finish_s": 0.038153,
+            "release_s": 0.038153,
+            "tokens_generated": 1
+          },
+          "dep-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 menos 93?",
+            "dep_inputs": {
+              "dep-041-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"93\") - BigInt(\"93\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-89\"",
+            "start_s": 0.038188,
+            "gen_finish_s": 0.17191,
+            "finish_s": 0.261112,
+            "release_s": 0.261112,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.348883,
+        "first_released_s": 0.053546,
+        "first_correct_s": 0.053546,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.053546,
+            "finish_s": 0.053546,
+            "release_s": 0.053546,
+            "tokens_generated": 1
+          },
+          "dep-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 menos 93?",
+            "dep_inputs": {
+              "dep-041-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"93\") - BigInt(\"93\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-89\"",
+            "start_s": 0.053594,
+            "gen_finish_s": 0.250211,
+            "finish_s": 0.348883,
+            "release_s": 0.348883,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.402168,
+        "first_released_s": 0.064899,
+        "first_correct_s": 0.064899,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.064899,
+            "finish_s": 0.064899,
+            "release_s": 0.064899,
+            "tokens_generated": 1
+          },
+          "dep-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 menos 93?",
+            "dep_inputs": {
+              "dep-041-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"93\") - BigInt(\"93\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-89\"",
+            "start_s": 0.064946,
+            "gen_finish_s": 0.286531,
+            "finish_s": 0.402168,
+            "release_s": 0.402168,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.289426,
+        "first_released_s": 0.042435,
+        "first_correct_s": 0.042435,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.042435,
+            "finish_s": 0.042435,
+            "release_s": 0.042435,
+            "tokens_generated": 1
+          },
+          "dep-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 menos 93?",
+            "dep_inputs": {
+              "dep-041-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"93\") - BigInt(\"93\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-89\"",
+            "start_s": 0.042472,
+            "gen_finish_s": 0.190321,
+            "finish_s": 0.289426,
+            "release_s": 0.289426,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.338507,
+        "first_released_s": 0.05147,
+        "first_correct_s": 0.05147,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 7e-6,
+            "gen_finish_s": 0.05147,
+            "finish_s": 0.05147,
+            "release_s": 0.05147,
+            "tokens_generated": 1
+          },
+          "dep-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 menos 93?",
+            "dep_inputs": {
+              "dep-041-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"93\") - BigInt(\"93\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-89\"",
+            "start_s": 0.051505,
+            "gen_finish_s": 0.242237,
+            "finish_s": 0.338507,
+            "release_s": 0.338507,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.406381,
+        "first_released_s": 0.06413,
+        "first_correct_s": 0.06413,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-041-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas cavidades principales tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 9e-6,
+            "gen_finish_s": 0.06413,
+            "finish_s": 0.06413,
+            "release_s": 0.06413,
+            "tokens_generated": 1
+          },
+          "dep-041-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 menos 93?",
+            "dep_inputs": {
+              "dep-041-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"93\") - BigInt(\"93\"));",
+            "output_value": "0",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"0\", se esperaba \"-89\"",
+            "start_s": 0.064191,
+            "gen_finish_s": 0.295653,
+            "finish_s": 0.406381,
+            "release_s": 0.406381,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

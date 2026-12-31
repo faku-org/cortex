@@ -1,0 +1,458 @@
+{
+  "question": {
+    "id": "dep-035",
+    "kind": "dependent",
+    "source_ids": {
+      "biology": "biologia-test-valvulas-corazon-0",
+      "arithmetic": "aritmetica-test-0084"
+    },
+    "gold_plan": [
+      {
+        "id": "dep-035-p1",
+        "module": "biology",
+        "prompt": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+        "depends_on": [],
+        "gold_answer": "4"
+      },
+      {
+        "id": "dep-035-p2",
+        "module": "arithmetic",
+        "prompt": "¿Qué da {dep} más 417?",
+        "depends_on": ["dep-035-p1"],
+        "gold_answer": "421"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.38781,
+        "first_released_s": 0.38781,
+        "first_correct_s": 0.38781,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.076782,
+            "finish_s": 0.076782,
+            "release_s": 0.38781,
+            "tokens_generated": 1
+          },
+          "dep-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 más 417?",
+            "dep_inputs": {
+              "dep-035-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"446\") + BigInt(\"417\"));",
+            "output_value": "863",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"863\", se esperaba \"421\"",
+            "start_s": 0.076822,
+            "gen_finish_s": 0.296042,
+            "finish_s": 0.387701,
+            "release_s": 0.38781,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.323287,
+        "first_released_s": 0.323287,
+        "first_correct_s": 0.323287,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.048783,
+            "finish_s": 0.048783,
+            "release_s": 0.323287,
+            "tokens_generated": 1
+          },
+          "dep-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 más 417?",
+            "dep_inputs": {
+              "dep-035-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"446\") + BigInt(\"417\"));",
+            "output_value": "863",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"863\", se esperaba \"421\"",
+            "start_s": 0.048834,
+            "gen_finish_s": 0.218686,
+            "finish_s": 0.323171,
+            "release_s": 0.323287,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.360418,
+        "first_released_s": 0.360418,
+        "first_correct_s": 0.360418,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.054562,
+            "finish_s": 0.054562,
+            "release_s": 0.360418,
+            "tokens_generated": 1
+          },
+          "dep-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 más 417?",
+            "dep_inputs": {
+              "dep-035-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"446\") + BigInt(\"417\"));",
+            "output_value": "863",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"863\", se esperaba \"421\"",
+            "start_s": 0.05461,
+            "gen_finish_s": 0.262591,
+            "finish_s": 0.360277,
+            "release_s": 0.360418,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.263993,
+        "first_released_s": 0.038804,
+        "first_correct_s": 0.038804,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.038804,
+            "finish_s": 0.038804,
+            "release_s": 0.038804,
+            "tokens_generated": 1
+          },
+          "dep-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 más 417?",
+            "dep_inputs": {
+              "dep-035-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"446\") + BigInt(\"417\"));",
+            "output_value": "863",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"863\", se esperaba \"421\"",
+            "start_s": 0.038839,
+            "gen_finish_s": 0.173384,
+            "finish_s": 0.263993,
+            "release_s": 0.263993,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.340883,
+        "first_released_s": 0.053577,
+        "first_correct_s": 0.053577,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.053577,
+            "finish_s": 0.053577,
+            "release_s": 0.053577,
+            "tokens_generated": 1
+          },
+          "dep-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 más 417?",
+            "dep_inputs": {
+              "dep-035-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"446\") + BigInt(\"417\"));",
+            "output_value": "863",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"863\", se esperaba \"421\"",
+            "start_s": 0.053619,
+            "gen_finish_s": 0.249427,
+            "finish_s": 0.340883,
+            "release_s": 0.340883,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.384011,
+        "first_released_s": 0.066,
+        "first_correct_s": 0.066,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.066,
+            "finish_s": 0.066,
+            "release_s": 0.066,
+            "tokens_generated": 1
+          },
+          "dep-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 más 417?",
+            "dep_inputs": {
+              "dep-035-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"446\") + BigInt(\"417\"));",
+            "output_value": "863",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"863\", se esperaba \"421\"",
+            "start_s": 0.066047,
+            "gen_finish_s": 0.268725,
+            "finish_s": 0.384011,
+            "release_s": 0.384011,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.33181,
+        "first_released_s": 0.042741,
+        "first_correct_s": 0.042741,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 6e-6,
+            "gen_finish_s": 0.042741,
+            "finish_s": 0.042741,
+            "release_s": 0.042741,
+            "tokens_generated": 1
+          },
+          "dep-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 más 417?",
+            "dep_inputs": {
+              "dep-035-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"446\") + BigInt(\"417\"));",
+            "output_value": "863",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"863\", se esperaba \"421\"",
+            "start_s": 0.042788,
+            "gen_finish_s": 0.21322,
+            "finish_s": 0.33181,
+            "release_s": 0.33181,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.338682,
+        "first_released_s": 0.053383,
+        "first_correct_s": 0.053383,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 1.2e-5,
+            "gen_finish_s": 0.053383,
+            "finish_s": 0.053383,
+            "release_s": 0.053383,
+            "tokens_generated": 1
+          },
+          "dep-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 más 417?",
+            "dep_inputs": {
+              "dep-035-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"446\") + BigInt(\"417\"));",
+            "output_value": "863",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"863\", se esperaba \"421\"",
+            "start_s": 0.05342,
+            "gen_finish_s": 0.244789,
+            "finish_s": 0.338682,
+            "release_s": 0.338682,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.33908,
+        "first_released_s": 0.055224,
+        "first_correct_s": 0.055224,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "dep-035-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cuántas válvulas tiene el corazón humano? Respondé solo con el número.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>4",
+            "output_value": "4",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "respuesta exacta",
+            "start_s": 8e-6,
+            "gen_finish_s": 0.055224,
+            "finish_s": 0.055224,
+            "release_s": 0.055224,
+            "tokens_generated": 1
+          },
+          "dep-035-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Qué da 4 más 417?",
+            "dep_inputs": {
+              "dep-035-p1": "4"
+            },
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"446\") + BigInt(\"417\"));",
+            "output_value": "863",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"863\", se esperaba \"421\"",
+            "start_s": 0.055265,
+            "gen_finish_s": 0.247936,
+            "finish_s": 0.33908,
+            "release_s": 0.33908,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "question": {
+    "id": "ind-044",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-procariota-0",
+      "arithmetic": "aritmetica-test-0067"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-044-p1",
+        "module": "biology",
+        "prompt": "¿Qué tipo de célula carece de núcleo definido? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "procariota"
+      },
+      {
+        "id": "ind-044-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 43404702365817 más 80025790310817091?",
+        "depends_on": [],
+        "gold_answer": "80069195013182908"
+      }
+    ]
+  },
+  "seed": 1,
+  "runs": {
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.653507,
+        "first_released_s": 0.16094,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-044-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué tipo de célula carece de núcleo definido? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>eucariota",
+            "output_value": "eucariota",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"eucariota\", se esperaba \"procariota\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.16094,
+            "finish_s": 0.16094,
+            "release_s": 0.16094,
+            "tokens_generated": 4
+          },
+          "ind-044-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 43404702365817 más 80025790310817091?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"43404702365817091\") + BigInt(\"7725790310817091\"));",
+            "output_value": "51130492676634182",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"51130492676634182\", se esperaba \"80069195013182908\"",
+            "start_s": 0.160989,
+            "gen_finish_s": 0.555037,
+            "finish_s": 0.653507,
+            "release_s": 0.653507,
+            "tokens_generated": 29
+          }
+        }
+      }
+    }
+  }
+}

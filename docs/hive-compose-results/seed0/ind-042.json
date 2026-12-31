@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-042",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-transcripcion-0",
+      "arithmetic": "aritmetica-test-0093"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-042-p1",
+        "module": "biology",
+        "prompt": "¿Cómo se llama la síntesis de ARN a partir de ADN? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "transcripcion"
+      },
+      {
+        "id": "ind-042-p2",
+        "module": "arithmetic",
+        "prompt": "¿Cuánto es 580717018070951 más 20927636927232414?",
+        "depends_on": [],
+        "gold_answer": "21508353945303365"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.879625,
+        "first_released_s": 0.879625,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la síntesis de ARN a partir de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>(bología",
+            "output_value": "(bología",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"(bología\", se esperaba \"transcripcion\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.21058,
+            "finish_s": 0.21058,
+            "release_s": 0.879625,
+            "tokens_generated": 4
+          },
+          "ind-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 580717018070951 más 20927636927232414?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5517018070951\") + BigInt(\"385627636927232414\"));",
+            "output_value": "385633153945303365",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"385633153945303365\", se esperaba \"21508353945303365\"",
+            "start_s": 0.210649,
+            "gen_finish_s": 0.729412,
+            "finish_s": 0.87948,
+            "release_s": 0.879625,
+            "tokens_generated": 27
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.671295,
+        "first_released_s": 0.671295,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la síntesis de ARN a partir de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>(bología",
+            "output_value": "(bología",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"(bología\", se esperaba \"transcripcion\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.16027,
+            "finish_s": 0.16027,
+            "release_s": 0.671295,
+            "tokens_generated": 4
+          },
+          "ind-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 580717018070951 más 20927636927232414?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5517018070951\") + BigInt(\"385627636927232414\"));",
+            "output_value": "385633153945303365",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"385633153945303365\", se esperaba \"21508353945303365\"",
+            "start_s": 0.160359,
+            "gen_finish_s": 0.559511,
+            "finish_s": 0.67118,
+            "release_s": 0.671295,
+            "tokens_generated": 27
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.58842,
+        "first_released_s": 0.58842,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la síntesis de ARN a partir de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>(bología",
+            "output_value": "(bología",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"(bología\", se esperaba \"transcripcion\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.140592,
+            "finish_s": 0.140592,
+            "release_s": 0.58842,
+            "tokens_generated": 4
+          },
+          "ind-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 580717018070951 más 20927636927232414?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5517018070951\") + BigInt(\"385627636927232414\"));",
+            "output_value": "385633153945303365",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"385633153945303365\", se esperaba \"21508353945303365\"",
+            "start_s": 0.140649,
+            "gen_finish_s": 0.490219,
+            "finish_s": 0.588286,
+            "release_s": 0.58842,
+            "tokens_generated": 27
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.697569,
+        "first_released_s": 0.171655,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la síntesis de ARN a partir de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>(bología",
+            "output_value": "(bología",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"(bología\", se esperaba \"transcripcion\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.171655,
+            "finish_s": 0.171655,
+            "release_s": 0.171655,
+            "tokens_generated": 4
+          },
+          "ind-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 580717018070951 más 20927636927232414?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5517018070951\") + BigInt(\"385627636927232414\"));",
+            "output_value": "385633153945303365",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"385633153945303365\", se esperaba \"21508353945303365\"",
+            "start_s": 0.171712,
+            "gen_finish_s": 0.595638,
+            "finish_s": 0.697569,
+            "release_s": 0.697569,
+            "tokens_generated": 27
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.749156,
+        "first_released_s": 0.175408,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la síntesis de ARN a partir de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>(bología",
+            "output_value": "(bología",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"(bología\", se esperaba \"transcripcion\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.175408,
+            "finish_s": 0.175408,
+            "release_s": 0.175408,
+            "tokens_generated": 4
+          },
+          "ind-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 580717018070951 más 20927636927232414?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5517018070951\") + BigInt(\"385627636927232414\"));",
+            "output_value": "385633153945303365",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"385633153945303365\", se esperaba \"21508353945303365\"",
+            "start_s": 0.175461,
+            "gen_finish_s": 0.61682,
+            "finish_s": 0.749156,
+            "release_s": 0.749156,
+            "tokens_generated": 27
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.562716,
+        "first_released_s": 0.135951,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la síntesis de ARN a partir de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>(bología",
+            "output_value": "(bología",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"(bología\", se esperaba \"transcripcion\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.135951,
+            "finish_s": 0.135951,
+            "release_s": 0.135951,
+            "tokens_generated": 4
+          },
+          "ind-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 580717018070951 más 20927636927232414?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5517018070951\") + BigInt(\"385627636927232414\"));",
+            "output_value": "385633153945303365",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"385633153945303365\", se esperaba \"21508353945303365\"",
+            "start_s": 0.135991,
+            "gen_finish_s": 0.472762,
+            "finish_s": 0.562716,
+            "release_s": 0.562716,
+            "tokens_generated": 27
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.460562,
+        "first_released_s": 0.143788,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la síntesis de ARN a partir de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>(bología",
+            "output_value": "(bología",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"(bología\", se esperaba \"transcripcion\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.143788,
+            "finish_s": 0.143788,
+            "release_s": 0.143788,
+            "tokens_generated": 4
+          },
+          "ind-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 580717018070951 más 20927636927232414?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5517018070951\") + BigInt(\"385627636927232414\"));",
+            "output_value": "385633153945303365",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"385633153945303365\", se esperaba \"21508353945303365\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.363206,
+            "finish_s": 0.460562,
+            "release_s": 0.460562,
+            "tokens_generated": 27
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.805404,
+        "first_released_s": 0.255563,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la síntesis de ARN a partir de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>(bología",
+            "output_value": "(bología",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"(bología\", se esperaba \"transcripcion\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.255563,
+            "finish_s": 0.255563,
+            "release_s": 0.255563,
+            "tokens_generated": 4
+          },
+          "ind-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 580717018070951 más 20927636927232414?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5517018070951\") + BigInt(\"385627636927232414\"));",
+            "output_value": "385633153945303365",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"385633153945303365\", se esperaba \"21508353945303365\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.657021,
+            "finish_s": 0.805404,
+            "release_s": 0.805404,
+            "tokens_generated": 27
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.64577,
+        "first_released_s": 0.186531,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-042-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llama la síntesis de ARN a partir de ADN? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>(bología",
+            "output_value": "(bología",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"(bología\", se esperaba \"transcripcion\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.186531,
+            "finish_s": 0.186531,
+            "release_s": 0.186531,
+            "tokens_generated": 4
+          },
+          "ind-042-p2": {
+            "module": "arithmetic",
+            "prompt_used": "¿Cuánto es 580717018070951 más 20927636927232414?",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"5517018070951\") + BigInt(\"385627636927232414\"));",
+            "output_value": "385633153945303365",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"385633153945303365\", se esperaba \"21508353945303365\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.542633,
+            "finish_s": 0.64577,
+            "release_s": 0.64577,
+            "tokens_generated": 27
+          }
+        }
+      }
+    }
+  }
+}

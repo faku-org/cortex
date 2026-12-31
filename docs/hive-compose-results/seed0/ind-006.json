@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-006",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-hoja-0",
+      "arithmetic": "aritmetica-test-0064"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-006-p1",
+        "module": "biology",
+        "prompt": "¿Qué órgano vegetal realiza la mayor parte de la fotosíntesis? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "hoja"
+      },
+      {
+        "id": "ind-006-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 4 × 5.",
+        "depends_on": [],
+        "gold_answer": "20"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.319425,
+        "first_released_s": 0.319425,
+        "first_correct_s": 0.319425,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órgano vegetal realiza la mayor parte de la fotosíntesis? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>ho Dal",
+            "output_value": "ho Dal",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"ho Dal\", se esperaba \"hoja\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.061728,
+            "finish_s": 0.061728,
+            "release_s": 0.319425,
+            "tokens_generated": 2
+          },
+          "ind-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 4 × 5.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.061777,
+            "gen_finish_s": 0.220384,
+            "finish_s": 0.319281,
+            "release_s": 0.319425,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.445027,
+        "first_released_s": 0.445027,
+        "first_correct_s": 0.445027,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órgano vegetal realiza la mayor parte de la fotosíntesis? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>ho Dal",
+            "output_value": "ho Dal",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"ho Dal\", se esperaba \"hoja\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.092704,
+            "finish_s": 0.092704,
+            "release_s": 0.445027,
+            "tokens_generated": 2
+          },
+          "ind-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 4 × 5.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.092743,
+            "gen_finish_s": 0.352587,
+            "finish_s": 0.444901,
+            "release_s": 0.445027,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.479878,
+        "first_released_s": 0.479878,
+        "first_correct_s": 0.479878,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órgano vegetal realiza la mayor parte de la fotosíntesis? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>ho Dal",
+            "output_value": "ho Dal",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"ho Dal\", se esperaba \"hoja\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.114051,
+            "finish_s": 0.114051,
+            "release_s": 0.479878,
+            "tokens_generated": 2
+          },
+          "ind-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 4 × 5.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.114108,
+            "gen_finish_s": 0.370829,
+            "finish_s": 0.479715,
+            "release_s": 0.479878,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.452752,
+        "first_released_s": 0.119806,
+        "first_correct_s": 0.452752,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órgano vegetal realiza la mayor parte de la fotosíntesis? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>ho Dal",
+            "output_value": "ho Dal",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"ho Dal\", se esperaba \"hoja\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.119806,
+            "finish_s": 0.119806,
+            "release_s": 0.119806,
+            "tokens_generated": 2
+          },
+          "ind-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 4 × 5.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.119847,
+            "gen_finish_s": 0.3551,
+            "finish_s": 0.452752,
+            "release_s": 0.452752,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.31102,
+        "first_released_s": 0.060566,
+        "first_correct_s": 0.31102,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órgano vegetal realiza la mayor parte de la fotosíntesis? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>ho Dal",
+            "output_value": "ho Dal",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"ho Dal\", se esperaba \"hoja\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.060566,
+            "finish_s": 0.060566,
+            "release_s": 0.060566,
+            "tokens_generated": 2
+          },
+          "ind-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 4 × 5.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.060612,
+            "gen_finish_s": 0.216147,
+            "finish_s": 0.31102,
+            "release_s": 0.31102,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.428213,
+        "first_released_s": 0.08904,
+        "first_correct_s": 0.428213,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órgano vegetal realiza la mayor parte de la fotosíntesis? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>ho Dal",
+            "output_value": "ho Dal",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"ho Dal\", se esperaba \"hoja\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.08904,
+            "finish_s": 0.08904,
+            "release_s": 0.08904,
+            "tokens_generated": 2
+          },
+          "ind-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 4 × 5.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.089104,
+            "gen_finish_s": 0.319523,
+            "finish_s": 0.428213,
+            "release_s": 0.428213,
+            "tokens_generated": 15
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.294237,
+        "first_released_s": 0.081896,
+        "first_correct_s": 0.294237,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órgano vegetal realiza la mayor parte de la fotosíntesis? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>ho Dal",
+            "output_value": "ho Dal",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"ho Dal\", se esperaba \"hoja\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.081896,
+            "finish_s": 0.081896,
+            "release_s": 0.081896,
+            "tokens_generated": 2
+          },
+          "ind-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 4 × 5.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.19207,
+            "finish_s": 0.294237,
+            "release_s": 0.294237,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.467065,
+        "first_released_s": 0.162363,
+        "first_correct_s": 0.467065,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órgano vegetal realiza la mayor parte de la fotosíntesis? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>ho Dal",
+            "output_value": "ho Dal",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"ho Dal\", se esperaba \"hoja\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.162363,
+            "finish_s": 0.162363,
+            "release_s": 0.162363,
+            "tokens_generated": 2
+          },
+          "ind-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 4 × 5.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.370178,
+            "finish_s": 0.467065,
+            "release_s": 0.467065,
+            "tokens_generated": 15
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.514924,
+        "first_released_s": 0.159318,
+        "first_correct_s": 0.514924,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-006-p1": {
+            "module": "biology",
+            "prompt_used": "¿Qué órgano vegetal realiza la mayor parte de la fotosíntesis? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>ho Dal",
+            "output_value": "ho Dal",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"ho Dal\", se esperaba \"hoja\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.159318,
+            "finish_s": 0.159318,
+            "release_s": 0.159318,
+            "tokens_generated": 2
+          },
+          "ind-006-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 4 × 5.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"4\") * BigInt(\"5\"));",
+            "output_value": "20",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": true,
+            "verified_reason": "el script da el valor esperado",
+            "start_s": 0.0,
+            "gen_finish_s": 0.364862,
+            "finish_s": 0.514924,
+            "release_s": 0.514924,
+            "tokens_generated": 15
+          }
+        }
+      }
+    }
+  }
+}

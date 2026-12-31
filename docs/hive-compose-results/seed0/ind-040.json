@@ -1,0 +1,440 @@
+{
+  "question": {
+    "id": "ind-040",
+    "kind": "independent",
+    "source_ids": {
+      "biology": "biologia-test-eritrocitos-0",
+      "arithmetic": "aritmetica-test-0117"
+    },
+    "gold_plan": [
+      {
+        "id": "ind-040-p1",
+        "module": "biology",
+        "prompt": "¿Cómo se llaman los glóbulos rojos? Respondé con una sola palabra.",
+        "depends_on": [],
+        "gold_answer": "eritrocitos"
+      },
+      {
+        "id": "ind-040-p2",
+        "module": "arithmetic",
+        "prompt": "Calculá 887428840436296332 + 66022333849534.",
+        "depends_on": [],
+        "gold_answer": "887494862770145866"
+      }
+    ]
+  },
+  "seed": 0,
+  "runs": {
+    "hold_all": {
+      "1": {
+        "total_s": 0.740873,
+        "first_released_s": 0.740873,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llaman los glóbulos rojos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"eritrocitos\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.183883,
+            "finish_s": 0.183883,
+            "release_s": 0.740873,
+            "tokens_generated": 4
+          },
+          "ind-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 887428840436296332 + 66022333849534.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"887428840436296\") + BigInt(\"66022333849534\"));",
+            "output_value": "953451174285830",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"953451174285830\", se esperaba \"887494862770145866\"",
+            "start_s": 0.183952,
+            "gen_finish_s": 0.615431,
+            "finish_s": 0.74075,
+            "release_s": 0.740873,
+            "tokens_generated": 25
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.697911,
+        "first_released_s": 0.697911,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llaman los glóbulos rojos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"eritrocitos\"",
+            "start_s": 1e-6,
+            "gen_finish_s": 0.179044,
+            "finish_s": 0.179044,
+            "release_s": 0.697911,
+            "tokens_generated": 4
+          },
+          "ind-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 887428840436296332 + 66022333849534.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"887428840436296\") + BigInt(\"66022333849534\"));",
+            "output_value": "953451174285830",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"953451174285830\", se esperaba \"887494862770145866\"",
+            "start_s": 0.179101,
+            "gen_finish_s": 0.577625,
+            "finish_s": 0.697772,
+            "release_s": 0.697911,
+            "tokens_generated": 25
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.672893,
+        "first_released_s": 0.672893,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llaman los glóbulos rojos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"eritrocitos\"",
+            "start_s": 3e-6,
+            "gen_finish_s": 0.156958,
+            "finish_s": 0.156958,
+            "release_s": 0.672893,
+            "tokens_generated": 4
+          },
+          "ind-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 887428840436296332 + 66022333849534.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"887428840436296\") + BigInt(\"66022333849534\"));",
+            "output_value": "953451174285830",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"953451174285830\", se esperaba \"887494862770145866\"",
+            "start_s": 0.157008,
+            "gen_finish_s": 0.553685,
+            "finish_s": 0.672717,
+            "release_s": 0.672893,
+            "tokens_generated": 25
+          }
+        }
+      }
+    },
+    "incremental_sequential": {
+      "1": {
+        "total_s": 0.730218,
+        "first_released_s": 0.214348,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llaman los glóbulos rojos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"eritrocitos\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.214348,
+            "finish_s": 0.214348,
+            "release_s": 0.214348,
+            "tokens_generated": 4
+          },
+          "ind-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 887428840436296332 + 66022333849534.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"887428840436296\") + BigInt(\"66022333849534\"));",
+            "output_value": "953451174285830",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"953451174285830\", se esperaba \"887494862770145866\"",
+            "start_s": 0.21442,
+            "gen_finish_s": 0.628705,
+            "finish_s": 0.730218,
+            "release_s": 0.730218,
+            "tokens_generated": 25
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.73567,
+        "first_released_s": 0.189308,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llaman los glóbulos rojos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"eritrocitos\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.189308,
+            "finish_s": 0.189308,
+            "release_s": 0.189308,
+            "tokens_generated": 4
+          },
+          "ind-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 887428840436296332 + 66022333849534.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"887428840436296\") + BigInt(\"66022333849534\"));",
+            "output_value": "953451174285830",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"953451174285830\", se esperaba \"887494862770145866\"",
+            "start_s": 0.189362,
+            "gen_finish_s": 0.599902,
+            "finish_s": 0.73567,
+            "release_s": 0.73567,
+            "tokens_generated": 25
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.537211,
+        "first_released_s": 0.136227,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llaman los glóbulos rojos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"eritrocitos\"",
+            "start_s": 2e-6,
+            "gen_finish_s": 0.136227,
+            "finish_s": 0.136227,
+            "release_s": 0.136227,
+            "tokens_generated": 4
+          },
+          "ind-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 887428840436296332 + 66022333849534.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"887428840436296\") + BigInt(\"66022333849534\"));",
+            "output_value": "953451174285830",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"953451174285830\", se esperaba \"887494862770145866\"",
+            "start_s": 0.136263,
+            "gen_finish_s": 0.446926,
+            "finish_s": 0.537211,
+            "release_s": 0.537211,
+            "tokens_generated": 25
+          }
+        }
+      }
+    },
+    "incremental_concurrent": {
+      "1": {
+        "total_s": 0.470735,
+        "first_released_s": 0.169208,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llaman los glóbulos rojos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"eritrocitos\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.169208,
+            "finish_s": 0.169208,
+            "release_s": 0.169208,
+            "tokens_generated": 4
+          },
+          "ind-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 887428840436296332 + 66022333849534.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"887428840436296\") + BigInt(\"66022333849534\"));",
+            "output_value": "953451174285830",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"953451174285830\", se esperaba \"887494862770145866\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.37314,
+            "finish_s": 0.470735,
+            "release_s": 0.470735,
+            "tokens_generated": 25
+          }
+        }
+      },
+      "2": {
+        "total_s": 0.679661,
+        "first_released_s": 0.24899,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llaman los glóbulos rojos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"eritrocitos\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.24899,
+            "finish_s": 0.24899,
+            "release_s": 0.24899,
+            "tokens_generated": 4
+          },
+          "ind-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 887428840436296332 + 66022333849534.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"887428840436296\") + BigInt(\"66022333849534\"));",
+            "output_value": "953451174285830",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"953451174285830\", se esperaba \"887494862770145866\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.571861,
+            "finish_s": 0.679661,
+            "release_s": 0.679661,
+            "tokens_generated": 25
+          }
+        }
+      },
+      "3": {
+        "total_s": 0.654821,
+        "first_released_s": 0.260483,
+        "first_correct_s": null,
+        "release_before_dependency": 0,
+        "started_before_dependency": 0,
+        "parts": {
+          "ind-040-p1": {
+            "module": "biology",
+            "prompt_used": "¿Cómo se llaman los glóbulos rojos? Respondé con una sola palabra.",
+            "dep_inputs": {},
+            "action": "answer",
+            "raw_output": "<|answer|>pulmones",
+            "output_value": "pulmones",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "respuesta \"pulmones\", se esperaba \"eritrocitos\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.260483,
+            "finish_s": 0.260483,
+            "release_s": 0.260483,
+            "tokens_generated": 4
+          },
+          "ind-040-p2": {
+            "module": "arithmetic",
+            "prompt_used": "Calculá 887428840436296332 + 66022333849534.",
+            "dep_inputs": {},
+            "action": "execute",
+            "raw_output": "<|execute|>return String(BigInt(\"887428840436296\") + BigInt(\"66022333849534\"));",
+            "output_value": "953451174285830",
+            "abstained": false,
+            "failed": false,
+            "error": null,
+            "verified_ok": false,
+            "verified_reason": "resultado \"953451174285830\", se esperaba \"887494862770145866\"",
+            "start_s": 0.0,
+            "gen_finish_s": 0.549638,
+            "finish_s": 0.654821,
+            "release_s": 0.654821,
+            "tokens_generated": 25
+          }
+        }
+      }
+    }
+  }
+}
