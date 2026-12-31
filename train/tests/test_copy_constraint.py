@@ -238,4 +238,26 @@ out = Router(Stub(ex["prompt"], "execute", bad_script), graph=graph).run(
     ex["prompt"], None
 )
 check("Qzxwv" in out["call_text"], "sin flag: el literal inventado sale (v1)")
+# --- guard: operando numerico vacio no cierra el literal; literal no numerico si ---
+sc_num = ScriptCopy("Calcula 12 mas 39 y devolve el total.")
+m_num = sc_num.allowed(encode('return String(BigInt("'))
+check(
+    not m_num[tid(b'"')] and not m_num[tid(b'");')],
+    "guard: BigInt vacio no puede cerrar el literal",
+)
+check(
+    m_num[tid(b"39")] and m_num[tid(b"12")],
+    "guard: los operandos del prompt siguen permitidos tras BigInt(",
+)
+m_str = sc_num.allowed(encode('return String("'))
+check(
+    m_str[tid(b'"')],
+    "guard: String vacio (no numerico) sigue pudiendo cerrar",
+)
+m_name = ScriptCopy(prompt).allowed(base)
+check(
+    m_name[tid(b'"')],
+    "guard: comparacion de nombre vacia (no numerica) sigue pudiendo cerrar",
+)
+
 print("PASS test_copy_constraint")
