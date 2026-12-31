@@ -176,6 +176,41 @@ def learned_decision(logits, temperature=1.0) -> dict:
     }
 
 
+def rule_fired(rule: dict) -> bool:
+    """High-confidence cue rule: anything except the default no-cue base route."""
+    return rule.get("detail") != "no domain cue, no arithmetic pattern"
+
+
+def policy_decision(prompt: str, logits, temperature=1.0) -> dict:
+    """Cue rule wins when it fires. Learned head only handles items with no rule."""
+    rule = rule_route(prompt)
+    learned = learned_decision(logits, temperature)
+    disagree = rule["route"] != learned["route"]
+    if rule_fired(rule):
+        chosen = rule["route"]
+        detail = "rule wins: " + rule["detail"]
+        kind = "rule_wins"
+        confidence = 1.0 if not disagree else learned["confidence"]
+    else:
+        chosen = learned["route"]
+        detail = "no rule fired; learned head decides " + chosen
+        kind = "learned_tiebreak"
+        confidence = learned["confidence"]
+    return {
+        "route": chosen,
+        "reason": kind,
+        "detail": detail,
+        "rule": rule,
+        "learned": learned,
+        "disagree": disagree,
+        "low_margin": False,
+        "margin": learned["margin"],
+        "confidence": confidence,
+        "probs": learned["probs"],
+        "arith": bool(rule.get("arith")),
+    }
+
+
 def hybrid_decision(prompt: str, logits, temperature=1.0, margin_min=0.15) -> dict:
     rule = rule_route(prompt)
     learned = learned_decision(logits, temperature)
@@ -224,9 +259,16 @@ def operand_min_prob(tokens_with_p: list[dict]) -> float | None:
     return min(vals) if vals else None
 
 
-def combine_confidence(router_margin, first_token_p, first_token_entropy, operand_min):
+def combine_confidence(
+    router_margin,
+    first_token_p,
+    first_token_entropy,
+    operand_min,
+    use_margin=True,
+    temperature=1.0,
+):
     parts = []
-    if router_margin is not None:
+    if use_margin and router_margin is not None:
         parts.append(max(0.0, min(1.0, float(router_margin))))
     if first_token_p is not None:
         parts.append(max(0.0, min(1.0, float(first_token_p))))
@@ -234,9 +276,19 @@ def combine_confidence(router_margin, first_token_p, first_token_entropy, operan
         parts.append(1.0 / (1.0 + max(0.0, float(first_token_entropy))))
     if operand_min is not None:
         parts.append(max(0.0, min(1.0, float(operand_min))))
-    score = min(parts) if parts else 0.0
+    raw = min(parts) if parts else 0.0
+    t = max(float(temperature), 1e-6)
+    if abs(t - 1.0) < 1e-12:
+        score = raw
+    else:
+        p = min(max(raw, 1e-6), 1.0 - 1e-6)
+        logit = math.log(p / (1.0 - p))
+        score = 1.0 / (1.0 + math.exp(-logit / t))
     return {
         "score": score,
+        "raw": raw,
+        "temperature": t,
+        "use_margin": bool(use_margin),
         "router_margin": router_margin,
         "first_token_p": first_token_p,
         "first_token_entropy": first_token_entropy,

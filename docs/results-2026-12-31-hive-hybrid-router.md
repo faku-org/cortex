@@ -190,3 +190,9 @@ train/.venv/Scripts/python.exe train/hive_hybrid_eval.py --device cuda --seeds 3
 ```
 
 The eval reads checkpoints from `E:\Proyectos\faku-org\cortex\runs`. Fresh-set construction: `data-gen/hive_hybrid_route_build.py`.
+
+## P2b addendum (2026-12-31, same day)
+
+Iteration branch `exp/hive-hybrid-router-b` retests the hybrid router with a rule-wins policy, arithmetic forced to execute, and val-calibrated combined confidence, on a new frozen 200-item set (`data-gen/hive-hybrid-route-b/`, sha256 `26835598a4e57b0862d6d4ff83631fc3f9a5d4e051e2d116089d9e7048481cb5`). Same five pre-registered gates. Full write-up: [`docs/results-2026-12-31-hive-hybrid-router-b.md`](results-2026-12-31-hive-hybrid-router-b.md).
+
+Verdict: FAIL again. In-domain routing rose from 53.27% to 82.35% on the new set, but adapter false activation rose from 2.53% to 32.83% because no-rule OOD items fall through to the learned head. Forcing execute changed nothing (all 102 arithmetic items per seed set are execute-wrong, including oracle). The val-fit calibration inverted combined confidence on the new set because the val pool had no abstain or route-only items. The P2 numbers above are unchanged; this addendum does not revise them.

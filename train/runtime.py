@@ -532,11 +532,15 @@ class Router:
             self._audit_finish(prompt, res)
         return res
 
-    def run(self, prompt: str, world=None, max_new=None) -> dict:
+    def run(self, prompt: str, world=None, max_new=None, force_action=None) -> dict:
         if self.audit_trace:
             self._audit_begin(prompt)
             t_route = time.perf_counter()
         act, probs, ids = self.route(prompt)
+        if force_action:
+            if force_action not in ACTIONS:
+                raise ValueError(f"unknown force_action: {force_action}")
+            act = force_action
         if self.audit_trace:
             self._audit_latency["route"] = round(
                 (time.perf_counter() - t_route) * 1000, 3
