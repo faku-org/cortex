@@ -1,0 +1,11 @@
+{
+  "math-theory.jsonl": "c84fcdfc68d40b232bc4e3852f2e74539f27f36b4d90c3ad66026d989f329e3e",
+  "biology.jsonl": "64f2f438953087cc5d474732a85504c89f1385c5263a64637035d7db5c9abb39",
+  "n_math": 50,
+  "n_biology": 50,
+  "notes": [
+    "Authored independently of augmentation frames.",
+    "Frozen before final evaluation.",
+    "Not used for checkpoint or recipe selection."
+  ]
+}
