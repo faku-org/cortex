@@ -1,0 +1,16 @@
+{
+  "n": 200,
+  "seed_note": "P2b set, new phrasings, not the P2 fresh set",
+  "families": {
+    "math": 34,
+    "arithmetic": 34,
+    "biology": 34,
+    "ood": 34,
+    "ambiguous": 32,
+    "multitopic": 32
+  },
+  "sha256": {
+    "test.jsonl": "26835598a4e57b0862d6d4ff83631fc3f9a5d4e051e2d116089d9e7048481cb5"
+  },
+  "note": "Frozen before P2b evaluation. Not used for selection."
+}
