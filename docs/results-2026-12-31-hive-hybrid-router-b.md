@@ -34,22 +34,22 @@ Example traces: [`docs/hive-hybrid-b-examples/`](hive-hybrid-b-examples/) (`corr
 
 All pass/fail numbers are the full arm (`policy_arith_calib`) on route-b, mean of 3 seeds. Targets are the same five gates as P2.
 
-| Criterion | Target | Result | Verdict |
-| --- | --- | --- | --- |
-| Adapter false-activation on gold `base` or `abstain` | <= 10% | 32.83% | FAIL |
-| In-domain routing accuracy on math + arithmetic + biology | >= 90% | 82.35% | FAIL |
-| ECE after val calibration | <= 0.10 | 0.161 routing ECE; 0.396 combined-confidence ECE | FAIL |
-| Rule/score disagreement AUROC for misroutes | >= 0.70 | 0.666 | FAIL |
-| No handwritten dataset-template guard | required | not used | PASS |
+| Criterion                                                 | Target   | Result                                           | Verdict |
+| --------------------------------------------------------- | -------- | ------------------------------------------------ | ------- |
+| Adapter false-activation on gold `base` or `abstain`      | <= 10%   | 32.83%                                           | FAIL    |
+| In-domain routing accuracy on math + arithmetic + biology | >= 90%   | 82.35%                                           | FAIL    |
+| ECE after val calibration                                 | <= 0.10  | 0.161 routing ECE; 0.396 combined-confidence ECE | FAIL    |
+| Rule/score disagreement AUROC for misroutes               | >= 0.70  | 0.666                                            | FAIL    |
+| No handwritten dataset-template guard                     | required | not used                                         | PASS    |
 
 Overall verdict: **FAIL**. The policy fix works in the direction intended (in-domain routing 53.27% under `p2_hybrid` on the same set rises to 82.35%), but it buys that by sending no-rule OOD items to adapters through the learned head. False activation rises from 2.53% to 32.83%, overall routing accuracy falls from 72.00% to 69.17%, and end-to-end exact match on route-b falls from 45.33% (`p2_hybrid`) to 29.50% (full arm).
 
 ## Routing on route-b
 
-| Arm | Overall acc | In-domain acc | Adapter false rate | ECE | Disagree AUROC |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| p2_hybrid | 72.00% | 53.27% | 2.53% | 0.234 | 0.651 |
-| policy (= policy_arith = full, routing) | 69.17% | 82.35% | 32.83% | 0.161 | 0.666 |
+| Arm                                     | Overall acc | In-domain acc | Adapter false rate |   ECE | Disagree AUROC |
+| --------------------------------------- | ----------: | ------------: | -----------------: | ----: | -------------: |
+| p2_hybrid                               |      72.00% |        53.27% |              2.53% | 0.234 |          0.651 |
+| policy (= policy_arith = full, routing) |      69.17% |        82.35% |             32.83% | 0.161 |          0.666 |
 
 Per-seed full-arm numbers: in-domain 83.33% / 82.35% / 81.37%; adapter false rate 31.06% / 34.85% / 32.58%; routing ECE 0.207 / 0.094 / 0.183; disagreement AUROC 0.672 / 0.657 / 0.671.
 
