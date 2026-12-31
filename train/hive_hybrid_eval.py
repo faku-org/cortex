@@ -16,11 +16,19 @@ from pathlib import Path
 
 import torch
 
-from actions import load_model
+from actions import END_ID, EOT, MIN_VOCAB, SPECIAL_IDS, load_model
 from adapter import apply_adapter
-from audit_trace import empty_record, token_stats, validate_jsonl, write_jsonl
+from audit_trace import (
+    build_lens_positions,
+    empty_record,
+    logit_lens_dump,
+    token_stats,
+    validate_jsonl,
+    write_jsonl,
+)
 from domain_router import extract_features, save_head, train_head
 from hive_h1_eval import ANSWER_ID, generate_answer
+from hive_hybrid_analyze import analyze_dir
 from hive_hybrid_data import load_train_val, read_jsonl
 from hybrid_router import (
     ROUTE_IDS,
@@ -212,6 +220,88 @@ def _answer_text(model, prompt, device):
     return decode(ids)
 
 
+def _gold_token_ids(gold):
+    if gold is None:
+        return []
+    text = str(gold).strip()
+    if not text:
+        return []
+    ids = encode(text)
+    spaced = encode(" " + text)
+    out = []
+    for seq in (ids, spaced):
+        if seq and seq[0] not in out:
+            out.append(seq[0])
+    return out
+
+
+def gold_lens_layer(lens, gold, top_k=5):
+    """First layer where a gold first-token id enters top-k at answer_0."""
+    ids = set(_gold_token_ids(gold))
+    if not ids or not lens:
+        return {"gold_ids": list(ids), "first_layer": None, "never": True}
+    pos = None
+    for item in lens.get("positions") or []:
+        if item.get("name") == "answer_0":
+            pos = item
+            break
+    if pos is None:
+        return {"gold_ids": list(ids), "first_layer": None, "never": True}
+    for layer in pos.get("layers") or []:
+        top_ids = [t.get("id") for t in (layer.get("top") or [])[:top_k]]
+        if any(i in ids for i in top_ids):
+            return {
+                "gold_ids": list(ids),
+                "first_layer": int(layer.get("layer")),
+                "never": False,
+            }
+    return {"gold_ids": list(ids), "first_layer": None, "never": True}
+
+
+@torch.no_grad()
+def generate_traced(model, prompt, device, max_new=16, lens=True):
+    """Same greedy path as generate_answer, plus per-token stats and optional lens."""
+    ac = torch.bfloat16 if str(device).startswith("cuda") else None
+    banned = torch.zeros(model.wte.weight.size(0), dtype=torch.bool, device=device)
+    banned[EOT] = True
+    for i in SPECIAL_IDS.values():
+        banned[i] = i != END_ID
+    banned[MIN_VOCAB:] = True
+    bs = int(model.block_size)
+    prompt_ids = encode(prompt)[-(bs - max_new - 2) :]
+    ids = prompt_ids + [ANSWER_ID]
+    out = []
+    tokens = []
+    with torch.autocast(device, dtype=ac, enabled=ac is not None):
+        lg, past = model.forward_cached(torch.tensor([ids], device=device), None)
+    for _ in range(max_new):
+        row = lg[0, -1].float().masked_fill(banned, -float("inf"))
+        t = int(row.argmax().item())
+        if t == END_ID:
+            break
+        stats = token_stats(row, t)
+        tokens.append(
+            {
+                "id": t,
+                "text": decode([t]),
+                "p": stats["p"],
+                "entropy": stats["entropy"],
+                "stage": "answer",
+            }
+        )
+        out.append(t)
+        with torch.autocast(device, dtype=ac, enabled=ac is not None):
+            lg, past = model.forward_cached(
+                torch.tensor([[t]], device=device), past
+            )
+    dump = None
+    if lens:
+        full = prompt_ids + [ANSWER_ID] + out
+        positions = build_lens_positions(full, len(prompt_ids), out, max_answer=max_new)
+        dump = logit_lens_dump(model, full, positions, top_k=5)
+    return decode(out), tokens, dump
+
+
 @torch.no_grad()
 def _first_token_stats(model, prompt, device):
     ids = encode(prompt)[-(model.block_size - 2) :] + [ANSWER_ID]
@@ -256,18 +346,40 @@ def _chosen_action(route, family):
 
 
 class ModuleBank:
-    def __init__(self, base_path, math_ad, bio_ad, graph, device):
+    def __init__(
+        self,
+        base_path,
+        math_ad,
+        bio_ad,
+        graph,
+        device,
+        audit_trace=True,
+        audit_lens=True,
+        seed=0,
+    ):
         self.base_path = base_path
         self.math_ad = math_ad
         self.bio_ad = bio_ad
         self.graph = graph
         self.device = device
+        self.audit_trace = bool(audit_trace)
+        self.audit_lens = bool(audit_lens)
+        self.seed = seed
         self.math_model = _load_adapter_model(base_path, math_ad, device)
         self.bio_model = _load_adapter_model(base_path, bio_ad, device)
         self.base_model, _, _ = load_model(str(base_path), device, extend=True)
         self.base_model.eval()
         self.router = Router(
-            self.base_model, graph=graph, device=device, grammar=True, kv_cache=True
+            self.base_model,
+            graph=graph,
+            device=device,
+            grammar=True,
+            kv_cache=True,
+            audit_trace=self.audit_trace,
+            audit_lens=self.audit_lens,
+            audit_seed=seed,
+            audit_module="base",
+            audit_base_ckpt=str(base_path),
         )
 
     def close(self):
@@ -275,7 +387,14 @@ class ModuleBank:
         if str(self.device).startswith("cuda"):
             torch.cuda.empty_cache()
 
-    def answer(self, ex, route, trace=False):
+    def _model_for(self, route):
+        if route == "math":
+            return self.math_model, self.math_ad
+        if route == "biology":
+            return self.bio_model, self.bio_ad
+        return self.base_model, None
+
+    def answer(self, ex, route, route_row=None, arm="hybrid", split="fresh"):
         family = ex.get("family")
         gold = ex.get("target_text")
         aliases = (ex.get("verify") or {}).get("aliases")
@@ -285,55 +404,103 @@ class ModuleBank:
         first_h = None
         op_min = None
         verifier_ok = False
+        tokens = []
+        lens = None
         action = _module_action(route, family)
+        rec = empty_record(ex.get("id") or ex.get("prompt"), ex["prompt"], seed=self.seed)
+        if route_row:
+            _overlay_router(rec, route_row, route_row.get("temperature"), None)
+        rec["module"] = {
+            "name": route,
+            "adapter": None
+            if route in ("base", "abstain")
+            else str(self.math_ad if route == "math" else self.bio_ad),
+        }
+        rec["arm"] = arm
+        rec["split"] = split
+        rec["family"] = family
+        rec["gold_route"] = ex.get("target_route") or (route_row or {}).get("gold")
         if route == "abstain":
             pred = ""
             verifier_ok = ex.get("target_route") == "abstain" or ex.get(
                 "target_action"
             ) == "abstain"
+            rec["answer"] = ""
+            rec["outcome"] = "abstain"
         elif action == "execute":
             world = None
             if kind == "script_result":
                 world = (ex.get("verify") or {}).get("expected", {}).get("world")
-            self.router.audit_trace = True
+            self.router.audit_trace = self.audit_trace
+            self.router.audit_lens = self.audit_lens
             self.router.audit_query_id = ex.get("id")
             out = self.router.run(ex["prompt"], world)
             pred = out.get("final") or ""
             expected = None
             if kind == "script_result":
                 expected = ex["verify"]["expected"].get("value")
+                gold = expected
             verifier_ok = _exact(pred, expected)
             tr = self.router.last_trace or {}
-            toks = ((tr.get("generation") or {}).get("tokens")) or []
-            if toks:
-                first_p = toks[0].get("p")
-                first_h = toks[0].get("entropy")
-            op_min = operand_min_prob(toks)
-            self.router.audit_trace = False
-        elif kind == "route_only":
-            pred = route
-            verifier_ok = route == ex.get("target_route")
-            mdl = (
-                self.math_model
-                if route == "math"
-                else self.bio_model
-                if route == "biology"
-                else self.base_model
-            )
-            first_p, first_h = _first_token_stats(mdl, ex["prompt"], self.device)
+            tokens = ((tr.get("generation") or {}).get("tokens")) or []
+            lens = tr.get("lens")
+            if tokens:
+                first_p = tokens[0].get("p")
+                first_h = tokens[0].get("entropy")
+            op_min = operand_min_prob(tokens)
+            rec["generation"] = tr.get("generation") or {
+                "tokens": tokens,
+                "text": pred,
+                "stages": [],
+            }
+            rec["execute"] = tr.get("execute")
+            rec["lens"] = lens
+            rec["answer"] = pred
+            rec["outcome"] = tr.get("outcome") or "execute"
+            rec["latency_ms"] = tr.get("latency_ms") or {}
         else:
-            mdl = (
-                self.math_model
-                if route == "math"
-                else self.bio_model
-                if route == "biology"
-                else self.base_model
-            )
+            mdl, _ad = self._model_for(route)
             if gold is None and isinstance((ex.get("verify") or {}).get("expected"), str):
                 gold = ex["verify"]["expected"]
-            pred = _answer_text(mdl, ex["prompt"], self.device)
-            first_p, first_h = _first_token_stats(mdl, ex["prompt"], self.device)
-            verifier_ok = _exact(pred, gold, aliases)
+            if self.audit_trace:
+                pred, tokens, lens = generate_traced(
+                    mdl, ex["prompt"], self.device, max_new=16, lens=self.audit_lens
+                )
+            else:
+                pred = _answer_text(mdl, ex["prompt"], self.device)
+            if tokens:
+                first_p = tokens[0].get("p")
+                first_h = tokens[0].get("entropy")
+            elif kind != "route_only":
+                first_p, first_h = _first_token_stats(mdl, ex["prompt"], self.device)
+            if kind == "route_only":
+                verifier_ok = route == ex.get("target_route")
+            else:
+                verifier_ok = _exact(pred, gold, aliases)
+            rec["generation"] = {"tokens": tokens, "text": pred, "stages": ["answer"]}
+            rec["lens"] = lens
+            rec["answer"] = pred
+            rec["outcome"] = "answer"
+        rec["verifier"] = {
+            "ok": bool(verifier_ok),
+            "reason": "exact match after accent fold"
+            if kind != "route_only"
+            else "route_only",
+            "kind": kind or "route",
+            "gold": gold,
+        }
+        rec["confidence"] = combine_confidence(
+            None if not route_row else route_row.get("margin"),
+            first_p,
+            first_h,
+            op_min,
+        )
+        rec["lens_gold"] = gold_lens_layer(lens, gold)
+        rec["route_ok"] = bool(
+            (route_row or {}).get("route", route)
+            == ((route_row or {}).get("gold") or ex.get("target_route") or route)
+        )
+        rec["e2e_ok"] = bool(verifier_ok)
         return {
             "id": ex.get("id"),
             "route": route,
@@ -343,17 +510,23 @@ class ModuleBank:
             "first_token_p": first_p,
             "first_token_entropy": first_h,
             "operand_min_p": op_min,
-            "trace": trace,
+            "trace": rec,
         }
 
 
-def _score_set(bank, examples, routes):
+def _score_set(bank, examples, routes, route_rows=None, arm="hybrid", split="fresh", trace_path=None):
     flags = []
     details = []
-    for ex, route in zip(examples, routes):
-        det = bank.answer(ex, route)
+    traces = []
+    rows = route_rows or [None] * len(examples)
+    for ex, route, row in zip(examples, routes, rows):
+        det = bank.answer(ex, route, route_row=row, arm=arm, split=split)
         flags.append(int(det["ok"]))
         details.append(det)
+        if det.get("trace"):
+            traces.append(det["trace"])
+    if trace_path is not None:
+        write_jsonl(trace_path, traces)
     return flags, details
 
 
@@ -591,12 +764,56 @@ def run(args):
         math_ad = MAIN / "runs" / "hive-v3-expand" / f"math-selective-s{seed}" / "adapter.pt"
         bio_ad = MAIN / "runs" / "hive-v3-expand" / f"bio-selective-s{seed}" / "adapter.pt"
         mono_ckpt = MAIN / "runs" / "hive-v3-expand" / f"mono-s{seed}" / "ckpt" / "best.pt"
-        bank = ModuleBank(base_path, math_ad, bio_ad, graph, device)
-        hy_flags, hy_details = _score_set(
-            bank, fresh, [r["route"] for r in hybrid_fresh]
+        trace_dir = out_dir / "traces"
+        trace_dir.mkdir(parents=True, exist_ok=True)
+        for row in hybrid_fresh:
+            row["temperature"] = rec["temperature"]
+        bank = ModuleBank(
+            base_path,
+            math_ad,
+            bio_ad,
+            graph,
+            device,
+            audit_trace=args.audit_trace,
+            audit_lens=args.audit_lens,
+            seed=seed,
         )
+        hy_flags, hy_details = _score_set(
+            bank,
+            fresh,
+            [r["route"] for r in hybrid_fresh],
+            route_rows=hybrid_fresh,
+            arm="hybrid",
+            split="fresh",
+            trace_path=trace_dir / f"fresh-hybrid-s{seed}.jsonl",
+        )
+        ora_rows = [
+            {
+                "id": ex.get("id"),
+                "gold": ex.get("target_route"),
+                "family": ex.get("family"),
+                "prompt": ex["prompt"],
+                "route": ex.get("target_route"),
+                "reason": "oracle",
+                "detail": "forced oracle module",
+                "rule": None,
+                "learned": None,
+                "disagree": False,
+                "margin": None,
+                "confidence": 1.0,
+                "probs": None,
+                "temperature": rec["temperature"],
+            }
+            for ex in fresh
+        ]
         ora_flags, _ora_details = _score_set(
-            bank, fresh, [r["target_route"] for r in fresh]
+            bank,
+            fresh,
+            [r["target_route"] for r in fresh],
+            route_rows=ora_rows,
+            arm="oracle",
+            split="fresh",
+            trace_path=trace_dir / f"fresh-oracle-s{seed}.jsonl",
         )
         scorable = [i for i, ex in enumerate(fresh) if ex.get("family") != "ood"]
 
@@ -606,10 +823,42 @@ def run(args):
         bio_route = _route_rows(
             "hybrid", bio_ex, rec["bio_logits"], rec["temperature"], rec["margin"]
         )
-        v3_hy_m, _ = _score_set(bank, math_ex, [r["route"] for r in math_route])
-        v3_or_m, _ = _score_set(bank, math_ex, ["math"] * len(math_ex))
-        v3_hy_b, _ = _score_set(bank, bio_ex, [r["route"] for r in bio_route])
-        v3_or_b, _ = _score_set(bank, bio_ex, ["biology"] * len(bio_ex))
+        for row in math_route + bio_route:
+            row["temperature"] = rec["temperature"]
+        v3_hy_m, _ = _score_set(
+            bank,
+            math_ex,
+            [r["route"] for r in math_route],
+            route_rows=math_route,
+            arm="hybrid",
+            split="v3-math",
+            trace_path=trace_dir / f"v3-math-hybrid-s{seed}.jsonl",
+        )
+        v3_or_m, _ = _score_set(
+            bank,
+            math_ex,
+            ["math"] * len(math_ex),
+            arm="oracle",
+            split="v3-math",
+            trace_path=trace_dir / f"v3-math-oracle-s{seed}.jsonl",
+        )
+        v3_hy_b, _ = _score_set(
+            bank,
+            bio_ex,
+            [r["route"] for r in bio_route],
+            route_rows=bio_route,
+            arm="hybrid",
+            split="v3-bio",
+            trace_path=trace_dir / f"v3-bio-hybrid-s{seed}.jsonl",
+        )
+        v3_or_b, _ = _score_set(
+            bank,
+            bio_ex,
+            ["biology"] * len(bio_ex),
+            arm="oracle",
+            split="v3-bio",
+            trace_path=trace_dir / f"v3-bio-oracle-s{seed}.jsonl",
+        )
 
         traces = []
         if seed == 0:
@@ -664,33 +913,103 @@ def run(args):
         mono_model, _, _ = load_model(str(mono_ckpt), device, extend=True)
         mono_model.eval()
         mono_flags = []
+        mono_traces = []
         for ex in fresh:
+            rec_m = empty_record(ex.get("id"), ex["prompt"], seed=seed)
+            rec_m["arm"] = "mono"
+            rec_m["split"] = "fresh"
+            rec_m["family"] = ex.get("family")
+            rec_m["gold_route"] = ex.get("target_route")
+            rec_m["module"] = {"name": "mono", "adapter": None}
+            gold = None
+            aliases = (ex.get("verify") or {}).get("aliases")
             if ex["target_route"] == "abstain":
                 mono_flags.append(0)
+                rec_m["answer"] = ""
+                rec_m["outcome"] = "answer"
+                rec_m["verifier"] = {
+                    "ok": False,
+                    "reason": "monolithic has no abstain route",
+                    "kind": "route",
+                }
+                rec_m["e2e_ok"] = False
+                rec_m["route_ok"] = False
+                mono_traces.append(rec_m)
                 continue
+            pred, tokens, lens = generate_traced(
+                mono_model,
+                ex["prompt"],
+                device,
+                max_new=16,
+                lens=args.audit_lens,
+            )
+            rec_m["generation"] = {"tokens": tokens, "text": pred, "stages": ["answer"]}
+            rec_m["lens"] = lens
+            rec_m["answer"] = pred
+            rec_m["outcome"] = "answer"
             if ex["family"] == "arithmetic":
-                pred = _answer_text(mono_model, ex["prompt"], device)
                 gold = ex["verify"]["expected"]["value"]
-                mono_flags.append(int(_exact(pred, gold)))
+                ok = _exact(pred, gold)
             elif ex["verify"]["kind"] == "answer_exact":
-                pred = _answer_text(mono_model, ex["prompt"], device)
-                mono_flags.append(
-                    int(_exact(pred, ex["verify"]["expected"]))
-                )
-            elif ex["verify"]["kind"] == "route_only":
-                _answer_text(mono_model, ex["prompt"], device)
-                mono_flags.append(0)
+                gold = ex["verify"]["expected"]
+                ok = _exact(pred, gold, aliases)
             else:
-                pred = _answer_text(mono_model, ex["prompt"], device)
-                mono_flags.append(0)
-        v3_mono_m = [
-            int(_exact(_answer_text(mono_model, e["prompt"], device), e["target_text"]))
-            for e in math_test
-        ]
-        v3_mono_b = [
-            int(_exact(_answer_text(mono_model, e["prompt"], device), e["target_text"]))
-            for e in bio_test
-        ]
+                ok = False
+            mono_flags.append(int(ok))
+            rec_m["verifier"] = {
+                "ok": bool(ok),
+                "reason": "exact match after accent fold",
+                "kind": ex["verify"]["kind"],
+                "gold": gold,
+            }
+            rec_m["lens_gold"] = gold_lens_layer(lens, gold)
+            rec_m["e2e_ok"] = bool(ok)
+            rec_m["route_ok"] = None
+            if tokens:
+                rec_m["confidence"] = combine_confidence(
+                    None, tokens[0].get("p"), tokens[0].get("entropy"), None
+                )
+            mono_traces.append(rec_m)
+        write_jsonl(trace_dir / f"fresh-mono-s{seed}.jsonl", mono_traces)
+        v3_mono_m = []
+        v3_mono_b = []
+        v3_mono_m_tr = []
+        v3_mono_b_tr = []
+        for split, rows, flags, bucket in (
+            ("v3-math", math_test, v3_mono_m, v3_mono_m_tr),
+            ("v3-bio", bio_test, v3_mono_b, v3_mono_b_tr),
+        ):
+            for e in rows:
+                pred, tokens, lens = generate_traced(
+                    mono_model, e["prompt"], device, max_new=16, lens=args.audit_lens
+                )
+                ok = _exact(pred, e["target_text"], (e.get("verify") or {}).get("aliases"))
+                flags.append(int(ok))
+                rec_m = empty_record(e.get("id"), e["prompt"], seed=seed)
+                rec_m["arm"] = "mono"
+                rec_m["split"] = split
+                rec_m["family"] = "math" if split == "v3-math" else "biology"
+                rec_m["gold_route"] = rec_m["family"]
+                rec_m["module"] = {"name": "mono", "adapter": None}
+                rec_m["generation"] = {
+                    "tokens": tokens,
+                    "text": pred,
+                    "stages": ["answer"],
+                }
+                rec_m["lens"] = lens
+                rec_m["answer"] = pred
+                rec_m["outcome"] = "answer"
+                rec_m["verifier"] = {
+                    "ok": bool(ok),
+                    "reason": "exact match after accent fold",
+                    "kind": "answer_exact",
+                    "gold": e["target_text"],
+                }
+                rec_m["lens_gold"] = gold_lens_layer(lens, e["target_text"])
+                rec_m["e2e_ok"] = bool(ok)
+                bucket.append(rec_m)
+        write_jsonl(trace_dir / f"v3-math-mono-s{seed}.jsonl", v3_mono_m_tr)
+        write_jsonl(trace_dir / f"v3-bio-mono-s{seed}.jsonl", v3_mono_b_tr)
         del mono_model
         if str(device).startswith("cuda"):
             torch.cuda.empty_cache()
@@ -780,6 +1099,10 @@ def run(args):
             flush=True,
         )
 
+    analysis = analyze_dir(out_dir / "traces")
+    (out_dir / "failure-analysis.json").write_text(
+        json.dumps(analysis, indent=2), encoding="utf-8"
+    )
     elapsed = time.time() - t0
     digest_after = file_sha256(FRESH)
     report = {
@@ -790,6 +1113,9 @@ def run(args):
         "n_val": len(val_rows),
         "n_fresh": len(fresh),
         "wall_seconds": elapsed,
+        "audit_trace": bool(args.audit_trace),
+        "audit_lens": bool(args.audit_lens),
+        "failure_analysis": analysis,
         "seeds": [
             {
                 "seed": s["seed"],
@@ -887,6 +1213,10 @@ def main():
     ap.add_argument("--e2e-seeds", type=int, default=3)
     ap.add_argument("--steps", type=int, default=400)
     ap.add_argument("--out", default=str(ROOT / "runs" / "hive-hybrid-router"))
+    ap.add_argument("--audit-trace", action="store_true", default=True)
+    ap.add_argument("--no-audit-trace", action="store_false", dest="audit_trace")
+    ap.add_argument("--audit-lens", action="store_true", default=True)
+    ap.add_argument("--no-audit-lens", action="store_false", dest="audit_lens")
     args = ap.parse_args()
     run(args)
 

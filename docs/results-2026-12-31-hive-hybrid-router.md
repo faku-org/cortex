@@ -1,7 +1,7 @@
 # Hive hybrid router with confidence and a no-adapter option
 
 Date: 2026-12-31
-Hardware: local NVIDIA RTX 5070. No paid compute. Wall time 644 s (10.7 min), under the 60 min GPU budget.
+Hardware: local NVIDIA RTX 5070. No paid compute. Final evals ran with trace and logit lens on. Wall time 942 s (15.7 min), under the 60 min GPU budget.
 Issue: [#58](https://github.com/faku-org/cortex/issues/58).
 Pre-registration: [comment on #58](https://github.com/faku-org/cortex/issues/58#issuecomment-8244674906), before training.
 Stacked on P1 traces: `feat/hive-audit-trace`.
@@ -24,6 +24,7 @@ Baselines already on record: the previous learned gate sent 64.5% of external pr
 - Learned head: 3 seeds, 400 steps, frozen features. Best val accuracy 76.4% / 76.7% / 79.5%. Selected temperature 2.75 / 3.50 / 3.00. Selected hybrid margin 0.05 on every seed. Val hybrid accuracy stayed near 48-49%.
 - End-to-end: hybrid-chosen module vs forced oracle module vs monolithic, 3 seeds, on the fresh set and the frozen v3 math (210) and biology (506) tests. Exact match after accent folding. OOD items have no gold answer; fresh exact totals include routing credit on those 34 items. Scorable fresh exact match excludes OOD.
 - Confidence: min of router margin, first-token probability, `1/(1+entropy)`, and for execute the minimum operand-token probability.
+- Final evals wrote `hive.audit.trace` v1 records with logit lens. 8244 records, 0 schema errors, 7352 lens dumps. Traces stay under `runs/hive-hybrid-router/traces/` and are not committed. Traces are a developer analysis tool, not a serving feature.
 - No H1 `CONTRACT_DOMAINS` strings.
 
 Example traces: [`docs/hive-hybrid-examples/`](hive-hybrid-examples/).
@@ -64,11 +65,11 @@ Combined end-to-end confidence on the fresh hybrid path, mean of 3 seeds:
 
 | Metric                                         |  Value |
 | ---------------------------------------------- | -----: |
-| AUROC of low confidence vs verifier failure    |  0.607 |
-| Selective accuracy at coverage 0.80            | 45.21% |
-| Selective accuracy at coverage 0.50            | 49.67% |
+| AUROC of low confidence vs verifier failure    |  0.619 |
+| Selective accuracy at coverage 0.80            | 45.00% |
+| Selective accuracy at coverage 0.50            | 52.00% |
 | Fresh hybrid exact match at full coverage      | 45.67% |
-| ECE of combined confidence vs verifier success |  0.214 |
+| ECE of combined confidence vs verifier success |  0.206 |
 
 Low confidence is a weak predictor of verifier failure. Dropping to 50% coverage raises exact match by only a few points. The first-token and operand signals from P1 remain useful local diagnostics. They do not rescue routing calibration here.
 
@@ -102,7 +103,7 @@ Paired 95% bootstrap CIs, hybrid minus oracle, fresh all-200: seed 0 -10.0 pt [-
 
 Forced-adapter v3 scores match the published selective-adapter range (math about 15%, biology about 14%). Hybrid v3 routing accuracy is 12.9-21.0% on math and 10.3-13.4% on biology. The v3 paraphrases rarely hit the cue lists, so hybrid usually leaves the adapters off. Forced-adapter numbers stay lab numbers until the router can find those items.
 
-Hybrid beats monolithic on the fresh set because arithmetic execute and abstain are available. It trails the oracle module on every split.
+Hybrid beats monolithic on the fresh set because abstain is available. Fresh arithmetic routing is 100% `base`, but the base runtime then chose `search` on 90/102 traced arithmetic queries and finished in `abstain`. All 102 arithmetic end-to-end checks failed. Hybrid still trails the oracle module on every split.
 
 ## Example traces
 
@@ -111,6 +112,62 @@ Hybrid beats monolithic on the fresh set because arithmetic execute and abstain 
 3. Misroute, `hyroute-math-003`. Prompt asks for the five-sided polygon. Rule says math. Learned score says biology with margin 0.824. Hybrid abstains.
 
 Every example writes the decision reason into the P1 `hive.audit.trace` v1 record. All 3 records validate.
+
+## Trace-driven failure analysis
+
+Final evals ran with trace and logit lens enabled. The summary below aggregates every hybrid, oracle, and monolithic record on the fresh set and the frozen v3 tests, 3 seeds. That is 2748 records per arm. Full JSONL stays in `runs/hive-hybrid-router/traces/`.
+
+### Error taxonomy, hybrid arm
+
+| Failure class                 | Count | Share of 2451 hybrid failures |
+| ----------------------------- | ----: | ----------------------------: |
+| In-domain item sent to `base` |  1668 |                         68.1% |
+| Correct route, wrong answer   |   305 |                         12.4% |
+| In-domain item abstained      |   343 |                         14.0% |
+| Arithmetic path failed        |   102 |                          4.2% |
+| Gold `abstain` sent to `base` |    18 |                          0.7% |
+| Adapter false activation      |     9 |                          0.4% |
+| Wrong adapter                 |     6 |                          0.2% |
+
+On v3 biology, 1133/1518 items went to `base`. On v3 math, 445/630 went to `base`. Fresh math and biology misses are split between `base` and `abstain`. Adapter leakage is rare: 9 hybrid failures.
+
+Oracle failures are almost all generation: 2015 wrong answers and 102 arithmetic misses. The forced adapter still fails most v3 items. Routing is not the only ceiling.
+
+### Where the gold token enters the lens top-5
+
+At the first answer position, the gold first token is counted as present if it appears in a layer top-5. Otherwise the item is `never`.
+
+| Slice                               | n with gold | Never in top-5 | First appears at layer 11 |
+| ----------------------------------- | ----------: | -------------: | ------------------------: |
+| Hybrid, correct route, wrong answer |         305 |    205 (67.2%) |                        22 |
+| Oracle, wrong answer                |        2015 |   1405 (69.7%) |                       119 |
+| Oracle, all answered gold items     |        2544 |   1598 (62.8%) |                       155 |
+| Mono, wrong answer                  |        2366 |   1890 (79.9%) |                       148 |
+
+On oracle failures that do recover the gold token, the first hit is usually late: layers 7-11 hold most of the non-never mass. The adapter often never ranks the gold token in the stored top-5. That matches the P1 reading that late layers can lock a wrong prefix.
+
+### Router margin and first-token entropy
+
+Hybrid router margin barely separates routing success from failure: mean 0.438 on correct routes vs 0.421 on misroutes. Median is 0.394 vs 0.404. Margin is not a useful uncertainty signal on this set.
+
+First-token stats on answered items with a gold answer, excluding OOD route-only items:
+
+| Slice                               |    n | Mean first-token p | Mean first-token entropy |
+| ----------------------------------- | ---: | -----------------: | -----------------------: |
+| Hybrid, correct answer              |   30 |              0.675 |                     2.08 |
+| Hybrid, correct route, wrong answer |  407 |              0.481 |                     3.23 |
+| Oracle, correct answer              |  337 |              0.666 |                     2.16 |
+| Oracle, wrong answer                | 2117 |              0.446 |                     3.67 |
+
+Wrong answers have lower first-token probability and higher entropy than correct answers. The gap is real and still too small to make selective answering strong. Fresh hybrid selective accuracy only moves from 45.67% at full coverage to 52.00% at 50% coverage.
+
+### What to fix next
+
+1. Stop treating every rule/score disagreement as a reason to drop the adapter. On this set the learned head often disagrees with a correct cue rule, and hybrid then sends the item to `base` or `abstain`.
+2. Train the learned head on paraphrases. Internal val accuracy near 76-79% does not transfer to the fresh set or to v3 test wording.
+3. Keep adapter answer quality as a separate problem. Even oracle routing leaves most gold tokens absent from the first-answer top-5.
+4. Force the arithmetic path to `execute` after the hybrid router chooses `base`. The current base runtime often searches, then abstains, on `Necesito el total de A mas B`.
+5. Do not use router margin as the main confidence gate. First-token probability and entropy separate correct and wrong answers better than margin separates routes.
 
 ## Main failure mode
 
@@ -129,7 +186,7 @@ Adapter leakage is no longer the blocker on this fresh set. In-domain recall is.
 ## Reproduce
 
 ```powershell
-train/.venv/Scripts/python.exe train/hive_hybrid_eval.py --device cuda --seeds 3 --e2e-seeds 3
+train/.venv/Scripts/python.exe train/hive_hybrid_eval.py --device cuda --seeds 3 --e2e-seeds 3 --audit-trace --audit-lens
 ```
 
 The eval reads checkpoints from `E:\Proyectos\faku-org\cortex\runs`. Fresh-set construction: `data-gen/hive_hybrid_route_build.py`.

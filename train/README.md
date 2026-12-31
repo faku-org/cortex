@@ -207,7 +207,7 @@ train/.venv/Scripts/python.exe train/tests/test_audit_trace.py  # trazas de audi
 
 Audit traces are off by default. Enable them with `--audit-trace PATH` on `eval_router.py`, `hive_v3_eval.py`, `hive_h1_eval.py`, or `runtime.py`. Add `--audit-lens` for the optional logit-lens dump. Pretty-print with `train/.venv/Scripts/python.exe train/audit_print.py TRACE.jsonl`. Example dumps and overhead: `train/hive_audit.py`. Schema and the J-lens limit: `docs/hive-audit-trace.md`. Measured identity and overhead: `docs/results-2026-12-31-hive-audit-trace.md`.
 
-P2 hybrid routing: `train/.venv/Scripts/python.exe train/hive_hybrid_eval.py --device cuda`. Rules, learned 4-class head, and hybrid fallback live in `train/hybrid_router.py`. Fresh frozen set: `data-gen/hive-hybrid-route/`. Results: `docs/results-2026-12-31-hive-hybrid-router.md`.
+P2 hybrid routing: `train/.venv/Scripts/python.exe train/hive_hybrid_eval.py --device cuda --audit-trace --audit-lens`. Rules, learned 4-class head, and hybrid fallback live in `train/hybrid_router.py`. Fresh frozen set: `data-gen/hive-hybrid-route/`. Trace dumps stay in `runs/hive-hybrid-router/traces/`. Aggregated failure analysis: `train/hive_hybrid_analyze.py`. Results: `docs/results-2026-12-31-hive-hybrid-router.md`.
 
 `test_sft.py` también corre 20 pasos de `--mode answer_only` y `--mode answer_abstain`, y verifica el formato de copia (`--copy-weight`) y `not_found`. `test_runtime.py` prueba el gate `not_found` con y sin `--search-check`.
 

@@ -3,7 +3,7 @@
 Date: 2026-12-31
 Schema: `hive.audit.trace` version 1
 
-Faku's requirement: auditability is critical, and the model must always show its reasoning. This document describes the P1 passive audit path. Tracing is off by default.
+Faku's requirement: auditability is critical, and the model must always show its reasoning. This document describes the P1 passive audit path. Tracing is off by default. The traces are a developer analysis tool for improving the model. They are not mainly a user-facing feature. Latency overhead is secondary to that analysis use.
 
 ## What is recorded
 
