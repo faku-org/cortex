@@ -37,6 +37,7 @@ from actions import (
     load_model,
 )
 from adapter import apply_adapter
+from audit_trace import write_jsonl
 from domain_router import (
     DOMAIN_IDS,
     DOMAINS,
@@ -47,7 +48,7 @@ from domain_router import (
 from eval_router import classify, summarize
 from hive_h1_data import load_domain_data
 from router import action_logits, ece, labels_of, router_metrics
-from runtime import VERIFY_CLI, BM25, Router, run_bun
+from runtime import VERIFY_CLI, BM25, Router, exec_script, run_bun
 from sft_format import decode, encode, load_graph, read_jsonl
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -202,6 +203,12 @@ def _eval_rows(
     device,
     grammar=True,
     action_model=None,
+    audit_out=None,
+    audit_lens=False,
+    audit_seed=None,
+    audit_module=None,
+    audit_base_ckpt=None,
+    audit_adapter_ckpt=None,
 ):
     t0 = time.time()
     nodes = load_graph(graph_path)
@@ -215,9 +222,17 @@ def _eval_rows(
         autocast=_autocast(device),
         grammar=grammar,
         action_model=action_model,
+        audit_trace=bool(audit_out) or bool(audit_lens),
+        audit_lens=bool(audit_lens),
+        audit_seed=audit_seed,
+        audit_module=audit_module,
+        audit_base_ckpt=audit_base_ckpt,
+        audit_adapter_ckpt=audit_adapter_ckpt,
     )
     outs = [None] * len(examples)
-    if grammar:
+    traces = []
+    audit_on = bool(audit_out) or bool(audit_lens)
+    if grammar or audit_on:
         for i, ex in enumerate(examples):
             prompt = ex["prompt"]
             world = (
@@ -225,14 +240,65 @@ def _eval_rows(
                 if ex["verify"]["kind"] == "script_result"
                 else None
             )
+            if audit_on:
+                router.audit_query_id = ex.get("id") or prompt
+                router._audit_begin(prompt)
+                router._audit_t_gen = time.perf_counter()
             act, probs, ids = router.route(prompt)
-            if ex.get("target_action") == "abstain" and act not in (
+            used_run = ex.get("target_action") == "abstain" and act not in (
                 "abstain",
                 "answer",
-            ):
+            )
+            if used_run:
                 outs[i] = router.run(prompt, world)
             else:
+                if audit_on:
+                    router._audit_prompt_ids = list(ids)
+                    router._audit_action_id = SPECIAL_IDS[ACTION_TOKENS[act]]
+                    router._audit_stage = "answer" if act == "answer" else "call"
                 outs[i] = _first_call_out(router, prompt, act, probs, ids)
+                if audit_on:
+                    if act == "search" and outs[i].get("call_text"):
+                        scored_hits = router.retriever.search_scored(
+                            outs[i]["call_text"], router.k
+                        )
+                        outs[i]["retrieved_hits"] = [
+                            {
+                                "id": n["id"],
+                                "label": n.get("label"),
+                                "content": n.get("content"),
+                                "score": round(sc, 3),
+                            }
+                            for n, sc in scored_hits
+                        ]
+                    if act == "execute" and outs[i].get("call_text"):
+                        v = exec_script(outs[i]["call_text"], world, "validate")
+                        outs[i]["calls"] = [
+                            {
+                                "action": "execute",
+                                "text": outs[i]["call_text"],
+                                "result": None,
+                                "valid": bool(v.get("ok")),
+                            }
+                        ]
+                        if v.get("ok"):
+                            run = exec_script(
+                                outs[i]["call_text"], world, "run", router.memory
+                            )
+                            outs[i]["exec_error"] = not bool(run.get("ok"))
+                            outs[i]["error"] = run.get("error")
+                            outs[i]["tool_result"] = (
+                                json.dumps(run["result"], ensure_ascii=False)
+                                if run.get("ok")
+                                else f"error: {run.get('error')}"
+                            )
+                            outs[i]["calls"][0]["result"] = outs[i]["tool_result"]
+                        else:
+                            outs[i]["invalid_script"] = True
+                            outs[i]["error"] = v.get("error")
+                    router._audit_finish(prompt, outs[i])
+            if audit_on and router.last_trace is not None:
+                traces.append(router.last_trace)
     else:
         prompts = [ex["prompt"] for ex in examples]
         ac = _autocast(device)
@@ -327,6 +393,15 @@ def _eval_rows(
         timeout=600,
     )
     rows = [classify(e, o, v, gb) for e, o, v in zip(examples, outs, vrs)]
+    if traces:
+        for rec, vr in zip(traces, vrs):
+            rec["verifier"] = {
+                "ok": bool(vr.get("ok")),
+                "reason": vr.get("reason"),
+                "kind": "verify.ts",
+            }
+        if audit_out:
+            write_jsonl(audit_out, traces, append=Path(audit_out).exists())
     print(
         f"[eval] {len(examples)} examples on {Path(graph_path).name} in {time.time() - t0:.1f}s",
         flush=True,
@@ -637,7 +712,17 @@ def evaluate_monolithic(args, device):
         flush=True,
     )
     rows_v2 = _eval_rows(
-        model, all_v2, graph, T_action, device, grammar=not args.no_grammar
+        model,
+        all_v2,
+        graph,
+        T_action,
+        device,
+        grammar=not args.no_grammar,
+        audit_out=getattr(args, "audit_trace", None),
+        audit_lens=getattr(args, "audit_lens", False),
+        audit_seed=getattr(args, "audit_seed", None),
+        audit_module="monolithic",
+        audit_base_ckpt=args.monolithic_ckpt,
     )
     math_rows = _subset(rows_v2, [e["id"] for e in math_ex])
     bio_rows = _subset(rows_v2, [e["id"] for e in bio_ex])
@@ -659,6 +744,11 @@ def evaluate_monolithic(args, device):
             T_action,
             device,
             grammar=not args.no_grammar,
+            audit_out=getattr(args, "audit_trace", None),
+            audit_lens=getattr(args, "audit_lens", False),
+            audit_seed=getattr(args, "audit_seed", None),
+            audit_module="monolithic",
+            audit_base_ckpt=args.monolithic_ckpt,
         )
         ext_summary = _summarize_rows(ext_rows)
 
@@ -853,6 +943,18 @@ def evaluate_modular(args, device):
             device,
             grammar=not args.no_grammar,
             action_model=action_model_for(model_name),
+            audit_out=getattr(args, "audit_trace", None),
+            audit_lens=getattr(args, "audit_lens", False),
+            audit_seed=getattr(args, "audit_seed", None),
+            audit_module=model_name,
+            audit_base_ckpt=args.base,
+            audit_adapter_ckpt=(
+                args.math_adapter
+                if model_name == "math"
+                else args.biology_adapter
+                if model_name == "biology"
+                else None
+            ),
         )
         rows_map[(model_name, dataset)] = {r["id"]: r for r in rows}
 
@@ -1101,6 +1203,12 @@ def main():
         help="activate adapters only when head and explicit output contract agree",
     )
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument(
+        "--audit-trace",
+        help="write per-query JSONL audit traces (off by default)",
+    )
+    ap.add_argument("--audit-lens", action="store_true")
+    ap.add_argument("--audit-seed", type=int, default=None)
     a = ap.parse_args()
     torch.set_num_threads(1)
     if a.mode == "modular":
@@ -1117,6 +1225,8 @@ def main():
             raise SystemExit("--monolithic-ckpt required for monolithic")
     if not a.action_temperature:
         a.action_temperature = str(BASELINE_ACTION_CAL)
+    if a.audit_trace:
+        Path(a.audit_trace).unlink(missing_ok=True)
     t0 = time.time()
     out_dir = Path(a.out)
     if a.mode == "modular":

@@ -202,7 +202,10 @@ train/.venv/Scripts/python.exe train/tests/test_kv_cache.py    # equivalencia y 
 train/.venv/Scripts/python.exe train/tests/test_grammar.py     # gramática de execute (oráculo Babel) y combinación con copia
 train/.venv/Scripts/python.exe train/tests/test_result_cal.py  # calibración de confianza del resultado
 train/.venv/Scripts/python.exe train/tests/test_serve_openai.py # servidor OpenAI-compatible mínimo
+train/.venv/Scripts/python.exe train/tests/test_audit_trace.py  # trazas de auditoria y logit lens
 ```
+
+Audit traces are off by default. Enable them with `--audit-trace PATH` on `eval_router.py`, `hive_v3_eval.py`, `hive_h1_eval.py`, or `runtime.py`. Add `--audit-lens` for the optional logit-lens dump. Pretty-print with `train/.venv/Scripts/python.exe train/audit_print.py TRACE.jsonl`. Example dumps and overhead: `train/hive_audit.py`. Schema and the J-lens limit: `docs/hive-audit-trace.md`. Measured identity and overhead: `docs/results-2026-12-31-hive-audit-trace.md`.
 
 `test_sft.py` también corre 20 pasos de `--mode answer_only` y `--mode answer_abstain`, y verifica el formato de copia (`--copy-weight`) y `not_found`. `test_runtime.py` prueba el gate `not_found` con y sin `--search-check`.
 

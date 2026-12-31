@@ -46,6 +46,7 @@ from pathlib import Path
 import torch
 
 from actions import ACTIONS
+from audit_trace import write_jsonl
 from result_cal import ece_from_rows, predict_result_conf
 from router import ece
 from runtime import VERIFY_CLI, load_router, run_bun
@@ -191,19 +192,25 @@ def evaluate(
     mode: str = "router",
     graph_by_id: dict | None = None,
     result_cal: dict | None = None,
+    audit_out: str | None = None,
 ) -> dict:
     direct = mode == "answer_only"
     outs = []
+    traces = []
     for ex in examples:
+        if getattr(router, "audit_trace", False):
+            router.audit_query_id = ex.get("id") or ex["prompt"]
         if direct:
             outs.append(router.run_direct(ex["prompt"]))
-            continue
-        w = (
-            ex["verify"]["expected"]["world"]
-            if ex["verify"]["kind"] == "script_result"
-            else None
-        )
-        outs.append(router.run(ex["prompt"], w))
+        else:
+            w = (
+                ex["verify"]["expected"]["world"]
+                if ex["verify"]["kind"] == "script_result"
+                else None
+            )
+            outs.append(router.run(ex["prompt"], w))
+        if getattr(router, "audit_trace", False) and router.last_trace is not None:
+            traces.append(router.last_trace)
     scored = [score_example(e, graph_by_id) for e in examples] if direct else examples
     vrs = run_bun(
         VERIFY_CLI,
@@ -211,6 +218,16 @@ def evaluate(
         timeout=600,
     )
     rows = [classify(e, o, v, graph_by_id) for e, o, v in zip(examples, outs, vrs)]
+    if traces:
+        for rec, row, vr in zip(traces, rows, vrs):
+            rec["verifier"] = {
+                "ok": bool(vr.get("ok")),
+                "reason": vr.get("reason"),
+                "kind": "verify.ts",
+            }
+            rec["query_id"] = row.get("id") or rec.get("query_id")
+        if audit_out:
+            write_jsonl(audit_out, traces)
     if result_cal and mode == "router":
         for r in rows:
             r["result_conf"] = predict_result_conf(result_cal, r)
@@ -282,6 +299,16 @@ def main():
         help="JSON de result_calibration.json (default: <run>/result_calibration.json si existe)",
     )
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument(
+        "--audit-trace",
+        help="write per-query JSONL audit traces to this path (off by default)",
+    )
+    ap.add_argument(
+        "--audit-lens",
+        action="store_true",
+        help="include optional logit-lens dumps in the audit traces",
+    )
+    ap.add_argument("--audit-seed", type=int, default=None)
     a = ap.parse_args()
     ckpt = Path(a.ckpt).resolve()
     nodes = load_graph(a.graph)
@@ -302,6 +329,10 @@ def main():
         no_search=a.without_graph,
         retriever=retriever,
         grammar=not a.no_grammar,
+        audit_trace=bool(a.audit_trace) or a.audit_lens,
+        audit_lens=a.audit_lens,
+        audit_seed=a.audit_seed,
+        audit_base_ckpt=str(ckpt),
     )
     variant = (
         a.variant
@@ -333,7 +364,9 @@ def main():
         if rcal_path.exists() and a.mode == "router"
         else None
     )
-    rep = evaluate(router, ex, a.mode, gb, result_cal=result_cal)
+    rep = evaluate(
+        router, ex, a.mode, gb, result_cal=result_cal, audit_out=a.audit_trace
+    )
     run = ckpt.parent.parent.name
     rep = {
         "run": run,
