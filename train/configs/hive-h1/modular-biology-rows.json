@@ -1,0 +1,41 @@
+{
+  "arm": "modular",
+  "domain": "biology",
+  "init": "runs/router-125m-v2-ext/ckpt/best.pt",
+  "data": {
+    "v2_dir": "data-gen/out-v2",
+    "bio_dir": "data-gen/out-bio",
+    "fraction": 1.0
+  },
+  "lora": {
+    "rank": 32,
+    "alpha": 64.0,
+    "dropout": 0.0,
+    "targets": ["qkv", "proj", "fc", "out"]
+  },
+  "embed": {
+    "mode": "selective",
+    "select": "bio-targets",
+    "lr": 1e-3,
+    "min_lr": 1e-4
+  },
+  "train": {
+    "max_steps": 300,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "lr": 1e-3,
+    "min_lr": 1e-4,
+    "warmup_steps": 20,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "max_len": 128,
+    "action_weight": 2.0,
+    "copy_weight": 1.0,
+    "theory_ratio": 1.0,
+    "eval_interval": 50,
+    "ckpt_interval": 100,
+    "seed": 0,
+    "dtype": "bfloat16",
+    "compile": false
+  }
+}

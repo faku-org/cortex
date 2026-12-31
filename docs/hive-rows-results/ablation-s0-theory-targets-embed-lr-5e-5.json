@@ -1,0 +1,238 @@
+{
+  "arm": "selective-theory-targets",
+  "seed": 0,
+  "adapter": "E:\\Proyectos\\faku-org\\cortex\\runs\\hive-rows\\selective-theory-targets-s0\\adapter.pt",
+  "monolithic_ckpt": null,
+  "n_selected_rows": 211,
+  "wte_mode": "selective",
+  "n_base_params": 123999744,
+  "n_lora_params": 4718592,
+  "n_row_params": 162048,
+  "n_trainable": 4880640,
+  "trainable_share_of_base": 0.0393600812595226,
+  "splits": {
+    "theory_train": {
+      "n": 96,
+      "exact": 0.6875,
+      "n_ok": 66,
+      "action_counts": {
+        "answer": 96
+      },
+      "tf_loss": 0.4378266223641329,
+      "tf_tok_acc": 0.9887354651162791,
+      "tf_seq_acc": 0.6875,
+      "tf_tok_ok": 2721,
+      "tf_tok_n": 2752,
+      "oov": {
+        "n_target_tokens": 211,
+        "n_outside_selected": 0,
+        "outside_ids": [],
+        "coverage": "selected-rows"
+      },
+      "n_fail": 30,
+      "fail_head": [
+        {
+          "id": "math-theory-train-primo",
+          "action": "answer",
+          "generated_text": "Un número divo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo."
+        },
+        {
+          "id": "math-theory-train-primo-extra-1",
+          "action": "answer",
+          "generated_text": "Un número divo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo."
+        },
+        {
+          "id": "math-theory-train-primo-extra-2",
+          "action": "answer",
+          "generated_text": "Un número divo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo."
+        },
+        {
+          "id": "math-theory-train-primo-extra-3",
+          "action": "answer",
+          "generated_text": "Un número divo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo."
+        },
+        {
+          "id": "math-theory-train-fraccion",
+          "action": "answer",
+          "generated_text": "Una fruloón representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+          "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador."
+        },
+        {
+          "id": "math-theory-train-fraccion-extra-1",
+          "action": "answer",
+          "generated_text": "Una fruloón representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+          "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador."
+        }
+      ]
+    },
+    "theory_val": {
+      "n": 24,
+      "exact": 0.25,
+      "n_ok": 6,
+      "action_counts": {
+        "execute": 9,
+        "answer": 15
+      },
+      "tf_loss": 0.7062627659287564,
+      "tf_tok_acc": 0.936046511627907,
+      "tf_seq_acc": 0.25,
+      "tf_tok_ok": 644,
+      "tf_tok_n": 688,
+      "oov": {
+        "n_target_tokens": 211,
+        "n_outside_selected": 0,
+        "outside_ids": [],
+        "coverage": "selected-rows"
+      },
+      "n_fail": 18,
+      "fail_head": [
+        {
+          "id": "math-theory-val-primo",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo."
+        },
+        {
+          "id": "math-theory-val-compuesto",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"í\") * BigInt(\"\"));",
+          "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores."
+        },
+        {
+          "id": "math-theory-val-fraccion",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"22\") - BigInt(\"48\"));",
+          "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador."
+        },
+        {
+          "id": "math-theory-val-denominador",
+          "action": "answer",
+          "generated_text": "El numerador indica cuántas partes iguales se toman del entero.",
+          "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero."
+        },
+        {
+          "id": "math-theory-val-perimetro",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"41\") - BigInt(\"ador\"));",
+          "gold_answer": "El perímetro es la suma de las longitudes de todos los lados de una figura."
+        },
+        {
+          "id": "math-theory-val-area",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"53\") - BigInt(\"115\"));",
+          "gold_answer": "El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas."
+        }
+      ]
+    },
+    "theory_test": {
+      "n": 24,
+      "exact": 0.2916666666666667,
+      "n_ok": 7,
+      "action_counts": {
+        "answer": 13,
+        "execute": 11
+      },
+      "tf_loss": 0.684327014656954,
+      "tf_tok_acc": 0.9418604651162791,
+      "tf_seq_acc": 0.25,
+      "tf_tok_ok": 648,
+      "tf_tok_n": 688,
+      "oov": {
+        "n_target_tokens": 211,
+        "n_outside_selected": 0,
+        "outside_ids": [],
+        "coverage": "selected-rows"
+      },
+      "n_fail": 17,
+      "fail_head": [
+        {
+          "id": "math-theory-test-primo",
+          "action": "answer",
+          "generated_text": "Un número comp es divisible por 2.",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo."
+        },
+        {
+          "id": "math-theory-test-par",
+          "action": "execute",
+          "generated_text": "let r = 1n;\nfor (let i = 0; i < 74; i++) r = (r * 45n) % 14n;\nreturn String(r);",
+          "gold_answer": "Un número entero es par si es divisible por 2."
+        },
+        {
+          "id": "math-theory-test-fraccion",
+          "action": "answer",
+          "generated_text": "Una fruloón representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador.",
+          "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador."
+        },
+        {
+          "id": "math-theory-test-numerador",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+          "gold_answer": "El numerador indica cuántas partes iguales se toman del entero."
+        },
+        {
+          "id": "math-theory-test-denominador",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"62\") * BigInt(\"\"));",
+          "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero."
+        },
+        {
+          "id": "math-theory-test-porcentaje",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+          "gold_answer": "Un porcentaje expresa una proporción sobre 100: por ejemplo, 25 % es 25 de cada 100."
+        }
+      ]
+    },
+    "arithmetic_test": {
+      "n": 150,
+      "exact": 0.5333333333333333,
+      "n_ok": 80,
+      "action_counts": {
+        "execute": 150
+      },
+      "n_fail": 70,
+      "fail_head": [
+        {
+          "id": "aritmetica-test-0103",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"171701676442194329\") + BigInt(\"749119364538733\"));",
+          "gold_answer": "return String(BigInt(\"171701676442194329\") + BigInt(\"749119364311398733\"));"
+        },
+        {
+          "id": "aritmetica-test-0086",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"852\") + BigInt(\"38\"));",
+          "gold_answer": "return String(BigInt(\"852\") + BigInt(\"538\"));"
+        },
+        {
+          "id": "aritmetica-test-0058",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"282\") + BigInt(\"100\"));",
+          "gold_answer": "return String(BigInt(\"282\") + BigInt(\"470\"));"
+        },
+        {
+          "id": "aritmetica-test-0022",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"714\") + BigInt(\"620\"));",
+          "gold_answer": "return String(BigInt(\"714\") + BigInt(\"386\"));"
+        },
+        {
+          "id": "aritmetica-test-0123",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"477506154783\") + BigInt(\"75783651352768\"));",
+          "gold_answer": "return String(BigInt(\"47750615478310\") + BigInt(\"75783651352768\"));"
+        },
+        {
+          "id": "aritmetica-test-0078",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\" 79\") + BigInt(\"798\"));",
+          "gold_answer": "return String(BigInt(\"79\") + BigInt(\"789\"));"
+        }
+      ]
+    }
+  }
+}

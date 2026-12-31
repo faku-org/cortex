@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-30",
+  "hardware": "NVIDIA RTX 5070",
+  "base": "runs/router-125m-v2-ext/ckpt/best.pt",
+  "n_base_params": 123999744,
+  "recipe": {
+    "rank": 32,
+    "alpha": 64,
+    "steps": 300,
+    "theory_ratio": 0.5,
+    "lora_lr": 0.001,
+    "selected_rows": 211,
+    "row_select": "theory-targets",
+    "embed_lr_chosen_on_val": 0.001
+  },
+  "oov_val_test_theory_targets": {
+    "selective": 0,
+    "lora_only_no_selected_rows": 211,
+    "full_wte": 0,
+    "monolithic": 0
+  },
+  "selective": {
+    "n_trainable": 4880640,
+    "trainable_share_of_base": 0.0393600812595226,
+    "n_row_params": 162048,
+    "seeds": {
+      "0": {
+        "theory_train_exact": 1.0,
+        "theory_val_exact": 0.375,
+        "theory_test_exact": 0.4583333333333333,
+        "theory_train_tf_tok": 1.0,
+        "theory_val_tf_tok": 0.9622093023255814,
+        "theory_test_tf_tok": 0.9709302325581395,
+        "arithmetic_test_exact": 0.56,
+        "elapsed_s": 55.03,
+        "peak_vram_gb": 2.163287552,
+        "best_step": 300
+      },
+      "1": {
+        "theory_train_exact": 1.0,
+        "theory_val_exact": 0.375,
+        "theory_test_exact": 0.4583333333333333,
+        "theory_train_tf_tok": 1.0,
+        "theory_val_tf_tok": 0.9549418604651163,
+        "theory_test_tf_tok": 0.9752906976744186,
+        "arithmetic_test_exact": 0.56,
+        "elapsed_s": 55.59,
+        "peak_vram_gb": 2.163287552,
+        "best_step": 300
+      },
+      "2": {
+        "theory_train_exact": 1.0,
+        "theory_val_exact": 0.3333333333333333,
+        "theory_test_exact": 0.5416666666666666,
+        "theory_train_tf_tok": 1.0,
+        "theory_val_tf_tok": 0.9534883720930233,
+        "theory_test_tf_tok": 0.9767441860465116,
+        "arithmetic_test_exact": 0.49333333333333335,
+        "elapsed_s": 55.53,
+        "peak_vram_gb": 2.163287552,
+        "best_step": 250
+      }
+    }
+  },
+  "lora_only": {
+    "n_trainable": 4718592,
+    "trainable_share_of_base": 0.03805323985185002,
+    "seeds": {
+      "0": {
+        "theory_train_exact": 0.0,
+        "theory_val_exact": 0.0,
+        "theory_test_exact": 0.0,
+        "theory_train_tf_tok": 0.8855377906976745,
+        "arithmetic_test_exact": 0.5333333333333333,
+        "elapsed_s": 50.08,
+        "peak_vram_gb": 1.999547392
+      },
+      "1": {
+        "theory_train_exact": 0.0,
+        "theory_val_exact": 0.041666666666666664,
+        "theory_test_exact": 0.0,
+        "theory_train_tf_tok": 0.8862645348837209,
+        "arithmetic_test_exact": 0.52,
+        "elapsed_s": 45.3,
+        "peak_vram_gb": 1.999547392
+      },
+      "2": {
+        "theory_train_exact": 0.0,
+        "theory_val_exact": 0.0,
+        "theory_test_exact": 0.0,
+        "theory_train_tf_tok": 0.8884447674418605,
+        "arithmetic_test_exact": 0.5066666666666667,
+        "elapsed_s": 45.74,
+        "peak_vram_gb": 1.999547392
+      }
+    }
+  },
+  "full_wte_s0": {
+    "theory_train_exact": 0.9375,
+    "theory_val_exact": 0.2916666666666667,
+    "theory_test_exact": 0.375,
+    "theory_train_tf_tok": 0.9967296511627907,
+    "arithmetic_test_exact": 0.5333333333333333,
+    "n_trainable": 43352064,
+    "trainable_share_of_base": 0.349614141138872,
+    "elapsed_s": 59.13,
+    "peak_vram_gb": 2.62494976
+  },
+  "monolithic": {
+    "n_trainable": 123999744,
+    "seeds": {
+      "0": {
+        "theory_train_exact": 1.0,
+        "theory_val_exact": 0.2916666666666667,
+        "theory_test_exact": 0.3333333333333333,
+        "theory_train_tf_tok": 1.0,
+        "arithmetic_test_exact": 0.49333333333333335
+      },
+      "1": {
+        "theory_train_exact": 1.0,
+        "theory_val_exact": 0.2916666666666667,
+        "theory_test_exact": 0.375,
+        "theory_train_tf_tok": 1.0,
+        "arithmetic_test_exact": 0.5133333333333333
+      },
+      "2": {
+        "theory_train_exact": 1.0,
+        "theory_val_exact": 0.25,
+        "theory_test_exact": 0.375,
+        "theory_train_tf_tok": 1.0,
+        "arithmetic_test_exact": 0.5266666666666666
+      }
+    }
+  },
+  "ablation_s0_embed_lr_5e-5": {
+    "theory_train_exact": 0.6875,
+    "theory_val_exact": 0.25,
+    "theory_test_exact": 0.2916666666666667,
+    "theory_train_tf_tok": 0.9887354651162791,
+    "arithmetic_test_exact": 0.5333333333333333
+  },
+  "verify_claims": {
+    "lora_s0_train_tf_tok": 0.8855377906976745,
+    "lora_s0_mean_bad_per_seq": 3.28125,
+    "lora_s0_min_bad": 1,
+    "lora_s0_max_bad": 6,
+    "lora_s0_fail_gold_mean_n_cos_ge_0.999": 29443.89523809524,
+    "probe_24_step_200_lora_only": 0,
+    "probe_24_step_200_lora_plus_full_wte": 24
+  }
+}

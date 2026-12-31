@@ -1,0 +1,201 @@
+{
+  "arm": "selective",
+  "seed": 2,
+  "adapter": "E:\\Proyectos\\faku-org\\cortex\\runs\\hive-rows\\selective-theory-targets-s2\\adapter.pt",
+  "monolithic_ckpt": null,
+  "n_selected_rows": 211,
+  "wte_mode": "selective",
+  "n_base_params": 123999744,
+  "n_lora_params": 4718592,
+  "n_row_params": 162048,
+  "n_trainable": 4880640,
+  "trainable_share_of_base": 0.0393600812595226,
+  "splits": {
+    "theory_train": {
+      "n": 96,
+      "exact": 1.0,
+      "n_ok": 96,
+      "action_counts": {
+        "answer": 96
+      },
+      "tf_loss": 0.00020343219309092262,
+      "tf_tok_acc": 1.0,
+      "tf_seq_acc": 1.0,
+      "tf_tok_ok": 2752,
+      "tf_tok_n": 2752,
+      "oov": {
+        "n_target_tokens": 211,
+        "n_outside_selected": 0,
+        "outside_ids": [],
+        "coverage": "selected-rows"
+      },
+      "n_fail": 0,
+      "fail_head": []
+    },
+    "theory_val": {
+      "n": 24,
+      "exact": 0.3333333333333333,
+      "n_ok": 8,
+      "action_counts": {
+        "execute": 8,
+        "answer": 16
+      },
+      "tf_loss": 0.2579027941060621,
+      "tf_tok_acc": 0.9534883720930233,
+      "tf_seq_acc": 0.3333333333333333,
+      "tf_tok_ok": 656,
+      "tf_tok_n": 688,
+      "oov": {
+        "n_target_tokens": 211,
+        "n_outside_selected": 0,
+        "outside_ids": [],
+        "coverage": "selected-rows"
+      },
+      "n_fail": 16,
+      "fail_head": [
+        {
+          "id": "math-theory-val-primo",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"í\") - BigInt(\"52\"));",
+          "gold_answer": "Un número primo es un entero mayor que 1 que solo es divisible por 1 y por sí mismo."
+        },
+        {
+          "id": "math-theory-val-compuesto",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"í\") compuesto es un entero mayor que 1 que tiene más de dos divisores.",
+          "gold_answer": "Un número compuesto es un entero mayor que 1 que tiene más de dos divisores."
+        },
+        {
+          "id": "math-theory-val-par",
+          "action": "answer",
+          "generated_text": "Un número prima un entero mayor que 1 que solo es divisible por 1 y por sí mismo.",
+          "gold_answer": "Un número entero es par si es divisible por 2."
+        },
+        {
+          "id": "math-theory-val-fraccion",
+          "action": "execute",
+          "generated_text": "let r = 1n;\nfor (let i = 2n; i <= 26n;\nreturn String(r);",
+          "gold_answer": "Una fracción representa una o varias partes iguales de un entero y se escribe como numerador sobre denominador."
+        },
+        {
+          "id": "math-theory-val-perimetro",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+          "gold_answer": "El perímetro es la suma de las longitudes de todos los lados de una figura."
+        },
+        {
+          "id": "math-theory-val-area",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"�rea\") - BigInt(\"�rea\"));",
+          "gold_answer": "El área es la medida de la superficie que ocupa una figura y se expresa en unidades cuadradas."
+        }
+      ]
+    },
+    "theory_test": {
+      "n": 24,
+      "exact": 0.5416666666666666,
+      "n_ok": 13,
+      "action_counts": {
+        "answer": 14,
+        "execute": 10
+      },
+      "tf_loss": 0.1731915363045626,
+      "tf_tok_acc": 0.9767441860465116,
+      "tf_seq_acc": 0.5,
+      "tf_tok_ok": 672,
+      "tf_tok_n": 688,
+      "oov": {
+        "n_target_tokens": 211,
+        "n_outside_selected": 0,
+        "outside_ids": [],
+        "coverage": "selected-rows"
+      },
+      "n_fail": 11,
+      "fail_head": [
+        {
+          "id": "math-theory-test-par",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"í\") - BigInt(\"\"));",
+          "gold_answer": "Un número entero es par si es divisible por 2."
+        },
+        {
+          "id": "math-theory-test-numerador",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+          "gold_answer": "El numerador indica cuántas partes iguales se toman del entero."
+        },
+        {
+          "id": "math-theory-test-denominador",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+          "gold_answer": "El denominador indica en cuántas partes iguales se divide el entero."
+        },
+        {
+          "id": "math-theory-test-porcentaje",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"\") * BigInt(\"\"));",
+          "gold_answer": "Un porcentaje expresa una proporción sobre 100: por ejemplo, 25 % es 25 de cada 100."
+        },
+        {
+          "id": "math-theory-test-cuadrado",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\" es\") * BigInt(\"\"));",
+          "gold_answer": "Un cuadrado tiene 4 lados iguales y 4 ángulos rectos de 90°."
+        },
+        {
+          "id": "math-theory-test-rectangulo",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"25\") * BigInt(\"\"));",
+          "gold_answer": "Un rectángulo tiene 4 lados, con lados opuestos iguales, y 4 ángulos rectos de 90°."
+        }
+      ]
+    },
+    "arithmetic_test": {
+      "n": 150,
+      "exact": 0.49333333333333335,
+      "n_ok": 74,
+      "action_counts": {
+        "execute": 150
+      },
+      "n_fail": 76,
+      "fail_head": [
+        {
+          "id": "aritmetica-test-0103",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"1701676442194329\") + BigInt(\"749119364398733\"));",
+          "gold_answer": "return String(BigInt(\"171701676442194329\") + BigInt(\"749119364311398733\"));"
+        },
+        {
+          "id": "aritmetica-test-0086",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"852\") + BigInt(\"38\"));",
+          "gold_answer": "return String(BigInt(\"852\") + BigInt(\"538\"));"
+        },
+        {
+          "id": "aritmetica-test-0058",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"282\") + BigInt(\"26\"));",
+          "gold_answer": "return String(BigInt(\"282\") + BigInt(\"470\"));"
+        },
+        {
+          "id": "aritmetica-test-0022",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"714\") + BigInt(\"620\"));",
+          "gold_answer": "return String(BigInt(\"714\") + BigInt(\"386\"));"
+        },
+        {
+          "id": "aritmetica-test-0078",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\" 79\") + BigInt(\"798\"));",
+          "gold_answer": "return String(BigInt(\"79\") + BigInt(\"789\"));"
+        },
+        {
+          "id": "aritmetica-test-0048",
+          "action": "execute",
+          "generated_text": "return String(BigInt(\"489\") + BigInt(\"352\"));",
+          "gold_answer": "return String(BigInt(\"468\") + BigInt(\"352\"));"
+        }
+      ]
+    }
+  }
+}

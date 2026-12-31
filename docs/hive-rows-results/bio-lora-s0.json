@@ -1,0 +1,438 @@
+{
+  "arm": "lora-only",
+  "seed": 0,
+  "adapter": "E:\\Proyectos\\faku-org\\cortex\\runs\\hive-h1-data2-modular-s0-bio\\adapter.pt",
+  "monolithic_ckpt": null,
+  "n_selected_rows": 0,
+  "wte_mode": "none",
+  "n_base_params": 123999744,
+  "n_lora_params": 4718592,
+  "n_row_params": 0,
+  "n_trainable": 4718592,
+  "trainable_share_of_base": 0.03805323985185002,
+  "splits": {
+    "train": {
+      "n": 344,
+      "n_ok": 205,
+      "exact": 0.5959302325581395,
+      "numeric": {
+        "n": 100,
+        "n_ok": 99,
+        "exact": 0.99
+      },
+      "word": {
+        "n": 244,
+        "n_ok": 106,
+        "exact": 0.4344262295081967
+      },
+      "action_counts": {
+        "answer": 344
+      },
+      "tf_loss": 1.0851390437735606,
+      "tf_tok_acc": 0.8979328165374677,
+      "tf_seq_acc": 0.6017441860465116,
+      "tf_tok_ok": 1390,
+      "tf_tok_n": 1548,
+      "oov": {
+        "n_target_tokens": 157,
+        "n_outside_selected": 157,
+        "outside_ids": [
+          17, 18, 19, 21, 22, 23, 38, 47, 64, 66, 68, 69, 71, 76, 77, 78, 79,
+          83, 84, 85, 87, 260, 261, 263, 270, 271, 272, 273, 274, 282, 291, 292,
+          293, 295, 296, 312, 321, 324, 330, 333, 343, 344, 349, 377, 395, 404,
+          418, 420, 430, 431, 485, 489, 499, 506, 525, 528, 541, 565, 576, 623,
+          672, 709, 710, 721, 728, 822, 917, 940, 1065, 1140, 1192, 1229, 1238,
+          1326, 1404, 1437, 1659, 1671, 1731, 1952, 1954, 1983, 2069, 2213,
+          2271, 2611, 2624, 2743, 2780, 2781, 2879, 3080, 3263, 3510, 3695,
+          3839, 4265, 4411, 4450, 4533, 4604, 4712, 4743, 5162, 5168, 5235,
+          5528, 5549, 5708, 5958, 6086, 6592, 6644, 6667, 7087, 7496, 7645,
+          8546, 8738, 8873, 8906, 8968, 9062, 10102, 10215, 10872, 11883, 12204,
+          12397, 12769, 12957, 13602, 14913, 16321, 16514, 17305, 18526, 18863,
+          19687, 19815, 21108, 22136, 22683, 25196, 27999, 28678, 29190, 36942,
+          40780, 42960, 43153, 43348, 47992, 48679, 49443, 50258, 50263
+        ],
+        "coverage": "selected-rows"
+      },
+      "fail_head": [
+        {
+          "id": "biologia-train-toracicas-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "7",
+          "gold_answer": "12",
+          "reason": "respuesta \"7\", se esperaba \"12\""
+        },
+        {
+          "id": "biologia-train-mitocondria-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "gloc !o",
+          "gold_answer": "mitocondria",
+          "reason": "respuesta \"gloc !o\", se esperaba \"mitocondria\""
+        },
+        {
+          "id": "biologia-train-mitocondria-1",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "genrebelo",
+          "gold_answer": "mitocondria",
+          "reason": "respuesta \"genrebelo\", se esperaba \"mitocondria\""
+        },
+        {
+          "id": "biologia-train-cloroplasto-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "cloropnameo",
+          "gold_answer": "cloroplasto",
+          "reason": "respuesta \"cloropnameo\", se esperaba \"cloroplasto\""
+        },
+        {
+          "id": "biologia-train-cloroplasto-1",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "ho Dal",
+          "gold_answer": "cloroplasto",
+          "reason": "respuesta \"ho Dal\", se esperaba \"cloroplasto\""
+        },
+        {
+          "id": "biologia-train-nucleo-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "n�o",
+          "gold_answer": "nucleo",
+          "reason": "respuesta \"n�o\", se esperaba \"nucleo\""
+        },
+        {
+          "id": "biologia-train-nucleo-1",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "n�o",
+          "gold_answer": "nucleo",
+          "reason": "respuesta \"n�o\", se esperaba \"nucleo\""
+        },
+        {
+          "id": "biologia-train-lisosoma-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "amentosoma",
+          "gold_answer": "lisosoma",
+          "reason": "respuesta \"amentosoma\", se esperaba \"lisosoma\""
+        },
+        {
+          "id": "biologia-train-lisosoma-1",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "Ryosoma",
+          "gold_answer": "lisosoma",
+          "reason": "respuesta \"Ryosoma\", se esperaba \"lisosoma\""
+        },
+        {
+          "id": "biologia-train-membrana-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": " Firesbrana",
+          "gold_answer": "membrana",
+          "reason": "respuesta \"Firesbrana\", se esperaba \"membrana\""
+        },
+        {
+          "id": "biologia-train-membrana-1",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": " (!brana",
+          "gold_answer": "membrana",
+          "reason": "respuesta \"(!brana\", se esperaba \"membrana\""
+        },
+        {
+          "id": "biologia-train-pared-celular-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "",
+          "gold_answer": "pared",
+          "reason": "respuesta \"\", se esperaba \"pared\""
+        }
+      ]
+    },
+    "val": {
+      "n": 86,
+      "n_ok": 26,
+      "exact": 0.3023255813953488,
+      "numeric": {
+        "n": 25,
+        "n_ok": 19,
+        "exact": 0.76
+      },
+      "word": {
+        "n": 61,
+        "n_ok": 7,
+        "exact": 0.11475409836065574
+      },
+      "action_counts": {
+        "answer": 86
+      },
+      "tf_loss": 1.9472027453341225,
+      "tf_tok_acc": 0.7881136950904393,
+      "tf_seq_acc": 0.3023255813953488,
+      "tf_tok_ok": 305,
+      "tf_tok_n": 387,
+      "oov": {
+        "n_target_tokens": 157,
+        "n_outside_selected": 157,
+        "outside_ids": [
+          17, 18, 19, 21, 22, 23, 38, 47, 64, 66, 68, 69, 71, 76, 77, 78, 79,
+          83, 84, 85, 87, 260, 261, 263, 270, 271, 272, 273, 274, 282, 291, 292,
+          293, 295, 296, 312, 321, 324, 330, 333, 343, 344, 349, 377, 395, 404,
+          418, 420, 430, 431, 485, 489, 499, 506, 525, 528, 541, 565, 576, 623,
+          672, 709, 710, 721, 728, 822, 917, 940, 1065, 1140, 1192, 1229, 1238,
+          1326, 1404, 1437, 1659, 1671, 1731, 1952, 1954, 1983, 2069, 2213,
+          2271, 2611, 2624, 2743, 2780, 2781, 2879, 3080, 3263, 3510, 3695,
+          3839, 4265, 4411, 4450, 4533, 4604, 4712, 4743, 5162, 5168, 5235,
+          5528, 5549, 5708, 5958, 6086, 6592, 6644, 6667, 7087, 7496, 7645,
+          8546, 8738, 8873, 8906, 8968, 9062, 10102, 10215, 10872, 11883, 12204,
+          12397, 12769, 12957, 13602, 14913, 16321, 16514, 17305, 18526, 18863,
+          19687, 19815, 21108, 22136, 22683, 25196, 27999, 28678, 29190, 36942,
+          40780, 42960, 43153, 43348, 47992, 48679, 49443, 50258, 50263
+        ],
+        "coverage": "selected-rows"
+      },
+      "fail_head": [
+        {
+          "id": "biologia-val-huesos-adulto-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "27",
+          "gold_answer": "206",
+          "reason": "respuesta \"27\", se esperaba \"206\""
+        },
+        {
+          "id": "biologia-val-dientes-permanentes-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "20",
+          "gold_answer": "32",
+          "reason": "respuesta \"20\", se esperaba \"32\""
+        },
+        {
+          "id": "biologia-val-costillas-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "2",
+          "gold_answer": "24",
+          "reason": "respuesta \"2\", se esperaba \"24\""
+        },
+        {
+          "id": "biologia-val-toracicas-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "7",
+          "gold_answer": "12",
+          "reason": "respuesta \"7\", se esperaba \"12\""
+        },
+        {
+          "id": "biologia-val-patas-insecto-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "10",
+          "gold_answer": "6",
+          "reason": "respuesta \"10\", se esperaba \"6\""
+        },
+        {
+          "id": "biologia-val-patas-cangrejo-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "8",
+          "gold_answer": "10",
+          "reason": "respuesta \"8\", se esperaba \"10\""
+        },
+        {
+          "id": "biologia-val-mitocondria-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "19agrax",
+          "gold_answer": "mitocondria",
+          "reason": "respuesta \"19agrax\", se esperaba \"mitocondria\""
+        },
+        {
+          "id": "biologia-val-cloroplasto-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "hoorofila",
+          "gold_answer": "cloroplasto",
+          "reason": "respuesta \"hoorofila\", se esperaba \"cloroplasto\""
+        },
+        {
+          "id": "biologia-val-ribosoma-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "raiz",
+          "gold_answer": "ribosoma",
+          "reason": "respuesta \"raiz\", se esperaba \"ribosoma\""
+        },
+        {
+          "id": "biologia-val-nucleo-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "estoma",
+          "gold_answer": "nucleo",
+          "reason": "respuesta \"estoma\", se esperaba \"nucleo\""
+        },
+        {
+          "id": "biologia-val-lisosoma-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "neurona",
+          "gold_answer": "lisosoma",
+          "reason": "respuesta \"neurona\", se esperaba \"lisosoma\""
+        },
+        {
+          "id": "biologia-val-vacuola-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "ho Dal",
+          "gold_answer": "vacuola",
+          "reason": "respuesta \"ho Dal\", se esperaba \"vacuola\""
+        }
+      ]
+    },
+    "test": {
+      "n": 86,
+      "n_ok": 27,
+      "exact": 0.313953488372093,
+      "numeric": {
+        "n": 25,
+        "n_ok": 19,
+        "exact": 0.76
+      },
+      "word": {
+        "n": 61,
+        "n_ok": 8,
+        "exact": 0.13114754098360656
+      },
+      "action_counts": {
+        "answer": 86
+      },
+      "tf_loss": 1.883681869013981,
+      "tf_tok_acc": 0.7829457364341085,
+      "tf_seq_acc": 0.313953488372093,
+      "tf_tok_ok": 303,
+      "tf_tok_n": 387,
+      "oov": {
+        "n_target_tokens": 157,
+        "n_outside_selected": 157,
+        "outside_ids": [
+          17, 18, 19, 21, 22, 23, 38, 47, 64, 66, 68, 69, 71, 76, 77, 78, 79,
+          83, 84, 85, 87, 260, 261, 263, 270, 271, 272, 273, 274, 282, 291, 292,
+          293, 295, 296, 312, 321, 324, 330, 333, 343, 344, 349, 377, 395, 404,
+          418, 420, 430, 431, 485, 489, 499, 506, 525, 528, 541, 565, 576, 623,
+          672, 709, 710, 721, 728, 822, 917, 940, 1065, 1140, 1192, 1229, 1238,
+          1326, 1404, 1437, 1659, 1671, 1731, 1952, 1954, 1983, 2069, 2213,
+          2271, 2611, 2624, 2743, 2780, 2781, 2879, 3080, 3263, 3510, 3695,
+          3839, 4265, 4411, 4450, 4533, 4604, 4712, 4743, 5162, 5168, 5235,
+          5528, 5549, 5708, 5958, 6086, 6592, 6644, 6667, 7087, 7496, 7645,
+          8546, 8738, 8873, 8906, 8968, 9062, 10102, 10215, 10872, 11883, 12204,
+          12397, 12769, 12957, 13602, 14913, 16321, 16514, 17305, 18526, 18863,
+          19687, 19815, 21108, 22136, 22683, 25196, 27999, 28678, 29190, 36942,
+          40780, 42960, 43153, 43348, 47992, 48679, 49443, 50258, 50263
+        ],
+        "coverage": "selected-rows"
+      },
+      "fail_head": [
+        {
+          "id": "biologia-test-costillas-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "8",
+          "gold_answer": "24",
+          "reason": "respuesta \"8\", se esperaba \"24\""
+        },
+        {
+          "id": "biologia-test-cromosomas-humanos-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "48",
+          "gold_answer": "46",
+          "reason": "respuesta \"48\", se esperaba \"46\""
+        },
+        {
+          "id": "biologia-test-pulmones-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "24",
+          "gold_answer": "2",
+          "reason": "respuesta \"24\", se esperaba \"2\""
+        },
+        {
+          "id": "biologia-test-patas-insecto-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "8",
+          "gold_answer": "6",
+          "reason": "respuesta \"8\", se esperaba \"6\""
+        },
+        {
+          "id": "biologia-test-alas-mariposa-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "8",
+          "gold_answer": "4",
+          "reason": "respuesta \"8\", se esperaba \"4\""
+        },
+        {
+          "id": "biologia-test-cromosomas-perro-0",
+          "answer_type": "numeric",
+          "action": "answer",
+          "generated_text": "48",
+          "gold_answer": "78",
+          "reason": "respuesta \"48\", se esperaba \"78\""
+        },
+        {
+          "id": "biologia-test-mitocondria-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "hoec",
+          "gold_answer": "mitocondria",
+          "reason": "respuesta \"hoec\", se esperaba \"mitocondria\""
+        },
+        {
+          "id": "biologia-test-cloroplasto-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "cloropnameo",
+          "gold_answer": "cloroplasto",
+          "reason": "respuesta \"cloropnameo\", se esperaba \"cloroplasto\""
+        },
+        {
+          "id": "biologia-test-ribosoma-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "Golgi",
+          "gold_answer": "ribosoma",
+          "reason": "respuesta \"Golgi\", se esperaba \"ribosoma\""
+        },
+        {
+          "id": "biologia-test-nucleo-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "aminoacido",
+          "gold_answer": "nucleo",
+          "reason": "respuesta \"aminoacido\", se esperaba \"nucleo\""
+        },
+        {
+          "id": "biologia-test-lisosoma-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "nhuso",
+          "gold_answer": "lisosoma",
+          "reason": "respuesta \"nhuso\", se esperaba \"lisosoma\""
+        },
+        {
+          "id": "biologia-test-golgi-0",
+          "answer_type": "word",
+          "action": "answer",
+          "generated_text": "osm Kirst",
+          "gold_answer": "Golgi",
+          "reason": "respuesta \"osm Kirst\", se esperaba \"Golgi\""
+        }
+      ]
+    }
+  }
+}

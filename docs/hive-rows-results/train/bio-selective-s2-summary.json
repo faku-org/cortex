@@ -1,0 +1,20 @@
+{
+  "run": "bio-selective-s2",
+  "arm": "modular",
+  "domain": "biology",
+  "seed": 2,
+  "steps": 300,
+  "tokens_per_step": 2048,
+  "tokens_seen": 614400,
+  "n_trainable": 4839168,
+  "n_row_params": 120576,
+  "n_selected_rows": 157,
+  "embed_mode": "selective",
+  "n_total_params": 128838912,
+  "n_base_params": 123999744,
+  "trainable_share_of_base": 0.0390256289561372,
+  "best_step": 250,
+  "best_val": 0.5914603437872205,
+  "elapsed_s": 55.59,
+  "peak_vram_gb": 2.162623488
+}
