@@ -348,6 +348,7 @@ def run(args):
             audit_trace=args.audit_trace,
             audit_lens=args.audit_lens,
             seed=seed,
+            copy_constraint=args.copy_constraint,
         )
 
         # Confidence calibration fit on val only (no trace, cheap first-token stats).
@@ -790,6 +791,7 @@ def main():
     ap.add_argument("--no-audit-trace", action="store_false", dest="audit_trace")
     ap.add_argument("--audit-lens", action="store_true", default=True)
     ap.add_argument("--no-audit-lens", action="store_false", dest="audit_lens")
+    ap.add_argument("--copy-constraint", action="store_true")
     args = ap.parse_args()
     run(args)
 

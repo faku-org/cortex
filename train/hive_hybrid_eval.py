@@ -357,6 +357,7 @@ class ModuleBank:
         audit_lens=True,
         seed=0,
         force_execute=False,
+        copy_constraint=False,
     ):
         self.base_path = base_path
         self.math_ad = math_ad
@@ -366,6 +367,7 @@ class ModuleBank:
         self.audit_trace = bool(audit_trace)
         self.audit_lens = bool(audit_lens)
         self.force_execute = bool(force_execute)
+        self.copy_constraint = bool(copy_constraint)
         self.seed = seed
         self.math_model = _load_adapter_model(base_path, math_ad, device)
         self.bio_model = _load_adapter_model(base_path, bio_ad, device)
@@ -377,6 +379,7 @@ class ModuleBank:
             device=device,
             grammar=True,
             kv_cache=True,
+            copy_constraint=self.copy_constraint,
             audit_trace=self.audit_trace,
             audit_lens=self.audit_lens,
             audit_seed=seed,
@@ -780,6 +783,7 @@ def run(args):
             audit_trace=args.audit_trace,
             audit_lens=args.audit_lens,
             seed=seed,
+            copy_constraint=args.copy_constraint,
         )
         hy_flags, hy_details = _score_set(
             bank,
@@ -1220,6 +1224,7 @@ def main():
     ap.add_argument("--no-audit-trace", action="store_false", dest="audit_trace")
     ap.add_argument("--audit-lens", action="store_true", default=True)
     ap.add_argument("--no-audit-lens", action="store_false", dest="audit_lens")
+    ap.add_argument("--copy-constraint", action="store_true")
     args = ap.parse_args()
     run(args)
 
