@@ -122,4 +122,21 @@ check(
     "entrenar el adapter cambió la salida",
 )
 
+# Strict shape checks on load: mismatches fail loudly (no silent broadcast).
+bad = copy.deepcopy(ck)
+bad["adapter"]["blocks.0.qkv.lora_A"] = torch.zeros(1, d)
+try:
+    apply_adapter(copy.deepcopy(base).eval(), bad)
+    raise AssertionError("shape broadcast no fallo")
+except ValueError as e:
+    check("blocks.0.qkv.lora_A" in str(e), "shape mismatch falla con la clave (broadcast)")
+
+bad = copy.deepcopy(ck)
+bad["adapter"]["blocks.0.fc.lora_B"] = torch.zeros(9, 9)
+try:
+    apply_adapter(copy.deepcopy(base).eval(), bad)
+    raise AssertionError("shape mismatch no fallo")
+except ValueError as e:
+    check("blocks.0.fc.lora_B" in str(e), "shape mismatch falla con la clave (rank)")
+
 print("PASS test_adapter")

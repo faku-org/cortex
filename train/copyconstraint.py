@@ -127,12 +127,14 @@ class ScriptCopy:
                 return True
         return False
 
-    def _str_allowed(self, lit: bytes) -> set[int]:
+    def _str_allowed(self, lit: bytes, numeric: bool = False) -> set[int]:
         t, p, out = self.t, self.p, set()
         starts = [i + len(lit) for i in self._starts(lit)] if lit else self._starts(b"")
         for e in starts:  # continuacion de cada aparicion
             out.update(t.prefixes(p[e : e + MAX_TOK]))
         for i in t.quote_ids:  # tokens que cierran el literal (y siguen con puntuacion / otro literal)
+            if numeric and not lit:
+                continue  # operando numerico vacio: no cerrar el literal sin copiar al menos un token
             parts = t.quote_parts[i]
             if self._in_p(lit + parts[0], closed=True) and all(self._in_p(parts[k], closed=True) for k in range(2, len(parts), 2)):
                 out.add(i)
@@ -164,7 +166,10 @@ class ScriptCopy:
         b = b"".join(t.bytes[i] or b"" for i in ids if i < t.size)
         kind, st = tail_state(b)
         if kind == "str":
-            m = _mask(self._str_allowed(st))
+            numeric = bool(
+                re.search(rb'(?<![A-Za-z0-9_$])(?:BigInt|Number|parseInt|parseFloat)\s*\(\s*"$', b)
+            )
+            m = _mask(self._str_allowed(st, numeric=numeric))
         elif kind == "num":
             ext = []
             for a in self.nums:  # extensiones que siguen siendo prefijo de un numero permitido
